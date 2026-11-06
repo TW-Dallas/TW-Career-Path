@@ -3,306 +3,806 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Module 3: Menu Jeopardy</title>
+    <title>Game 3: Menu Jeopardy</title>
     <link rel="icon" type="image/png" href="../../image/tile_blue.png">
+    
+    <!-- MASTER BRAND CDN & LOCAL FOUNDATIONS -->
+    <link rel="stylesheet" href="https://teamwow-assets.pages.dev/brand_master.css">
     <link rel="stylesheet" href="../Globals/LMS_Global_Styles.css">
-    <script src="../Globals/lms_feedback.js"></script>
-    <style>
-        .game-wrapper {
-            max-width: 1040px;
-            margin: 2rem auto;
-            background: white;
-            border-radius: var(--border-radius);
-            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
-            overflow: hidden;
-            border-top: 6px solid var(--brand-blue);
-        }
+    <script src="../Globals/lms_feedback.js?v=20261007a" defer></script>
 
-        .hud-bar {
-            background: var(--crust-light);
-            padding: 1rem 2rem;
-            border-bottom: 2px solid var(--crust-med);
+    <style>
+        /* Zero-scroll desktop locked viewport */
+        html, body {
+            height: 100vh;
+            max-height: 100vh;
+            margin: 0;
+            padding: 0;
+            background-color: var(--crust-light);
             display: flex;
-            justify-content: space-between;
-            align-items: center;
-            font-family: 'OneDotCd-Bold', sans-serif;
-            font-size: 1.1rem;
+            flex-direction: column;
+            overflow: hidden;
+            box-sizing: border-box;
+            font-family: 'Compact', 'OneDotCd', sans-serif;
             color: var(--crust-burnt);
         }
 
-        .score-box {
-            font-size: 1.3rem;
-            color: var(--brand-blue);
+        /* Adaptive fallback for very small mobile screens */
+        @media (max-height: 480px), (max-width: 600px) {
+            html, body {
+                height: auto;
+                max-height: none;
+                overflow-y: auto;
+            }
         }
 
-        .play-area {
-            padding: 2rem;
+        /* Classroom Frame Parity with Module 3 & Lobby */
+        .classroom-main {
+            flex: 1 1 auto;
+            min-height: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 10px 16px;
+            overflow: hidden;
+            box-sizing: border-box;
+        }
+
+        .classroom-card {
+            width: 100%;
+            max-width: 1180px;
+            height: 100%;
+            max-height: 100%;
+            min-height: 0;
+            background: var(--crust-base);
+            border: 2px solid var(--crust-dark);
+            border-radius: 14px;
+            box-shadow: 0 10px 30px rgba(71, 43, 16, 0.18), 0 2px 8px rgba(71, 43, 16, 0.10);
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            box-sizing: border-box;
+        }
+
+        .classroom-body {
+            flex: 1 1 auto;
+            min-height: 0;
             display: flex;
             flex-direction: column;
             align-items: center;
-            min-height: 480px;
+            justify-content: center;
+            padding: 10px 24px 10px;
+            overflow-y: auto;
             box-sizing: border-box;
+            width: 100%;
         }
 
-        /* --- Jeopardy Board Grid --- */
+        /* Centered Header Title (1.6rem Parity, Zero Underline) */
+        .slide-center-title {
+            font-family: 'Header1', 'PizzaPress', serif;
+            color: var(--brand-blue);
+            font-size: 1.6rem;
+            margin: 0 0 2px 0;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            text-align: center;
+            line-height: 1.15;
+            flex-shrink: 0;
+            border-bottom: none !important;
+            padding-bottom: 0 !important;
+        }
+
+        .round-subtitle {
+            font-family: 'Subhead1', sans-serif;
+            font-size: 0.95rem;
+            color: var(--crust-deep);
+            text-transform: uppercase;
+            letter-spacing: 0.6px;
+            margin: 0 0 4px 0;
+            text-align: center;
+            flex-shrink: 0;
+        }
+
+        .game-instruction-pill {
+            font-family: 'Compact', sans-serif;
+            font-size: 0.90rem;
+            color: var(--crust-burnt);
+            background: var(--crust-light);
+            border: 1.5px solid var(--crust-med);
+            border-radius: 20px;
+            padding: 4px 16px;
+            margin-bottom: 8px;
+            text-align: center;
+            flex-shrink: 0;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        /* START OVERLAY & END OVERLAY */
+        .start-overlay {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 0 1.2rem;
+            box-sizing: border-box;
+            margin: auto 0;
+            width: 100%;
+            animation: fadeIn 0.25s ease-out;
+        }
+
+        .end-overlay {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 0.4rem 1.2rem;
+            box-sizing: border-box;
+            margin: auto;
+            animation: fadeIn 0.25s ease-out;
+        }
+
+        /* UNIFIED JEOPARDY STATION (VERTICAL ERGONOMIC FLOW) */
+        .jeopardy-station {
+            width: 100%;
+            max-width: 960px;
+            margin: 4px auto;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            box-sizing: border-box;
+            flex-shrink: 0;
+        }
+
+        /* HUD State Bar */
+        .hud-bar {
+            background: #ffffff;
+            border: 2px solid var(--crust-med);
+            border-radius: 12px;
+            padding: 8px 18px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 3px 8px rgba(71, 43, 16, 0.06);
+            box-sizing: border-box;
+            width: 100%;
+        }
+
+        .hud-stat-pill {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-family: 'Subhead1', sans-serif;
+            font-size: 0.95rem;
+            color: var(--crust-burnt);
+        }
+
+        .hud-stat-pill span {
+            color: var(--crust-deep);
+            font-family: 'Subhead2', sans-serif;
+            text-transform: uppercase;
+            font-size: 0.8rem;
+            letter-spacing: 0.5px;
+        }
+
+        .hud-stat-pill strong {
+            color: var(--brand-blue);
+            font-size: 1.1rem;
+        }
+
+        .hud-stat-pill.score-pill strong {
+            font-family: 'Header1', 'PizzaPress', sans-serif;
+            color: var(--brand-blue);
+            font-size: 1.35rem;
+            letter-spacing: 0.5px;
+        }
+
+        /* JEOPARDY BOARD GRID (5 COLUMNS x 3 ROWS) */
         .jeopardy-board {
             display: grid;
             grid-template-columns: repeat(5, 1fr);
-            gap: 12px;
+            gap: 10px;
             width: 100%;
-            margin-bottom: 1.5rem;
             box-sizing: border-box;
         }
 
+        /* Column Category Headers */
         .board-header {
-            background: var(--dark-blue);
-            color: white;
-            padding: 1rem 0.5rem;
+            background: linear-gradient(180deg, var(--dark-blue) 0%, #00457d 100%);
+            border: 2px solid #002d52;
+            border-radius: 10px;
+            color: #ffffff;
+            padding: 4px 6px;
             text-align: center;
-            font-family: 'OneDotCd-Bold', sans-serif;
-            font-size: 1.05rem;
-            border-radius: 6px;
+            font-family: 'Subhead1', sans-serif;
+            font-size: clamp(1.12rem, 1.25vw, 1.24rem);
             text-transform: uppercase;
-            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            letter-spacing: 0.4px;
             display: flex;
             align-items: center;
             justify-content: center;
-            min-height: 50px;
-            line-height: 1.2;
+            min-height: 48px;
+            line-height: 1.1;
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.25), 0 3px 6px rgba(0, 0, 0, 0.12);
+            user-select: none;
         }
 
+        /* Tactile 3D Domino's Blue Register Tiles */
         .tile-btn {
             background: linear-gradient(180deg, #008be3 0%, #00569c 100%);
             border: 2px solid #00457d;
-            border-bottom: 4px solid #002d52;
-            border-radius: 6px;
-            color: var(--crust-light); /* Traditional yellow text style */
-            padding: 1.5rem 0;
-            font-family: 'PizzaPress', sans-serif;
-            font-size: 1.8rem;
+            border-bottom: 5px solid #002d52;
+            border-radius: 12px;
+            color: #ffffff;
+            font-family: 'Header1', 'PizzaPress', serif;
+            font-size: clamp(1.4rem, 1.8vw, 1.75rem);
             cursor: pointer;
-            transition: all 0.1s;
-            text-shadow: 1px 1px 2px rgba(0,0,0,0.5);
-            box-shadow: 0 4px 6px rgba(0,0,0,0.15);
+            transition: all 0.12s ease;
+            text-align: center;
+            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.4);
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35), 0 3px 6px rgba(0, 0, 0, 0.14);
             display: flex;
             align-items: center;
             justify-content: center;
-            min-height: 75px;
+            min-height: clamp(56px, 8.5vh, 66px);
+            box-sizing: border-box;
+            user-select: none;
+            position: relative;
         }
 
-        .tile-btn:hover {
+        .tile-btn:hover:not(.disabled) {
             background: linear-gradient(180deg, #0ba0fc 0%, #006bbd 100%);
-            transform: scale(1.02);
+            transform: translateY(-2px);
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.45), 0 5px 10px rgba(0, 0, 0, 0.20);
         }
 
-        .tile-btn:active {
-            transform: scale(0.98);
+        .tile-btn:active:not(.disabled) {
+            transform: translateY(2px);
+            border-bottom-width: 2px;
+            box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.25);
         }
 
-        /* State management styles for answered tiles */
+        /* Answered States (Purged Rogue Green) */
         .tile-btn.correct {
-            background: #2e7d32 !important;
-            border-color: #1b5e20 !important;
-            color: rgba(255,255,255,0.6) !important;
+            background: linear-gradient(180deg, #0077bd 0%, #004d7a 100%) !important;
+            border-color: #003657 !important;
+            border-bottom-color: #00273f !important;
+            color: rgba(255, 255, 255, 0.6) !important;
             cursor: not-allowed !important;
-            box-shadow: none !important;
             transform: none !important;
+            box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.25) !important;
+        }
+
+        .tile-btn.correct::after {
+            content: "✓";
+            position: absolute;
+            top: 4px;
+            right: 8px;
+            font-family: 'Subhead1', sans-serif;
+            font-size: 0.9rem;
+            color: #63d2ff;
         }
 
         .tile-btn.incorrect {
-            background: #c62828 !important;
-            border-color: #8e0000 !important;
-            color: rgba(255,255,255,0.4) !important;
+            background: linear-gradient(180deg, #8a1f1f 0%, #5e1414 100%) !important;
+            border-color: #4a1010 !important;
+            border-bottom-color: #360a0a !important;
+            color: rgba(255, 255, 255, 0.45) !important;
             cursor: not-allowed !important;
-            box-shadow: none !important;
             transform: none !important;
+            box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.3) !important;
         }
 
-        /* --- Question Modal Styles --- */
+        .tile-btn.incorrect::after {
+            content: "✕";
+            position: absolute;
+            top: 4px;
+            right: 8px;
+            font-family: 'Subhead1', sans-serif;
+            font-size: 0.85rem;
+            color: #ff9999;
+        }
+
+        /* --- CLUE QUESTION MODAL OVERLAY --- */
         .modal-overlay {
-            display: none;
+            display: flex;
+            visibility: hidden;
+            opacity: 0;
             position: fixed;
-            top: 0; left: 0; width: 100%; height: 100%;
-            background: rgba(0,0,0,0.75);
-            z-index: 1000;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            background: rgba(30, 20, 10, 0.65);
+            z-index: 2500;
             justify-content: center;
             align-items: center;
-            backdrop-filter: blur(4px);
+            backdrop-filter: blur(5px);
+            -webkit-backdrop-filter: blur(5px);
+            pointer-events: none;
+            transition: opacity 0.3s ease, visibility 0.3s ease;
+        }
+
+        .modal-overlay.active {
+            visibility: visible;
+            opacity: 1;
+            pointer-events: auto;
         }
 
         .modal-card {
-            background: white;
-            border-radius: 12px;
-            border-top: 6px solid var(--brand-blue);
-            max-width: 650px;
-            width: 90%;
-            box-shadow: 0 10px 30px rgba(0,0,0,0.4);
-            animation: scaleIn 0.2s ease-out;
+            background: var(--crust-base);
+            border: 2px solid var(--crust-dark);
+            border-radius: 16px;
+            max-width: 680px;
+            width: 92%;
+            box-shadow: 0 16px 40px rgba(71, 43, 16, 0.35);
+            transform: scale(0.92);
+            transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
             box-sizing: border-box;
             overflow: hidden;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .modal-overlay.active .modal-card {
+            transform: scale(1);
         }
 
         .modal-header {
             background: var(--crust-light);
-            padding: 1rem 1.5rem;
+            padding: 12px 20px;
             border-bottom: 2px solid var(--crust-med);
             display: flex;
             justify-content: space-between;
             align-items: center;
         }
 
+        .clue-category-pill {
+            background: var(--brand-blue);
+            color: #ffffff;
+            padding: 4px 14px;
+            border-radius: 20px;
+            font-family: 'Subhead1', sans-serif;
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            box-shadow: 0 2px 6px rgba(0, 144, 226, 0.25);
+        }
+
+        .clue-points-badge {
+            font-family: 'Header1', 'PizzaPress', serif;
+            color: var(--brand-red);
+            font-size: 1.55rem;
+            letter-spacing: 0.5px;
+        }
+
+        .clue-streak-pill {
+            background: rgba(255, 0, 0, 0.08);
+            color: var(--dark-red);
+            border: 1px solid rgba(255, 0, 0, 0.25);
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-family: 'Subhead1', sans-serif;
+            font-size: 0.85rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            font-weight: 600;
+            transition: all 0.2s ease;
+        }
+
+        .clue-streak-pill.streak-active {
+            background: var(--brand-red);
+            color: #ffffff;
+            border-color: var(--dark-red);
+            box-shadow: 0 2px 8px rgba(255, 0, 0, 0.35);
+        }
+
+        .hud-streak-active {
+            color: var(--brand-red) !important;
+            display: inline-block;
+            animation: streakPulse 0.35s ease;
+        }
+
+        @keyframes streakPulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.35); }
+            100% { transform: scale(1); }
+        }
+
         .clue-text {
-            font-family: 'OneDotCd-Bold', sans-serif;
-            font-size: 1.3rem;
-            line-height: 1.45;
+            font-family: 'Subhead1', 'Compact', sans-serif;
+            font-size: 1.2rem;
+            line-height: 1.4;
             color: var(--crust-burnt);
             text-align: center;
-            margin: 1.5rem;
+            margin: 18px 22px 14px;
         }
 
         .options-grid {
             display: grid;
             grid-template-columns: repeat(2, 1fr);
-            gap: 15px;
-            padding: 0 1.5rem 1.5rem 1.5rem;
+            gap: 12px;
+            padding: 0 20px 20px 20px;
+            box-sizing: border-box;
         }
 
         .option-btn {
-            background: var(--crust-base);
+            background: #ffffff;
             border: 2px solid var(--crust-med);
-            border-radius: 8px;
-            padding: 1.25rem 1rem;
-            font-family: 'OneDotCd', sans-serif;
-            font-size: 1.1rem;
-            color: var(--crust-deep);
+            border-radius: 10px;
+            padding: 12px 14px;
+            font-family: 'Subhead1', sans-serif;
+            font-size: 1.05rem;
+            color: var(--crust-burnt);
             cursor: pointer;
-            transition: all 0.15s;
+            transition: all 0.15s ease;
             text-align: left;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            box-sizing: border-box;
+            line-height: 1.25;
+            box-shadow: 0 2px 6px rgba(71, 43, 16, 0.05);
         }
 
-        .option-btn:hover {
+        .option-badge {
+            background: var(--crust-light);
+            border: 1.5px solid var(--crust-med);
+            color: var(--crust-deep);
+            font-family: 'Header2', sans-serif;
+            font-size: 0.85rem;
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .option-btn:hover:not(.disabled) {
             border-color: var(--brand-blue);
-            background: rgba(0, 144, 226, 0.05);
+            background: rgba(0, 144, 226, 0.06);
+            transform: translateY(-1px);
         }
 
         .option-btn.selected-correct {
-            background: #e8f5e9 !important;
-            border-color: #2e7d32 !important;
-            color: #1b5e20 !important;
-            font-family: 'OneDotCd-Bold', sans-serif;
+            background: var(--brand-blue) !important;
+            border-color: var(--brand-blue) !important;
+            border-bottom-color: var(--dark-blue) !important;
+            color: #ffffff !important;
+            opacity: 1 !important;
+            box-shadow: 0 4px 12px rgba(0, 144, 226, 0.35) !important;
+        }
+
+        .option-btn.selected-correct .option-badge {
+            background: #ffffff !important;
+            color: var(--brand-blue) !important;
+            border-color: #ffffff !important;
+        }
+
+        .option-btn.selected-correct .option-text {
+            color: #ffffff !important;
         }
 
         .option-btn.selected-incorrect {
-            background: #ffebee !important;
-            border-color: #c62828 !important;
-            color: #b71c1c !important;
-            font-family: 'OneDotCd-Bold', sans-serif;
+            background: var(--brand-red) !important;
+            border-color: var(--brand-red) !important;
+            border-bottom-color: var(--dark-red) !important;
+            color: #ffffff !important;
+            opacity: 1 !important;
+            box-shadow: 0 4px 12px rgba(255, 0, 0, 0.35) !important;
+            animation: shake 0.32s ease-out;
+        }
+
+        .option-btn.selected-incorrect .option-badge {
+            background: #ffffff !important;
+            color: var(--brand-red) !important;
+            border-color: #ffffff !important;
+        }
+
+        .option-btn.selected-incorrect .option-text {
+            color: #ffffff !important;
         }
 
         .option-btn.disabled {
             pointer-events: none;
-            opacity: 0.6;
         }
 
-        /* --- Screens --- */
-        .end-panel {
-            text-align: center;
-            padding: 2.5rem;
+        .option-btn.disabled:not(.selected-correct):not(.selected-incorrect) {
+            opacity: 0.55;
+        }
+
+        /* Stats Summary Card on Victory */
+        .stats-summary-card {
+            background: var(--crust-light);
+            border: 2px solid var(--crust-med);
+            border-radius: 12px;
+            padding: 0.75rem 1.4rem;
+            margin: 6px auto 12px auto;
+            text-align: left;
             box-sizing: border-box;
             width: 100%;
+            max-width: 420px;
+            box-shadow: 0 4px 12px rgba(71, 43, 16, 0.05);
+        }
+
+        .stat-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 4px 0;
+            font-family: 'Compact', sans-serif;
+            font-size: 1.05rem;
+            border-bottom: 1px dashed var(--crust-med);
+        }
+
+        .stat-row.total-row {
+            border-top: 2px solid var(--brand-blue);
+            border-bottom: none;
+            padding-top: 8px;
+            margin-top: 3px;
+            font-family: 'Subhead1', sans-serif;
+            font-size: 1.25rem;
+            color: var(--brand-blue);
+        }
+
+        /* Classroom Card Footer */
+        .classroom-card-footer {
+            flex-shrink: 0;
+            padding: 10px 24px;
+            background: var(--crust-light);
+            border-top: 2px solid var(--crust-med);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-sizing: border-box;
+        }
+
+        .btn-pill-red {
+            background: var(--brand-red);
+            color: #ffffff;
+            border: none;
+            border-radius: var(--radius-pill);
+            padding: 8px 24px;
+            font-family: 'Subhead1', sans-serif;
+            font-size: 1rem;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            box-shadow: 0 3px 8px rgba(255, 0, 0, 0.28);
+            transition: all 0.2s ease;
+        }
+
+        .btn-pill-red:hover {
+            background: var(--dark-red);
+            transform: translateY(-1px);
+            box-shadow: 0 4px 12px rgba(145, 0, 0, 0.35);
+        }
+
+        .btn-pill-blue {
+            background: var(--brand-blue);
+            color: #ffffff;
+            border: none;
+            border-radius: var(--radius-pill);
+            padding: 8px 24px;
+            font-family: 'Subhead1', sans-serif;
+            font-size: 1rem;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            box-shadow: 0 3px 8px rgba(0, 144, 226, 0.28);
+            transition: all 0.2s ease;
+        }
+
+        .btn-pill-blue:hover {
+            background: var(--dark-blue);
+            transform: translateY(-1px);
+        }
+
+        .btn-pill-outline {
+            background: transparent;
+            color: var(--crust-burnt);
+            border: 1.5px solid var(--crust-dark);
+            border-radius: var(--radius-pill);
+            padding: 8px 20px;
+            font-family: 'Subhead1', sans-serif;
+            font-size: 0.95rem;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            transition: all 0.2s ease;
+        }
+
+        .btn-pill-outline:hover {
+            background: var(--crust-med);
+            color: var(--crust-burnt);
         }
 
         .hidden { display: none !important; }
 
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
         @keyframes scaleIn {
-            from { transform: scale(0.9); opacity: 0; }
+            from { transform: scale(0.92); opacity: 0; }
             to { transform: scale(1); opacity: 1; }
         }
     </style>
 </head>
-<body style="background-color: var(--crust-light);">
+<body>
 
-    <!-- BRAND NAVBAR -->
-    <header style="background: linear-gradient(135deg, var(--dark-blue), var(--brand-blue)); border-bottom: 4px solid var(--brand-red); padding: 0.8rem 2rem; display: flex; justify-content: space-between; align-items: center; position: sticky; top: 0; z-index: 100; box-shadow: 0 2px 4px rgba(0,0,0,0.1);">
-        <div style="display: flex; align-items: center; gap: 20px;">
-            <img src="../../New_Logo_v2.png" alt="Team Wow Logo" style="height: 35px; width: auto; user-select: none;">
-            <a href="module3_game_lobby.html" class="back-link" style="color: var(--crust-base); text-decoration: none; font-family: 'OneDotCd-Bold'; font-size: 1.05rem; opacity: 0.85; transition: opacity 0.2s; display: inline-flex; align-items: center; gap: 6px;" onmouseover="this.style.opacity='1'" onmouseout="this.style.opacity='0.85'">
-                &#8592; Back to Game Lobby
-            </a>
-        </div>
-        
-        <div style="display: flex; align-items: center; gap: 15px;">
-            <span style="font-family: 'OneDotCd-Bold'; font-size: 1.1rem; color: var(--crust-base); text-transform: uppercase; letter-spacing: 0.5px;">Module 3: Menu Jeopardy</span>
-            <span id="step-counter" style="background: rgba(254, 250, 246, 0.15); color: var(--crust-base); padding: 0.3rem 0.8rem; border-radius: 20px; font-family: 'OneDotCd-Bold'; font-size: 0.9rem; border: 1px solid rgba(254, 250, 246, 0.25);">Game 3</span>
+    <!-- STANDARDIZED MASTER CDN HEADER -->
+    <header class="portal-header">
+        <div class="portal-header-inner">
+            <div class="header-left">
+                <a href="../../wow_way_day1.html" class="logo-link" title="Back to Day 1">
+                    <img src="https://teamwow-assets.pages.dev/New_Logo_v2.png" onerror="this.src='../../New_Logo_v2.png'" alt="Team Wow Logo" class="header-logo">
+                </a>
+                <div class="header-titles">
+                    <h1>MODULE 3: MENU JEOPARDY</h1>
+                    <p>DAY 1 TRAINING &bull; <span>GAME 3 OF 4</span></p>
+                </div>
+            </div>
+            
+            <div class="header-actions">
+                <a href="module3_game_lobby.html" class="header-action-btn" title="Return to Arcade Drills">
+                    &#8592; Back to Arcade Drills
+                </a>
+                <button type="button" id="beta-feedback-trigger-custom" class="header-action-btn" onclick="window.openBetaFeedbackModal ? window.openBetaFeedbackModal() : null">
+                    <img src="https://teamwow-assets.pages.dev/image/custom-emojis/support_gear.png" onerror="this.src='../../image/custom-emojis/support_gear.png'" alt="Support" style="width: 14px; height: 14px; object-fit: contain;"> Report Issue
+                </button>
+            </div>
         </div>
     </header>
 
-    <div class="game-wrapper">
-        <!-- HUD State bar -->
-        <div class="hud-bar" id="game-hud">
-            <div>Completed: <span id="hud-progress" style="color: var(--brand-blue);">0 / 15 Tiles</span></div>
-            <div class="score-box">Round Score: <strong id="hud-score">$0</strong></div>
-        </div>
-
-        <div class="play-area">
-
-            <!-- MAIN TRIVIA BOARD -->
-            <div id="board-container" style="width: 100%;">
-                <div class="jeopardy-board">
-                    <!-- Column headers -->
-                    <div class="board-header">Specialty<br>Pizzas</div>
-                    <div class="board-header">Breads &<br>Desserts</div>
-                    <div class="board-header">Wings &<br>Chicken</div>
-                    <div class="board-header">Pasta &<br>Sandwiches</div>
-                    <div class="board-header">Dipping Cups<br>& Extras</div>
-
-                    <!-- Row 1 (100) -->
-                    <button class="tile-btn" id="tile-pizza-100" onclick="selectTile('pizza', 100)">100</button>
-                    <button class="tile-btn" id="tile-breads-100" onclick="selectTile('breads', 100)">100</button>
-                    <button class="tile-btn" id="tile-wings-100" onclick="selectTile('wings', 100)">100</button>
-                    <button class="tile-btn" id="tile-pasta-100" onclick="selectTile('pasta', 100)">100</button>
-                    <button class="tile-btn" id="tile-extras-100" onclick="selectTile('extras', 100)">100</button>
-
-                    <!-- Row 2 (200) -->
-                    <button class="tile-btn" id="tile-pizza-200" onclick="selectTile('pizza', 200)">200</button>
-                    <button class="tile-btn" id="tile-breads-200" onclick="selectTile('breads', 200)">200</button>
-                    <button class="tile-btn" id="tile-wings-200" onclick="selectTile('wings', 200)">200</button>
-                    <button class="tile-btn" id="tile-pasta-200" onclick="selectTile('pasta', 200)">200</button>
-                    <button class="tile-btn" id="tile-extras-200" onclick="selectTile('extras', 200)">200</button>
-
-                    <!-- Row 3 (300) -->
-                    <button class="tile-btn" id="tile-pizza-300" onclick="selectTile('pizza', 300)">300</button>
-                    <button class="tile-btn" id="tile-breads-300" onclick="selectTile('breads', 300)">300</button>
-                    <button class="tile-btn" id="tile-wings-300" onclick="selectTile('wings', 300)">300</button>
-                    <button class="tile-btn" id="tile-pasta-300" onclick="selectTile('pasta', 300)">300</button>
-                    <button class="tile-btn" id="tile-extras-300" onclick="selectTile('extras', 300)">300</button>
+    <!-- CLASSROOM CONTAINER (ZERO-SCROLL VIEWPORT) -->
+    <main class="classroom-main">
+        <div class="classroom-card">
+            
+            <div class="classroom-body">
+                <!-- Centered Header Title & Subtitle -->
+                <h2 class="slide-center-title">Menu Jeopardy</h2>
+                <div class="round-subtitle">Round 1 of 1: 15-Question Trivia Board</div>
+                <div class="game-instruction-pill" id="instructions-bar">
+                    💡 Pick a category tile, answer the clue, and test your menu mastery!
                 </div>
-            </div>
 
-            <!-- END OF BOARD COMPLETED SCREEN -->
-            <div id="completed-container" class="end-panel hidden">
-                <h1 style="font-family: 'PizzaPress'; color: #2e7d32; font-size: 2.5rem; margin-top: 0; text-transform: uppercase;">Board Cleared!</h1>
-                <p style="font-family: 'OneDotCd', sans-serif; font-size: 1.25rem; color: var(--crust-deep); max-width: 500px; margin: 0 auto 20px auto;">
-                    Great job completing all fifteen tiles. Your score has been calculated and saved. Return to the game lobby to check your progress.
-                </p>
-                <div style="background: var(--crust-light); border: 2px solid var(--crust-med); border-radius: 12px; padding: 1.5rem 3rem; margin: 15px auto 30px auto; max-width: 320px;">
-                    <div style="display: flex; justify-content: space-between; font-family: 'OneDotCd-Bold', sans-serif; font-size: 1.5rem; color: var(--brand-blue);">
-                        <span>Final Score:</span>
-                        <strong id="final-score-val">$0</strong>
+                <!-- START SCREEN -->
+                <div id="start-panel" class="start-overlay">
+                    <img src="https://teamwow-assets.pages.dev/image/custom-emojis/jeopardy.png" 
+                         onerror="this.src='../../image/custom-emojis/jeopardy.png'" 
+                         alt="Menu Jeopardy" 
+                         style="width: 155px; height: 155px; object-fit: contain; margin: 26px 0 26px 0; filter: drop-shadow(0 6px 14px rgba(71,43,16,0.22));">
+                    <p style="font-size: 1.1rem; max-width: 540px; color: var(--crust-deep); margin: 0 0 24px 0; line-height: 1.45;">
+                        Test your recipe and product mastery across 5 core categories! Answer all 15 clue tiles. Correct answers add to your score, while misses cost points.
+                    </p>
+                    <button type="button" class="btn-pill-blue" onclick="startGamePlay()" style="font-size: 1.1rem; padding: 10px 32px;">
+                        Start Challenge &rarr;
+                    </button>
+                </div>
+
+                <!-- ACTIVE PLAY VIEWPORT (JEOPARDY STATION) -->
+                <div id="action-panel" class="hidden jeopardy-station">
+                    <!-- HUD State Bar -->
+                    <div id="game-hud" class="hud-bar">
+                        <div class="hud-stat-pill">
+                            <span>Tiles Cleared:</span>
+                            <strong id="hud-progress">0 / 15</strong>
+                        </div>
+                        <div class="hud-stat-pill">
+                            <span>Streak:</span>
+                            <strong id="hud-streak">0</strong>
+                        </div>
+                        <div class="hud-stat-pill score-pill">
+                            <span>Round Score:</span>
+                            <strong id="hud-score">$0</strong>
+                        </div>
+                    </div>
+
+                    <!-- 5x3 JEOPARDY BOARD -->
+                    <div class="jeopardy-board" id="jeopardy-grid">
+                        <!-- Column Headers -->
+                        <div class="board-header">Specialty<br>Pizzas</div>
+                        <div class="board-header">Breads &amp;<br>Desserts</div>
+                        <div class="board-header">Wings &amp;<br>Chicken</div>
+                        <div class="board-header">Pasta &amp;<br>Sandwiches</div>
+                        <div class="board-header">Dipping Cups<br>&amp; Extras</div>
+
+                        <!-- Row 1 ($100) -->
+                        <button type="button" class="tile-btn" id="tile-pizza-100" onclick="selectTile('pizza', 100)">$100</button>
+                        <button type="button" class="tile-btn" id="tile-breads-100" onclick="selectTile('breads', 100)">$100</button>
+                        <button type="button" class="tile-btn" id="tile-wings-100" onclick="selectTile('wings', 100)">$100</button>
+                        <button type="button" class="tile-btn" id="tile-pasta-100" onclick="selectTile('pasta', 100)">$100</button>
+                        <button type="button" class="tile-btn" id="tile-extras-100" onclick="selectTile('extras', 100)">$100</button>
+
+                        <!-- Row 2 ($200) -->
+                        <button type="button" class="tile-btn" id="tile-pizza-200" onclick="selectTile('pizza', 200)">$200</button>
+                        <button type="button" class="tile-btn" id="tile-breads-200" onclick="selectTile('breads', 200)">$200</button>
+                        <button type="button" class="tile-btn" id="tile-wings-200" onclick="selectTile('wings', 200)">$200</button>
+                        <button type="button" class="tile-btn" id="tile-pasta-200" onclick="selectTile('pasta', 200)">$200</button>
+                        <button type="button" class="tile-btn" id="tile-extras-200" onclick="selectTile('extras', 200)">$200</button>
+
+                        <!-- Row 3 ($300) -->
+                        <button type="button" class="tile-btn" id="tile-pizza-300" onclick="selectTile('pizza', 300)">$300</button>
+                        <button type="button" class="tile-btn" id="tile-breads-300" onclick="selectTile('breads', 300)">$300</button>
+                        <button type="button" class="tile-btn" id="tile-wings-300" onclick="selectTile('wings', 300)">$300</button>
+                        <button type="button" class="tile-btn" id="tile-pasta-300" onclick="selectTile('pasta', 300)">$300</button>
+                        <button type="button" class="tile-btn" id="tile-extras-300" onclick="selectTile('extras', 300)">$300</button>
                     </div>
                 </div>
-                <button class="btn" onclick="returnToLobby()" style="background: var(--brand-red); font-size: 1.2rem; padding: 1rem 3rem;">Return to Lobby</button>
+
+                <!-- COMPLETED PANEL / SCORECARD -->
+                <div id="end-panel" class="end-overlay hidden">
+                    <img src="https://teamwow-assets.pages.dev/image/custom-emojis/jeopardy.png" 
+                         onerror="this.src='../../image/custom-emojis/jeopardy.png'" 
+                         alt="Jeopardy Champion" 
+                         style="width: 125px; height: 125px; object-fit: contain; margin-bottom: 4px; filter: drop-shadow(0 6px 14px rgba(71,43,16,0.22));">
+                    <h3 style="color: var(--brand-blue); font-family: 'Header2', sans-serif; font-size: 1.65rem; margin: 0 0 2px 0; text-transform: uppercase;">Challenge Complete!</h3>
+                    <p style="font-size: 1rem; color: var(--crust-deep); margin: 0 0 6px 0;">All 15 trivia clues completed. Your mastery score has been recorded!</p>
+                    
+                    <div class="stats-summary-card">
+                        <div class="stat-row">
+                            <span>Accuracy:</span>
+                            <strong id="final-accuracy">15 / 15 (100%)</strong>
+                        </div>
+                        <div class="stat-row">
+                            <span>Best Streak:</span>
+                            <strong id="final-streak">0 In a Row</strong>
+                        </div>
+                        <div class="stat-row">
+                            <span>Correct Answers:</span>
+                            <strong id="final-correct">15 Tiles</strong>
+                        </div>
+                        <div class="stat-row total-row">
+                            <span>Calculated Score:</span>
+                            <strong id="final-score">$0</strong>
+                        </div>
+                    </div>
+
+                    <div style="display: flex; gap: 12px; justify-content: center; align-items: center; margin-top: 4px;">
+                        <button type="button" class="btn-pill-red" onclick="returnToLobby()">
+                            Return to Arcade Drills &rarr;
+                        </button>
+                        <button type="button" class="btn-pill-outline" onclick="location.reload()">
+                            Play Again &#8635;
+                        </button>
+                    </div>
+                </div>
             </div>
 
+            <!-- Footer Strip -->
+            <div class="classroom-card-footer">
+                <a href="module3_game_lobby.html" class="btn-pill-outline">&larr; Return to Lobby</a>
+                <span style="font-family: 'Subhead1', sans-serif; color: var(--crust-deep); font-size: 0.90rem;" id="drill-progress-indicator">
+                    Progress: 0 / 15 Tiles Cleared
+                </span>
+            </div>
         </div>
-    </div>
+    </main>
 
     <!-- QUESTIONS POPUP MODAL OVERLAY -->
     <div id="trivia-modal" class="modal-overlay">
         <div class="modal-card">
             <div class="modal-header">
-                <span id="clue-category" style="font-family: 'OneDotCd-Bold'; text-transform: uppercase; color: var(--brand-blue); font-size: 1.1rem;">Category</span>
-                <span id="clue-points" style="font-family: 'PizzaPress'; color: var(--brand-red); font-size: 1.5rem;">$100</span>
+                <div style="display: flex; align-items: center; gap: 10px;">
+                    <span id="clue-category" class="clue-category-pill">Category</span>
+                    <span id="clue-streak-pill" class="clue-streak-pill">Streak: 0</span>
+                </div>
+                <span id="clue-points" class="clue-points-badge">$100</span>
             </div>
             
             <div class="clue-text" id="clue-body">
@@ -310,22 +810,32 @@
             </div>
 
             <div class="options-grid" id="options-box">
-                <!-- Buttons injected dynamically -->
+                <!-- Option buttons injected dynamically -->
             </div>
         </div>
     </div>
 
-    <!-- MOBILE BLOCKER -->
-    <div id="mobile-blocker" style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: var(--dark-blue); color: white; text-align: center; padding: 40px; z-index: 9999; flex-direction: column; justify-content: center; align-items: center;">
-        <h2 style="color: white; border-bottom: 2px solid white; font-family: 'PizzaPress';">Desktop Required</h2>
-        <p style="font-family: 'OneDotCd'; font-size: 1.2rem; max-width: 500px;">This trivia board is designed specifically for desktop displays. Please play on a PC terminal to proceed.</p>
-    </div>
+    <!-- STANDARDIZED MASTER CDN FOOTER -->
+    <footer class="portal-footer">
+        <div class="portal-footer-inner">
+            <div class="footer-brand">
+                <span class="footer-title">Team Wow &bull; Domino's Pizza</span>
+                <span class="footer-subtitle">The Wow Way Training &amp; Development System</span>
+            </div>
+            <div class="footer-meta">
+                <p class="footer-copy">&copy; 2026 Team Wow, Inc. All rights reserved.</p>
+                <p class="footer-crust-code">Powered by Crust &amp; Code</p>
+            </div>
+        </div>
+    </footer>
 
-    <script {nonce}>
+    <script>
         // Resolve user identifier
         const userId = localStorage.getItem('tw_id') || 'guest';
+        const userMarket = localStorage.getItem('tw_market') || 'Dallas';
+        const isAdmin = new URLSearchParams(window.location.search).get('admin') === 'true' || localStorage.getItem('tw_admin_mode') === 'true';
 
-        // Full 15 clues mapping database off official slide assets
+        // Full 15 clues mapping database matching official Module 3 assets
         const jeopardyData = {
             pizza: {
                 title: "Specialty Pizzas",
@@ -348,13 +858,13 @@
             breads: {
                 title: "Breads & Desserts",
                 100: {
-                    clue: "Oven-baked chocolate cakes with molten chocolate fudge on the inside.",
-                    options: ["Cinnamon Bread Bites", "Marbled Cookie Brownie", "Chocolate Lava Cakes", "Parmesan Bread Bites"],
-                    answer: "Chocolate Lava Cakes"
+                    clue: "Handmade from fresh buttery tasting pan dough, drizzled with garlic seasoning and sprinkled with Parmesan. Oven baked to perfection.",
+                    options: ["Cinnamon Bread Bites", "Parmesan Bread Bites", "Stuffed Cheesy Bread", "Garlic Bread Bites"],
+                    answer: "Parmesan Bread Bites"
                 },
                 200: {
-                    clue: "Oven-baked breadsticks, stuffed with cheese, fresh spinach, and Feta cheese - covered in a blend of mozzarella and cheddar, finished with garlic and Parmesan.",
-                    options: ["Spinach & Feta Stuffed Cheesy Bread", "Bacon & Jalapeno Stuffed Cheesy Bread", "Pepperoni Stuffed Cheesy Bread", "Stuffed Cheesy Bread"],
+                    clue: "Our oven-baked breadsticks are stuffed with cheese, fresh spinach and Feta cheese - covered in a blend of cheese made with 100% real mozzarella and cheddar.",
+                    options: ["Bacon & Jalapeno Cheesy Bread", "Pepperoni Stuffed Cheesy Bread", "Spinach & Feta Stuffed Cheesy Bread", "Parmesan Bread Bites"],
                     answer: "Spinach & Feta Stuffed Cheesy Bread"
                 },
                 300: {
@@ -419,15 +929,20 @@
             }
         };
 
-        // Mobile blocker detection
-        if (window.innerWidth <= 768) {
-            document.getElementById('mobile-blocker').style.display = 'flex';
-        }
-
         let roundScore = 0;
         let answeredCount = 0;
+        let correctCount = 0;
+        let streak = 0;
+        let maxStreak = 0;
         let activeCategory = null;
         let activePoints = null;
+        let startTime = null;
+
+        function startGamePlay() {
+            startTime = Date.now();
+            document.getElementById('start-panel').classList.add('hidden');
+            document.getElementById('action-panel').classList.remove('hidden');
+        }
 
         function selectTile(categoryKey, points) {
             const tileId = `tile-${categoryKey}-${points}`;
@@ -448,18 +963,34 @@
             const optionsBox = document.getElementById('options-box');
             optionsBox.innerHTML = '';
 
-            // Shuffle option buttons slightly for variety
+            // Letters for options
+            const letterBadges = ['A', 'B', 'C', 'D'];
+
+            // Shuffle option buttons for variety
             const shuffledOptions = [...clue.options].sort(() => Math.random() - 0.5);
 
-            shuffledOptions.forEach(opt => {
+            shuffledOptions.forEach((opt, idx) => {
                 const btn = document.createElement('button');
+                btn.type = 'button';
                 btn.className = 'option-btn';
-                btn.innerText = opt;
+                btn.innerHTML = `<span class="option-badge">${letterBadges[idx]}</span> <span>${opt}</span>`;
                 btn.onclick = () => submitAnswer(opt, btn);
                 optionsBox.appendChild(btn);
             });
 
-            document.getElementById('trivia-modal').style.display = 'flex';
+            // Initialize modal streak pill with current streak
+            const modalStreak = document.getElementById('clue-streak-pill');
+            if (modalStreak) {
+                modalStreak.innerText = streak > 0 ? `Streak: ${streak} 🔥` : `Streak: 0`;
+                if (streak > 0) {
+                    modalStreak.classList.add('streak-active');
+                } else {
+                    modalStreak.classList.remove('streak-active');
+                }
+            }
+
+            const modal = document.getElementById('trivia-modal');
+            modal.classList.add('active');
         }
 
         function submitAnswer(selectedOption, clickedBtn) {
@@ -475,16 +1006,34 @@
                 // Correct match
                 clickedBtn.classList.add('selected-correct');
                 roundScore += activePoints;
+                correctCount++;
+                streak++;
+                if (streak > maxStreak) maxStreak = streak;
                 tileBtn.classList.add('correct');
+
+                // Live modal streak feedback
+                const modalStreak = document.getElementById('clue-streak-pill');
+                if (modalStreak) {
+                    modalStreak.innerText = `Streak: ${streak} 🔥`;
+                    modalStreak.classList.add('streak-active');
+                }
             } else {
                 // Incorrect match: subtract points from total score
                 clickedBtn.classList.add('selected-incorrect');
-                roundScore -= activePoints;
+                roundScore = Math.max(0, roundScore - activePoints);
+                streak = 0;
                 tileBtn.classList.add('incorrect');
 
-                // Visually reveal correct answer in green outline
+                // Live modal streak feedback
+                const modalStreak = document.getElementById('clue-streak-pill');
+                if (modalStreak) {
+                    modalStreak.innerText = `Streak: 0 ❌`;
+                    modalStreak.classList.remove('streak-active');
+                }
+
+                // Visually reveal correct answer
                 optionButtons.forEach(btn => {
-                    if (btn.innerText === clue.answer) {
+                    if (btn.querySelector('span:last-child').innerText === clue.answer) {
                         btn.classList.add('selected-correct');
                     }
                 });
@@ -492,29 +1041,80 @@
 
             // Update HUD
             answeredCount++;
-            document.getElementById('hud-progress').innerText = `${answeredCount} / 15 Tiles`;
-            document.getElementById('hud-score').innerText = (roundScore >= 0 ? `$${roundScore}` : `-$${Math.abs(roundScore)}`);
+            document.getElementById('hud-progress').innerText = `${answeredCount} / 15`;
+            const hudStreakEl = document.getElementById('hud-streak');
+            hudStreakEl.innerText = streak > 0 ? `${streak} 🔥` : `0`;
+            if (streak > 0) {
+                hudStreakEl.classList.add('hud-streak-active');
+            } else {
+                hudStreakEl.classList.remove('hud-streak-active');
+            }
+            document.getElementById('hud-score').innerText = `$${roundScore.toLocaleString()}`;
+            document.getElementById('drill-progress-indicator').innerText = `Progress: ${answeredCount} / 15 Tiles Cleared`;
 
-            // Short reveal delay before returning to board
+            // Reveal delay before returning to board with smooth fade-out
             setTimeout(() => {
-                document.getElementById('trivia-modal').style.display = 'none';
-                checkBoardCompletion();
-            }, 1800);
+                const modal = document.getElementById('trivia-modal');
+                modal.classList.remove('active');
+                setTimeout(() => {
+                    checkBoardCompletion();
+                }, 300); // Wait 300ms for CSS fade-out & scale down
+            }, 1250);
         }
 
-        function checkBoardCompletion() {
+        async function checkBoardCompletion() {
             if (answeredCount >= 15) {
-                document.getElementById('board-container').classList.add('hidden');
-                document.getElementById('completed-container').classList.remove('hidden');
-                document.getElementById('final-score-val').innerText = (roundScore >= 0 ? `$${roundScore}` : `-$${Math.abs(roundScore)}`);
+                document.getElementById('action-panel').classList.add('hidden');
+                document.getElementById('instructions-bar').style.display = 'none';
+                const roundSub = document.querySelector('.round-subtitle');
+                if (roundSub) roundSub.style.display = 'none';
+                document.getElementById('end-panel').classList.remove('hidden');
+
+                // Accuracy calculation
+                const accuracyPct = Math.round((correctCount / 15) * 100);
+                const missCount = 15 - correctCount;
+                const missText = missCount === 0 ? 'Flawless!' : `${missCount} ${missCount === 1 ? 'Miss' : 'Misses'}`;
+
+                // Render stats
+                document.getElementById('final-accuracy').innerText = `${accuracyPct}% (${missText})`;
+                document.getElementById('final-streak').innerText = `${maxStreak} In a Row`;
+                document.getElementById('final-correct').innerText = `${correctCount} of 15 Tiles`;
+                document.getElementById('final-score').innerText = `$${roundScore.toLocaleString()}`;
+                document.getElementById('drill-progress-indicator').innerText = 'Complete: 15 / 15 Tiles Cleared';
 
                 // Save completeness flag to scoped user storage key
                 localStorage.setItem(`tw_${userId}_game3_complete`, 'true');
 
-                // Update High Score database if they did better than previous attempts
+                // Update High Score if better than previous attempt
                 const previousHighScore = parseInt(localStorage.getItem(`tw_${userId}_game3_score`) || '0', 10);
                 if (roundScore > previousHighScore) {
                     localStorage.setItem(`tw_${userId}_game3_score`, roundScore);
+                }
+
+                const elapsedSeconds = startTime ? Math.round((Date.now() - startTime) / 1000) : 0;
+                const curMod3 = parseInt(localStorage.getItem(`tw_${userId}_mod3_seconds`) || '0', 10);
+                localStorage.setItem(`tw_${userId}_mod3_seconds`, curMod3 + elapsedSeconds);
+
+                // High-water mark sync to Cloudflare D1
+                if (!isAdmin && userId && userId !== 'guest') {
+                    try {
+                        const res = await fetch('/api/lms', {
+                            method: 'POST',
+                            headers: { 'Content-Type': 'application/json' },
+                            body: JSON.stringify({
+                                action: 'update',
+                                market: userMarket,
+                                id: userId,
+                                module: 'Day 1 Mod 3',
+                                game3Score: roundScore,
+                                timeSpent: elapsedSeconds
+                            })
+                        });
+                        const data = await res.json();
+                        console.log("⚡ [Cloudflare D1] Game 3 score recorded at edge:", data);
+                    } catch (err) {
+                        console.warn('[D1 Game3 Write Notice]', err);
+                    }
                 }
             }
         }

@@ -1,7 +1,80 @@
-  /* LMS Master Hitbox List */
-  
-  
-  
+  /* LMS Master Hitbox List & Core Hitbox Interactive Engine */
+
+  /* Base Hitbox (Interactive target layer on top of POS screen) */
+  .hitbox {
+      position: absolute;
+      cursor: default;
+      display: none;
+      z-index: 10;
+      background: transparent;
+      border: none;
+      user-select: none;
+      caret-color: transparent;
+  }
+
+  /* Bouncing Custom Pointer Chevron (Points downward towards hitbox by default) */
+  .hitbox::before {
+      content: '';
+      position: absolute;
+      top: -46px;
+      left: 50%;
+      transform: translateX(-50%) rotate(180deg);
+      width: 38px;
+      height: 38px;
+      background-image: url('../../image/custom-emojis/pointer_base.png');
+      background-image: url('https://teamwow-assets.pages.dev/image/custom-emojis/pointer_base.png');
+      background-size: contain;
+      background-repeat: no-repeat;
+      filter: drop-shadow(0 4px 6px rgba(0, 0, 0, 0.45));
+      animation: bounce 1s infinite;
+      animation-delay: 1s;
+      opacity: 0;
+      animation-fill-mode: forwards;
+      pointer-events: none;
+  }
+
+  @keyframes bounce {
+      0% { top: -46px; opacity: 1; }
+      50% { top: -34px; opacity: 1; }
+      100% { top: -46px; opacity: 1; }
+  }
+
+  /* Inverted Arrow (Points upward from beneath for hitboxes near screen top) */
+  #hb-order-entry::before,
+  #hb-pink-clock::before,
+  #hb-quantity-down::before,
+  #hb-quantity-up::before,
+  #hb-quantity-box::before,
+  #hb-new-pizza::before,
+  #hb-delete-item::before,
+  #hb-new-bread::before,
+  #hb-new-wings::before,
+  #hb-new-pasta::before,
+  #hb-new-sandwich::before,
+  #hb-new-drink::before,
+  #hb-find-coupon-code::before,
+  #hb-exit-order::before,
+  .hitbox.arrow-bottom::before {
+      top: auto;
+      bottom: -46px;
+      transform: translateX(-50%) rotate(0deg);
+      animation: bounceBottomUp 1s infinite;
+      animation-delay: 1s;
+      opacity: 0;
+      animation-fill-mode: forwards;
+  }
+
+  @keyframes bounceBottomUp {
+      0% { bottom: -46px; opacity: 1; }
+      50% { bottom: -34px; opacity: 1; }
+      100% { bottom: -46px; opacity: 1; }
+  }
+
+  .hitbox.hide-arrow::before {
+      display: none !important;
+  }
+
+  /* --- SPECIFIC HITBOX COORDINATES --- */
   /* Main Screen */
   #hb-order-entry { top: 3.32503%; left: 2.60846%; width: 10.5025%; height: 12.6189%; }
   #hb-log-in { top: 77.9958%; left: 2.12795%; width: 9.1296%; height: 9.69276%; }
@@ -32,16 +105,17 @@
   #hb-phone-OK { top: 83.049%; left: 38.4929%; width: 8.97715%; height: 9.23244%; }
   #hb-cust-name { top: 23.6%; left: 18.2%; width: 43.6%; height: 4.5%; }
   #hb-address-section { top: 28.6542%; left: 18.0533%; width: 63.2208%; height: 25.7864%; }
-  #hb-add-number { top: 29.1026%; left: 18.3623%; width: 9.65724%; height: 3.62056%; }
-  #hb-street-name { top: 29.2836%; left: 29.1077%; width: 51.8226%; height: 3.62056%; }
-  #hb-street-select { top: 29.2836%; left: 28.4276%; width: 52.6387%; height: 12.4909%; }
+  #hb-add-number { top: 29.125%; left: 18.281%; width: 10.156%; height: 4.25%; }
+  #hb-street-name { top: 29.25%; left: 29.031%; width: 52.156%; height: 4.15%; }
+  #hb-street-select { top: 29.25%; left: 28.4276%; width: 52.6387%; height: 12.4909%; }
   #hb-street-dropdown { top: 34.0%; left: 28.5%; width: 52.6%; height: 42.5%; }
-  #hb-add-suite { top: 34.5978%; left: 18.55%; width: 34.6949%; height: 3.49658%; }
+  #hb-add-suite { top: 34.500%; left: 18.281%; width: 34.812%; height: 4.10%; }
   #hb-delivery-instructions { top: 60.47%; left: 4.77%; width: 33.82%; height: 17.07%; }
   #hb-rewards-checker { top: 18.047%; left: 62.397%; width: 9.40417%; height: 8.96123%; }
   #hb-rewards-ok { top: 83.09%; left: 38.43%; width: 8.85%; height: 9.06%; }
   #hb-rewards-missing-ok { top: 69.74%; left: 59.76%; width: 8.53%; height: 8.85%; }
   #hb-rewards-cancel { top: 83.049%; left: 50.60%; width: 9.01%; height: 9.27%; }
+  #hb-rewards-not-found-ok { top: 80.57%; left: 50.28%; width: 9.32%; height: 9.27%; }
 
   /* Greetings / Specials */
   #hb-greeting-tab { top: 27.7947%; left: 84.7062%; width: 13.3855%; height: 11.7959%; }
@@ -73,6 +147,7 @@
   #hb-wings-tab-6386 { top: 21.15%; left: 44.91%; width: 15.64%; height: 8.85%; }
   #hb-bread-tab { top: 21.111%; left: 44.514%; width: 16.1213%; height: 8.81128%; }
   #hb-bread-tab-6386 { top: 21.2003%; left: 27.5347%; width: 16.3107%; height: 8.83347%; }
+  #hb-bread-tab-domino { top: 30.21%; left: 27.68%; width: 15.96%; height: 9.48%; }
   #hb-pasta-tab { top: 21.111%; left: 61.4774%; width: 15.8807%; height: 8.97148%; }
   #hb-sandwich-tab { top: 30.5631%; left: 27.9115%; width: 15.8807%; height: 8.97148%; }
   #hb-salad-tab { top: 30.5631%; left: 44.514%; width: 16.001%; height: 8.97148%; }
@@ -121,7 +196,7 @@
   #hb-mushroom { top: 63.5375%; left: 63.587%; width: 8.15217%; height: 7.9566%; }
   #hb-mushroom-6386 { top: 64.13%; left: 37.01%; width: 7.58%; height: 7.58%; }
   #hb-bacon { top: 63.86%; left: 27.8836%; width: 7.75299%; height: 7.42216%; }
-  #hb-jalapeno { top: 65.8513%; left: 72.7693%; width: 8.16104%; height: 7.24113%; }
+  #hb-jalapeno { top: 63.71%; left: 72.56%; width: 8.22%; height: 8.22%; }
   #hb-ham { top: 54.8086%; left: 54.951%; width: 7.61697%; height: 7.96524%; }
   #hb-ham-6386 { top: 55.062%; left: 54.3507%; width: 8.57005%; height: 8.09735%; }
   #hb-sausage { top: 54.6275%; left: 64.0642%; width: 7.61697%; height: 7.96524%; }
@@ -214,6 +289,7 @@
   #hb-bread-cinnamon-bites-6386 { top: 41.9958%; left: 27.5347%; width: 8.29359%; height: 8.46541%; }
   #hb-bread-MCB { top: 42.4986%; left: 36.9967%; width: 7.75299%; height: 7.96524%; }
   #hb-bread-choc-lava { top: 42.6797%; left: 45.9739%; width: 7.75299%; height: 7.60319%; }
+  #hb-lava-2-choc, #ha-lava-2-choc { top: 42.22%; left: 63.40%; width: 8.53%; height: 8.43%; }
 
   /* Bread Dips */
   #hb-bread-dip-1 { top: 54.6768%; left: 28.125%; width: 7.47283%; height: 7.9566%; }
@@ -513,3 +589,45 @@
   #explore-text-jackets     { top: 18.9924%; left: 87.9095%; width: 8.77547%; height: 24.8447%; }
   #explore-text-facial-hair      { top: 50.8305%; left: 84.038%; width: 14.0000%; height: 5.50000%; }
   #explore-text-facial-hair-sub  { top: 91.5758%; left: 80.4246%; width: 17.0347%; height: 5.15298%; }
+
+  /* --- STAGE 3 EXAMPLE 2 DOMINO MENU HITBOXES --- */
+  #hb-new-domino       { top: 21.1530%; left: 27.6843%; width: 15.8015%; height: 8.6382%; }
+  #hb-domino-crust     { top: 20.9423%; left: 27.5263%; width: 8.3748%;  height: 8.2168%; }
+  #hb-domino-size      { top: 33.3728%; left: 27.3683%; width: 8.5328%;  height: 8.0061%; }
+  #hb-domino-spinach   { top: 63.9225%; left: 36.6912%; width: 8.2168%;  height: 8.0061%; }
+  #hb-domino-nextscreen{ top: 46.4354%; left: 45.5400%; width: 8.2168%;  height: 8.0061%; }
+  #hb-domino-pineapple { top: 55.7057%; left: 45.6980%; width: 8.2168%;  height: 7.5847%; }
+
+  /* --- STAGE 3 CARD READER TERMINAL HITBOXES --- */
+  /* Practice Card Keypad (POS_3.4) */
+  #hb-practice-card-1 { top: 58.6553%; left: 22.1537%; width: 7.9008%; height: 6.5313%; }
+  #hb-practice-card-2 { top: 59.0767%; left: 30.5286%; width: 8.0588%; height: 6.3206%; }
+  #hb-practice-card-3 { top: 59.2873%; left: 39.3774%; width: 7.2687%; height: 5.6886%; }
+  #hb-practice-card-4 { top: 65.8186%; left: 22.6278%; width: 7.7428%; height: 5.6886%; }
+  #hb-practice-card-5 { top: 66.2400%; left: 30.8446%; width: 7.5847%; height: 5.4779%; }
+  #hb-practice-card-6 { top: 65.8186%; left: 39.0614%; width: 7.9008%; height: 6.1099%; }
+  #hb-practice-card-7 { top: 72.9820%; left: 22.7858%; width: 7.4267%; height: 5.8992%; }
+  #hb-practice-card-8 { top: 72.7713%; left: 30.6866%; width: 7.5847%; height: 6.3206%; }
+  #hb-practice-card-9 { top: 72.9820%; left: 39.2194%; width: 7.4267%; height: 5.6886%; }
+  #hb-practice-card-0 { top: 79.7240%; left: 30.8446%; width: 7.5847%; height: 6.3206%; }
+  #hb-practice-card-ok { top: 86.6767%; left: 38.9034%; width: 7.4267%; height: 6.5313%; }
+  #hb-practice-text-box { top: 48.0%; left: 57.8652%; width: 36.5015%; height: 4.4%; }
+
+  /* In-Order Card Reader Keypad (card-reader-1..4) */
+  #hb-card-number-1 { top: 59.6244%; left: 37.6393%; width: 7.7428%; height: 6.5313%; }
+  #hb-card-number-2 { top: 59.8351%; left: 46.0141%; width: 7.7428%; height: 6.1099%; }
+  #hb-card-number-3 { top: 59.8351%; left: 54.2309%; width: 7.9008%; height: 5.8992%; }
+  #hb-card-number-4 { top: 66.7878%; left: 37.7973%; width: 7.7428%; height: 5.8992%; }
+  #hb-card-number-5 { top: 66.5771%; left: 45.8560%; width: 7.9008%; height: 6.5313%; }
+  #hb-card-number-6 { top: 66.5771%; left: 54.5469%; width: 7.4267%; height: 6.1099%; }
+  #hb-card-number-7 { top: 73.1084%; left: 37.7973%; width: 7.5847%; height: 6.5313%; }
+  #hb-card-number-8 { top: 73.1084%; left: 46.0141%; width: 7.7428%; height: 6.7420%; }
+  #hb-card-number-9 { top: 73.1084%; left: 54.2309%; width: 7.7428%; height: 6.1099%; }
+  #hb-card-number-0 { top: 79.8504%; left: 46.0141%; width: 7.5847%; height: 6.9527%; }
+  #hb-card-number-ok,
+  #hb-card-ok { top: 87.0138%; left: 53.9148%; width: 7.5847%; height: 6.5313%; }
+
+  /* POS Payment Send to Terminal */
+  #hb-send-to-terminal { top: 54.0202%; left: 34.9530%; width: 8.2168%; height: 8.4275%; }
+  /* POS Payment Processed Modal OK */
+  #hb-processed { top: 56.5484%; left: 46.1721%; width: 9.1649%; height: 8.0061%; }

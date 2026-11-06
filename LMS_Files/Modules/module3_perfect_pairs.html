@@ -3,230 +3,713 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Module 3: Perfect Pairs</title>
+    <title>Game 4: Perfect Pairs</title>
     <link rel="icon" type="image/png" href="../../image/tile_blue.png">
+    
+    <!-- MASTER BRAND CDN & LOCAL FOUNDATIONS -->
+    <link rel="stylesheet" href="https://teamwow-assets.pages.dev/brand_master.css">
     <link rel="stylesheet" href="../Globals/LMS_Global_Styles.css">
-    <script src="../Globals/lms_feedback.js"></script>
-    <style>
-        .game-wrapper {
-            max-width: 900px;
-            margin: 2rem auto;
-            background: white;
-            border-radius: var(--border-radius);
-            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
-            overflow: hidden;
-            border-top: 6px solid var(--brand-blue);
-        }
+    <script src="../Globals/lms_feedback.js?v=20261007a" defer></script>
 
-        .hud-bar {
-            background: var(--crust-light);
-            padding: 1rem 2rem;
-            border-bottom: 2px solid var(--crust-med);
+    <style>
+        /* Zero-scroll desktop locked viewport */
+        html, body {
+            height: 100vh;
+            max-height: 100vh;
+            margin: 0;
+            padding: 0;
+            background-color: var(--crust-light);
             display: flex;
-            justify-content: space-between;
-            align-items: center;
-            font-family: 'OneDotCd-Bold', sans-serif;
-            font-size: 1.1rem;
+            flex-direction: column;
+            overflow: hidden;
+            box-sizing: border-box;
+            font-family: 'Compact', 'OneDotCd', sans-serif;
             color: var(--crust-burnt);
         }
 
-        .hud-stat span {
-            color: var(--brand-blue);
+        /* Adaptive fallback for very small mobile screens */
+        @media (max-height: 480px), (max-width: 600px) {
+            html, body {
+                height: auto;
+                max-height: none;
+                overflow-y: auto;
+            }
         }
 
-        .play-area {
-            padding: 2.5rem 2rem;
+        /* Classroom Frame Parity with Module 3 & Lobby */
+        .classroom-main {
+            flex: 1 1 auto;
+            min-height: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 10px 16px;
+            overflow: hidden;
+            box-sizing: border-box;
+        }
+
+        .classroom-card {
+            width: 100%;
+            max-width: 1180px;
+            height: 100%;
+            max-height: 100%;
+            min-height: 0;
+            background: var(--crust-base);
+            border: 2px solid var(--crust-dark);
+            border-radius: 14px;
+            box-shadow: 0 10px 30px rgba(71, 43, 16, 0.18), 0 2px 8px rgba(71, 43, 16, 0.10);
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            box-sizing: border-box;
+        }
+
+        .classroom-body {
+            flex: 1 1 auto;
+            min-height: 0;
             display: flex;
             flex-direction: column;
             align-items: center;
             justify-content: center;
-            min-height: 480px;
+            padding: 10px 24px 10px;
+            overflow-y: auto;
             box-sizing: border-box;
-        }
-
-        /* --- Question Card Style --- */
-        .scenario-card {
-            background: var(--crust-base);
-            border: 2px solid var(--crust-med);
-            border-radius: 12px;
-            padding: 2rem;
             width: 100%;
-            max-width: 650px;
-            box-shadow: 0 4px 10px rgba(0,0,0,0.03);
-            margin-bottom: 2rem;
-            box-sizing: border-box;
-            position: relative;
         }
 
-        .scenario-tag {
-            position: absolute;
-            top: -12px;
-            left: 20px;
-            background: var(--brand-blue);
-            color: white;
-            padding: 4px 12px;
-            border-radius: 20px;
-            font-family: 'OneDotCd-Bold', sans-serif;
-            font-size: 0.85rem;
+        /* Centered Header Title (1.6rem Parity, Zero Underline) */
+        .slide-center-title {
+            font-family: 'Header1', 'PizzaPress', serif;
+            color: var(--brand-blue);
+            font-size: 1.6rem;
+            margin: 0 0 2px 0;
             text-transform: uppercase;
+            letter-spacing: 0.5px;
+            text-align: center;
+            line-height: 1.15;
+            flex-shrink: 0;
+            border-bottom: none !important;
+            padding-bottom: 0 !important;
         }
 
-        .scenario-question {
-            font-family: 'OneDotCd-Bold', sans-serif;
-            font-size: 1.35rem;
-            color: var(--crust-burnt);
-            line-height: 1.4;
-            margin: 10px 0 0 0;
-        }
-
-        /* --- Option Buttons Grid --- */
-        .options-grid {
-            display: grid;
-            grid-template-columns: repeat(2, 1fr);
-            gap: 15px;
-            width: 100%;
-            max-width: 650px;
-            box-sizing: border-box;
-        }
-
-        .option-btn {
-            background: white;
-            border: 2px solid var(--crust-med);
-            border-radius: 8px;
-            padding: 1.25rem 1rem;
-            font-family: 'OneDotCd', sans-serif;
-            font-size: 1.1rem;
+        .round-subtitle {
+            font-family: 'Subhead1', sans-serif;
+            font-size: 0.95rem;
             color: var(--crust-deep);
-            cursor: pointer;
-            transition: all 0.15s;
-            text-align: left;
-            line-height: 1.35;
-            box-shadow: 0 2px 4px rgba(0,0,0,0.02);
+            text-transform: uppercase;
+            letter-spacing: 0.6px;
+            margin: 0 0 4px 0;
+            text-align: center;
+            flex-shrink: 0;
         }
 
-        .option-btn:hover {
-            border-color: var(--brand-blue);
-            background: rgba(0, 144, 226, 0.05);
-            transform: translateY(-2px);
+        .game-instruction-pill {
+            font-family: 'Compact', sans-serif;
+            font-size: 0.90rem;
+            color: var(--crust-burnt);
+            background: var(--crust-light);
+            border: 1.5px solid var(--crust-med);
+            border-radius: 20px;
+            padding: 4px 16px;
+            margin-bottom: 8px;
+            text-align: center;
+            flex-shrink: 0;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
         }
 
-        .option-btn.selected-correct {
-            background: #e8f5e9 !important;
-            border-color: #2e7d32 !important;
-            color: #1b5e20 !important;
-            font-family: 'OneDotCd-Bold', sans-serif;
-        }
-
-        .option-btn.selected-incorrect {
-            background: #ffebee !important;
-            border-color: #c62828 !important;
-            color: #b71c1c !important;
-            font-family: 'OneDotCd-Bold', sans-serif;
-            animation: shake 0.3s ease-out;
-        }
-
-        .option-btn.disabled {
-            pointer-events: none;
-            opacity: 0.6;
-        }
-
-        /* --- Screens --- */
-        .start-overlay, .end-overlay {
+        /* START OVERLAY & END OVERLAY */
+        .start-overlay {
             display: flex;
             flex-direction: column;
             align-items: center;
             justify-content: center;
             text-align: center;
-            padding: 2.5rem;
+            padding: 0 1.2rem;
+            box-sizing: border-box;
+            margin: auto 0;
+            width: 100%;
+            animation: fadeIn 0.25s ease-out;
+        }
+
+        .end-overlay {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 0.4rem 1.2rem;
+            box-sizing: border-box;
+            margin: auto;
+            animation: fadeIn 0.25s ease-out;
+        }
+
+        /* UNIFIED PAIRING STATION */
+        /* UNIFIED PAIRING STATION */
+        /* UNIFIED PAIRING STATION */
+        .pairing-station {
+            width: 100%;
+            max-width: 1080px;
+            margin: auto 0;
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+            box-sizing: border-box;
+            flex: 1 1 auto;
+            justify-content: center;
+            align-items: center;
+        }
+
+        /* HUD State Bar */
+        .hud-bar {
+            background: #ffffff;
+            border: 2px solid var(--crust-med);
+            border-radius: 14px;
+            padding: 10px 24px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 4px 10px rgba(71, 43, 16, 0.06);
             box-sizing: border-box;
             width: 100%;
         }
 
-        .hidden { display: none !important; }
+        .hud-stat-pill {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-family: 'Subhead1', sans-serif;
+            font-size: 1.05rem;
+            color: var(--crust-burnt);
+        }
+
+        .hud-stat-pill span {
+            color: var(--crust-deep);
+            font-family: 'Subhead2', sans-serif;
+            text-transform: uppercase;
+            font-size: 0.85rem;
+            letter-spacing: 0.6px;
+        }
+
+        .hud-stat-pill strong {
+            color: var(--brand-blue);
+            font-size: 1.25rem;
+        }
+
+        .hud-stat-pill.score-pill strong {
+            font-family: 'Header1', 'PizzaPress', sans-serif;
+            color: var(--brand-blue);
+            font-size: 1.5rem;
+            letter-spacing: 0.5px;
+        }
+
+        .hud-streak-active {
+            color: var(--brand-red) !important;
+            display: inline-block;
+            animation: streakPulse 0.35s ease;
+        }
+
+        @keyframes streakPulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.35); }
+            100% { transform: scale(1); }
+        }
+
+        /* 2-COLUMN SPLIT ARENA (Parity with 2-Column Arcade Lobby) */
+        .pairing-arena {
+            display: grid;
+            grid-template-columns: 1.05fr 1fr;
+            gap: 18px;
+            width: 100%;
+            align-items: stretch;
+            box-sizing: border-box;
+        }
+
+        @media (max-width: 820px) {
+            .pairing-arena {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* LEFT COLUMN: SCENARIO CARD */
+        .scenario-card {
+            background: #ffffff;
+            border: 2px solid var(--crust-med);
+            border-top: 5px solid var(--brand-blue);
+            border-radius: 14px;
+            padding: 24px 26px;
+            box-shadow: 0 6px 16px rgba(71, 43, 16, 0.07);
+            box-sizing: border-box;
+            position: relative;
+            text-align: left;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            min-height: 250px;
+        }
+
+        .scenario-category-pill {
+            display: inline-flex;
+            align-items: center;
+            background: linear-gradient(135deg, var(--dark-blue) 0%, var(--brand-blue) 100%);
+            color: #ffffff;
+            padding: 4px 14px;
+            border-radius: 20px;
+            font-family: 'Subhead2', sans-serif;
+            font-size: 0.88rem;
+            text-transform: uppercase;
+            letter-spacing: 0.7px;
+            margin-bottom: 12px;
+            box-shadow: 0 2px 5px rgba(0, 144, 226, 0.28);
+            font-weight: 700;
+        }
+
+        .scenario-question {
+            font-family: 'Subhead1', 'OneDotCd-Bold', sans-serif;
+            font-size: clamp(1.22rem, 1.4vw, 1.38rem);
+            color: var(--crust-burnt);
+            line-height: 1.4;
+            margin: 0;
+        }
+
+        .scenario-hint-tag {
+            margin-top: 16px;
+            padding-top: 12px;
+            border-top: 1.5px dashed var(--crust-med);
+            font-family: 'Compact', sans-serif;
+            font-size: 0.95rem;
+            color: var(--crust-deep);
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        /* RIGHT COLUMN: 4 STACKED OPTIONS */
+        .options-stack {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            width: 100%;
+            box-sizing: border-box;
+            justify-content: space-between;
+        }
+
+        .option-btn {
+            background: #ffffff;
+            border: 2px solid var(--crust-med);
+            border-bottom: 4px solid var(--crust-dark);
+            border-radius: 12px;
+            padding: 12px 18px;
+            min-height: 54px;
+            font-family: 'Subhead1', sans-serif;
+            font-size: clamp(1.05rem, 1.15vw, 1.16rem);
+            color: var(--crust-burnt);
+            cursor: pointer;
+            transition: all 0.14s ease;
+            text-align: left;
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            box-sizing: border-box;
+            line-height: 1.3;
+            box-shadow: 0 2px 6px rgba(71, 43, 16, 0.05);
+            user-select: none;
+            position: relative;
+            flex: 1 1 auto;
+        }
+
+        .option-badge {
+            background: var(--crust-light);
+            border: 1.5px solid var(--crust-med);
+            color: var(--crust-deep);
+            font-family: 'Header2', sans-serif;
+            font-size: 0.95rem;
+            font-weight: 700;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            transition: all 0.15s ease;
+        }
+
+        .option-text {
+            flex: 1 1 auto;
+        }
+
+        .option-btn:hover:not(.disabled) {
+            border-color: var(--brand-blue);
+            border-bottom-color: var(--dark-blue);
+            background: rgba(0, 144, 226, 0.05);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 14px rgba(0, 144, 226, 0.18);
+        }
+
+        .option-btn:active:not(.disabled) {
+            transform: translateY(2px);
+            border-bottom-width: 2px;
+            box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.15);
+        }
+
+        /* Tactile Answered States (Strict Canonical Brand Tokens) */
+        .option-btn.selected-correct {
+            background: var(--brand-blue) !important;
+            border-color: var(--brand-blue) !important;
+            border-bottom-color: var(--dark-blue) !important;
+            color: #ffffff !important;
+            opacity: 1 !important;
+            box-shadow: 0 4px 12px rgba(0, 144, 226, 0.35) !important;
+        }
+
+        .option-btn.selected-correct .option-badge {
+            background: #ffffff !important;
+            color: var(--brand-blue) !important;
+            border-color: #ffffff !important;
+        }
+
+        .option-btn.selected-correct .option-text {
+            color: #ffffff !important;
+            font-family: 'Subhead1', sans-serif;
+        }
+
+        .option-btn.selected-correct::after {
+            content: "✓";
+            font-family: 'Subhead1', sans-serif;
+            font-size: 1.3rem;
+            color: #ffffff !important;
+            margin-left: auto;
+            font-weight: bold;
+        }
+
+        .option-btn.selected-incorrect {
+            background: var(--brand-red) !important;
+            border-color: var(--brand-red) !important;
+            border-bottom-color: var(--dark-red) !important;
+            color: #ffffff !important;
+            opacity: 1 !important;
+            box-shadow: 0 4px 12px rgba(255, 0, 0, 0.35) !important;
+            animation: shake 0.32s ease-out;
+        }
+
+        .option-btn.selected-incorrect .option-badge {
+            background: #ffffff !important;
+            color: var(--brand-red) !important;
+            border-color: #ffffff !important;
+        }
+
+        .option-btn.selected-incorrect .option-text {
+            color: #ffffff !important;
+            font-family: 'Subhead1', sans-serif;
+        }
+
+        .option-btn.selected-incorrect::after {
+            content: "✕";
+            font-family: 'Subhead1', sans-serif;
+            font-size: 1.3rem;
+            color: #ffffff !important;
+            margin-left: auto;
+            font-weight: bold;
+        }
+
+        .option-btn.disabled {
+            pointer-events: none;
+        }
+
+        .option-btn.disabled:not(.selected-correct):not(.selected-incorrect) {
+            opacity: 0.55;
+        }
 
         @keyframes shake {
             0%, 100% { transform: translateX(0); }
             20%, 60% { transform: translateX(-6px); }
             40%, 80% { transform: translateX(6px); }
         }
+
+        /* Stats Summary Card */
+        .stats-summary-card {
+            background: var(--crust-light);
+            border: 2px solid var(--crust-med);
+            border-radius: 12px;
+            padding: 0.75rem 1.4rem;
+            margin: 6px auto 12px auto;
+            text-align: left;
+            box-sizing: border-box;
+            width: 100%;
+            max-width: 420px;
+            box-shadow: 0 4px 12px rgba(71, 43, 16, 0.05);
+        }
+
+        .stat-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 4px 0;
+            font-family: 'Compact', sans-serif;
+            font-size: 1.05rem;
+            border-bottom: 1px dashed var(--crust-med);
+        }
+
+        .stat-row.total-row {
+            border-top: 2px solid var(--brand-blue);
+            border-bottom: none;
+            padding-top: 8px;
+            margin-top: 3px;
+            font-family: 'Subhead1', sans-serif;
+            font-size: 1.25rem;
+            color: var(--brand-blue);
+        }
+
+        /* Classroom Card Footer */
+        .classroom-card-footer {
+            flex-shrink: 0;
+            padding: 10px 24px;
+            background: var(--crust-light);
+            border-top: 2px solid var(--crust-med);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-sizing: border-box;
+        }
+
+        .btn-pill-red {
+            background: var(--brand-red);
+            color: #ffffff;
+            border: none;
+            border-radius: var(--radius-pill);
+            padding: 8px 24px;
+            font-family: 'Subhead1', sans-serif;
+            font-size: 1rem;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            box-shadow: 0 3px 8px rgba(255, 0, 0, 0.28);
+            transition: all 0.2s ease;
+        }
+
+        .btn-pill-red:hover {
+            background: var(--dark-red);
+            transform: translateY(-1px);
+            box-shadow: 0 4px 12px rgba(145, 0, 0, 0.35);
+        }
+
+        .btn-pill-blue {
+            background: var(--brand-blue);
+            color: #ffffff;
+            border: none;
+            border-radius: var(--radius-pill);
+            padding: 8px 24px;
+            font-family: 'Subhead1', sans-serif;
+            font-size: 1rem;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            box-shadow: 0 3px 8px rgba(0, 144, 226, 0.28);
+            transition: all 0.2s ease;
+        }
+
+        .btn-pill-blue:hover {
+            background: var(--dark-blue);
+            transform: translateY(-1px);
+        }
+
+        .btn-pill-outline {
+            background: transparent;
+            color: var(--crust-burnt);
+            border: 1.5px solid var(--crust-dark);
+            border-radius: var(--radius-pill);
+            padding: 8px 20px;
+            font-family: 'Subhead1', sans-serif;
+            font-size: 0.95rem;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            transition: all 0.2s ease;
+        }
+
+        .btn-pill-outline:hover {
+            background: var(--crust-med);
+            color: var(--crust-burnt);
+        }
+
+        .hidden { display: none !important; }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
     </style>
 </head>
-<body style="background-color: var(--crust-light);">
+<body>
 
-    <!-- BRAND NAVBAR -->
-    <header style="background: linear-gradient(135deg, var(--dark-blue), var(--brand-blue)); border-bottom: 4px solid var(--brand-red); padding: 0.8rem 2rem; display: flex; justify-content: space-between; align-items: center; position: sticky; top: 0; z-index: 100; box-shadow: 0 2px 4px rgba(0,0,0,0.1);">
-        <div style="display: flex; align-items: center; gap: 20px;">
-            <img src="../../New_Logo_v2.png" alt="Team Wow Logo" style="height: 35px; width: auto; user-select: none;">
-            <a href="module3_game_lobby.html" class="back-link" style="color: var(--crust-base); text-decoration: none; font-family: 'OneDotCd-Bold'; font-size: 1.05rem; opacity: 0.85; transition: opacity 0.2s; display: inline-flex; align-items: center; gap: 6px;" onmouseover="this.style.opacity='1'" onmouseout="this.style.opacity='0.85'">
-                &#8592; Back to Game Lobby
-            </a>
-        </div>
-        
-        <div style="display: flex; align-items: center; gap: 15px;">
-            <span style="font-family: 'OneDotCd-Bold'; font-size: 1.1rem; color: var(--crust-base); text-transform: uppercase; letter-spacing: 0.5px;">Module 3: Perfect Pairs</span>
-            <span id="step-counter" style="background: rgba(254, 250, 246, 0.15); color: var(--crust-base); padding: 0.3rem 0.8rem; border-radius: 20px; font-family: 'OneDotCd-Bold'; font-size: 0.9rem; border: 1px solid rgba(254, 250, 246, 0.25);">Game 4</span>
+    <!-- STANDARDIZED MASTER CDN HEADER -->
+    <header class="portal-header">
+        <div class="portal-header-inner">
+            <div class="header-left">
+                <a href="../../wow_way_day1.html" class="logo-link" title="Back to Day 1">
+                    <img src="https://teamwow-assets.pages.dev/New_Logo_v2.png" onerror="this.src='../../New_Logo_v2.png'" alt="Team Wow Logo" class="header-logo">
+                </a>
+                <div class="header-titles">
+                    <h1>MODULE 3: PERFECT PAIRS</h1>
+                    <p>DAY 1 TRAINING &bull; <span>GAME 4 OF 4</span></p>
+                </div>
+            </div>
+            
+            <div class="header-actions">
+                <a href="module3_game_lobby.html" class="header-action-btn" title="Return to Arcade Drills">
+                    &#8592; Back to Arcade Drills
+                </a>
+                <button type="button" id="beta-feedback-trigger-custom" class="header-action-btn" onclick="window.openBetaFeedbackModal ? window.openBetaFeedbackModal() : null">
+                    <img src="https://teamwow-assets.pages.dev/image/custom-emojis/support_gear.png" onerror="this.src='../../image/custom-emojis/support_gear.png'" alt="Support" style="width: 14px; height: 14px; object-fit: contain;"> Report Issue
+                </button>
+            </div>
         </div>
     </header>
 
-    <div class="game-wrapper">
-        <!-- HUD State bar -->
-        <div id="game-hud" class="hud-bar hidden">
-            <div class="hud-stat">Scenario: <span id="hud-index">1 / 10</span></div>
-            <div class="hud-stat">Score: <span id="hud-score">0</span></div>
-        </div>
-
-        <div class="play-area">
-
-            <!-- START / INTRO PANEL -->
-            <div id="start-panel" class="start-overlay">
-                <h1 style="font-family: 'PizzaPress'; color: var(--dark-blue); font-size: 2.2rem; margin-top: 0; text-transform: uppercase;">Perfect Pairs</h1>
-                <p style="font-family: 'OneDotCd', sans-serif; font-size: 1.2rem; max-width: 500px; color: var(--crust-deep); margin-bottom: 25px;">
-                    Test your knowledge of menu defaults, crust constraints, and register rules. Resolve 12 customer scenarios to finish the challenge.
-                </p>
-                <button class="btn" onclick="startGamePlay()" style="font-size: 1.2rem; padding: 1rem 3rem;">Start Challenge</button>
-            </div>
-
-            <!-- ACTIVE SCENARIO PLAY AREA -->
-            <div id="action-panel" class="hidden" style="width: 100%; display: flex; flex-direction: column; align-items: center;">
-                <div class="scenario-card">
-                    <span class="scenario-tag" id="scenario-category">Register Query</span>
-                    <p class="scenario-question" id="scenario-text">Scenario description here...</p>
+    <!-- CLASSROOM CONTAINER (ZERO-SCROLL VIEWPORT) -->
+    <main class="classroom-main">
+        <div class="classroom-card">
+            
+            <div class="classroom-body">
+                <!-- Centered Header Title & Subtitle -->
+                <h2 class="slide-center-title">Perfect Pairs</h2>
+                <div class="round-subtitle">Round 1 of 1: Menu Defaults &amp; Order Pairings</div>
+                <div class="game-instruction-pill" id="instructions-bar">
+                    💡 Read each customer scenario and choose the correct menu pairing or register default!
                 </div>
 
-                <div class="options-grid" id="options-box">
-                    <!-- Option buttons will be injected dynamically -->
+                <!-- START SCREEN -->
+                <div id="start-panel" class="start-overlay">
+                    <img src="https://teamwow-assets.pages.dev/image/custom-emojis/perfect_pairs.png" 
+                         onerror="this.src='../../image/custom-emojis/perfect_pairs.png'" 
+                         alt="Perfect Pairs" 
+                         style="width: 185px; height: 185px; object-fit: contain; margin: 26px 0 26px 0; filter: drop-shadow(0 6px 14px rgba(71,43,16,0.22));">
+                    <p style="font-size: 1.1rem; max-width: 540px; color: var(--crust-deep); margin: 0 0 24px 0; line-height: 1.45;">
+                        Test your menu default knowledge! Review 12 realistic customer scenarios covering crust constraints, default dipping sauces, salads, and specialty cuts. Answer accurately to build your winning streak!
+                    </p>
+                    <button type="button" class="btn-pill-blue" onclick="startGamePlay()" style="font-size: 1.1rem; padding: 10px 32px;">
+                        Start Challenge &rarr;
+                    </button>
                 </div>
-            </div>
 
-            <!-- COMPLETED PANEL -->
-            <div id="end-panel" class="end-overlay hidden">
-                <h1 style="font-family: 'PizzaPress'; color: #2e7d32; font-size: 2.5rem; margin-top: 0; text-transform: uppercase;">Challenge Complete!</h1>
-                <p style="font-family: 'OneDotCd', sans-serif; font-size: 1.25rem; color: var(--crust-deep); max-width: 500px; margin: 0 auto 20px auto;">
-                    You have verified your menu default knowledge. Your score is saved to your profile.
-                </p>
-                <div style="background: var(--crust-light); border: 2px solid var(--crust-med); border-radius: 12px; padding: 1.5rem 3rem; margin: 15px auto 30px auto; max-width: 320px;">
-                    <div style="display: flex; justify-content: space-between; font-family: 'OneDotCd-Bold', sans-serif; font-size: 1.5rem; color: var(--brand-blue);">
-                        <span>Final Score:</span>
-                        <strong id="final-score">0</strong>
+                <!-- ACTIVE PLAY VIEWPORT (PAIRING STATION) -->
+                <div id="action-panel" class="hidden pairing-station">
+                    <!-- HUD State Bar -->
+                    <div id="game-hud" class="hud-bar">
+                        <div class="hud-stat-pill">
+                            <span>Scenario:</span>
+                            <strong id="hud-index">1 / 12</strong>
+                        </div>
+                        <div class="hud-stat-pill">
+                            <span>Streak:</span>
+                            <strong id="hud-streak">0</strong>
+                        </div>
+                        <div class="hud-stat-pill score-pill">
+                            <span>Score:</span>
+                            <strong id="hud-score">0 PTS</strong>
+                        </div>
+                    </div>
+
+                    <!-- 2-COLUMN SPLIT ARENA -->
+                    <div class="pairing-arena">
+                        <!-- Left Column: Scenario Card -->
+                        <div class="scenario-card">
+                            <div>
+                                <div class="scenario-category-pill" id="scenario-category">Crust Constraints</div>
+                                <p class="scenario-question" id="scenario-text">Loading customer scenario...</p>
+                            </div>
+                            <div class="scenario-hint-tag">
+                                <span>💡 Select the official standard policy or pairing on the right.</span>
+                            </div>
+                        </div>
+
+                        <!-- Right Column: 4 Stacked Options -->
+                        <div class="options-stack" id="options-box">
+                            <!-- Option buttons injected dynamically -->
+                        </div>
                     </div>
                 </div>
-                <button class="btn" onclick="returnToLobby()" style="background: var(--brand-red); font-size: 1.2rem; padding: 1rem 3rem;">Return to Lobby</button>
+
+                <!-- COMPLETED PANEL / SCORECARD -->
+                <div id="end-panel" class="end-overlay hidden">
+                    <img src="https://teamwow-assets.pages.dev/image/custom-emojis/perfect_pairs.png" 
+                         onerror="this.src='../../image/custom-emojis/perfect_pairs.png'" 
+                         alt="Perfect Pairs Champion" 
+                         style="width: 125px; height: 125px; object-fit: contain; margin-bottom: 4px; filter: drop-shadow(0 6px 14px rgba(71,43,16,0.22));">
+                    <h3 style="color: var(--brand-blue); font-family: 'Header2', sans-serif; font-size: 1.65rem; margin: 0 0 2px 0; text-transform: uppercase;">Challenge Complete!</h3>
+                    <p style="font-size: 1rem; color: var(--crust-deep); margin: 0 0 6px 0;">All 12 scenarios resolved. Score recorded!</p>
+                    
+                    <div class="stats-summary-card">
+                        <div class="stat-row">
+                            <span>Accuracy:</span>
+                            <strong id="final-accuracy">12 / 12 (100%)</strong>
+                        </div>
+                        <div class="stat-row">
+                            <span>Best Streak:</span>
+                            <strong id="final-streak">0 In a Row</strong>
+                        </div>
+                        <div class="stat-row">
+                            <span>Correct Answers:</span>
+                            <strong id="final-correct">12 Scenarios</strong>
+                        </div>
+                        <div class="stat-row total-row">
+                            <span>Calculated Score:</span>
+                            <strong id="final-score">0 PTS</strong>
+                        </div>
+                    </div>
+
+                    <div style="display: flex; gap: 12px; justify-content: center; align-items: center; margin-top: 4px;">
+                        <button type="button" class="btn-pill-red" onclick="returnToLobby()">
+                            Return to Arcade Drills &rarr;
+                        </button>
+                        <button type="button" class="btn-pill-outline" onclick="startGamePlay()">
+                            Play Again &#8635;
+                        </button>
+                    </div>
+                </div>
             </div>
 
+            <!-- Footer Strip -->
+            <div class="classroom-card-footer">
+                <a href="module3_game_lobby.html" class="btn-pill-outline">&larr; Return to Lobby</a>
+                <span style="font-family: 'Subhead1', sans-serif; color: var(--crust-deep); font-size: 0.90rem;" id="drill-progress-indicator">
+                    Progress: 0 / 12 Scenarios Cleared
+                </span>
+            </div>
         </div>
-    </div>
+    </main>
 
-    <!-- MOBILE BLOCKER -->
-    <div id="mobile-blocker" style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: var(--dark-blue); color: white; text-align: center; padding: 40px; z-index: 9999; flex-direction: column; justify-content: center; align-items: center;">
-        <h2 style="color: white; border-bottom: 2px solid white; font-family: 'PizzaPress';">Desktop Required</h2>
-        <p style="font-family: 'OneDotCd'; font-size: 1.2rem; max-width: 500px;">This simulation is designed specifically for desktop displays. Please play on a PC terminal to proceed.</p>
-    </div>
+    <!-- STANDARDIZED MASTER CDN FOOTER -->
+    <footer class="portal-footer">
+        <div class="portal-footer-inner">
+            <div class="footer-brand">
+                <span class="footer-title">Team Wow &bull; Domino's Pizza</span>
+                <span class="footer-subtitle">The Wow Way Training &amp; Development System</span>
+            </div>
+            <div class="footer-meta">
+                <p class="footer-copy">&copy; 2026 Team Wow, Inc. All rights reserved.</p>
+                <p class="footer-crust-code">Powered by Crust &amp; Code</p>
+            </div>
+        </div>
+    </footer>
 
-    <script {nonce}>
-        // Resolve user identifier
-        const userId = localStorage.getItem('tw_id') || 'guest';
+    <script>
+        // Resolve user identifier & parameters
+        const urlParams = new URLSearchParams(window.location.search);
+        const userId = urlParams.get('id') || localStorage.getItem('tw_id') || 'guest';
+        const userMarket = urlParams.get('market') || localStorage.getItem('tw_market') || 'Dallas';
+        const isAdmin = urlParams.get('admin') === 'true' || localStorage.getItem('tw_admin_mode') === 'true';
 
-        // 10 Scenarios covering the complete defaults landscape
+        // 12 Scenarios covering the complete defaults landscape
         const scenariosDatabase = [
             {
                 category: "Crust Constraints",
@@ -243,19 +726,19 @@
                 category: "Register Defaults",
                 question: "An order of Cinnamon Bread Bites is being assembled. Which default item must be packaged with it?",
                 options: [
+                    "Sweet Icing Dipping Cup (Included automatically)",
                     "Marinara Dipping Cup",
-                    "Icing Dipping Cup (Included automatically)",
                     "No default sauce comes with Cinnamon Bites",
                     "Garlic Dipping Cup"
                 ],
-                answer: "Icing Dipping Cup (Included automatically)"
+                answer: "Sweet Icing Dipping Cup (Included automatically)"
             },
             {
                 category: "Register Defaults",
                 question: "A customer orders a Classic Garden Salad. What is the standard dressing policy?",
                 options: [
-                    "Dressings are an extra paid charge.",
                     "Salads include 1 dressing of choice by default.",
+                    "Dressings are an extra paid charge.",
                     "Dressings are only provided with chicken orders.",
                     "Salads do not come with dressing packets."
                 ],
@@ -265,9 +748,9 @@
                 category: "Specialty Sauces",
                 question: "What default sauce base comes on the Memphis BBQ Chicken Pizza?",
                 options: [
+                    "Honey BBQ Sauce",
                     "Robust Inspired Tomato Sauce",
                     "Garlic Parmesan Sauce",
-                    "Honey BBQ Sauce",
                     "Creamy Alfredo Sauce"
                 ],
                 answer: "Honey BBQ Sauce"
@@ -276,12 +759,12 @@
                 category: "Food Cost Rules",
                 question: "A customer orders Parmesan Bread Bites and asks if they come with a free Marinara dipping cup.",
                 options: [
+                    "No, dipping cups for savory bread bites are paid add-ons (unlike Cinnamon Bites, which include Sweet Icing).",
                     "Yes, all bread sides automatically get a free Marinara.",
-                    "No, dipping cups are paid add-ons for bread bites.",
-                    "Yes, but only if they order a large size.",
+                    "Yes, but only if they order a 32-piece.",
                     "Marinara is only included with Gluten Free crust."
                 ],
-                answer: "No, dipping cups are paid add-ons for bread bites."
+                answer: "No, dipping cups for savory bread bites are paid add-ons (unlike Cinnamon Bites, which include Sweet Icing)."
             },
             {
                 category: "Crust Constraints",
@@ -298,12 +781,12 @@
                 category: "Cut Styles",
                 question: "What is the standard cut style for a Crunchy Thin Crust Pizza on the cut table?",
                 options: [
+                    "Square Cut",
                     "Pie Cut (8 slices)",
-                    "Square Cut (Party Cut)",
                     "Uncut / Clean Cut",
                     "Double Pie Cut (16 slices)"
                 ],
-                answer: "Square Cut (Party Cut)"
+                answer: "Square Cut"
             },
             {
                 category: "Specialty Sauces",
@@ -320,9 +803,9 @@
                 category: "Specialty Sauces",
                 question: "What base is used on the Philly Cheese Steak Pizza instead of robust tomato sauce?",
                 options: [
+                    "American & Provolone Cheese base",
                     "Creamy Alfredo Sauce",
                     "Garlic Parmesan Sauce",
-                    "American & Provolone Cheese base",
                     "Ranch dressing base"
                 ],
                 answer: "American & Provolone Cheese base"
@@ -331,8 +814,8 @@
                 category: "Food Cost Rules",
                 question: "A customer orders an 8-piece Boneless Chicken. Does the register automatically include a free dipping cup with chicken orders?",
                 options: [
-                    "Yes, 1 dipping cup is included free with all chicken orders.",
                     "No, all dipping cups with chicken sides are paid add-ons.",
+                    "Yes, 1 dipping cup is included free with all chicken orders.",
                     "Yes, but only if they order a 16-piece or larger.",
                     "Only Ranch is free with chicken sides."
                 ],
@@ -340,47 +823,53 @@
             },
             {
                 category: "Crust Constraints",
-                question: "A customer wants to order a Large Domino™ crust with 5 toppings. How should you guide the customer?",
+                question: "A customer wants to order a Large Detroit Style crust with 5 toppings. How should you guide the customer?",
                 options: [
-                    "Explain that the Domino™ comes in one size only and has a 3-topping maximum.",
+                    "Explain that Detroit Style comes in one size only and has a 3-topping maximum.",
                     "Ring it up as an XL New York style with Detroit seasoning.",
                     "Ring it up as a 14\" Hand Tossed with extra Parmesan.",
-                    "Domino™ crust can have unlimited toppings in any size."
+                    "Detroit Style crust can have unlimited toppings in any size."
                 ],
-                answer: "Explain that the Domino™ comes in one size only and has a 3-topping maximum."
+                answer: "Explain that Detroit Style comes in one size only and has a 3-topping maximum."
             },
             {
                 category: "Cut Styles",
-                question: "What is the standard cut for the Domino™?",
+                question: "What is the standard cut for the Detroit Style crust?",
                 options: [
                     "Cut in half vertically (2 square halves)",
                     "Standard 8-slice pie cut",
-                    "Square / party cut with 16 squares",
+                    "Square Cut (16 squares)",
                     "6-slice New York cut"
                 ],
                 answer: "Cut in half vertically (2 square halves)"
             }
         ];
 
-        // Mobile blocker detection
-        if (window.innerWidth <= 768) {
-            document.getElementById('mobile-blocker').style.display = 'flex';
-        }
-
         let currentScenarioIndex = 0;
         let score = 0;
+        let streak = 0;
+        let maxStreak = 0;
+        let correctCount = 0;
         let canInteract = true;
         let deck = [];
+        let startTime = null;
 
         function startGamePlay() {
+            startTime = Date.now();
             document.getElementById('start-panel').classList.add('hidden');
-            document.getElementById('game-hud').classList.remove('hidden');
+            document.getElementById('end-panel').classList.add('hidden');
+            document.getElementById('instructions-bar').style.display = 'inline-flex';
+            const roundSub = document.querySelector('.round-subtitle');
+            if (roundSub) roundSub.style.display = '';
             document.getElementById('action-panel').classList.remove('hidden');
 
             // Randomize order of the scenarios
             deck = [...scenariosDatabase].sort(() => Math.random() - 0.5);
             currentScenarioIndex = 0;
             score = 0;
+            streak = 0;
+            maxStreak = 0;
+            correctCount = 0;
             canInteract = true;
 
             showScenario();
@@ -390,7 +879,17 @@
             const scenario = deck[currentScenarioIndex];
             
             document.getElementById('hud-index').innerText = `${currentScenarioIndex + 1} / ${deck.length}`;
-            document.getElementById('hud-score').innerText = score;
+            document.getElementById('drill-progress-indicator').innerText = `Progress: ${currentScenarioIndex} / ${deck.length} Scenarios Cleared`;
+            document.getElementById('hud-streak').innerText = streak;
+            
+            const hudStreakEl = document.getElementById('hud-streak');
+            if (streak > 0) {
+                hudStreakEl.classList.add('hud-streak-active');
+            } else {
+                hudStreakEl.classList.remove('hud-streak-active');
+            }
+
+            document.getElementById('hud-score').innerText = `${score.toLocaleString()} PTS`;
             
             document.getElementById('scenario-category').innerText = scenario.category;
             document.getElementById('scenario-text').innerText = scenario.question;
@@ -400,11 +899,23 @@
 
             // Shuffle choice options
             const shuffledOptions = [...scenario.options].sort(() => Math.random() - 0.5);
+            const optionLetters = ['A', 'B', 'C', 'D'];
 
-            shuffledOptions.forEach(opt => {
+            shuffledOptions.forEach((opt, idx) => {
                 const btn = document.createElement('button');
+                btn.type = 'button';
                 btn.className = 'option-btn';
-                btn.innerText = opt;
+                
+                const letterBadge = document.createElement('div');
+                letterBadge.className = 'option-badge';
+                letterBadge.innerText = optionLetters[idx] || (idx + 1);
+
+                const optText = document.createElement('span');
+                optText.className = 'option-text';
+                optText.innerText = opt;
+
+                btn.appendChild(letterBadge);
+                btn.appendChild(optText);
                 btn.onclick = () => selectOption(opt, btn);
                 optionsBox.appendChild(btn);
             });
@@ -420,26 +931,40 @@
             // Freeze choices during answer reveal sequence
             optionButtons.forEach(btn => btn.classList.add('disabled'));
 
+            const hudStreakEl = document.getElementById('hud-streak');
+
             if (selectedOpt === scenario.answer) {
                 // Correct choice
                 clickedBtn.classList.add('selected-correct');
-                score += 150; // 150 points for correct
+                correctCount++;
+                streak++;
+                if (streak > maxStreak) maxStreak = streak;
+
+                // Base points + streak multiplier bonus
+                const streakBonus = streak > 1 ? (streak - 1) * 25 : 0;
+                score += 150 + streakBonus;
+
+                hudStreakEl.classList.add('hud-streak-active');
             } else {
                 // Incorrect choice
                 clickedBtn.classList.add('selected-incorrect');
-                score = Math.max(0, score - 50); // 50-point penalty
+                streak = 0;
+                score = Math.max(0, score - 50); // 50-point deduction
+                hudStreakEl.classList.remove('hud-streak-active');
 
-                // Highlight correct answer in green outline
+                // Highlight correct answer
                 optionButtons.forEach(btn => {
-                    if (btn.innerText === scenario.answer) {
+                    const textEl = btn.querySelector('.option-text');
+                    if (textEl && textEl.innerText === scenario.answer) {
                         btn.classList.add('selected-correct');
                     }
                 });
             }
 
-            document.getElementById('hud-score').innerText = score;
+            document.getElementById('hud-score').innerText = `${score.toLocaleString()} PTS`;
+            document.getElementById('hud-streak').innerText = streak;
 
-            // Short transition delay
+            // Transition delay
             setTimeout(() => {
                 currentScenarioIndex++;
                 if (currentScenarioIndex < deck.length) {
@@ -448,23 +973,62 @@
                 } else {
                     endGamePlay();
                 }
-            }, 1800);
+            }, 1400);
         }
 
-        function endGamePlay() {
-            document.getElementById('game-hud').classList.add('hidden');
+        async function endGamePlay() {
             document.getElementById('action-panel').classList.add('hidden');
+            document.getElementById('instructions-bar').style.display = 'none';
+            const roundSub = document.querySelector('.round-subtitle');
+            if (roundSub) roundSub.style.display = 'none';
             document.getElementById('end-panel').classList.remove('hidden');
 
-            document.getElementById('final-score').innerText = score;
+            // Accuracy calculation
+            const totalQuestions = deck.length;
+            const accuracyPct = Math.round((correctCount / totalQuestions) * 100);
+            const missCount = totalQuestions - correctCount;
+            const missText = missCount === 0 ? 'Flawless!' : `${missCount} ${missCount === 1 ? 'Miss' : 'Misses'}`;
+
+            // Render scorecard stats
+            document.getElementById('final-accuracy').innerText = `${accuracyPct}% (${missText})`;
+            document.getElementById('final-streak').innerText = `${maxStreak} In a Row`;
+            document.getElementById('final-correct').innerText = `${correctCount} of ${totalQuestions} Scenarios`;
+            document.getElementById('final-score').innerText = `${score.toLocaleString()} PTS`;
+            document.getElementById('drill-progress-indicator').innerText = `Complete: ${totalQuestions} / ${totalQuestions} Scenarios Cleared`;
 
             // Save completeness flag to scoped user storage key
             localStorage.setItem(`tw_${userId}_game4_complete`, 'true');
 
-            // Save score to local storage
+            // High score update
             const previousHighScore = parseInt(localStorage.getItem(`tw_${userId}_game4_score`) || '0', 10);
-            if (score > previousHighScore) {
-                localStorage.setItem(`tw_${userId}_game4_score`, score);
+            const bestScore = Math.max(score, previousHighScore);
+            localStorage.setItem(`tw_${userId}_game4_score`, bestScore);
+
+            // Elapsed time tracking
+            const elapsedSeconds = startTime ? Math.round((Date.now() - startTime) / 1000) : 0;
+            const curMod3 = parseInt(localStorage.getItem(`tw_${userId}_mod3_seconds`) || '0', 10);
+            localStorage.setItem(`tw_${userId}_mod3_seconds`, curMod3 + elapsedSeconds);
+
+            // High-water mark sync to Cloudflare D1
+            if (!isAdmin && userId && userId !== 'guest') {
+                try {
+                    const res = await fetch('/api/lms', {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({
+                            action: 'update',
+                            market: userMarket,
+                            id: userId,
+                            module: 'Day 1 Mod 3',
+                            game4Score: bestScore,
+                            timeSpent: elapsedSeconds
+                        })
+                    });
+                    const data = await res.json();
+                    console.log("⚡ [Cloudflare D1] Game 4 score recorded at edge:", data);
+                } catch (err) {
+                    console.warn('[D1 Game4 Write Notice]', err);
+                }
             }
         }
 

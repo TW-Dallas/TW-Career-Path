@@ -10,7 +10,8 @@
  *  - POST action=resolveTicket (Ticket resolution)
  */
 
-const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbyRM9OqqGMhDmrssDQ3MMEleWEsWbYra9xtuwlJJYLct4WeBA5j15B53Bzcmla54Pcfig/exec";
+const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxQVuU0uQ3TdkfsBwJpZ-K1iUDXTuLgvqEayPeqZgSRLDNxHOEUsOrjaSZAujI8p_874g/exec";
+const LMS_APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbyRM9OqqGMhDmrssDQ3MMEleWEsWbYra9xtuwlJJYLct4WeBA5j15B53Bzcmla54Pcfig/exec";
 
 function corsHeaders(cacheSecs = 0) {
     const h = {
@@ -112,12 +113,20 @@ async function handleRequest(context, method) {
                 }), { status: 200, headers });
             }
 
-            // Lookup learner in employees table
+            // Lookup learner in employees table by unique ID
             const empRes = await db.prepare(`
                 SELECT * FROM employees 
-                WHERE LOWER(id) = ? AND (LOWER(market) = ? OR LOWER(market) = 'all markets' OR market = 'All' OR ? = 'all' OR ? = '')
+                WHERE LOWER(id) = ?
                 LIMIT 1
-            `).bind(inputId, inputMarket.toLowerCase(), inputMarket.toLowerCase(), inputMarket.toLowerCase()).first();
+            `).bind(inputId).first();
+
+            // Check if learner account is deactivated
+            if (empRes && (empRes.is_active === 0 || empRes.is_active === '0')) {
+                return new Response(JSON.stringify({
+                    success: false,
+                    error: "Account access has been deactivated. Please contact your General Manager or Director of Operations."
+                }), { status: 403, headers });
+            }
 
             if (!empRes || String(empRes.password || '').trim().toLowerCase() !== inputPass.toLowerCase()) {
                 // Fallback to legacy Apps Script in case user exists in Google Sheets
@@ -174,6 +183,7 @@ async function handleRequest(context, method) {
                                     isAboveStore: isAboveStore,
                                     firstName: firstName,
                                     lastName: lastName,
+                                    market: trainerCheck.market || '',
                                     store: trainerCheck.store_num || (isAboveStore ? 'Above-Store' : 'Store'),
                                     role: trainerCheck.role || (isAboveStore ? 'Executive' : 'Trainer'),
                                     authLevel: isAboveStore ? (trainerCheck.role || 'Executive Review') : 'Store Trainer',
@@ -202,7 +212,7 @@ async function handleRequest(context, method) {
 
                     return new Response(JSON.stringify({
                         success: false,
-                        error: "User ID not found for this market. New hires: please verify your Market & Employee ID with your General Manager."
+                        error: "User ID not found. New hires: please verify your Market & Employee ID with your General Manager."
                     }), { status: 401, headers });
                 }
 
@@ -245,6 +255,7 @@ async function handleRequest(context, method) {
                 success: true,
                 firstName: empRes.first_name || '',
                 lastName: empRes.last_name || '',
+                market: empRes.market || '',
                 store: empRes.store_num || '',
                 role: role,
                 authLevel: authLevel,
@@ -337,7 +348,10 @@ async function handleRequest(context, method) {
                 ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, CURRENT_TIMESTAMP)
                 ON CONFLICT(market, employee_id, module_id) DO UPDATE SET
                     status = CASE WHEN lms_module_tracking.status = 'Completed' THEN 'Completed' ELSE excluded.status END,
-                    time_spent = lms_module_tracking.time_spent + excluded.time_spent,
+                    time_spent = CASE 
+                        WHEN excluded.time_spent > 0 THEN MAX(lms_module_tracking.time_spent, MIN(excluded.time_spent, 5400))
+                        ELSE lms_module_tracking.time_spent 
+                    END,
                     score = COALESCE(excluded.score, lms_module_tracking.score),
                     grade = CASE WHEN excluded.grade != '' THEN excluded.grade ELSE lms_module_tracking.grade END,
                     mistakes = CASE WHEN excluded.mistakes > 0 THEN excluded.mistakes ELSE lms_module_tracking.mistakes END,
@@ -447,6 +461,7 @@ async function handleRequest(context, method) {
             const store = (params.store || params.storeNum || '').trim();
             const market = (params.market || '').trim().toLowerCase();
             const role = (params.role || '').trim();
+            const customId = (params.customId || '').trim().toLowerCase();
 
             if (!firstName || !lastName) {
                 return new Response(JSON.stringify({
@@ -460,6 +475,28 @@ async function handleRequest(context, method) {
                     success: false,
                     error: "A valid email address is required to receive login credentials."
                 }), { status: 400, headers });
+            }
+
+            if (customId) {
+                if (!/^[a-z0-9._-]{3,30}$/.test(customId)) {
+                    return new Response(JSON.stringify({
+                        success: false,
+                        error: "User ID must be between 3 and 30 characters and contain only letters, numbers, dots, or dashes."
+                    }), { status: 400, headers });
+                }
+
+                // Check D1 employees table to ensure ID is not already claimed
+                try {
+                    const existingEmp = await db.prepare("SELECT id FROM employees WHERE LOWER(id) = ?").bind(customId).first();
+                    if (existingEmp) {
+                        return new Response(JSON.stringify({
+                            success: false,
+                            error: `The User ID "${customId}" is already taken. Please choose another ID or leave blank to auto-generate.`
+                        }), { status: 400, headers });
+                    }
+                } catch (d1CheckErr) {
+                    console.error("D1 check error:", d1CheckErr);
+                }
             }
 
             if (!store) {
@@ -486,7 +523,7 @@ async function handleRequest(context, method) {
             // Bridge to Google Apps Script to write to Google Sheets and dispatch welcome email
             let gasResult = null;
             try {
-                const gasUrl = `${APPS_SCRIPT_URL}?action=generateLearnerCredentials&firstName=${encodeURIComponent(firstName)}&lastName=${encodeURIComponent(lastName)}&email=${encodeURIComponent(email)}&store=${encodeURIComponent(store)}&market=${encodeURIComponent(market)}&role=${encodeURIComponent(role)}`;
+                const gasUrl = `${LMS_APPS_SCRIPT_URL}?action=generateLearnerCredentials&firstName=${encodeURIComponent(firstName)}&lastName=${encodeURIComponent(lastName)}&email=${encodeURIComponent(email)}&store=${encodeURIComponent(store)}&market=${encodeURIComponent(market)}&role=${encodeURIComponent(role)}&customId=${encodeURIComponent(customId)}`;
                 const gasRes = await fetch(gasUrl);
                 if (gasRes.ok) {
                     gasResult = await gasRes.json();
@@ -498,6 +535,12 @@ async function handleRequest(context, method) {
             if (gasResult && gasResult.success && gasResult.id) {
                 // Upsert directly into Cloudflare D1 employees table for instant sub-50ms login
                 try {
+                    let normMarket = "Dallas";
+                    const lowMkt = (gasResult.market || market || '').toLowerCase();
+                    if (lowMkt === "denver") normMarket = "Denver";
+                    else if (lowMkt === "elpaso" || lowMkt === "el paso") normMarket = "El Paso";
+                    else if (lowMkt === "la" || lowMkt === "los angeles") normMarket = "LA";
+
                     await db.prepare(`
                         INSERT INTO employees (id, password, first_name, last_name, store_num, market, role, progress, created_at, updated_at)
                         VALUES (?, ?, ?, ?, ?, ?, ?, 'Day 1 Mod 1', CURRENT_TIMESTAMP, CURRENT_TIMESTAMP)
@@ -515,7 +558,7 @@ async function handleRequest(context, method) {
                         gasResult.firstName || firstName,
                         gasResult.lastName || lastName,
                         gasResult.store || store,
-                        gasResult.market || market,
+                        normMarket,
                         role
                     ).run();
                 } catch (d1Err) {
@@ -797,16 +840,17 @@ async function handleRequest(context, method) {
             else if (/exec/i.test(position)) position = 'Executive';
             else position = 'Other';
 
-            const isAutoApprove = ['General Manager', 'Director of Ops', 'Admin', 'Executive'].includes(position);
+            // All roles except "Other" are granted Wow Way Trainer credentials (GM, AM, MIT, Above-Store)
+            const isWowWayAutoApprove = ['General Manager', 'Assistant Manager', 'Manager in Training', 'Director of Ops', 'Admin', 'Executive'].includes(position);
             const assignedRole = position;
             const isMitApproved = (position === 'Director of Ops' || position === 'Executive' || position === 'Admin') ? 1 : 0;
             const isDo = (position === 'Director of Ops') ? 1 : (existingUser ? existingUser.is_do : 0);
             const isExec = (position === 'Executive') ? 1 : (existingUser ? existingUser.is_exec : 0);
             const isAdmin = (position === 'Admin') ? 1 : (existingUser ? existingUser.is_admin : 0);
             const isGm = (position === 'General Manager') ? 1 : (existingUser ? existingUser.is_gm : 0);
-            const isAct = isAutoApprove ? 1 : (existingUser ? existingUser.is_active : 0);
-            const isWw = isAutoApprove ? 1 : (existingUser ? existingUser.is_wow_way_trainer : 0);
-            const regNote = isAutoApprove ? `Self-Registered (${assignedRole}) - Auto-Approved` : `Self-Registered (${assignedRole}) - Pending Authorization`;
+            const isAct = isWowWayAutoApprove ? 1 : (existingUser ? existingUser.is_active : 0);
+            const isWw = isWowWayAutoApprove ? 1 : (existingUser ? existingUser.is_wow_way_trainer : 0);
+            const regNote = isWowWayAutoApprove ? `Self-Registered (${assignedRole}) - Auto-Approved` : `Self-Registered (${assignedRole}) - Pending Authorization`;
 
             if (existingUser) {
                 // If there's a duplicate old email-keyed row separate from effectiveId row, clean it up
@@ -854,17 +898,36 @@ async function handleRequest(context, method) {
                 ).run();
             }
 
-            // Notify Mike via Apps Script proxy
+            // Notify Mike via Google Apps Script microservice
             if (context && typeof context.waitUntil === 'function') {
                 context.waitUntil((async () => {
                     try {
-                        const alertUrl = `${APPS_SCRIPT_URL}?action=sendTrainerPinRequestEmail&trainerName=${encodeURIComponent(trainerName)}&pulseId=${encodeURIComponent(effectiveId)}&storeNum=${encodeURIComponent(cleanStoreNum)}&market=${encodeURIComponent(reqMarket)}&pin=${encodeURIComponent(cleanPin)}&email=${encodeURIComponent(email)}&role=${encodeURIComponent(assignedRole)}&isAboveStore=${isAboveStore ? 'true' : 'false'}`;
-                        await fetch(alertUrl);
+                        const gasPayload = {
+                            action: 'sendTrainerPinRequestEmail',
+                            username: 'dallas_admin',
+                            password: 'dallas_password_123',
+                            trainerName: trainerName,
+                            pulseId: effectiveId,
+                            storeNum: cleanStoreNum,
+                            market: reqMarket,
+                            pin: cleanPin,
+                            email: email,
+                            role: assignedRole,
+                            isAboveStore: isAboveStore,
+                            isAutoApproved: isWowWayAutoApprove,
+                            isGm: (position === 'General Manager'),
+                            isDo: (position === 'Director of Ops')
+                        };
+                        await fetch(APPS_SCRIPT_URL, {
+                            method: 'POST',
+                            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+                            body: JSON.stringify(gasPayload)
+                        });
                     } catch (_) {}
                 })());
             }
 
-            if (!isAutoApprove) {
+            if (!isWowWayAutoApprove) {
                 return new Response(JSON.stringify({
                     success: true,
                     isPending: true,
@@ -910,7 +973,7 @@ async function handleRequest(context, method) {
             // Forward to Apps Script so existing email dispatch triggers
             if (context && typeof context.waitUntil === 'function') {
                 context.waitUntil(
-                    fetch(`${APPS_SCRIPT_URL}?action=recoverTrainerPin&query=${encodeURIComponent(query)}`).catch(() => {})
+                    fetch(`${LMS_APPS_SCRIPT_URL}?action=recoverTrainerPin&query=${encodeURIComponent(query)}`).catch(() => {})
                 );
             }
 
@@ -923,19 +986,19 @@ async function handleRequest(context, method) {
             `).bind(query.toLowerCase(), query.toLowerCase(), query.toLowerCase()).first();
 
             if (trainer) {
-                // Record pending PIN reset request in D1 for Mike's Admin Hub review
+                // Audit PIN recovery dispatch in usage logs (do NOT log a reset request since they only asked for their active PIN)
                 try {
                     await db.prepare(`
-                        INSERT INTO credential_reset_requests (trainer_id, trainer_name, email, store_num, status, created_at)
-                        VALUES (?, ?, ?, ?, 'pending', CURRENT_TIMESTAMP)
+                        INSERT INTO credential_usage_logs (trainer_id, trainer_name, store_num, portal, action, metadata, created_at)
+                        VALUES (?, ?, ?, 'Wow Way Training', 'PIN Recovery Email Dispatched', ?, CURRENT_TIMESTAMP)
                     `).bind(
                         trainer.trainer_id || query,
                         trainer.trainer_name || 'Trainer',
-                        trainer.email || '',
-                        trainer.store_num || ''
+                        trainer.store_num || '',
+                        JSON.stringify({ query: query, email: trainer.email || '' })
                     ).run();
                 } catch (recErr) {
-                    console.error("Reset request log error:", recErr);
+                    console.error("Usage log error:", recErr);
                 }
 
                 let maskedEmail = trainer.email || '';

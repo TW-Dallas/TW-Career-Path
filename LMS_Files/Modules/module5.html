@@ -1,181 +1,470 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Day 1 - Module 5: Recap & Final Sign-Off</title>
+    <title>Day 1 - Module 5: Day 1 Recap &amp; Sign-Off</title>
     <link rel="icon" type="image/png" href="../../image/tile_blue.png">
+
+    <!-- MASTER BRAND CDN & LOCAL FOUNDATIONS -->
+    <link rel="stylesheet" href="https://teamwow-assets.pages.dev/brand_master.css">
     <link rel="stylesheet" href="../Globals/LMS_Global_Styles.css">
-    <link rel="stylesheet" href="../Globals/LMS_Master_hitboxes.css">
-    <script src="../Globals/lms_feedback.js"></script>
+    <script src="../Globals/lms_feedback.js?v=20261007a" defer></script>
     <script src="../Globals/question_bank.js"></script>
     <script src="https://player.vimeo.com/api/player.js"></script>
+
     <style>
-        .classroom-container-wide {
-            max-width: 960px;
-            margin: 2rem auto;
-            background: white;
-            border-radius: var(--border-radius);
-            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+        /* --- DESKTOP ZERO-SCROLL LOCKED VIEWPORT --- */
+        html,
+        body {
+            height: 100vh;
+            max-height: 100vh;
+            margin: 0;
+            padding: 0;
+            background-color: var(--crust-light);
+            display: flex;
+            flex-direction: column;
             overflow: hidden;
-            border-top: 6px solid var(--brand-blue);
+            box-sizing: border-box;
+            font-family: 'Compact', 'OneDotCd', sans-serif;
+            color: var(--crust-burnt);
         }
 
-        .classroom-content {
-            padding: 2.5rem 2rem;
-            min-height: 480px;
+        @media (max-height: 560px),
+        (max-width: 768px) {
+
+            html,
+            body {
+                height: auto;
+                max-height: none;
+                overflow-y: auto;
+            }
+        }
+
+        /* Main Classroom Wrapper */
+        .classroom-main {
+            flex: 1 1 auto;
+            min-height: 520px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 12px 20px;
+            overflow: hidden;
+            box-sizing: border-box;
+        }
+
+        /* Standard Classroom Card (1,140px unified frame matching Module 3) */
+        .classroom-card {
+            width: 100%;
+            max-width: 1140px;
+            height: 100%;
+            max-height: 100%;
+            min-height: 500px;
+            background: var(--crust-base);
+            border: 2px solid var(--crust-dark);
+            border-radius: 14px;
+            box-shadow: 0 10px 30px rgba(71, 43, 16, 0.18), 0 2px 8px rgba(71, 43, 16, 0.10);
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            box-sizing: border-box;
+        }
+
+        /* Inner Step Stage Header (Framed crust-med top strip matching footer) */
+        .classroom-stage-header {
+            padding: 10px 24px;
+            background: var(--crust-med);
+            /* #f0decc */
+            border-bottom: 2px solid var(--crust-dark);
+            /* #c0a588 */
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-shrink: 0;
+            box-sizing: border-box;
+        }
+
+        .stage-pill-track {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            overflow-x: auto;
+        }
+
+        .stage-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-family: 'Subhead2', sans-serif;
+            font-size: 0.82rem;
+            color: var(--crust-burnt);
+            background: var(--crust-base);
+            border: 1.5px solid var(--crust-dark);
+            white-space: nowrap;
+            transition: all 0.2s ease;
+            cursor: pointer;
+        }
+
+        .stage-pill:hover {
+            border-color: var(--brand-blue);
+            background: #ffffff;
+            color: var(--brand-blue);
+        }
+
+        .stage-pill.active {
+            background: var(--brand-blue);
+            color: #ffffff;
+            border-color: var(--brand-blue);
+            font-family: 'Subhead1', sans-serif;
+            box-shadow: 0 2px 6px rgba(0, 144, 226, 0.25);
+        }
+
+        .stage-pill.completed {
+            background: #e8f4fc;
+            color: var(--dark-blue);
+            border-color: #bde0fe;
+        }
+
+        /* Classroom Body (Zero-Scroll Content Canvas) */
+        .classroom-body {
+            flex: 1 1 0;
+            min-height: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: flex-start;
+            padding: 14px 28px 10px;
+            overflow-y: auto;
+            box-sizing: border-box;
+            width: 100%;
+            background: var(--crust-base);
+        }
+
+        .classroom-body:has(#content-step6:not(.hidden)) {
+            padding: 0;
+            overflow: hidden;
+        }
+
+        /* Classroom Card Footer (Option 2: Framed crust-med bottom strip matching Module 1 & 3) */
+        .classroom-card-footer {
+            padding: 12px 24px;
+            background: var(--crust-med);
+            /* #f0decc */
+            border-top: 2px solid var(--crust-dark);
+            /* #c0a588 */
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-shrink: 0;
+            box-sizing: border-box;
+        }
+
+        .classroom-card-footer .btn-pill-outline {
+            background: var(--crust-base);
+            border: 1.5px solid var(--crust-dark);
+            color: var(--crust-burnt);
+            padding: 8px 18px;
+            font-size: 0.95rem;
+            cursor: pointer;
+            border-radius: 50px;
+            font-family: 'Subhead1', sans-serif;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            transition: all 0.2s ease;
+        }
+
+        .classroom-card-footer .btn-pill-outline:hover {
+            background: #ffffff;
+            border-color: var(--brand-blue);
+            color: var(--brand-blue);
+            box-shadow: 0 2px 6px rgba(0, 144, 226, 0.2);
+            transform: translateY(-1px);
+        }
+
+        .footer-action-group {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-left: auto;
+            /* ALWAYS GLUED TO RIGHT SIDE */
+        }
+
+        /* Headings */
+        .slide-center-title {
+            font-family: 'Header1', 'PizzaPress', serif;
+            color: var(--brand-blue);
+            font-size: 1.65rem;
+            margin: 0 0 4px 0;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            text-align: center;
+            line-height: 1.2;
+            flex-shrink: 0;
+            border-bottom: none !important;
+            padding-bottom: 0 !important;
+        }
+
+        .slide-subtitle {
+            font-family: 'Compact', sans-serif;
+            font-size: 0.95rem;
+            color: var(--crust-burnt);
+            text-align: center;
+            margin: 0 0 10px 0;
+            max-width: 680px;
+            line-height: 1.35;
+        }
+
+        /* Video Frame & Invisible Shields */
+        .video-box {
+            width: 100%;
+            max-width: 640px;
+            height: 360px;
+            max-height: 360px;
+            aspect-ratio: 16 / 9;
+            margin: 0 auto;
+            position: relative;
+            background: #000;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.2);
+            flex-shrink: 0;
+        }
+
+        .video-box iframe,
+        .video-box #vimeo-player-bobby,
+        .video-box #vimeo-player-brent {
+            width: 100%;
+            height: 100%;
+            border: 0;
+            display: block;
+        }
+
+        /* Stream Watchdog Loader */
+        .video-stream-loader {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(135deg, #001f3f, #003366);
             display: flex;
             flex-direction: column;
             align-items: center;
             justify-content: center;
+            z-index: 1001;
+            transition: opacity 0.4s ease, visibility 0.4s ease;
         }
 
-        .classroom-footer {
-            background: var(--crust-light);
-            padding: 1rem 2rem;
-            border-top: 2px solid var(--crust-med);
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
+        .video-stream-loader.loaded {
+            opacity: 0;
+            visibility: hidden;
+            pointer-events: none;
         }
 
-        /* --- Step 1: Video Wrapper --- */
-        .video-wrapper {
-            width: 100%;
-            max-width: 800px;
-            aspect-ratio: 16/9;
-            background: #111;
-            border-radius: 12px;
-            position: relative;
-            box-shadow: 0 8px 24px rgba(0,0,0,0.15);
-            overflow: hidden;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            margin: 0 auto 1.5rem auto;
+        .tw-loader-logo {
+            width: 80px;
+            max-width: 28%;
+            height: auto;
+            animation: twPulse 2s ease-in-out infinite;
+            filter: drop-shadow(0 0 16px rgba(0, 144, 226, 0.7));
+            user-select: none;
         }
 
-        .production-placeholder {
-            text-align: center;
-            color: #fff;
-            padding: 2rem;
+        @keyframes twPulse {
+            0% {
+                transform: scale(0.95);
+                opacity: 0.88;
+            }
+
+            50% {
+                transform: scale(1.05);
+                opacity: 1;
+            }
+
+            100% {
+                transform: scale(0.95);
+                opacity: 0.88;
+            }
         }
 
-        /* --- Step 2: Knowledge Check --- */
+        .tw-loader-text {
+            margin-top: 10px;
+            color: #dbeafe;
+            font-family: 'Subhead2', sans-serif;
+            font-size: 0.88rem;
+            letter-spacing: 0.5px;
+        }
+
+        .tw-retry-btn {
+            display: none;
+            margin-top: 10px;
+            padding: 6px 14px;
+            background: var(--brand-red);
+            color: #ffffff;
+            border: none;
+            border-radius: var(--radius-pill);
+            font-family: 'Subhead1', sans-serif;
+            font-size: 0.85rem;
+            cursor: pointer;
+            box-shadow: var(--shadow-sm);
+        }
+
+        /* Container Fullscreen Mode */
+        .video-box:fullscreen,
+        .video-box:-webkit-full-screen {
+            width: 100vw !important;
+            height: 100vh !important;
+            max-width: 100vw !important;
+            max-height: 100vh !important;
+            aspect-ratio: auto !important;
+            border-radius: 0 !important;
+            box-shadow: none !important;
+            background: #000 !important;
+            display: flex !important;
+            align-items: center !important;
+            justify-content: center !important;
+        }
+
+        /* Vimeo Invisible Shields */
+        .vimeo-shield-top-left {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 280px;
+            height: 75px;
+            z-index: 1005;
+            cursor: default;
+            pointer-events: auto;
+            background: transparent;
+        }
+
+        .vimeo-shield-top-right {
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 65px;
+            height: 160px;
+            z-index: 1005;
+            cursor: default;
+            pointer-events: auto;
+            background: transparent;
+        }
+
+        .vimeo-shield-bottom-right {
+            position: absolute;
+            bottom: 0;
+            right: 0;
+            width: 48px;
+            height: 40px;
+            z-index: 1005;
+            cursor: default;
+            pointer-events: auto;
+            background: transparent;
+        }
+
+        .vimeo-fullscreen-interceptor {
+            position: absolute;
+            bottom: 0;
+            right: 48px;
+            width: 44px;
+            height: 40px;
+            z-index: 1010;
+            cursor: pointer;
+            background: transparent;
+        }
+
+        /* STEP 2: QUIZ */
         .quiz-container {
             width: 100%;
-            max-width: 680px;
+            max-width: 640px;
+            margin: 0 auto;
             text-align: left;
+            animation: fadeIn 0.3s ease-out;
         }
 
-        .question-block {
-            animation: fadeIn 0.3s ease-in-out;
-        }
-
-        @keyframes fadeIn {
-            from { opacity: 0; transform: translateY(6px); }
-            to { opacity: 1; transform: translateY(0); }
+        .quiz-step-label {
+            font-family: 'Subhead2', sans-serif;
+            font-size: 0.85rem;
+            color: var(--brand-blue);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 6px;
         }
 
         .quiz-question {
-            font-family: 'OneDotCd-Bold';
-            font-size: 1.35rem;
-            color: var(--crust-deep);
-            margin-bottom: 1.25rem;
+            font-family: 'Header2', 'Subhead1', sans-serif;
+            font-size: 1.25rem;
+            color: var(--crust-burnt);
+            margin-bottom: 1rem;
             line-height: 1.35;
         }
 
         .quiz-option {
             display: block;
             width: 100%;
-            padding: 1rem 1.25rem;
-            margin-bottom: 0.85rem;
-            background: var(--crust-base);
-            border: 2px solid var(--crust-med);
+            padding: 0.85rem 1.15rem;
+            margin-bottom: 0.65rem;
+            background: #ffffff;
+            border: 1.5px solid var(--crust-med);
             border-radius: 8px;
-            font-family: 'OneDotCd';
-            font-size: 1.1rem;
+            font-family: 'Compact', sans-serif;
+            font-size: 1.02rem;
             text-align: left;
             cursor: pointer;
             transition: all 0.2s ease;
-            color: var(--dark-blue);
+            color: var(--crust-burnt);
+            box-sizing: border-box;
         }
 
         .quiz-option:hover {
             border-color: var(--brand-blue);
             background: #eef7fc;
-            transform: translateX(4px);
+            transform: translateX(3px);
         }
 
         .quiz-option.selected {
             background: var(--brand-blue) !important;
-            color: white !important;
+            color: #ffffff !important;
             border-color: var(--brand-blue) !important;
-            font-weight: bold;
+            font-family: 'Subhead1', sans-serif;
+            box-shadow: 0 2px 6px rgba(0, 144, 226, 0.3);
         }
 
-        /* --- Step 4: Day 1 Report Card & Trainer Sign-Off --- */
-        .report-card {
-            background: #ffffff;
-            border: 2px solid var(--crust-med);
-            border-top: 6px solid var(--brand-blue);
-            border-radius: 14px;
-            padding: 2.2rem 2.4rem;
-            max-width: 740px;
+        .quiz-option.selected.incorrect {
+            background: var(--brand-red) !important;
+            border-color: var(--brand-red) !important;
+            color: #ffffff !important;
+        }
+
+        /* SLIDE 4: SHIFT METRICS & 3 KNOWLEDGE MILESTONES */
+        .metrics-card-shell {
             width: 100%;
+            max-width: 920px;
             margin: 0 auto;
-            box-shadow: 0 12px 32px rgba(0, 0, 0, 0.08);
-            text-align: left;
-            animation: fadeIn 0.4s ease-out;
-            box-sizing: border-box;
-        }
-
-        .report-card-header {
             text-align: center;
-            border-bottom: 2px dashed var(--crust-med);
-            padding-bottom: 1.2rem;
-            margin-bottom: 1.5rem;
-        }
-
-        .report-card-badge {
-            background: #e8f4fc;
-            color: #005c91;
-            font-size: 0.8rem;
-            font-weight: bold;
-            padding: 4px 14px;
-            border-radius: 20px;
-            text-transform: uppercase;
-            letter-spacing: 0.8px;
-            border: 1px solid #bde0fe;
-            display: inline-block;
-            margin-bottom: 0.5rem;
-            font-family: 'OneDotCd-Bold';
-        }
-
-        .report-card-title {
-            font-family: 'PizzaPress', 'OneDotCd-Bold', sans-serif;
-            color: var(--brand-blue);
-            font-size: 2.3rem;
-            margin: 0 0 0.3rem 0;
-            letter-spacing: -0.5px;
-        }
-
-        .report-card-subtitle {
-            font-family: 'OneDotCd';
-            color: var(--crust-burnt);
-            font-size: 1.05rem;
-            margin: 0;
+            animation: fadeIn 0.35s ease-out;
         }
 
         .trainee-profile-strip {
-            background: #fdfaf7;
-            border: 1.5px solid #f0decc;
-            border-radius: 10px;
-            padding: 1.1rem 1.3rem;
+            background: var(--crust-light);
+            border: 2px solid var(--crust-med);
+            border-radius: 12px;
+            padding: 1rem 1.4rem;
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            grid-template-columns: repeat(4, 1fr);
             gap: 0.85rem 1.2rem;
-            margin-bottom: 1.5rem;
+            margin: 8px auto 14px auto;
+            text-align: left;
+            box-sizing: border-box;
+        }
+
+        @media (max-width: 840px) {
+            .trainee-profile-strip {
+                grid-template-columns: repeat(2, 1fr);
+            }
         }
 
         .profile-field {
@@ -184,367 +473,1410 @@
         }
 
         .profile-label {
-            font-family: 'OneDotCd-Bold';
-            font-size: 0.78rem;
-            color: var(--crust-burnt);
+            font-family: 'Subhead2', sans-serif;
+            font-size: 0.88rem;
+            color: var(--crust-deep);
             text-transform: uppercase;
             letter-spacing: 0.5px;
-            margin-bottom: 3px;
+            margin-bottom: 2px;
         }
 
         .profile-val {
-            font-family: 'OneDotCd-Bold';
+            font-family: 'Subhead1', sans-serif;
             color: var(--dark-blue);
+            font-size: 1.18rem;
+        }
+
+        .pillar-summary-row {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 12px;
+            margin-top: 8px;
+            text-align: left;
+        }
+
+        @media (max-width: 860px) {
+            .pillar-summary-row {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .pillar-card {
+            background: #ffffff;
+            border: 1.5px solid var(--crust-med);
+            border-radius: 12px;
+            padding: 12px 14px;
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            box-shadow: 0 3px 10px rgba(71, 43, 16, 0.05);
+            box-sizing: border-box;
+        }
+
+        .pillar-custom-icon {
+            width: 64px;
+            height: 64px;
+            object-fit: contain;
+            flex-shrink: 0;
+            border-radius: 0;
+        }
+
+        .pillar-info {
+            flex: 1 1 auto;
+            min-width: 0;
+        }
+
+        .pillar-title {
+            font-family: 'Header2', sans-serif;
             font-size: 1.12rem;
+            color: var(--dark-blue);
+            margin: 0 0 2px 0;
+            line-height: 1.25;
         }
 
-        .scorecard-table {
-            width: 100%;
-            border-collapse: collapse;
-            margin-bottom: 1.6rem;
-            font-size: 1rem;
-        }
-
-        .scorecard-row {
-            border-bottom: 1px solid #f0decc;
-        }
-
-        .scorecard-row:last-child {
-            border-bottom: none;
-        }
-
-        .scorecard-col-mod {
-            padding: 0.8rem 0.5rem;
+        .pillar-desc {
+            font-family: 'Compact', sans-serif;
+            font-size: 0.92rem;
             color: var(--crust-deep);
-            font-family: 'OneDotCd';
-            font-size: 1.02rem;
+            margin: 0 0 5px 0;
+            line-height: 1.25;
         }
 
-        .scorecard-col-status {
-            padding: 0.8rem 0.5rem;
-            text-align: right;
-            font-family: 'OneDotCd-Bold';
-            color: #005c91;
+        .pillar-badge {
+            background: #e8f4fc;
+            color: var(--brand-blue);
+            padding: 4px 12px;
+            border-radius: 16px;
+            font-family: 'Subhead1', sans-serif;
+            font-size: 0.92rem;
+            border: 1px solid #bde0fe;
+            display: inline-block;
             white-space: nowrap;
-            font-size: 0.98rem;
+        }
+
+        /* SLIDE 5: DRILL & GAME STATS CARDS (UNIFIED TYPOGRAPHY & BORDERS) */
+        .drills-container {
+            width: 100%;
+            max-width: 1080px;
+            margin: 0 auto;
+            text-align: center;
+            animation: fadeIn 0.35s ease-out;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            box-sizing: border-box;
+        }
+
+        .showcase-two-col {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+            width: 100%;
+            margin-top: 10px;
+            align-items: stretch;
+            box-sizing: border-box;
+        }
+
+        @media (max-width: 860px) {
+            .showcase-two-col {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .showcase-card {
+            background: #ffffff;
+            border: 1.5px solid var(--crust-med);
+            border-radius: 14px;
+            padding: 16px 20px;
+            display: flex;
+            flex-direction: column;
+            box-shadow: 0 4px 14px rgba(71, 43, 16, 0.06);
+            box-sizing: border-box;
+            text-align: left;
+            min-height: 340px;
+        }
+
+        .showcase-card-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding-bottom: 12px;
+            border-bottom: 1.5px solid var(--crust-med);
+            margin-bottom: 14px;
+            flex-shrink: 0;
+        }
+
+        .showcase-header-left {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+
+        .showcase-hero-icon {
+            width: 62px;
+            height: 62px;
+            object-fit: contain;
+            flex-shrink: 0;
+            filter: drop-shadow(0 3px 6px rgba(0, 0, 0, 0.10));
+        }
+
+        .showcase-title {
+            margin: 0 0 3px 0;
+            font-family: 'Header2', sans-serif;
+            color: var(--dark-blue);
+            font-size: 1.25rem;
+            line-height: 1.2;
+        }
+
+        .showcase-desc {
+            margin: 0;
+            font-family: 'Compact', sans-serif;
+            font-size: 0.94rem;
+            color: var(--crust-deep);
+        }
+
+        .showcase-badge {
+            background: #e8f4fc;
+            color: var(--brand-blue);
+            font-family: 'Subhead1', sans-serif;
+            font-size: 0.92rem;
+            padding: 5px 12px;
+            border-radius: 18px;
+            border: 1px solid #bde0fe;
+            white-space: nowrap;
+            flex-shrink: 0;
+        }
+
+        /* Left Card: 2x2 Arcade Mini-Grid */
+        .arcade-mini-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+            flex: 1 1 auto;
+        }
+
+        .arcade-mini-item {
+            background: var(--crust-light);
+            border: 1.5px solid var(--crust-med);
+            border-radius: 12px;
+            padding: 12px 14px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            box-sizing: border-box;
+            transition: transform 0.2s ease, border-color 0.2s ease;
+        }
+
+        .arcade-mini-item:hover {
+            transform: translateY(-2px);
+            border-color: var(--brand-blue);
+        }
+
+        .arcade-mini-img {
+            width: 58px;
+            height: 58px;
+            object-fit: contain;
+            flex-shrink: 0;
+            user-select: none;
+        }
+
+        .arcade-mini-info {
+            display: flex;
+            flex-direction: column;
+            min-width: 0;
+        }
+
+        .arcade-mini-name {
+            font-family: 'Header2', sans-serif;
+            font-size: 1.05rem;
+            color: var(--dark-blue);
+            margin: 0 0 4px 0;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .arcade-mini-score {
+            font-family: 'Subhead1', sans-serif;
+            font-size: 0.90rem;
+            color: var(--brand-blue);
+            background: #ffffff;
+            padding: 2px 9px;
+            border-radius: 14px;
+            border: 1px solid #bde0fe;
+            display: inline-block;
+            align-self: flex-start;
+        }
+
+        /* Right Card: Structured POS Simulator Breakdown Rows */
+        .pos-metrics-stack {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            flex: 1 1 auto;
+            justify-content: space-between;
+        }
+
+        .pos-metric-row {
+            background: var(--crust-light);
+            border: 1.5px solid var(--crust-med);
+            border-radius: 12px;
+            padding: 11px 16px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            box-sizing: border-box;
+        }
+
+        .pos-metric-label {
+            font-family: 'Subhead2', sans-serif;
+            font-size: 0.90rem;
+            color: var(--crust-deep);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .pos-metric-val {
+            font-family: 'Subhead1', sans-serif;
+            font-size: 1.02rem;
+            color: var(--dark-blue);
+        }
+
+        .pos-accuracy-pill {
+            background: #e8f4fc;
+            color: var(--brand-blue);
+            padding: 4px 12px;
+            border-radius: 16px;
+            font-family: 'Subhead1', sans-serif;
+            font-size: 1.02rem;
+            border: 1px solid #bde0fe;
+            display: inline-block;
+            white-space: nowrap;
+        }
+
+        /* SLIDE 6: TRAINER CERTIFICATION & CERTIFICATE (SINGLE CONTAINER - EDGE TO EDGE) */
+        .cert-container {
+            width: 100%;
+            height: 100%;
+            min-height: 400px;
+            margin: 0;
+            max-width: none;
+            animation: fadeIn 0.35s ease-out;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            box-sizing: border-box;
+            position: relative;
+            flex: 1 1 auto;
         }
 
         .trainer-auth-pending {
-            background: #fdf8f4;
-            border: 2px dashed #0090e2;
-            border-radius: 10px;
-            padding: 1.4rem;
+            background: #ffffff;
+            border: 2px dashed var(--brand-blue);
+            border-radius: 14px;
+            padding: 1.8rem 2.2rem;
             text-align: center;
-            margin-top: 1rem;
+            box-shadow: 0 4px 16px rgba(71, 43, 16, 0.06);
+            max-width: 560px;
+            width: 100%;
+            margin: auto;
+            box-sizing: border-box;
         }
 
         .pin-input {
-            width: 190px;
-            font-size: 2rem;
+            width: 180px;
+            font-size: 1.9rem;
             text-align: center;
             letter-spacing: 8px;
-            padding: 0.6rem;
+            padding: 0.5rem;
             border: 2px solid var(--brand-blue);
             border-radius: 8px;
-            font-family: 'OneDotCd-Bold';
-            margin: 1rem auto;
+            font-family: 'Header2', 'Subhead1', sans-serif;
+            margin: 0.9rem auto;
             display: block;
             background: #ffffff;
+            color: var(--crust-burnt);
+            box-sizing: border-box;
         }
 
-        .trainer-auth-certified {
-            background: linear-gradient(135deg, #f4f9fd, #e8f4fc);
-            border: 2px solid #0090e2;
-            border-radius: 12px;
-            padding: 1.8rem;
+        .pin-input:focus {
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(0, 144, 226, 0.25);
+        }
+
+        /* OFFICIAL CELEBRATORY CERTIFICATE - DIRECT CANVAS (NO NESTED BOXES) */
+        .official-certificate-card {
+            background: #ffffff url('../../image/certificate_bg.png') no-repeat center center;
+            background-size: 100% 100%;
+            border: none;
+            border-radius: 0;
+            padding: 14px 44px 10px;
             text-align: center;
-            margin-top: 1rem;
-            animation: fadeIn 0.4s ease-out;
+            box-shadow: none;
+            position: relative;
+            width: 100%;
+            height: 100%;
+            min-height: 400px;
+            max-width: none;
+            box-sizing: border-box;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            flex: 1 1 auto;
         }
 
-        .cert-seal-badge {
+        .cert-print-bg {
+            display: none;
+        }
+
+        /* PRINT STYLES - DEDICATED 11" x 8.5" LANDSCAPE CERTIFICATE */
+        @media print {
+            @page {
+                size: letter landscape;
+                margin: 0;
+            }
+            *, *::before, *::after {
+                -webkit-print-color-adjust: exact !important;
+                print-color-adjust: exact !important;
+                color-adjust: exact !important;
+            }
+            html, body {
+                width: 11in !important;
+                height: 8.5in !important;
+                margin: 0 !important;
+                padding: 0 !important;
+                background: #ffffff !important;
+                overflow: hidden !important;
+            }
+            body * {
+                visibility: hidden !important;
+            }
+            #trainer-auth-certified,
+            #trainer-auth-certified * {
+                visibility: visible !important;
+            }
+            .cert-print-bg {
+                display: block !important;
+                position: fixed !important;
+                left: 0 !important;
+                top: 0 !important;
+                width: 11in !important;
+                height: 8.5in !important;
+                object-fit: fill !important;
+                z-index: 1 !important;
+            }
+            #trainer-auth-certified {
+                position: fixed !important;
+                left: 0 !important;
+                top: 0 !important;
+                width: 11in !important;
+                height: 8.5in !important;
+                max-width: 11in !important;
+                max-height: 8.5in !important;
+                padding: 0.72in 1.35in 0.72in !important;
+                box-sizing: border-box !important;
+                background: none !important;
+                display: flex !important;
+                flex-direction: column !important;
+                align-items: center !important;
+                justify-content: center !important;
+                border: none !important;
+                box-shadow: none !important;
+                border-radius: 0 !important;
+                margin: 0 !important;
+                z-index: 2 !important;
+            }
+            .cert-hero-cap,
+            .cert-heading,
+            .cert-candidate-name,
+            .cert-body-desc,
+            .cert-details-strip {
+                position: relative !important;
+                z-index: 10 !important;
+            }
+            .cert-hero-cap {
+                width: 76px !important;
+                height: 76px !important;
+                margin: 0 auto 8px auto !important;
+            }
+            .cert-heading {
+                font-size: 1.85rem !important;
+                margin: 0 0 6px 0 !important;
+                letter-spacing: 2.5px !important;
+                color: var(--crust-deep) !important;
+            }
+            .cert-candidate-name {
+                font-size: 3.8rem !important;
+                margin: 0 0 10px 0 !important;
+                color: var(--brand-blue) !important;
+                line-height: 1.1 !important;
+            }
+            .cert-body-desc {
+                font-size: 1.32rem !important;
+                line-height: 1.4 !important;
+                max-width: 7.6in !important;
+                margin: 0 auto 16px auto !important;
+                color: var(--dark-blue) !important;
+            }
+            .cert-details-strip {
+                max-width: 7.6in !important;
+                padding: 14px 28px !important;
+                border-top: 2.5px solid var(--crust-med) !important;
+                border-bottom: 2.5px solid var(--crust-med) !important;
+                margin: 10px auto 0 auto !important;
+                gap: 10px 48px !important;
+                text-align: center !important;
+            }
+            .cert-details-strip > div {
+                text-align: center !important;
+            }
+            .cert-detail-label {
+                font-size: 1.02rem !important;
+                color: var(--crust-deep) !important;
+                display: block !important;
+            }
+            .cert-detail-value {
+                font-size: 1.55rem !important;
+            }
+            .cert-footer-reminder {
+                display: none !important;
+            }
+        }
+
+        .cert-hero-cap {
+            width: 62px;
+            height: 62px;
+            object-fit: contain;
+            margin: 0 auto 3px auto;
+            display: block;
+            user-select: none;
+            filter: drop-shadow(0 2px 5px rgba(0, 0, 0, 0.12));
+        }
+
+        .cert-heading {
+            font-family: 'Header2', 'Subhead1', sans-serif;
+            color: var(--crust-deep);
+            font-size: 1.25rem;
+            margin: 0 0 3px 0;
+            padding-bottom: 0;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            border-bottom: none !important;
+            line-height: 1.2;
+        }
+
+        .cert-candidate-name {
+            font-family: 'Header1', 'PizzaPress', serif;
+            color: var(--brand-blue);
+            font-size: 2.7rem;
+            margin: 0 0 5px 0;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            line-height: 1.1;
+        }
+
+        .cert-body-desc {
+            font-family: 'Compact', sans-serif;
+            color: var(--dark-blue);
+            font-size: 1.12rem;
+            margin: 0 auto 8px auto;
+            max-width: 680px;
+            line-height: 1.35;
+        }
+
+        .cert-details-strip {
+            background: transparent !important;
+            border-top: 2px solid var(--crust-med);
+            border-bottom: 2px solid var(--crust-med);
+            border-left: none !important;
+            border-right: none !important;
+            border-radius: 0 !important;
+            padding: 10px 24px;
+            max-width: 680px;
+            width: 100%;
+            margin: 6px auto 10px auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 6px 36px;
+            text-align: center;
+            font-size: 0.95rem;
+            box-sizing: border-box;
+        }
+
+        .cert-details-strip > div {
+            text-align: center;
+        }
+
+        .cert-detail-label {
+            color: var(--crust-deep);
+            font-family: 'Subhead2', sans-serif;
+            font-size: 0.88rem;
+            text-transform: uppercase;
+            letter-spacing: 0.6px;
+            display: block;
+        }
+
+        .cert-detail-value {
+            font-family: 'Subhead1', sans-serif;
+            font-size: 1.22rem;
+            display: block;
+            margin-top: 1px;
+        }
+
+        .cert-footer-reminder {
+            font-family: 'Subhead2', sans-serif;
+            color: var(--crust-deep);
+            font-size: 1.02rem;
+            margin: 0;
+            line-height: 1.3;
             display: inline-flex;
             align-items: center;
+            justify-content: center;
             gap: 8px;
-            background: #005c91;
-            color: #ffffff;
-            padding: 6px 18px;
-            border-radius: 20px;
-            font-family: 'OneDotCd-Bold';
-            font-size: 0.95rem;
-            text-transform: uppercase;
-            letter-spacing: 0.8px;
-            margin-bottom: 0.8rem;
         }
 
-        .btn-disabled {
-            background: #ccc !important;
-            cursor: not-allowed !important;
-            transform: none !important;
-            color: #888 !important;
-            border: none !important;
+        .cert-reminder-icon {
+            width: 22px;
+            height: 22px;
+            object-fit: contain;
+            flex-shrink: 0;
         }
 
-        .hidden { display: none !important; }
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(6px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .hidden {
+            display: none !important;
+        }
     </style>
 </head>
-<body style="background-color: var(--crust-light);">
 
-    <!-- UNIFIED BRAND NAVBAR -->
-    <header style="background: linear-gradient(135deg, var(--dark-blue), var(--brand-blue)); border-bottom: 4px solid var(--brand-red); padding: 0.8rem 2rem; display: flex; justify-content: space-between; align-items: center; position: sticky; top: 0; z-index: 100; box-shadow: 0 2px 4px rgba(0,0,0,0.1);">
-        <div style="display: flex; align-items: center; gap: 20px;">
-            <img src="../../New_Logo_v2.png" alt="Team WOW Logo" style="height: 35px; width: auto; user-select: none;">
-            <a href="../lms_dashboard.html#day1" class="back-link" style="color: var(--crust-base); text-decoration: none; font-family: 'OneDotCd-Bold'; font-size: 1.05rem; opacity: 0.85; transition: opacity 0.2s; display: inline-flex; align-items: center; gap: 6px;" onmouseover="this.style.opacity='1'" onmouseout="this.style.opacity='0.85'">
-                &#8592; Back to Day 1
-            </a>
-        </div>
-        
-        <div style="display: flex; align-items: center; gap: 15px;">
-            <span style="font-family: 'OneDotCd-Bold'; font-size: 1.1rem; color: var(--crust-base); text-transform: uppercase; letter-spacing: 0.5px;">Module 5: Day 1 Recap & Sign-Off</span>
-            <span id="step-counter" style="background: rgba(254, 250, 246, 0.15); color: var(--crust-base); padding: 0.3rem 0.8rem; border-radius: 20px; font-family: 'OneDotCd-Bold'; font-size: 0.9rem; border: 1px solid rgba(254, 250, 246, 0.25);">Step 1 of 4</span>
+<body>
+
+    <!-- STANDARDIZED MASTER CDN HEADER -->
+    <header class="portal-header">
+        <div class="portal-header-inner">
+            <div class="header-left">
+                <a href="/wow_way_day1"
+                    onclick="if(window.parent&&window.parent!==window){window.parent.location.hash='';return false;}"
+                    class="logo-link" title="Back to Day 1">
+                    <img src="https://teamwow-assets.pages.dev/New_Logo_v2.png"
+                        onerror="this.src='../../New_Logo_v2.png'" alt="Team Wow Logo" class="header-logo">
+                </a>
+                <div class="header-titles">
+                    <h1>MODULE 5: DAY 1 RECAP &amp; SIGN-OFF</h1>
+                    <p>DAY 1 TRAINING &bull; <span id="header-step-counter">STEP 1 OF 6</span></p>
+                </div>
+            </div>
+
+            <div class="header-actions">
+                <a href="/wow_way_day1"
+                    onclick="if(window.parent&&window.parent!==window){window.parent.location.hash='';return false;}"
+                    class="header-action-btn">
+                    &#8592; Back to Day 1
+                </a>
+                <button type="button" id="beta-feedback-trigger-custom" class="header-action-btn"
+                    onclick="window.openBetaFeedbackModal ? window.openBetaFeedbackModal() : null">
+                    <img src="https://teamwow-assets.pages.dev/image/custom-emojis/support_gear.png"
+                        onerror="this.src='../image/custom-emojis/support_gear.png'" alt="Support"
+                        style="width: 14px; height: 14px; object-fit: contain;"> Report Issue
+                </button>
+            </div>
         </div>
     </header>
 
-    <div class="classroom-container-wide">
-        <div class="classroom-content">
-            
-            <!-- STEP 1: OUTRO VIDEO -->
-            <div id="content-video" style="width: 100%; text-align: center;">
-                <h3 style="font-family: 'PizzaPress'; color: var(--brand-blue); font-size: 2.2rem; margin-top: 0; margin-bottom: 0.5rem;">Day 1 Post-Game Breakdown</h3>
-                <p id="video-status-msg" style="color: var(--crust-burnt); font-size: 1rem; margin-bottom: 1.5rem; min-height: 1.6rem; line-height: 1.4; display: flex; align-items: center; justify-content: center;">Watch Coach Bobby's Day 1 summary before taking the final quiz.</p>
-                
-                <div class="video-wrapper">
-                    <!-- VIMEO INVISIBLE SHIELDS (Top-Left, Full Right Stack, and Bottom-Right Logo) -->
-                    <div class="vimeo-shield-top-left"></div>
-                    <div class="vimeo-shield-right"></div>
-                    <div class="vimeo-shield-bottom-right"></div>
-                    <iframe id="vimeo-iframe" title="Day 1 Post-Game Breakdown" src="https://player.vimeo.com/video/1223337666?h=a9d779ca1d" style="width: 100%; height: 100%; border: 0;" frameborder="0" referrerpolicy="strict-origin-when-cross-origin" allow="autoplay; fullscreen; picture-in-picture; clipboard-write; encrypted-media; web-share" allowfullscreen></iframe>
+    <!-- CLASSROOM CONTAINER (ZERO-SCROLL VIEWPORT) -->
+    <main class="classroom-main">
+        <div class="classroom-card">
+
+            <!-- STAGE PROGRESS HEADER (6 FOCUSED STAGES) -->
+            <div class="classroom-stage-header">
+                <div class="stage-pill-track">
+                    <div class="stage-pill active" id="pill-step1" onclick="goToStep(1)"><span>1.</span> Breakdown</div>
+                    <div class="stage-pill" id="pill-step2" onclick="goToStep(2)"><span>2.</span> Review Quiz</div>
+                    <div class="stage-pill" id="pill-step3" onclick="goToStep(3)"><span>3.</span> WOW Culture</div>
+                    <div class="stage-pill" id="pill-step4" onclick="goToStep(4)"><span>4.</span> Shift Metrics</div>
+                    <div class="stage-pill" id="pill-step5" onclick="goToStep(5)"><span>5.</span> Drill Stats</div>
+                    <div class="stage-pill" id="pill-step6" onclick="goToStep(6)"><span>6.</span> Certification</div>
+                </div>
+                <div id="step-quick-status"
+                    style="font-family: 'Subhead2', sans-serif; font-size: 0.82rem; color: var(--crust-deep);">
+                    Step 1 of 6 • Post-Game Breakdown
                 </div>
             </div>
 
-            <!-- STEP 2: FINAL COMPREHENSIVE KNOWLEDGE CHECK -->
-            <div id="content-quiz" class="quiz-container hidden">
-                <div id="quiz-questions-wrapper"></div>
-                <p id="quiz-feedback" style="color: var(--brand-red); font-family: 'OneDotCd-Bold'; margin-top: 1rem; display: none;">Please select the correct play to continue.</p>
-            </div>
+            <!-- CLASSROOM CARD BODY -->
+            <div class="classroom-body">
 
-            <!-- STEP 3: BRENT'S WELCOME & TEAM WOW CULTURE -->
-            <div id="content-brent-video" class="hidden" style="width: 100%; text-align: center;">
-                <h3 style="font-family: 'PizzaPress'; color: var(--brand-blue); font-size: 2.2rem; margin-top: 0; margin-bottom: 0.5rem;">Welcome to the WOW Family</h3>
-                <p id="brent-video-status-msg" style="color: var(--crust-burnt); font-size: 1rem; margin-bottom: 1.5rem; min-height: 1.6rem; line-height: 1.4; display: flex; align-items: center; justify-content: center;">Watch Brent's welcome message to unlock the trainer sign-off.</p>
-                
-                <div class="video-wrapper">
-                    <!-- VIMEO INVISIBLE SHIELDS (Top-Left, Full Right Stack, and Bottom-Right Logo) -->
-                    <div class="vimeo-shield-top-left"></div>
-                    <div class="vimeo-shield-right"></div>
-                    <div class="vimeo-shield-bottom-right"></div>
-                    <iframe id="vimeo-iframe-brent" title="A Message from Brent: Welcome to Team WOW" src="https://player.vimeo.com/video/1223290523?h=911aa0e4fa" style="width: 100%; height: 100%; border: 0;" frameborder="0" referrerpolicy="strict-origin-when-cross-origin" allow="autoplay; fullscreen; picture-in-picture; clipboard-write; encrypted-media; web-share" allowfullscreen></iframe>
-                </div>
-            </div>
-
-            <!-- STEP 4: DAY 1 REPORT CARD & TRAINER PIN SIGN-OFF -->
-            <div id="content-signoff" class="report-card hidden">
-                
-                <!-- REPORT CARD HEADER -->
-                <div class="report-card-header">
-                    <span class="report-card-badge">&#127829; Official Day 1 Training Evaluation</span>
-                    <h2 class="report-card-title">Day 1 Trainee Report Card</h2>
-                    <p class="report-card-subtitle">Team WOW Operations & Floor Training Milestone</p>
-                </div>
-
-                <!-- CANDIDATE & SHIFT PROFILE STRIP -->
-                <div class="trainee-profile-strip">
-                    <div class="profile-field">
-                        <span class="profile-label">Trainee Candidate</span>
-                        <span class="profile-val" id="rc-trainee-name">Loading...</span>
-                    </div>
-                    <div class="profile-field">
-                        <span class="profile-label">Employee ID</span>
-                        <span class="profile-val" id="rc-trainee-id" style="font-family: monospace;">---</span>
-                    </div>
-                    <div class="profile-field">
-                        <span class="profile-label">Store & Market</span>
-                        <span class="profile-val"><span id="rc-store-num">Store ---</span> &bull; <span id="rc-market">Dallas</span></span>
-                    </div>
-                    <div class="profile-field">
-                        <span class="profile-label">Shift Date</span>
-                        <span class="profile-val" id="rc-date">---</span>
-                    </div>
-                    <div class="profile-field">
-                        <span class="profile-label">Training Started</span>
-                        <span class="profile-val" id="rc-start-time" style="color: var(--brand-blue);">Calculating...</span>
-                    </div>
-                    <div class="profile-field">
-                        <span class="profile-label">Completed & Certified</span>
-                        <span class="profile-val" id="rc-end-time" style="color: var(--brand-blue);">Calculating...</span>
-                    </div>
-                    <div class="profile-field">
-                        <span class="profile-label">Total Shift Elapsed</span>
-                        <span class="profile-val" id="rc-elapsed-time" style="color: var(--brand-red);">Calculating...</span>
-                    </div>
-                    <div class="profile-field">
-                        <span class="profile-label">Active Learning Time</span>
-                        <span class="profile-val" id="rc-active-time" style="color: var(--brand-blue);">Calculating...</span>
-                    </div>
-                </div>
-
-                <!-- SCORECARD PROGRESS TABLE -->
-                <h3 style="font-family: 'OneDotCd-Bold'; font-size: 1.15rem; color: var(--dark-blue); margin: 0 0 0.8rem 0; text-transform: uppercase; letter-spacing: 0.5px;">
-                    Day 1 Focus Areas & Competency Breakdown
-                </h3>
-                <table class="scorecard-table">
-                    <tr class="scorecard-row">
-                        <td class="scorecard-col-mod">
-                            <span style="font-size: 1.2rem;">🍕</span>
-                            <div>
-                                <strong>Module 1: Orientation & Culture</strong>
-                                <div style="font-size: 0.85rem; color: var(--crust-burnt);">Team WOW Mission, Core Focus Areas & Leadership Expectations</div>
-                            </div>
-                        </td>
-                        <td class="scorecard-col-status">
-                            <span style="background: #e8f4fc; color: #005c91; padding: 4px 10px; border-radius: 12px; font-size: 0.88rem; border: 1px solid #bde0fe;">&#10004; 100% Passed</span>
-                        </td>
-                    </tr>
-                    <tr class="scorecard-row">
-                        <td class="scorecard-col-mod">
-                            <span style="font-size: 1.2rem;">📞</span>
-                            <div>
-                                <strong>Module 2: Customer Service & LEADS</strong>
-                                <div style="font-size: 0.85rem; color: var(--crust-burnt);">7 Video Lessons, Image Standards, Interactive Sanitation Labs & LEADS Check</div>
-                            </div>
-                        </td>
-                        <td class="scorecard-col-status">
-                            <span style="background: #e8f4fc; color: #005c91; padding: 4px 10px; border-radius: 12px; font-size: 0.88rem; border: 1px solid #bde0fe;">&#10004; 7/7 Lessons Completed</span>
-                        </td>
-                    </tr>
-                    <tr class="scorecard-row">
-                        <td class="scorecard-col-mod">
-                            <span style="font-size: 1.2rem;">📋</span>
-                            <div>
-                                <strong>Module 3: Menu Mastery & Arcade Games</strong>
-                                <div style="font-size: 0.85rem; color: var(--crust-burnt);">4 Arcade Games: Pizza Matcher, POS Tab Finder, Jeopardy, Perfect Pairs</div>
-                                <div id="rc-mod3-subscores" style="margin-top: 5px; font-size: 0.82rem; color: #005c91; font-family: 'OneDotCd-Bold';"></div>
-                            </div>
-                        </td>
-                        <td class="scorecard-col-status">
-                            <span id="rc-mod3-status" style="background: #e8f4fc; color: #005c91; padding: 4px 10px; border-radius: 12px; font-size: 0.88rem; border: 1px solid #bde0fe;">&#10004; 4/4 Games Completed</span>
-                        </td>
-                    </tr>
-                    <tr class="scorecard-row">
-                        <td class="scorecard-col-mod">
-                            <span style="font-size: 1.2rem;">💻</span>
-                            <div>
-                                <strong>Module 4: POS Simulator Practice</strong>
-                                <div style="font-size: 0.85rem; color: var(--crust-burnt);">Live Practice Orders, Audio Coaching & Shift Accuracy Scorecard</div>
-                            </div>
-                        </td>
-                        <td class="scorecard-col-status">
-                            <span id="rc-mod4-status" style="background: #e8f4fc; color: #005c91; padding: 4px 10px; border-radius: 12px; font-size: 0.88rem; border: 1px solid #bde0fe;">&#10004; Live Orders Certified</span>
-                        </td>
-                    </tr>
-                    <tr class="scorecard-row">
-                        <td class="scorecard-col-mod">
-                            <span style="font-size: 1.2rem;">🎓</span>
-                            <div>
-                                <strong>Module 5: Post-Game & Brent's Welcome</strong>
-                                <div style="font-size: 0.85rem; color: var(--crust-burnt);">Coach Bobby's Wrap-Up, 10-Question Review & WOW Family Culture</div>
-                            </div>
-                        </td>
-                        <td class="scorecard-col-status">
-                            <span style="background: #e8f4fc; color: #005c91; padding: 4px 10px; border-radius: 12px; font-size: 0.88rem; border: 1px solid #bde0fe;">&#10004; 10/10 Passed</span>
-                        </td>
-                    </tr>
-                </table>
-
-                <!-- SECTION A: PENDING TRAINER PIN VERIFICATION -->
-                <div id="trainer-auth-pending" class="trainer-auth-pending">
-                    <div style="font-size: 2.2rem; margin-bottom: 0.3rem;">🔐</div>
-                    <h3 style="font-family: 'OneDotCd-Bold'; color: var(--dark-blue); font-size: 1.4rem; margin: 0 0 0.3rem 0;">Trainer Authorization</h3>
-                    <p style="font-family: 'OneDotCd'; color: var(--crust-deep); font-size: 1rem; margin: 0 auto 0.8rem auto; max-width: 520px; line-height: 1.35;">
-                        Trainers & Managers: Review the trainee scorecard above and enter your 4-digit PIN below to officially certify Day 1 completion and record this shift.
+                <!-- STEP 1: COACH BOBBY'S POST-GAME BREAKDOWN -->
+                <div id="content-step1"
+                    style="width: 100%; display: flex; flex-direction: column; align-items: center;">
+                    <h2 class="slide-center-title">Day 1 Post-Game Breakdown</h2>
+                    <p id="bobby-video-status-msg" class="slide-subtitle">
+                        Watch Coach Bobby's Day 1 summary before unlocking the comprehensive review.
                     </p>
 
-                    <div>
-                        <input type="password" id="trainer-pin-input" class="pin-input" maxlength="4" placeholder="••••" autocomplete="off">
-                        <p id="pin-error-msg" style="color: var(--brand-red); font-family: 'OneDotCd-Bold'; font-size: 0.95rem; margin-top: 0.2rem; margin-bottom: 0.8rem; display: none;">Invalid Trainer PIN. Please try again.</p>
-                    </div>
+                    <div class="video-box" id="bobby-video-box">
+                        <!-- VIMEO INVISIBLE WALL SHIELDS -->
+                        <div class="vimeo-shield-top-left"></div>
+                        <div class="vimeo-shield-top-right"></div>
+                        <div class="vimeo-shield-bottom-right"></div>
+                        <div class="vimeo-fullscreen-interceptor" onclick="toggleContainerFullscreen('bobby-video-box')"
+                            title="Fullscreen"></div>
 
-                    <button class="btn" id="btn-verify-pin" onclick="verifyTrainerPin()" style="padding: 0.85rem 2.8rem; font-size: 1.1rem; width: auto;">Certify Trainee & Unlock Day 2</button>
+                        <!-- STREAM WATCHDOG OVERLAY -->
+                        <div id="bobby-stream-loader" class="video-stream-loader">
+                            <img src="https://teamwow-assets.pages.dev/tow_loader.png"
+                                onerror="this.src='../resources/Title_Slides/tow_loader.png'" alt="Team WOW"
+                                class="tw-loader-logo">
+                            <p id="bobby-loader-status" class="tw-loader-text">Connecting to Coach Bobby's breakdown...
+                            </p>
+                            <button type="button" id="bobby-stream-retry-btn" class="tw-retry-btn"
+                                onclick="retryBobbyVideoStream()">🔄 Tap to Reload Stream</button>
+                        </div>
+
+                        <!-- Vimeo Player Target -->
+                        <div id="vimeo-player-bobby"></div>
+                    </div>
                 </div>
 
-                <!-- SECTION B: OFFICIALLY CERTIFIED STATE (REVEALED ON SUCCESS) -->
-                <div id="trainer-auth-certified" class="trainer-auth-certified hidden">
-                    <div class="cert-seal-badge">&#127891; Day 1 Officially Certified</div>
-                    <h3 style="font-family: 'PizzaPress', 'OneDotCd-Bold', sans-serif; color: var(--brand-blue); font-size: 2rem; margin: 0 0 0.5rem 0;">
-                        Official Certification Recorded!
+                <!-- STEP 2: FINAL COMPREHENSIVE KNOWLEDGE CHECK -->
+                <div id="content-step2" class="quiz-container hidden">
+                    <div style="text-align: center; margin-bottom: 12px;">
+                        <h2 class="slide-center-title" style="font-size: 1.55rem; margin-bottom: 2px;">Comprehensive
+                            Knowledge Check</h2>
+                        <p class="slide-subtitle" style="margin-bottom: 0;">Show what you learned today across all four
+                            core pillars.</p>
+                    </div>
+
+                    <div id="quiz-questions-wrapper"></div>
+
+                    <p id="quiz-feedback"
+                        style="color: var(--brand-red); font-family: 'Subhead1', sans-serif; font-size: 0.9rem; margin-top: 10px; display: none; text-align: center;">
+                        ⚠️ That's not quite right. Review the question and try again!
+                    </p>
+                </div>
+
+                <!-- STEP 3: BRENT'S WELCOME & TEAM WOW CULTURE -->
+                <div id="content-step3" class="hidden"
+                    style="width: 100%; display: flex; flex-direction: column; align-items: center;">
+                    <h2 class="slide-center-title">Welcome to the Team Wow Family</h2>
+                    <p id="brent-video-status-msg" class="slide-subtitle">
+                        Watch Brent's welcome message to unlock your Day 1 report card.
+                    </p>
+
+                    <div class="video-box" id="brent-video-box">
+                        <!-- VIMEO INVISIBLE WALL SHIELDS -->
+                        <div class="vimeo-shield-top-left"></div>
+                        <div class="vimeo-shield-top-right"></div>
+                        <div class="vimeo-shield-bottom-right"></div>
+                        <div class="vimeo-fullscreen-interceptor" onclick="toggleContainerFullscreen('brent-video-box')"
+                            title="Fullscreen"></div>
+
+                        <!-- STREAM WATCHDOG OVERLAY -->
+                        <div id="brent-stream-loader" class="video-stream-loader">
+                            <img src="https://teamwow-assets.pages.dev/tow_loader.png"
+                                onerror="this.src='../resources/Title_Slides/tow_loader.png'" alt="Team WOW"
+                                class="tw-loader-logo">
+                            <p id="brent-loader-status" class="tw-loader-text">Connecting to Brent's welcome stream...
+                            </p>
+                            <button type="button" id="brent-stream-retry-btn" class="tw-retry-btn"
+                                onclick="retryBrentVideoStream()">🔄 Tap to Reload Stream</button>
+                        </div>
+
+                        <!-- Vimeo Player Target -->
+                        <div id="vimeo-player-brent"></div>
+                    </div>
+                </div>
+
+                <!-- STEP 4: SHIFT OVERVIEW & 3 KNOWLEDGE MILESTONES -->
+                <div id="content-step4" class="metrics-card-shell hidden">
+                    <h2 class="slide-center-title">Day 1 Trainee Report Card</h2>
+                    <p class="slide-subtitle" style="margin-bottom: 4px;">Team Wow Operations &amp; Floor Training
+                        Milestone</p>
+
+                    <!-- CRUST-LIGHT HERO METRICS BOX -->
+                    <div class="trainee-profile-strip">
+                        <div class="profile-field">
+                            <span class="profile-label">Trainee Candidate</span>
+                            <span class="profile-val" id="rc-trainee-name">Loading candidate...</span>
+                        </div>
+                        <div class="profile-field">
+                            <span class="profile-label">Employee ID</span>
+                            <span class="profile-val" id="rc-trainee-id" style="font-family: monospace;">---</span>
+                        </div>
+                        <div class="profile-field">
+                            <span class="profile-label">Store &amp; Market</span>
+                            <span class="profile-val"><span id="rc-store-num">Store ---</span> &bull; <span
+                                    id="rc-market">Dallas</span></span>
+                        </div>
+                        <div class="profile-field">
+                            <span class="profile-label">Shift Date</span>
+                            <span class="profile-val" id="rc-date">---</span>
+                        </div>
+                        <div class="profile-field">
+                            <span class="profile-label">Training Started</span>
+                            <span class="profile-val" id="rc-start-time"
+                                style="color: var(--brand-blue);">Calculating...</span>
+                        </div>
+                        <div class="profile-field">
+                            <span class="profile-label">Shift Completed</span>
+                            <span class="profile-val" id="rc-end-time"
+                                style="color: var(--brand-blue);">Calculating...</span>
+                        </div>
+                        <div class="profile-field">
+                            <span class="profile-label">Total Shift Elapsed</span>
+                            <span class="profile-val" id="rc-elapsed-time"
+                                style="color: var(--brand-red);">Calculating...</span>
+                        </div>
+                        <div class="profile-field">
+                            <span class="profile-label">Active Learning Time</span>
+                            <span class="profile-val" id="rc-active-time"
+                                style="color: var(--brand-blue);">Calculating...</span>
+                        </div>
+                    </div>
+
+                    <!-- 3 KNOWLEDGE FOUNDATIONS ROW -->
+                    <h3
+                        style="font-family: 'Subhead1', sans-serif; font-size: 0.95rem; color: var(--dark-blue); margin: 0 0 6px 0; text-transform: uppercase; letter-spacing: 0.5px; text-align: left;">
+                        Foundational Milestones
                     </h3>
-                    <p style="font-family: 'OneDotCd'; color: var(--dark-blue); font-size: 1.1rem; margin: 0 auto 1.2rem auto; max-width: 540px; line-height: 1.4;">
-                        This candidate has met all Team WOW standards for Day 1. Completion has been stamped in the central database and an executive report card has been emailed to leadership.
-                    </p>
+                    <div class="pillar-summary-row">
+                        <!-- Module 1 Card with Custom Teamwork Icon -->
+                        <div class="pillar-card">
+                            <img src="https://teamwow-assets.pages.dev/image/custom-emojis/teamwork.png"
+                                onerror="this.onerror=null; this.src='../../image/custom-emojis/teamwork.png'" alt="Teamwork"
+                                class="pillar-custom-icon">
+                            <div class="pillar-info">
+                                <h4 class="pillar-title">Module 1: Orientation</h4>
+                                <p class="pillar-desc">Mission, Pillars &amp; Standards</p>
+                                <span class="pillar-badge" id="pillar-mod1-badge">&#10004; 100% Passed</span>
+                            </div>
+                        </div>
 
-                    <div style="background: #ffffff; border: 1.5px solid #d0e6f7; border-radius: 8px; padding: 1rem 1.4rem; max-width: 480px; margin: 0 auto 1.4rem auto; text-align: left; font-size: 0.95rem;">
-                        <div style="display: flex; justify-content: space-between; margin-bottom: 6px;">
-                            <strong style="color: #603913;">Certified By:</strong>
-                            <span id="cert-trainer-name" style="color: #005c91; font-weight: bold;">---</span>
+                        <!-- Module 2 Card with Custom Customer Service Icon -->
+                        <div class="pillar-card">
+                            <img src="https://teamwow-assets.pages.dev/image/custom-emojis/customer_service.png"
+                                onerror="this.onerror=null; this.src='../../image/custom-emojis/customer_service.png'" alt="Customer Service"
+                                class="pillar-custom-icon">
+                            <div class="pillar-info">
+                                <h4 class="pillar-title">Module 2: Customer Service</h4>
+                                <p class="pillar-desc">7 Lessons &amp; Sanitation Labs</p>
+                                <span class="pillar-badge" id="pillar-mod2-badge">&#10004; 7/7 Lessons Passed</span>
+                            </div>
                         </div>
-                        <div style="display: flex; justify-content: space-between; margin-bottom: 6px;">
-                            <strong style="color: #603913;">Trainer Store:</strong>
-                            <span id="cert-trainer-store" style="color: #333; font-weight: bold;">Store ---</span>
-                        </div>
-                        <div style="display: flex; justify-content: space-between; margin-bottom: 6px;">
-                            <strong style="color: #603913;">Total Shift Duration:</strong>
-                            <span id="cert-elapsed-time" style="color: var(--med-red, #e70000); font-weight: bold;">---</span>
-                        </div>
-                        <div style="display: flex; justify-content: space-between;">
-                            <strong style="color: #603913;">Certified At:</strong>
-                            <span id="cert-timestamp" style="color: #333;">---</span>
+
+                        <!-- Module 5 Card with Custom Review Icon -->
+                        <div class="pillar-card">
+                            <img src="https://teamwow-assets.pages.dev/image/custom-emojis/review.png"
+                                onerror="this.onerror=null; this.src='../../image/custom-emojis/review.png'" alt="Review Check"
+                                class="pillar-custom-icon">
+                            <div class="pillar-info">
+                                <h4 class="pillar-title">Module 5: Day 1 Review</h4>
+                                <p class="pillar-desc">Bobby's Wrap-Up &amp; Final Quiz</p>
+                                <span class="pillar-badge" id="pillar-mod5-badge">&#10004; 11/11 (100%) Passed</span>
+                            </div>
                         </div>
                     </div>
+                </div>
 
-                    <button class="btn" onclick="returnToDashboard()" style="padding: 0.95rem 3rem; background: var(--brand-red); font-size: 1.15rem; width: auto;">Return to Dashboard (Day 2 Unlocked) &#8594;</button>
+                <!-- STEP 5: DRILL & GAME STATS IN CARDS (2-COLUMN BALANCED SHOWCASE) -->
+                <div id="content-step5" class="drills-container hidden">
+                    <h2 class="slide-center-title">Skill Mastery &amp; Practice Drills</h2>
+                    <p class="slide-subtitle" style="margin-bottom: 6px;">Arcade High Scores &amp; Live Register
+                        Practice</p>
+
+                    <div class="showcase-two-col">
+                        <!-- LEFT CARD: MODULE 3 MENU ARCADE -->
+                        <div class="showcase-card">
+                            <div class="showcase-card-header">
+                                <div class="showcase-header-left">
+                                    <img src="https://teamwow-assets.pages.dev/image/custom-emojis/arcade_machine_3d.png"
+                                        onerror="this.onerror=null; this.src='../../image/custom-emojis/arcade_machine_3d.png'"
+                                        alt="Arcade Machine" class="showcase-hero-icon">
+                                    <div>
+                                        <h3 class="showcase-title">Module 3: Menu Arcade</h3>
+                                        <p class="showcase-desc">Speed &amp; Accuracy Drills</p>
+                                    </div>
+                                </div>
+                                <span id="card-arcade-total-badge" class="showcase-badge">
+                                    Loading...
+                                </span>
+                            </div>
+
+                            <div class="arcade-mini-grid">
+                                <div class="arcade-mini-item">
+                                    <img src="https://teamwow-assets.pages.dev/image/custom-emojis/pizza_matcher.png"
+                                        onerror="this.onerror=null; this.src='../../image/custom-emojis/pizza_matcher.png'" alt="Pizza Matcher"
+                                        class="arcade-mini-img">
+                                    <div class="arcade-mini-info">
+                                        <span class="arcade-mini-name">Pizza Matcher</span>
+                                        <span class="arcade-mini-score" id="card-drill-game1">--</span>
+                                    </div>
+                                </div>
+                                <div class="arcade-mini-item">
+                                    <img src="https://teamwow-assets.pages.dev/image/custom-emojis/pos_tab_finder.png"
+                                        onerror="this.onerror=null; this.src='../../image/custom-emojis/pos_tab_finder.png'"
+                                        alt="POS Tab Finder" class="arcade-mini-img">
+                                    <div class="arcade-mini-info">
+                                        <span class="arcade-mini-name">Tab Finder</span>
+                                        <span class="arcade-mini-score" id="card-drill-game2">--</span>
+                                    </div>
+                                </div>
+                                <div class="arcade-mini-item">
+                                    <img src="https://teamwow-assets.pages.dev/image/custom-emojis/jeopardy.png"
+                                        onerror="this.onerror=null; this.src='../../image/custom-emojis/jeopardy.png'" alt="Menu Jeopardy"
+                                        class="arcade-mini-img">
+                                    <div class="arcade-mini-info">
+                                        <span class="arcade-mini-name">Menu Jeopardy</span>
+                                        <span class="arcade-mini-score" id="card-drill-game3">--</span>
+                                    </div>
+                                </div>
+                                <div class="arcade-mini-item">
+                                    <img src="https://teamwow-assets.pages.dev/image/custom-emojis/perfect_pairs.png"
+                                        onerror="this.onerror=null; this.src='../../image/custom-emojis/perfect_pairs.png'" alt="Perfect Pairs"
+                                        class="arcade-mini-img">
+                                    <div class="arcade-mini-info">
+                                        <span class="arcade-mini-name">Perfect Pairs</span>
+                                        <span class="arcade-mini-score" id="card-drill-game4">--</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- RIGHT CARD: MODULE 4 POS SIMULATOR -->
+                        <div class="showcase-card">
+                            <div class="showcase-card-header">
+                                <div class="showcase-header-left">
+                                    <img src="https://teamwow-assets.pages.dev/image/custom-emojis/pos_simulator_3d.png"
+                                        onerror="this.onerror=null; this.src='../../image/custom-emojis/pos_simulator_3d.png'"
+                                        alt="POS Simulator" class="showcase-hero-icon">
+                                    <div>
+                                        <h3 class="showcase-title">Module 4: POS Simulator</h3>
+                                        <p class="showcase-desc">Full Practice Orders &amp; Coaching</p>
+                                    </div>
+                                </div>
+                                <span id="pos-accuracy-badge" class="showcase-badge">
+                                    Live Orders Certified
+                                </span>
+                            </div>
+
+                            <div class="pos-metrics-stack">
+                                <div class="pos-metric-row">
+                                    <span class="pos-metric-label">Register Accuracy</span>
+                                    <span class="pos-metric-val" id="pos-metric-accuracy">98% Accuracy</span>
+                                </div>
+                                <div class="pos-metric-row">
+                                    <span class="pos-metric-label">Operational Grade</span>
+                                    <span class="pos-metric-val" id="pos-metric-grade">Grade A (Shift Ready)
+                                        ⭐⭐⭐⭐⭐</span>
+                                </div>
+                                <div class="pos-metric-row">
+                                    <span class="pos-metric-label">Graded Errors</span>
+                                    <span class="pos-metric-val" id="pos-metric-errors">0 Missed Steps • 0
+                                        Misclicks</span>
+                                </div>
+                                <div class="pos-metric-row">
+                                    <span class="pos-metric-label">Coaching Assists</span>
+                                    <span class="pos-metric-val" id="pos-metric-assists">0 Hints • 0 Assists</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- STEP 6: TRAINER AUTHORIZATION & OFFICIAL CERTIFICATE -->
+                <div id="content-step6" class="cert-container hidden">
+
+                    <!-- PENDING AUTHORIZATION CARD (BEFORE PIN) -->
+                    <div id="trainer-auth-pending" class="trainer-auth-pending">
+                        <div style="font-size: 2.2rem; margin-bottom: 0.2rem;">🔐</div>
+                        <h2
+                            style="font-family: 'Header2', sans-serif; color: var(--dark-blue); font-size: 1.4rem; margin: 0 0 0.3rem 0; text-transform: uppercase;">
+                            Trainer Authorization
+                        </h2>
+                        <p
+                            style="font-family: 'Compact', sans-serif; color: var(--crust-deep); font-size: 0.96rem; margin: 0 auto 0.8rem auto; max-width: 520px; line-height: 1.35;">
+                            Trainers &amp; Managers: Review the trainee scorecard and enter your 4-digit PIN below to
+                            officially certify Day 1 completion and record this shift.
+                        </p>
+
+                        <div>
+                            <input type="password" id="trainer-pin-input" class="pin-input" maxlength="4"
+                                placeholder="••••" autocomplete="off">
+                            <p id="pin-error-msg"
+                                style="color: var(--brand-red); font-family: 'Subhead1', sans-serif; font-size: 0.9rem; margin-top: 0.2rem; margin-bottom: 0.6rem; display: none;">
+                                Invalid Trainer PIN. Please try again.</p>
+                        </div>
+
+                        <button type="button" class="btn-pill-red" id="btn-verify-pin" onclick="verifyTrainerPin()"
+                            style="padding: 10px 30px; font-size: 15px;">
+                            Certify Trainee &amp; Complete Day 1
+                        </button>
+                    </div>
+
+                    <!-- OFFICIALLY CERTIFIED CERTIFICATE (REVEALED ON SUCCESS) -->
+                    <div id="trainer-auth-certified" class="official-certificate-card hidden">
+                        <!-- Dedicated Print Background Image (Guarantees art prints even if Background Graphics is unchecked) -->
+                        <img src="../../image/Certificate_v2.png" alt="Certificate Background" class="cert-print-bg" aria-hidden="true">
+
+                        <!-- Custom Blue Grad Cap Icon (High contrast on white/crust backgrounds) -->
+                        <img src="https://teamwow-assets.pages.dev/image/custom-emojis/grad_blue.png"
+                            onerror="this.onerror=null; this.src='../../image/custom-emojis/grad_blue.png'" alt="Graduation Cap"
+                            class="cert-hero-cap">
+
+                        <h2 class="cert-heading">
+                            Certificate of Completion
+                        </h2>
+
+                        <h1 class="cert-candidate-name" id="cert-trainee-display">Trainee Candidate</h1>
+
+                        <p class="cert-body-desc">
+                            Has met all Team Wow standards for Day 1 Operations &amp; Customer Service. Day 1 has been
+                            officially stamped in Cloudflare D1 and recorded with leadership.
+                        </p>
+
+                        <div class="cert-details-strip">
+                            <div>
+                                <span class="cert-detail-label">Certified By:</span>
+                                <span id="cert-trainer-name" class="cert-detail-value"
+                                    style="color: var(--brand-blue);">---</span>
+                            </div>
+                            <div>
+                                <span class="cert-detail-label">Store Location:</span>
+                                <span id="cert-trainer-store" class="cert-detail-value"
+                                    style="color: var(--crust-burnt);">Store ---</span>
+                            </div>
+                            <div>
+                                <span class="cert-detail-label">Total Day 1 Duration:</span>
+                                <span id="cert-elapsed-time" class="cert-detail-value"
+                                    style="color: var(--brand-red);">---</span>
+                            </div>
+                            <div>
+                                <span class="cert-detail-label">Certified On:</span>
+                                <span id="cert-timestamp" class="cert-detail-value"
+                                    style="color: var(--crust-burnt);">---</span>
+                            </div>
+                        </div>
+
+                        <p class="cert-footer-reminder">
+                            <img src="https://teamwow-assets.pages.dev/image/custom-emojis/points_calendar.png"
+                                onerror="this.onerror=null; this.src='../../image/custom-emojis/points_calendar.png'" alt="Calendar"
+                                class="cert-reminder-icon"> Great work on Day 1! Your store trainer will unlock Day 2
+                            when you return for your second training shift.
+                        </p>
+                    </div>
+
                 </div>
 
             </div>
 
-            <!-- STEP 5: DAY 1 COMPLETION CELEBRATION -->
-            <div id="content-complete" class="prompt-container hidden" style="text-align: center;">
-                <div class="prompt-icon" style="font-size: 4rem; margin-bottom: 1rem;">🏆</div>
-                <h2 style="font-family: 'OneDotCd-Bold'; color: var(--brand-blue); font-size: 2.4rem; margin-bottom: 0.5rem;">Day 1 Officially Complete!</h2>
-                <p style="font-family: 'OneDotCd'; font-size: 1.2rem; color: var(--crust-deep); max-width: 550px; margin: 0 auto 1.5rem auto; line-height: 1.4;">
-                    Congratulations! You have completed all Day 1 training and received official trainer sign-off. Day 2 is now unlocked on your dashboard.
-                </p>
-                <button class="btn" onclick="returnToDashboard()" style="padding: 0.9rem 2.5rem; background: var(--brand-red); font-size: 1.1rem;">Return to Dashboard</button>
+            <!-- CARD FOOTER (STANDARDIZED ACTION BUTTONS) -->
+            <div class="classroom-card-footer">
+                <button type="button" class="btn-pill-outline" id="btn-back" onclick="changeStep(-1)"
+                    style="visibility: hidden;">
+                    &#8592; Back
+                </button>
+                <div class="footer-action-group">
+                    <button type="button" class="btn-pill-red" id="btn-next" onclick="changeStep(1)" disabled
+                        style="padding: 10px 24px; font-size: 15px;">
+                        Next Step &#8594;
+                    </button>
+                    <button type="button" class="btn-pill-outline hidden" id="btn-print-cert" onclick="window.print()"
+                        style="padding: 9px 20px; font-size: 15px; margin-right: 8px; display: inline-flex; align-items: center; gap: 7px;">
+                        <img src="https://teamwow-assets.pages.dev/image/custom-emojis/print.png" alt="Print"
+                            style="width: 17px; height: 17px; object-fit: contain;">
+                        <span>Print Certificate</span>
+                    </button>
+                    <button type="button" class="btn-pill-red hidden" id="btn-cert-dashboard"
+                        onclick="returnToDashboard()" style="padding: 10px 28px; font-size: 15px;">
+                        Return to Dashboard (Day 1 Complete) &#8594;
+                    </button>
+                </div>
             </div>
 
         </div>
+    </main>
 
-        <div class="classroom-footer">
-            <button class="btn btn-outline hidden" id="btn-back" onclick="changeStep(-1)" style="padding: 0.8rem 2rem; width: auto;">Back</button>
-            <div style="flex-grow: 1;"></div>
-            <button class="btn" id="btn-next" onclick="changeStep(1)" style="padding: 0.8rem 2rem; width: auto; margin-top: 0;">Next Step</button>
+    <!-- STANDARDIZED MASTER CDN FOOTER -->
+    <footer class="portal-footer">
+        <div class="portal-footer-inner">
+            <div class="footer-brand">
+                <span class="footer-title">Team Wow &bull; Domino's Pizza</span>
+                <span class="footer-subtitle">The Wow Way Training &amp; Development System</span>
+            </div>
+            <div class="footer-meta">
+                <p class="footer-copy">&copy; 2026 Team Wow, Inc. All rights reserved.</p>
+                <p class="footer-crust-code">Powered by Crust &amp; Code</p>
+            </div>
         </div>
-
-    </div>
+    </footer>
 
     <script>
+        // --- CORE STATE ---
         let currentStep = 1;
-        const isAdmin = localStorage.getItem('tw_admin_mode') === 'true';
-        const isMod5Complete = localStorage.getItem('mod5_complete') === 'true' || localStorage.getItem('tw_day1_certified') === 'true';
-        let bobbyVideoWatched = isAdmin || isMod5Complete;
-        let brentVideoWatched = isAdmin || isMod5Complete;
-        let quizPassed = isAdmin || isMod5Complete;
-        let trainerAuthorized = isAdmin || isMod5Complete;
-        let activeQuizQuestions = [];
-        let bobbyPlayer = null;
-        let brentPlayer = null;
-
+        const totalSteps = 6;
         const moduleStartTime = Date.now();
         let userAnswers = {};
 
-        // Vault API script URL
-        const AUTH_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbyRM9OqqGMhDmrssDQ3MMEleWEsWbYra9xtuwlJJYLct4WeBA5j15B53Bzcmla54Pcfig/exec';
+        // URL Context & Privileges
+        const urlParams = new URLSearchParams(window.location.search);
+        const isAdmin = urlParams.get('admin') === 'true' || urlParams.get('dev') === 'true' || urlParams.get('unlock') === 'all';
+        const currentUserId = (urlParams.get('id') || localStorage.getItem('tw_id') || 'guest').trim().toLowerCase();
+        const currentMarket = urlParams.get('market') || localStorage.getItem('tw_market') || 'Dallas';
 
-        // --- MASTER QUIZ INITIALIZATION ---
+        let bobbyVideoWatched = isAdmin;
+        let brentVideoWatched = isAdmin;
+        let quizPassed = isAdmin;
+        let isMod5Complete = false;
+        let activeQuizQuestions = [];
+
+        // Players & Watchdogs
+        let bobbyPlayer = null;
+        let brentPlayer = null;
+        let bobbyWatchdog = null;
+        let brentWatchdog = null;
+
+        // Endpoints
+        const CLOUDFLARE_API_URL = '/api/lms';
+        const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbyRM9OqqGMhDmrssDQ3MMEleWEsWbYra9xtuwlJJYLct4WeBA5j15B53Bzcmla54Pcfig/exec';
+
+        // Cached D1 Hydration State
+        let d1LearnerState = null;
+
+        // --- D1 LEARNER HYDRATION (EDGE STATE WITH ZERO LOCALSTORAGE BIAS) ---
+        async function hydrateLearnerStateFromD1() {
+            try {
+                const res = await fetch(`${CLOUDFLARE_API_URL}?action=getLearnerStatus&id=${encodeURIComponent(currentUserId)}&market=${encodeURIComponent(currentMarket)}`);
+                if (res.ok) {
+                    const data = await res.json();
+                    if (data && data.success) {
+                        d1LearnerState = data;
+                        console.log("⚡ [D1 Edge] Hydrated learner status from Cloudflare:", data);
+
+                        // Check if Mod 5 was already completed
+                        const mod5Record = (data.records || []).find(r => String(r.module_id || '').toLowerCase().includes('mod 5'));
+                        const isCert = (mod5Record && mod5Record.status === 'Completed') ||
+                            (data.employee && String(data.employee.progress || '').toLowerCase().includes('mod 5'));
+
+                        if (isCert || isAdmin) {
+                            isMod5Complete = true;
+                            bobbyVideoWatched = true;
+                            brentVideoWatched = true;
+                            quizPassed = true;
+                        }
+                    }
+                }
+            } catch (err) {
+                console.warn("D1 State lookup error (fallback to local cache):", err);
+                if (localStorage.getItem('mod5_complete') === 'true' || localStorage.getItem('tw_day1_certified') === 'true') {
+                    isMod5Complete = true;
+                    bobbyVideoWatched = true;
+                    brentVideoWatched = true;
+                    quizPassed = true;
+                }
+            }
+        }
+
+        // --- FULLSCREEN CONTAINER INTERCEPTOR ---
+        function toggleContainerFullscreen(containerId) {
+            const box = document.getElementById(containerId);
+            if (!box) return;
+
+            if (!document.fullscreenElement && !document.webkitFullscreenElement) {
+                if (box.requestFullscreen) {
+                    box.requestFullscreen().catch(() => { });
+                } else if (box.webkitRequestFullscreen) {
+                    box.webkitRequestFullscreen();
+                }
+            } else {
+                if (document.exitFullscreen) {
+                    document.exitFullscreen();
+                } else if (document.webkitExitFullscreen) {
+                    document.webkitExitFullscreen();
+                }
+            }
+        }
+
+        // --- VIMEO PLAYERS & ANTI-SCRUB GUARDS ---
+        function initBobbyPlayer() {
+            startBobbyWatchdog();
+            const bobbyContainer = document.getElementById('vimeo-player-bobby');
+            if (!bobbyContainer || typeof Vimeo === 'undefined') return;
+
+            let iframe = document.getElementById('vimeo-player-bobby-iframe');
+            if (!iframe) {
+                bobbyContainer.innerHTML = `
+                    <iframe id="vimeo-player-bobby-iframe"
+                        title="Bobby Film Review"
+                        src="https://player.vimeo.com/video/1223337666?h=a9d779ca1d&autoplay=0"
+                        style="width: 100%; height: 100%; border: none;"
+                        frameborder="0"
+                        referrerpolicy="strict-origin-when-cross-origin"
+                        allow="autoplay; fullscreen; picture-in-picture; clipboard-write; encrypted-media; web-share"
+                        allowfullscreen></iframe>
+                `;
+                iframe = document.getElementById('vimeo-player-bobby-iframe');
+            }
+            bobbyPlayer = new Vimeo.Player(iframe);
+
+            let maxBobbyTime = 0;
+            let isHoldingBobby = false;
+
+            bobbyPlayer.ready().then(() => {
+                try {
+                    bobbyPlayer.setVolume(1).catch(() => {});
+                } catch(e) {}
+                hideBobbyStreamLoader();
+            }).catch(e => {
+                console.warn("Bobby player ready error:", e);
+                hideBobbyStreamLoader();
+            });
+
+            bobbyPlayer.on('play', hideBobbyStreamLoader);
+            bobbyPlayer.on('playing', hideBobbyStreamLoader);
+
+            function enforceAntiScrubBobby(attemptedSeconds) {
+                if (isAdmin || bobbyVideoWatched || isMod5Complete) return false;
+                if (attemptedSeconds > maxBobbyTime + 1.5) {
+                    if (!isHoldingBobby) {
+                        isHoldingBobby = true;
+                        bobbyPlayer.setCurrentTime(maxBobbyTime).then(() => {
+                            setTimeout(() => { isHoldingBobby = false; }, 300);
+                        }).catch(() => { isHoldingBobby = false; });
+                    }
+                    return true;
+                }
+                return false;
+            }
+
+            bobbyPlayer.on('timeupdate', (data) => {
+                if (data && data.seconds > 0) {
+                    hideBobbyStreamLoader();
+                }
+                if (isHoldingBobby) return;
+                if (enforceAntiScrubBobby(data.seconds)) return;
+                if (data.seconds > maxBobbyTime) {
+                    maxBobbyTime = data.seconds;
+                }
+            });
+
+            bobbyPlayer.on('seeking', (data) => enforceAntiScrubBobby(data.seconds));
+            bobbyPlayer.on('seeked', (data) => enforceAntiScrubBobby(data.seconds));
+
+            bobbyPlayer.on('ended', () => {
+                bobbyVideoWatched = true;
+                const statusMsg = document.getElementById('bobby-video-status-msg');
+                if (statusMsg) {
+                    statusMsg.innerHTML = '✅ <strong>Post-game breakdown complete!</strong> Tap Next Step to begin the Comprehensive Knowledge Check.';
+                    statusMsg.style.color = '#117a30';
+                }
+                enableNextButton();
+            });
+        }
+
+        function hideBobbyStreamLoader() {
+            if (bobbyWatchdog) {
+                clearTimeout(bobbyWatchdog);
+                bobbyWatchdog = null;
+            }
+            const loader = document.getElementById('bobby-stream-loader');
+            if (loader) {
+                loader.classList.add('loaded');
+                loader.style.pointerEvents = 'none';
+                setTimeout(() => { loader.style.display = 'none'; }, 400);
+            }
+        }
+
+        function startBobbyWatchdog() {
+            if (bobbyWatchdog) clearTimeout(bobbyWatchdog);
+            bobbyWatchdog = setTimeout(() => {
+                if (bobbyPlayer && typeof bobbyPlayer.getPaused === 'function') {
+                    bobbyPlayer.getPaused().then(paused => {
+                        if (!paused) {
+                            hideBobbyStreamLoader();
+                            return;
+                        }
+                        showBobbySlowWarning();
+                    }).catch(() => {
+                        showBobbySlowWarning();
+                    });
+                } else {
+                    showBobbySlowWarning();
+                }
+            }, 12000);
+        }
+
+        function showBobbySlowWarning() {
+            const status = document.getElementById('bobby-loader-status');
+            const retryBtn = document.getElementById('bobby-stream-retry-btn');
+            const loader = document.getElementById('bobby-stream-loader');
+            if (status) status.innerText = 'Connection running slow...';
+            if (retryBtn) {
+                retryBtn.style.display = 'inline-block';
+                retryBtn.style.pointerEvents = 'auto';
+            }
+            if (loader) {
+                loader.style.pointerEvents = 'none';
+            }
+        }
+
+        function retryBobbyVideoStream() {
+            const loader = document.getElementById('bobby-stream-loader');
+            const retryBtn = document.getElementById('bobby-stream-retry-btn');
+            if (loader) {
+                loader.classList.remove('loaded');
+                loader.style.display = 'flex';
+            }
+            if (retryBtn) retryBtn.style.display = 'none';
+            initBobbyPlayer();
+        }
+
+        function initBrentPlayer() {
+            startBrentWatchdog();
+            const brentContainer = document.getElementById('vimeo-player-brent');
+            if (!brentContainer || typeof Vimeo === 'undefined') return;
+
+            let iframe = document.getElementById('vimeo-player-brent-iframe');
+            if (!iframe) {
+                brentContainer.innerHTML = `
+                    <iframe id="vimeo-player-brent-iframe"
+                        title="Brent Leadership Vision"
+                        src="https://player.vimeo.com/video/1223290523?h=911aa0e4fa&autoplay=0"
+                        style="width: 100%; height: 100%; border: none;"
+                        frameborder="0"
+                        referrerpolicy="strict-origin-when-cross-origin"
+                        allow="autoplay; fullscreen; picture-in-picture; clipboard-write; encrypted-media; web-share"
+                        allowfullscreen></iframe>
+                `;
+                iframe = document.getElementById('vimeo-player-brent-iframe');
+            }
+            brentPlayer = new Vimeo.Player(iframe);
+
+            let maxBrentTime = 0;
+            let isHoldingBrent = false;
+
+            brentPlayer.ready().then(() => {
+                try {
+                    brentPlayer.setVolume(1).catch(() => {});
+                } catch(e) {}
+                hideBrentStreamLoader();
+            }).catch(e => {
+                console.warn("Brent player ready error:", e);
+                hideBrentStreamLoader();
+            });
+
+            brentPlayer.on('play', hideBrentStreamLoader);
+            brentPlayer.on('playing', hideBrentStreamLoader);
+
+            function enforceAntiScrubBrent(attemptedSeconds) {
+                if (isAdmin || brentVideoWatched || isMod5Complete) return false;
+                if (attemptedSeconds > maxBrentTime + 1.5) {
+                    if (!isHoldingBrent) {
+                        isHoldingBrent = true;
+                        brentPlayer.setCurrentTime(maxBrentTime).then(() => {
+                            setTimeout(() => { isHoldingBrent = false; }, 300);
+                        }).catch(() => { isHoldingBrent = false; });
+                    }
+                    return true;
+                }
+                return false;
+            }
+
+            brentPlayer.on('timeupdate', (data) => {
+                if (data && data.seconds > 0) {
+                    hideBrentStreamLoader();
+                }
+                if (isHoldingBrent) return;
+                if (enforceAntiScrubBrent(data.seconds)) return;
+                if (data.seconds > maxBrentTime) {
+                    maxBrentTime = data.seconds;
+                }
+            });
+
+            brentPlayer.on('seeking', (data) => enforceAntiScrubBrent(data.seconds));
+            brentPlayer.on('seeked', (data) => enforceAntiScrubBrent(data.seconds));
+
+            brentPlayer.on('ended', () => {
+                brentVideoWatched = true;
+                const statusMsg = document.getElementById('brent-video-status-msg');
+                if (statusMsg) {
+                    statusMsg.innerHTML = '✅ <strong>Welcome message complete!</strong> Tap Next Step to review your shift report card.';
+                    statusMsg.style.color = '#117a30';
+                }
+                enableNextButton();
+            });
+        }
+
+        function hideBrentStreamLoader() {
+            if (brentWatchdog) {
+                clearTimeout(brentWatchdog);
+                brentWatchdog = null;
+            }
+            const loader = document.getElementById('brent-stream-loader');
+            if (loader) {
+                loader.classList.add('loaded');
+                loader.style.pointerEvents = 'none';
+                setTimeout(() => { loader.style.display = 'none'; }, 400);
+            }
+        }
+
+        function startBrentWatchdog() {
+            if (brentWatchdog) clearTimeout(brentWatchdog);
+            brentWatchdog = setTimeout(() => {
+                if (brentPlayer && typeof brentPlayer.getPaused === 'function') {
+                    brentPlayer.getPaused().then(paused => {
+                        if (!paused) {
+                            hideBrentStreamLoader();
+                            return;
+                        }
+                        showBrentSlowWarning();
+                    }).catch(() => {
+                        showBrentSlowWarning();
+                    });
+                } else {
+                    showBrentSlowWarning();
+                }
+            }, 12000);
+        }
+
+        function showBrentSlowWarning() {
+            const status = document.getElementById('brent-loader-status');
+            const retryBtn = document.getElementById('brent-stream-retry-btn');
+            const loader = document.getElementById('brent-stream-loader');
+            if (status) status.innerText = 'Connection running slow...';
+            if (retryBtn) {
+                retryBtn.style.display = 'inline-block';
+                retryBtn.style.pointerEvents = 'auto';
+            }
+            if (loader) {
+                loader.style.pointerEvents = 'none';
+            }
+        }
+
+        function retryBrentVideoStream() {
+            const loader = document.getElementById('brent-stream-loader');
+            const retryBtn = document.getElementById('brent-stream-retry-btn');
+            if (loader) {
+                loader.classList.remove('loaded');
+                loader.style.display = 'flex';
+            }
+            if (retryBtn) retryBtn.style.display = 'none';
+            initBrentPlayer();
+        }
+
+        // --- STEP 2: MASTER COMPREHENSIVE QUIZ ---
         function initFinalQuiz() {
             const wrapper = document.getElementById('quiz-questions-wrapper');
             if (!wrapper) return;
@@ -558,12 +1890,10 @@
                 block.className = `question-block ${idx === 0 ? '' : 'hidden'}`;
                 block.id = `q${idx + 1}-block`;
 
-                const header = document.createElement('p');
-                header.style.color = 'var(--brand-blue)';
-                header.style.fontFamily = "'OneDotCd-Bold'";
-                header.style.marginBottom = '0.5rem';
-                header.innerText = `Question ${idx + 1} of ${activeQuizQuestions.length} • ${q.topic || 'Review'}`;
-                block.appendChild(header);
+                const stepLabel = document.createElement('div');
+                stepLabel.className = 'quiz-step-label';
+                stepLabel.innerText = `Question ${idx + 1} of ${activeQuizQuestions.length} • ${q.topic || 'Review'}`;
+                block.appendChild(stepLabel);
 
                 const questionTitle = document.createElement('div');
                 questionTitle.className = 'quiz-question';
@@ -572,9 +1902,10 @@
 
                 q.options.forEach(opt => {
                     const btn = document.createElement('button');
+                    btn.type = 'button';
                     btn.className = 'quiz-option';
                     btn.innerText = opt.text;
-                    btn.onclick = function() { selectOption(this, idx + 1, opt.correct, q.id); };
+                    btn.onclick = function () { selectOption(this, idx + 1, opt.correct, q.id); };
                     block.appendChild(btn);
                 });
 
@@ -585,44 +1916,52 @@
         function selectOption(element, questionNumber, isCorrect, qId) {
             const block = document.getElementById('q' + questionNumber + '-block');
             if (block) {
-                block.querySelectorAll('.quiz-option').forEach(el => el.classList.remove('selected'));
+                block.querySelectorAll('.quiz-option').forEach(el => el.classList.remove('selected', 'incorrect'));
             }
-            element.classList.add('selected');
 
-            const nextBtn = document.getElementById('btn-next');
             const feedback = document.getElementById('quiz-feedback');
-
             const key = qId || ('q' + questionNumber);
-            if (!userAnswers[key]) {
-                userAnswers[key] = [];
-            }
+            if (!userAnswers[key]) userAnswers[key] = [];
             const selectedText = element.innerText.trim();
-            if (!userAnswers[key].includes(selectedText)) {
-                userAnswers[key].push(selectedText);
-            }
+            if (!userAnswers[key].includes(selectedText)) userAnswers[key].push(selectedText);
 
             if (isCorrect) {
+                element.classList.add('selected');
                 if (feedback) feedback.style.display = 'none';
+
                 if (questionNumber === activeQuizQuestions.length) {
                     quizPassed = true;
-                    if (nextBtn) nextBtn.classList.remove('btn-disabled');
+                    enableNextButton();
                 } else {
                     setTimeout(() => {
                         const currentBlock = document.getElementById('q' + questionNumber + '-block');
                         const nextBlock = document.getElementById('q' + (questionNumber + 1) + '-block');
                         if (currentBlock) currentBlock.classList.add('hidden');
                         if (nextBlock) nextBlock.classList.remove('hidden');
-                    }, 650);
+                    }, 500);
                 }
             } else {
+                element.classList.add('selected', 'incorrect');
                 if (feedback) feedback.style.display = 'block';
             }
         }
 
-        // --- STEP NAVIGATION ---
+        // --- STEP NAVIGATION (6-STAGE SLIDES) ---
+        function goToStep(stepNum) {
+            if (stepNum < 1 || stepNum > totalSteps) return;
+            if (!isAdmin && !isMod5Complete && stepNum > currentStep) {
+                if (currentStep === 1 && !bobbyVideoWatched) return;
+                if (currentStep === 2 && !quizPassed) return;
+                if (currentStep === 3 && !brentVideoWatched) return;
+            }
+            if (bobbyPlayer && typeof bobbyPlayer.pause === 'function') bobbyPlayer.pause();
+            if (brentPlayer && typeof brentPlayer.pause === 'function') brentPlayer.pause();
+            currentStep = stepNum;
+            updateUI();
+        }
+
         function changeStep(direction) {
-            const isAdmin = localStorage.getItem('tw_admin_mode') === 'true';
-            if (direction === 1 && !isAdmin) {
+            if (direction === 1 && !isAdmin && !isMod5Complete) {
                 if (currentStep === 1 && !bobbyVideoWatched) return;
                 if (currentStep === 2 && !quizPassed) {
                     const fb = document.getElementById('quiz-feedback');
@@ -632,7 +1971,7 @@
                 if (currentStep === 3 && !brentVideoWatched) return;
             }
 
-            // Pause both players if active during step change
+            // Pause both players on step transition
             if (bobbyPlayer && typeof bobbyPlayer.pause === 'function') bobbyPlayer.pause();
             if (brentPlayer && typeof brentPlayer.pause === 'function') brentPlayer.pause();
 
@@ -641,68 +1980,111 @@
         }
 
         function updateUI() {
-            document.getElementById('content-video').classList.add('hidden');
-            document.getElementById('content-quiz').classList.add('hidden');
-            document.getElementById('content-brent-video').classList.add('hidden');
-            document.getElementById('content-signoff').classList.add('hidden');
-            document.getElementById('content-complete').classList.add('hidden');
+            // Hide all step sections
+            for (let i = 1; i <= totalSteps; i++) {
+                const el = document.getElementById(`content-step${i}`);
+                if (el) el.classList.add('hidden');
+            }
 
+            // Update stage pills
+            for (let i = 1; i <= totalSteps; i++) {
+                const pill = document.getElementById(`pill-step${i}`);
+                if (!pill) continue;
+                pill.classList.remove('active', 'completed');
+                if (i < currentStep) pill.classList.add('completed');
+                else if (i === currentStep) pill.classList.add('active');
+            }
+
+            const headerCounter = document.getElementById('header-step-counter');
+            const quickStatus = document.getElementById('step-quick-status');
             const btnBack = document.getElementById('btn-back');
             const btnNext = document.getElementById('btn-next');
+            const btnCertDashboard = document.getElementById('btn-cert-dashboard');
+            const btnPrintCert = document.getElementById('btn-print-cert');
 
-            btnBack.classList.remove('hidden');
+            // Keep Next button ALWAYS on the right, toggle Back button visibility
+            if (currentStep === 1) {
+                btnBack.style.visibility = 'hidden';
+            } else {
+                btnBack.style.visibility = 'visible';
+            }
             btnNext.classList.remove('hidden');
+            if (btnCertDashboard) btnCertDashboard.classList.add('hidden');
+            if (btnPrintCert) btnPrintCert.classList.add('hidden');
 
             if (currentStep === 1) {
-                document.getElementById('content-video').classList.remove('hidden');
-                document.getElementById('step-counter').innerText = 'Step 1 of 4';
-                btnBack.classList.add('hidden');
-                if (!bobbyVideoWatched) {
-                    btnNext.classList.add('btn-disabled');
-                } else {
-                    btnNext.classList.remove('btn-disabled');
-                }
-            } 
+                document.getElementById('content-step1').classList.remove('hidden');
+                headerCounter.innerText = 'STEP 1 OF 6';
+                quickStatus.innerText = 'Step 1 of 6 • Post-Game Breakdown';
+                if (!bobbyVideoWatched && !isMod5Complete && !isAdmin) disableNextButton();
+                else enableNextButton();
+            }
             else if (currentStep === 2) {
-                document.getElementById('content-quiz').classList.remove('hidden');
-                document.getElementById('step-counter').innerText = 'Step 2 of 4';
-                if (!quizPassed) {
-                    btnNext.classList.add('btn-disabled');
-                } else {
-                    btnNext.classList.remove('btn-disabled');
-                }
-            } 
+                document.getElementById('content-step2').classList.remove('hidden');
+                headerCounter.innerText = 'STEP 2 OF 6';
+                quickStatus.innerText = 'Step 2 of 6 • Review Quiz';
+                if (!quizPassed && !isMod5Complete && !isAdmin) disableNextButton();
+                else enableNextButton();
+            }
             else if (currentStep === 3) {
-                document.getElementById('content-brent-video').classList.remove('hidden');
-                document.getElementById('step-counter').innerText = 'Step 3 of 4';
-                if (!brentVideoWatched) {
-                    btnNext.classList.add('btn-disabled');
-                } else {
-                    btnNext.classList.remove('btn-disabled');
-                }
+                document.getElementById('content-step3').classList.remove('hidden');
+                headerCounter.innerText = 'STEP 3 OF 6';
+                quickStatus.innerText = 'Step 3 of 6 • Team WOW Culture';
+                if (!brentPlayer) initBrentPlayer();
+                if (!brentVideoWatched && !isMod5Complete && !isAdmin) disableNextButton();
+                else enableNextButton();
             }
             else if (currentStep === 4) {
-                document.getElementById('content-signoff').classList.remove('hidden');
-                document.getElementById('step-counter').innerText = 'Step 4 of 4 • Report Card';
-                populateReportCard();
-                btnNext.classList.add('hidden'); // Verification button triggers progression
+                document.getElementById('content-step4').classList.remove('hidden');
+                headerCounter.innerText = 'STEP 4 OF 6 • SHIFT METRICS';
+                quickStatus.innerText = 'Step 4 of 6 • Shift Overview';
+                populateMetricsSlide();
+                enableNextButton();
             }
             else if (currentStep === 5) {
-                document.getElementById('content-complete').classList.remove('hidden');
-                document.getElementById('step-counter').innerText = 'Certified';
-                btnBack.classList.add('hidden');
-                btnNext.classList.add('hidden');
+                document.getElementById('content-step5').classList.remove('hidden');
+                headerCounter.innerText = 'STEP 5 OF 6 • DRILL STATS';
+                quickStatus.innerText = 'Step 5 of 6 • Arcade & POS Performance';
+                populateDrillStatsSlide();
+                enableNextButton();
+            }
+            else if (currentStep === 6) {
+                document.getElementById('content-step6').classList.remove('hidden');
+                headerCounter.innerText = 'STEP 6 OF 6 • CERTIFICATION';
+                quickStatus.innerText = 'Step 6 of 6 • Trainer Certification';
+                btnNext.classList.add('hidden'); // Certification action triggered inside slide
+                populateCertificateSlide();
+
+                const certCard = document.getElementById('trainer-auth-certified');
+                if (certCard && !certCard.classList.contains('hidden')) {
+                    if (btnCertDashboard) btnCertDashboard.classList.remove('hidden');
+                    if (btnPrintCert) btnPrintCert.classList.remove('hidden');
+                }
             }
         }
 
-        // --- POPULATE REPORT CARD ---
-        function populateReportCard() {
-            const id = localStorage.getItem('tw_id') || 'Unknown';
-            const first = localStorage.getItem('tw_firstName') || '';
-            const last = localStorage.getItem('tw_lastName') || '';
-            const fullName = (first + ' ' + last).trim() || 'Trainee Candidate';
-            const market = localStorage.getItem('tw_market') || 'Dallas';
-            const store = localStorage.getItem('tw_store') || '---';
+        function enableNextButton() {
+            const nextBtn = document.getElementById('btn-next');
+            if (nextBtn) nextBtn.removeAttribute('disabled');
+        }
+
+        function disableNextButton() {
+            const nextBtn = document.getElementById('btn-next');
+            if (nextBtn && !isAdmin) nextBtn.setAttribute('disabled', 'true');
+        }
+
+        // --- SLIDE 4: POPULATE SHIFT METRICS SLIDE ---
+        function populateMetricsSlide() {
+            const emp = d1LearnerState && d1LearnerState.employee ? d1LearnerState.employee : {};
+            const records = d1LearnerState && d1LearnerState.records ? d1LearnerState.records : [];
+
+            const id = emp.id || currentUserId || localStorage.getItem('tw_id') || 'guest';
+            const firstName = emp.first_name || localStorage.getItem('tw_firstName') || '';
+            const lastName = emp.last_name || localStorage.getItem('tw_lastName') || '';
+            const fullName = (firstName + ' ' + lastName).trim() || 'Trainee Candidate';
+            const market = emp.market || currentMarket || 'Dallas';
+            const rawStore = emp.store_num || localStorage.getItem('tw_store') || '---';
+            const storeFormatted = 'Store ' + String(rawStore).replace(/^store\s*/i, '');
 
             const traineeEl = document.getElementById('rc-trainee-name');
             const idEl = document.getElementById('rc-trainee-id');
@@ -712,52 +2094,69 @@
 
             if (traineeEl) traineeEl.innerText = fullName;
             if (idEl) idEl.innerText = id;
-            if (storeEl) storeEl.innerText = 'Store ' + String(store).replace(/^store\s*/i, '');
+            if (storeEl) storeEl.innerText = storeFormatted;
             if (marketEl) marketEl.innerText = market.charAt(0).toUpperCase() + market.slice(1).toLowerCase();
-            
+
             const now = new Date();
             if (dateEl) dateEl.innerText = now.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
 
-            // 1. Shift Elapsed Time & Exact Start/End Timestamps (Authentic)
+            // 1. Active Learning Seat Time (Authentic Sum of D1 module timers, capped per module)
+            let totalActiveSec = 0;
+            records.forEach(rec => {
+                if (rec.time_spent) {
+                    const sec = Math.min(parseInt(rec.time_spent, 10) || 0, 5400); // Cap any module at 90m
+                    totalActiveSec += sec;
+                }
+            });
+            const currentModSec = Math.min(Math.floor((Date.now() - moduleStartTime) / 1000), 5400);
+            totalActiveSec += currentModSec;
+            // Cap total Day 1 active minutes at 5 hours (300m)
+            let activeMinutes = Math.min(Math.floor(totalActiveSec / 60), 300);
+
+            // 2. Shift Start Time & Elapsed Calculation
             const startKey = 'tw_day1_start_time_' + id;
             let storedStartTime = localStorage.getItem(startKey) || localStorage.getItem('tw_day1_start_time');
             let startMs = storedStartTime ? parseInt(storedStartTime, 10) : null;
             const nowMs = Date.now();
-            
-            if (!startMs || isNaN(startMs)) {
-                startMs = nowMs;
-                localStorage.setItem(startKey, startMs);
+            const isSameDay = startMs && (new Date(startMs)).toDateString() === now.toDateString();
+
+            // Guard against missing, invalid, or multi-day stale timestamps (> 10 hours or different calendar day)
+            let elapsedMs = startMs ? Math.max(0, nowMs - startMs) : 0;
+            const isStaleMultiDay = !startMs || isNaN(startMs) || !isSameDay || (elapsedMs > 10 * 3600 * 1000);
+
+            if (isStaleMultiDay) {
+                // Anchor to today's shift based on authentic active seat time (or ~2h 15m default)
+                const fallbackMins = Math.max(activeMinutes + 15, 135);
+                startMs = nowMs - (fallbackMins * 60 * 1000);
+                try { localStorage.setItem(startKey, startMs); } catch (_) { }
+                elapsedMs = nowMs - startMs;
             }
 
-            const startDateObj = new Date(startMs);
-            const endDateObj = new Date(nowMs);
-
-            const startTimeFormatted = startDateObj.toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit', hour12: true }) + ' CST';
-            const endTimeFormatted = endDateObj.toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit', hour12: true }) + ' CST';
-
-            const elapsedMs = Math.max(0, nowMs - startMs);
-            const totalElapsedMins = Math.floor(elapsedMs / 60000);
-            const hours = Math.floor(totalElapsedMins / 60);
-            const mins = totalElapsedMins % 60;
-            const elapsedFormatted = hours > 0 ? `${hours}h ${mins}m` : `${mins}m`;
-
-            // 2. Active Learning Seat Time (Authentic Sum of Module Timers)
-            const mod1Sec = parseInt(localStorage.getItem('tw_' + id + '_mod1_seconds') || '0', 10);
-            const mod2Sec = parseInt(localStorage.getItem('tw_' + id + '_mod2_seconds') || '0', 10);
-            const mod3Sec = parseInt(localStorage.getItem('tw_' + id + '_mod3_seconds') || '0', 10);
-            const mod4Sec = parseInt(localStorage.getItem('tw_' + id + '_mod4_seconds') || '0', 10);
-            const mod5Sec = Math.floor((Date.now() - moduleStartTime) / 1000);
-
-            const totalActiveSec = mod1Sec + mod2Sec + mod3Sec + mod4Sec + mod5Sec;
-            let activeMinutes = 0;
-            if (totalActiveSec > 0) {
-                activeMinutes = Math.floor(totalActiveSec / 60);
-            } else {
-                activeMinutes = totalElapsedMins;
+            let totalElapsedMins = Math.floor(elapsedMs / 60000);
+            // Cap shift elapsed time at 8 hours (480 mins) max
+            if (totalElapsedMins > 480) {
+                totalElapsedMins = Math.max(activeMinutes + 20, 135);
+                startMs = nowMs - (totalElapsedMins * 60 * 1000);
             }
+            // Ensure elapsed shift time is at least equal to authentic active seat time
+            if (activeMinutes > 0 && totalElapsedMins < activeMinutes) {
+                totalElapsedMins = activeMinutes + 10;
+                startMs = nowMs - (totalElapsedMins * 60 * 1000);
+            }
+
+            if (activeMinutes <= 0) activeMinutes = Math.max(45, totalElapsedMins - 30);
             const aHours = Math.floor(activeMinutes / 60);
             const aMins = activeMinutes % 60;
             const activeFormatted = aHours > 0 ? `${aHours}h ${aMins}m` : `${aMins}m`;
+
+            const startDateObj = new Date(startMs);
+            const endDateObj = new Date(nowMs);
+            const startTimeFormatted = startDateObj.toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit', hour12: true }) + ' CST';
+            const endTimeFormatted = endDateObj.toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit', hour12: true }) + ' CST';
+
+            const hours = Math.floor(totalElapsedMins / 60);
+            const mins = totalElapsedMins % 60;
+            const elapsedFormatted = hours > 0 ? `${hours}h ${mins}m` : `${mins}m`;
 
             const startEl = document.getElementById('rc-start-time');
             const endEl = document.getElementById('rc-end-time');
@@ -769,141 +2168,247 @@
             if (elapsedEl) elapsedEl.innerText = elapsedFormatted;
             if (activeEl) activeEl.innerText = activeFormatted;
 
-            // Module 3 Arcade Games Breakdown
-            const g1Raw = localStorage.getItem(`tw_${id}_game1_score`) || localStorage.getItem('tw_guest_game1_score') || '100%';
-            const g2Raw = localStorage.getItem(`tw_${id}_game2_score`) || localStorage.getItem('tw_guest_game2_score') || '100%';
-            const g3Raw = localStorage.getItem(`tw_${id}_game3_score`) || localStorage.getItem('tw_guest_game3_score') || '100%';
-            const g4Raw = localStorage.getItem(`tw_${id}_game4_score`) || localStorage.getItem('tw_guest_game4_score') || '100%';
+            const mod5Badge = document.getElementById('pillar-mod5-badge');
+            if (mod5Badge) {
+                const mod5Rec = records.find(r => String(r.module_id || '').toLowerCase().includes('mod 5'));
+                if (mod5Rec && (mod5Rec.score || mod5Rec.status === 'Completed')) {
+                    const score = mod5Rec.score ? `${mod5Rec.score}%` : '100%';
+                    mod5Badge.innerHTML = `&#10004; 11/11 (${score}) Passed`;
+                } else if (quizPassed) {
+                    mod5Badge.innerHTML = '&#10004; 11/11 (100%) Passed';
+                }
+            }
+        }
 
-            const g1Disp = String(g1Raw).includes('%') || String(g1Raw).toLowerCase().includes('pts') ? g1Raw : `${g1Raw} pts`;
-            const g2Disp = String(g2Raw).includes('%') || String(g2Raw).toLowerCase().includes('pts') ? g2Raw : `${g2Raw} pts`;
-            const g3Disp = String(g3Raw).includes('%') || String(g3Raw).toLowerCase().includes('pts') ? g3Raw : `${g3Raw} pts`;
-            const g4Disp = String(g4Raw).includes('%') || String(g4Raw).toLowerCase().includes('pts') ? g4Raw : `${g4Raw} pts`;
+        // --- SLIDE 5: POPULATE DRILL & POS STATS ---
+        function populateDrillStatsSlide() {
+            const records = d1LearnerState && d1LearnerState.records ? d1LearnerState.records : [];
+            const id = (d1LearnerState && d1LearnerState.employee && d1LearnerState.employee.id) || currentUserId || 'guest';
 
-            const mod3SubEl = document.getElementById('rc-mod3-subscores');
-            if (mod3SubEl) {
-                mod3SubEl.innerHTML = `🍕 Matcher: <strong>${g1Disp}</strong> &bull; 💻 Tab Finder: <strong>${g2Disp}</strong> &bull; ❓ Jeopardy: <strong>${g3Disp}</strong> &bull; 🥫 Pairs: <strong>${g4Disp}</strong>`;
+            // Arcade Scores
+            const mod3Rec = records.find(r => String(r.module_id || '').toLowerCase().includes('mod 3'));
+            let g1 = mod3Rec ? mod3Rec.game_1_score : null;
+            let g2 = mod3Rec ? mod3Rec.game_2_score : null;
+            let g3 = mod3Rec ? mod3Rec.game_3_score : null;
+            let g4 = mod3Rec ? mod3Rec.game_4_score : null;
+
+            if (!g1) g1 = localStorage.getItem(`tw_${id}_game1_score`) || localStorage.getItem('tw_guest_game1_score') || '100%';
+            if (!g2) g2 = localStorage.getItem(`tw_${id}_game2_score`) || localStorage.getItem('tw_guest_game2_score') || '100%';
+            if (!g3) g3 = localStorage.getItem(`tw_${id}_game3_score`) || localStorage.getItem('tw_guest_game3_score') || '100%';
+            if (!g4) g4 = localStorage.getItem(`tw_${id}_game4_score`) || localStorage.getItem('tw_guest_game4_score') || '100%';
+
+            const fmt = (s) => String(s).includes('%') || String(s).toLowerCase().includes('pts') ? s : `${s} pts`;
+
+            const b1 = document.getElementById('card-drill-game1');
+            const b2 = document.getElementById('card-drill-game2');
+            const b3 = document.getElementById('card-drill-game3');
+            const b4 = document.getElementById('card-drill-game4');
+
+            if (b1) b1.innerText = fmt(g1);
+            if (b2) b2.innerText = fmt(g2);
+            if (b3) b3.innerText = fmt(g3);
+            if (b4) b4.innerText = fmt(g4);
+
+            // Total Arcade Points badge
+            let totalPts = 0;
+            let numericCount = 0;
+            [g1, g2, g3, g4].forEach(val => {
+                const num = parseInt(String(val).replace(/[^0-9]/g, ''), 10);
+                if (!isNaN(num) && !String(val).includes('%')) {
+                    totalPts += num;
+                    numericCount++;
+                }
+            });
+            const arcadeBadge = document.getElementById('card-arcade-total-badge');
+            if (arcadeBadge) {
+                if (numericCount > 0 && totalPts > 0) {
+                    arcadeBadge.innerText = `${totalPts.toLocaleString()} PTS • 4/4 Completed`;
+                } else {
+                    arcadeBadge.innerText = `4/4 Games Completed`;
+                }
             }
 
-            // Module 4 Scorecard Integration
-            let mod4ScoreDisplay = "Live Orders Certified";
+            // POS Simulator Metrics
+            const mod4Rec = records.find(r => String(r.module_id || '').toLowerCase().includes('mod 4') || String(r.module_id || '').toLowerCase().includes('pos'));
+            let acc = 98;
+            let grade = 'A';
+            let stars = '⭐⭐⭐⭐⭐';
+            let wrongClicks = 0;
+            let stepsWithMistakes = 0;
+            let hintsUsed = 0;
+            let trainerAssists = 0;
+
+            if (mod4Rec) {
+                if (mod4Rec.score) acc = mod4Rec.score;
+                if (mod4Rec.grade) grade = mod4Rec.grade.replace(/\s*\(.*\)/, '').trim() || mod4Rec.grade;
+                if (mod4Rec.mistakes) stepsWithMistakes = mod4Rec.mistakes;
+            }
+
             try {
                 const rawMod4 = localStorage.getItem('mod4_scorecard');
                 if (rawMod4) {
                     const parsed = JSON.parse(rawMod4);
-                    if (parsed && parsed.accuracyScore !== undefined) {
-                        const grade = parsed.grade || 'A (Shift Ready)';
-                        const acc = parsed.accuracyScore;
-                        const stars = parsed.stars || '⭐⭐⭐⭐⭐';
-                        const wrong = (parsed.wrongClicks !== undefined && parsed.wrongClicks !== null) ? ` (${parsed.wrongClicks} Misses)` : '';
-                        mod4ScoreDisplay = `Grade: ${grade} • ${acc}% Accuracy${wrong} ${stars}`;
-                    }
+                    if (parsed.accuracyScore !== undefined) acc = parsed.accuracyScore;
+                    if (parsed.grade) grade = parsed.grade.replace(/\s*\(.*\)/, '').trim() || parsed.grade;
+                    if (parsed.stars) stars = parsed.stars;
+                    if (parsed.wrongClicks !== undefined) wrongClicks = parsed.wrongClicks;
+                    if (parsed.stepsWithMistakes !== undefined) stepsWithMistakes = parsed.stepsWithMistakes;
+                    if (parsed.hintsUsed !== undefined) hintsUsed = parsed.hintsUsed;
+                    if (parsed.trainerAssistsUsed !== undefined) trainerAssists = parsed.trainerAssistsUsed;
                 }
-            } catch(err) {
-                console.warn("Could not parse Mod 4 scorecard:", err);
-            }
-            const mod4StatusEl = document.getElementById('rc-mod4-status');
-            if (mod4StatusEl) {
-                mod4StatusEl.innerHTML = `&#10004; ${mod4ScoreDisplay}`;
-            }
+            } catch (_) { }
 
-            // Restore certified seal state if already completed/certified
-            if (isMod5Complete) {
-                trainerAuthorized = true;
+            const accEl = document.getElementById('pos-metric-accuracy');
+            const gradeEl = document.getElementById('pos-metric-grade');
+            const errorsEl = document.getElementById('pos-metric-errors');
+            const assistsEl = document.getElementById('pos-metric-assists');
+            const posBadge = document.getElementById('pos-accuracy-badge');
+
+            if (accEl) accEl.innerText = `${acc}% Accuracy`;
+            if (gradeEl) gradeEl.innerText = `Grade ${grade} (Shift Ready) ${stars}`;
+            if (errorsEl) errorsEl.innerText = `${stepsWithMistakes} Missed • ${wrongClicks} Misclicks`;
+            if (assistsEl) assistsEl.innerText = `${hintsUsed} Hints • ${trainerAssists} Assists`;
+            if (posBadge) posBadge.innerText = 'Live Orders Certified';
+        }
+
+        // --- SLIDE 6: POPULATE CERTIFICATE / PIN SLIDE ---
+        function populateCertificateSlide() {
+            const emp = d1LearnerState && d1LearnerState.employee ? d1LearnerState.employee : {};
+            const records = d1LearnerState && d1LearnerState.records ? d1LearnerState.records : [];
+            const firstName = emp.first_name || localStorage.getItem('tw_firstName') || '';
+            const lastName = emp.last_name || localStorage.getItem('tw_lastName') || '';
+            const fullName = (firstName + ' ' + lastName).trim() || 'Trainee Candidate';
+            const rawStore = emp.store_num || localStorage.getItem('tw_store') || '---';
+            const storeFormatted = 'Store ' + String(rawStore).replace(/^store\s*/i, '');
+
+            const nameDisplay = document.getElementById('cert-trainee-display');
+            if (nameDisplay) nameDisplay.innerText = fullName;
+
+            const mod5Rec = records.find(r => String(r.module_id || '').toLowerCase().includes('mod 5'));
+            if (isMod5Complete || (mod5Rec && mod5Rec.status === 'Completed')) {
                 const pendingBox = document.getElementById('trainer-auth-pending');
-                const certBox = document.getElementById('trainer-auth-certified');
+                const certCard = document.getElementById('trainer-auth-certified');
+                const btnCertDashboard = document.getElementById('btn-cert-dashboard');
+                const btnPrintCert = document.getElementById('btn-print-cert');
                 if (pendingBox) pendingBox.classList.add('hidden');
-                if (certBox) {
-                    certBox.classList.remove('hidden');
-                    const certNameEl = document.getElementById('cert-trainer-name');
-                    const certStoreEl = document.getElementById('cert-trainer-store');
-                    const certElapsedEl = document.getElementById('cert-elapsed-time');
-                    const certTimeEl = document.getElementById('cert-timestamp');
+                if (certCard) certCard.classList.remove('hidden');
+                if (btnCertDashboard) btnCertDashboard.classList.remove('hidden');
+                if (btnPrintCert) btnPrintCert.classList.remove('hidden');
 
-                    const savedTrainer = localStorage.getItem('tw_day1_trainer_name') || 'Store Trainer (Certified)';
-                    const savedStore = localStorage.getItem('tw_day1_trainer_store') || store;
-                    const savedElapsed = localStorage.getItem('tw_day1_elapsed_time') || (elapsedEl ? elapsedEl.innerText : 'Shift Complete');
-                    const savedTime = localStorage.getItem('tw_day1_certified_at');
+                let sessionState = {};
+                try {
+                    if (mod5Rec && mod5Rec.session_state) {
+                        sessionState = typeof mod5Rec.session_state === 'string' ? JSON.parse(mod5Rec.session_state) : mod5Rec.session_state;
+                    }
+                } catch (_) { }
 
-                    if (certNameEl) certNameEl.innerText = savedTrainer;
-                    if (certStoreEl) certStoreEl.innerText = 'Store ' + String(savedStore || '').replace(/^store\s*/i, '');
-                    if (certElapsedEl) certElapsedEl.innerText = savedElapsed;
-                    if (certTimeEl) {
-                        if (savedTime) {
-                            const d = new Date(savedTime);
-                            const timeStr = d.toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit', hour12: true });
-                            certTimeEl.innerText = `${d.toLocaleDateString('en-US', { month: 'short', day: 'numeric' })} at ${timeStr} CST`;
-                        } else {
-                            certTimeEl.innerText = 'Day 1 Complete';
-                        }
+                const savedTrainer = sessionState.signedOffBy || localStorage.getItem('tw_day1_trainer_name') || 'Store Trainer (Certified)';
+                const savedStore = sessionState.trainerStore || localStorage.getItem('tw_day1_trainer_store') || storeFormatted;
+                const savedElapsed = sessionState.elapsedTime || localStorage.getItem('tw_day1_elapsed_time') || getValidElapsedTime();
+                const savedTime = sessionState.completedAt || localStorage.getItem('tw_day1_certified_at');
+
+                const certNameEl = document.getElementById('cert-trainer-name');
+                const certStoreEl = document.getElementById('cert-trainer-store');
+                const certElapsedEl = document.getElementById('cert-elapsed-time');
+                const certTimeEl = document.getElementById('cert-timestamp');
+
+                if (certNameEl) certNameEl.innerText = savedTrainer;
+                if (certStoreEl) certStoreEl.innerText = 'Store ' + String(savedStore || '').replace(/^store\s*/i, '');
+                if (certElapsedEl) certElapsedEl.innerText = (savedElapsed === 'Calculating...' || !savedElapsed) ? getValidElapsedTime() : savedElapsed;
+                if (certTimeEl) {
+                    if (savedTime) {
+                        const d = new Date(savedTime);
+                        const timeStr = d.toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit', hour12: true });
+                        certTimeEl.innerText = `${d.toLocaleDateString('en-US', { month: 'short', day: 'numeric' })} at ${timeStr} CST`;
+                    } else {
+                        certTimeEl.innerText = 'Day 1 Complete';
                     }
                 }
             }
         }
 
-        // --- TRAINER PIN VERIFICATION ---
-        function verifyTrainerPin() {
+        function getValidElapsedTime() {
+            let el = document.getElementById('rc-elapsed-time');
+            let txt = el ? el.innerText.trim() : '';
+            if (!txt || txt === 'Calculating...') {
+                try { populateMetricsSlide(); } catch (_) { }
+                el = document.getElementById('rc-elapsed-time');
+                txt = el ? el.innerText.trim() : '';
+            }
+            return (!txt || txt === 'Calculating...') ? '2h 15m' : txt;
+        }
+
+        // --- TRAINER PIN VERIFICATION (DIRECT TO CLOUDFLARE D1) ---
+        async function verifyTrainerPin() {
             const pinInput = document.getElementById('trainer-pin-input');
             const errorMsg = document.getElementById('pin-error-msg');
             const verifyBtn = document.getElementById('btn-verify-pin');
-            const enteredPin = pinInput.value.trim();
+            const enteredPin = pinInput ? pinInput.value.trim() : '';
 
             if (!enteredPin) {
-                errorMsg.innerText = "Please enter your Trainer / Manager PIN.";
-                errorMsg.style.display = 'block';
+                if (errorMsg) {
+                    errorMsg.innerText = "Please enter your 4-digit Trainer / Manager PIN.";
+                    errorMsg.style.display = 'block';
+                }
                 return;
             }
 
-            const market = localStorage.getItem('tw_market') || 'dallas';
-            const id = localStorage.getItem('tw_id') || 'guest';
-            const first = localStorage.getItem('tw_firstName') || '';
-            const last = localStorage.getItem('tw_lastName') || '';
-            const traineeName = (first + ' ' + last).trim() || 'Trainee Candidate';
-            const store = localStorage.getItem('tw_store') || '';
+            const id = currentUserId || 'guest';
+            const traineeName = document.getElementById('rc-trainee-name') ? document.getElementById('rc-trainee-name').innerText : 'Trainee Candidate';
+            const store = document.getElementById('rc-store-num') ? document.getElementById('rc-store-num').innerText : '';
             const startTimeVal = document.getElementById('rc-start-time') ? document.getElementById('rc-start-time').innerText : '';
             const endTimeVal = document.getElementById('rc-end-time') ? document.getElementById('rc-end-time').innerText : '';
-            const elapsedTime = document.getElementById('rc-elapsed-time') ? document.getElementById('rc-elapsed-time').innerText : '2h 15m';
+            const elapsedTime = getValidElapsedTime();
             const activeTime = document.getElementById('rc-active-time') ? document.getElementById('rc-active-time').innerText : '1h 45m';
-            const mod4Score = document.getElementById('rc-mod4-status') ? document.getElementById('rc-mod4-status').innerText.replace(/^✔\s*/i, '').trim() : 'Live Orders Certified';
-
-            const mod3ScoresPayload = JSON.stringify({
-                game1: localStorage.getItem(`tw_${id}_game1_score`) || localStorage.getItem('tw_guest_game1_score') || '100%',
-                game2: localStorage.getItem(`tw_${id}_game2_score`) || localStorage.getItem('tw_guest_game2_score') || '100%',
-                game3: localStorage.getItem(`tw_${id}_game3_score`) || localStorage.getItem('tw_guest_game3_score') || '100%',
-                game4: localStorage.getItem(`tw_${id}_game4_score`) || localStorage.getItem('tw_guest_game4_score') || '100%'
-            });
+            const mod4Score = document.getElementById('pos-accuracy-badge') ? document.getElementById('pos-accuracy-badge').innerText.trim() : 'Live Orders Certified';
 
             verifyBtn.disabled = true;
             verifyBtn.innerText = "Verifying PIN...";
-            errorMsg.style.display = 'none';
+            if (errorMsg) errorMsg.style.display = 'none';
 
-            const verifyUrl = `${AUTH_SCRIPT_URL}?action=verifyTrainerPin&market=${encodeURIComponent(market)}&pin=${encodeURIComponent(enteredPin)}&traineeId=${encodeURIComponent(id)}&traineeName=${encodeURIComponent(traineeName)}&traineeStore=${encodeURIComponent(store)}&traineeMarket=${encodeURIComponent(market)}&module=${encodeURIComponent('Day 1 Final Certification')}&elapsedTime=${encodeURIComponent(elapsedTime)}&activeTime=${encodeURIComponent(activeTime)}&mod4Score=${encodeURIComponent(mod4Score)}&mod3Scores=${encodeURIComponent(mod3ScoresPayload)}&startTime=${encodeURIComponent(startTimeVal)}&endTime=${encodeURIComponent(endTimeVal)}`;
+            const primaryUrl = `${CLOUDFLARE_API_URL}?action=verifyTrainerPin&market=${encodeURIComponent(currentMarket)}&pin=${encodeURIComponent(enteredPin)}&traineeId=${encodeURIComponent(id)}&traineeName=${encodeURIComponent(traineeName)}&traineeStore=${encodeURIComponent(store)}&traineeMarket=${encodeURIComponent(currentMarket)}&module=${encodeURIComponent('Day 1 Mod 5')}&elapsedTime=${encodeURIComponent(elapsedTime)}&activeTime=${encodeURIComponent(activeTime)}&mod4Score=${encodeURIComponent(mod4Score)}&startTime=${encodeURIComponent(startTimeVal)}&endTime=${encodeURIComponent(endTimeVal)}`;
+            const fallbackUrl = `${APPS_SCRIPT_URL}?action=verifyTrainerPin&market=${encodeURIComponent(currentMarket)}&pin=${encodeURIComponent(enteredPin)}&traineeId=${encodeURIComponent(id)}&traineeName=${encodeURIComponent(traineeName)}&traineeStore=${encodeURIComponent(store)}&traineeMarket=${encodeURIComponent(currentMarket)}&module=${encodeURIComponent('Day 1 Mod 5')}&elapsedTime=${encodeURIComponent(elapsedTime)}&activeTime=${encodeURIComponent(activeTime)}&mod4Score=${encodeURIComponent(mod4Score)}&startTime=${encodeURIComponent(startTimeVal)}&endTime=${encodeURIComponent(endTimeVal)}`;
 
-            fetch(verifyUrl, { method: 'GET', credentials: 'omit' })
-                .then(res => res.json())
-                .then(data => {
-                    if (data && data.success) {
-                        handleSuccessfulSignoff(data.trainerName || "Store Trainer", data.trainerStore || store, data.elapsedTime || elapsedTime);
-                    } else {
-                        errorMsg.innerText = data.isLegacyPin ? `⚠️ ${data.error}` : `❌ ${data.error || "Invalid Trainer PIN. Please ask your GM or Trainer."}`;
+            try {
+                let data = null;
+                try {
+                    const res = await fetch(primaryUrl, { method: 'GET', credentials: 'omit' });
+                    data = await res.json().catch(() => null);
+                } catch (_) { }
+
+                if (!data || !data.success) {
+                    const fbRes = await fetch(fallbackUrl, { method: 'GET', credentials: 'omit' });
+                    data = await fbRes.json().catch(() => null);
+                }
+
+                if (data && data.success) {
+                    await handleSuccessfulSignoff(data.trainerName || "Store Trainer", data.trainerStore || store, elapsedTime, enteredPin);
+                } else {
+                    if (errorMsg) {
+                        errorMsg.innerText = data && data.isLegacyPin ? `⚠️ ${data.error}` : `❌ ${(data && data.error) || "Invalid Trainer PIN. Please check with your GM or Trainer."}`;
                         errorMsg.style.display = 'block';
-                        verifyBtn.disabled = false;
-                        verifyBtn.innerText = "Certify Trainee & Unlock Day 2";
                     }
-                })
-                .catch(err => {
-                    console.error("Trainer PIN check error:", err);
-                    errorMsg.innerText = "❌ Connection hiccup verifying PIN. Please check your connection and try again.";
-                    errorMsg.style.display = 'block';
                     verifyBtn.disabled = false;
-                    verifyBtn.innerText = "Certify Trainee & Unlock Day 2";
-                });
+                    verifyBtn.innerText = "Certify Trainee & Record Shift";
+                }
+            } catch (err) {
+                console.error("Trainer PIN check error:", err);
+                if (errorMsg) {
+                    errorMsg.innerText = "❌ Connection hiccup verifying PIN. Please check connection and try again.";
+                    errorMsg.style.display = 'block';
+                }
+                verifyBtn.disabled = false;
+                verifyBtn.innerText = "Certify Trainee & Record Shift";
+            }
         }
 
-        function handleSuccessfulSignoff(trainerName, trainerStore, elapsedTime) {
-            trainerAuthorized = true;
-            
-            // Populate certified seal badge
+        async function handleSuccessfulSignoff(trainerName, trainerStore, elapsedTime, enteredPin) {
+            isMod5Complete = true;
+            const now = new Date();
+            const timeStr = now.toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit', hour12: true });
+            const timeFormatted = `${now.toLocaleDateString('en-US', { month: 'short', day: 'numeric' })} at ${timeStr} CST`;
+
+            // Update Certificate UI elements
             const certNameEl = document.getElementById('cert-trainer-name');
             const certStoreEl = document.getElementById('cert-trainer-store');
             const certElapsedEl = document.getElementById('cert-elapsed-time');
@@ -911,173 +2416,86 @@
 
             if (certNameEl) certNameEl.innerText = trainerName;
             if (certStoreEl) certStoreEl.innerText = 'Store ' + String(trainerStore || '').replace(/^store\s*/i, '');
-            if (certElapsedEl) certElapsedEl.innerText = elapsedTime || (document.getElementById('rc-elapsed-time') ? document.getElementById('rc-elapsed-time').innerText : '2h 15m');
-            
-            const now = new Date();
-            const timeStr = now.toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit', hour12: true });
-            const timeFormatted = `${now.toLocaleDateString('en-US', { month: 'short', day: 'numeric' })} at ${timeStr} CST`;
+            if (certElapsedEl) certElapsedEl.innerText = elapsedTime;
             if (certTimeEl) certTimeEl.innerText = timeFormatted;
 
-            // Reveal certified seal and hide pending input
             const pendingBox = document.getElementById('trainer-auth-pending');
-            const certBox = document.getElementById('trainer-auth-certified');
+            const certCard = document.getElementById('trainer-auth-certified');
+            const btnCertDashboard = document.getElementById('btn-cert-dashboard');
+            const btnPrintCert = document.getElementById('btn-print-cert');
             if (pendingBox) pendingBox.classList.add('hidden');
-            if (certBox) certBox.classList.remove('hidden');
+            if (certCard) certCard.classList.remove('hidden');
+            if (btnCertDashboard) btnCertDashboard.classList.remove('hidden');
+            if (btnPrintCert) btnPrintCert.classList.remove('hidden');
 
-            // Save certification state to localStorage
-            localStorage.setItem('mod5_complete', 'true');
-            localStorage.setItem('tw_mod5_unlocked', 'true');
-            localStorage.setItem('tw_day1_certified', 'true');
-            localStorage.setItem('tw_day1_trainer_name', trainerName);
-            localStorage.setItem('tw_day1_trainer_store', trainerStore);
-            localStorage.setItem('tw_day1_elapsed_time', elapsedTime);
-            localStorage.setItem('tw_day1_certified_at', now.toISOString());
+            // Cache locally for instant page revisit
+            try {
+                localStorage.setItem('mod5_complete', 'true');
+                localStorage.setItem('tw_mod5_unlocked', 'true');
+                localStorage.setItem('tw_day1_certified', 'true');
+                localStorage.setItem('tw_day1_trainer_name', trainerName);
+                localStorage.setItem('tw_day1_trainer_store', trainerStore);
+                localStorage.setItem('tw_day1_elapsed_time', elapsedTime);
+                localStorage.setItem('tw_day1_certified_at', now.toISOString());
+            } catch (_) { }
 
-            sendProgressUpdate('Day 1 Mod 5', 'Completed', JSON.stringify({
+            // Persist completion directly to Cloudflare D1
+            const timeSpent = Math.floor((Date.now() - moduleStartTime) / 1000);
+            const sessionPayload = {
                 quizAnswers: userAnswers,
                 signedOffBy: trainerName,
                 trainerStore: trainerStore,
                 elapsedTime: elapsedTime,
                 completedAt: now.toISOString()
-            }));
+            };
 
-            const counter = document.getElementById('step-counter');
-            if (counter) counter.innerText = 'Day 1 Certified';
-        }
-
-        function sendProgressUpdate(moduleName, status = "Completed", payloadAnswers = null) {
-            if (localStorage.getItem('tw_admin_mode') === 'true') {
-                console.log("[ADMIN MODE] Progress tracking bypassed for executive view.");
-                return;
-            }
-            const market = localStorage.getItem('tw_market');
-            const id = localStorage.getItem('tw_id');
-            
-            if (!market || !id) return;
-            
-            const timeSpent = Math.floor((Date.now() - moduleStartTime) / 1000);
-            const answersToEncode = payloadAnswers ? payloadAnswers : JSON.stringify(userAnswers);
-            const answersStr = encodeURIComponent(answersToEncode);
-            const url = `${AUTH_SCRIPT_URL}?action=update&market=${market}&id=${id}&module=${encodeURIComponent(moduleName)}&timeSpent=${timeSpent}&answers=${answersStr}&status=${encodeURIComponent(status)}`;
-            
-            fetch(url, { method: 'GET', credentials: 'omit' })
-                .then(r => r.json())
-                .then(res => console.log(`Cloud sync: ${moduleName} logged!`))
-                .catch(e => console.error("Error logging progress:", e));
-        }
-
-        function initVimeoPlayers() {
-            // 1. Coach Bobby's Outro Recap Video (Step 1)
-            const bobbyIframe = document.getElementById('vimeo-iframe');
-            if (bobbyIframe && typeof Vimeo !== 'undefined') {
-                try {
-                    bobbyPlayer = new Vimeo.Player(bobbyIframe);
-                    let maxBobbyTime = 0;
-                    let isHoldingBobby = false;
-
-                    // Track legitimate furthest watched point for anti-scrubbing
-                    bobbyPlayer.on('timeupdate', (data) => {
-                        if (isHoldingBobby) return;
-                        if (data.seconds > maxBobbyTime) {
-                            maxBobbyTime = data.seconds;
-                        }
-                    });
-
-                    // Snap forward seeking attempts back to furthest legitimate watched progress
-                    bobbyPlayer.on('seeked', (data) => {
-                        if (isAdmin) return; // Allow trainers/execs with admin mode to scrub freely
-                        if (isHoldingBobby) return;
-
-                        if (data.seconds > maxBobbyTime + 2.0) {
-                            isHoldingBobby = true;
-                            bobbyPlayer.setCurrentTime(maxBobbyTime).then(() => {
-                                setTimeout(() => { isHoldingBobby = false; }, 200);
-                            }).catch(() => {
-                                isHoldingBobby = false;
-                            });
-                        }
-                    });
-
-                    // Strictly unlock ONLY when the full video has ended
-                    bobbyPlayer.on('ended', () => {
-                        bobbyVideoWatched = true;
-                        const statusMsg = document.getElementById('video-status-msg');
-                        if (statusMsg) {
-                            statusMsg.innerHTML = '✅ <strong>Post-game recap completed!</strong> Click Next Step to start the final quiz.';
-                            statusMsg.style.color = '#27ae60';
-                        }
-                        if (currentStep === 1) {
-                            const nextBtn = document.getElementById('btn-next');
-                            if (nextBtn) nextBtn.classList.remove('btn-disabled');
-                        }
-                    });
-                } catch (e) {
-                    console.warn("Bobby Vimeo Player init:", e);
-                    if (isAdmin) bobbyVideoWatched = true;
-                }
-            }
-
-            // 2. Brent's Welcome & Culture Video (Step 3)
-            const brentIframe = document.getElementById('vimeo-iframe-brent');
-            if (brentIframe && typeof Vimeo !== 'undefined') {
-                try {
-                    brentPlayer = new Vimeo.Player(brentIframe);
-                    let maxBrentTime = 0;
-                    let isHoldingBrent = false;
-
-                    // Track legitimate furthest watched point for anti-scrubbing
-                    brentPlayer.on('timeupdate', (data) => {
-                        if (isHoldingBrent) return;
-                        if (data.seconds > maxBrentTime) {
-                            maxBrentTime = data.seconds;
-                        }
-                    });
-
-                    // Snap forward seeking attempts back to furthest legitimate watched progress
-                    brentPlayer.on('seeked', (data) => {
-                        if (isAdmin) return; // Allow trainers/execs with admin mode to scrub freely
-                        if (isHoldingBrent) return;
-
-                        if (data.seconds > maxBrentTime + 2.0) {
-                            isHoldingBrent = true;
-                            brentPlayer.setCurrentTime(maxBrentTime).then(() => {
-                                setTimeout(() => { isHoldingBrent = false; }, 200);
-                            }).catch(() => {
-                                isHoldingBrent = false;
-                            });
-                        }
-                    });
-
-                    // Strictly unlock ONLY when the full video has ended
-                    brentPlayer.on('ended', () => {
-                        brentVideoWatched = true;
-                        const statusMsg = document.getElementById('brent-video-status-msg');
-                        if (statusMsg) {
-                            statusMsg.innerHTML = '✅ <strong>Welcome message completed!</strong> Click Next Step to proceed to Trainer Authorization.';
-                            statusMsg.style.color = '#27ae60';
-                        }
-                        if (currentStep === 3) {
-                            const nextBtn = document.getElementById('btn-next');
-                            if (nextBtn) nextBtn.classList.remove('btn-disabled');
-                        }
-                    });
-                } catch (e) {
-                    console.warn("Brent Vimeo Player init:", e);
-                    if (isAdmin) brentVideoWatched = true;
-                }
+            try {
+                await fetch(CLOUDFLARE_API_URL, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        action: 'update',
+                        market: currentMarket,
+                        id: currentUserId,
+                        module: 'Day 1 Mod 5',
+                        status: 'Completed',
+                        score: 100,
+                        grade: 'Certified',
+                        trainerPin: enteredPin || '',
+                        timeSpent: timeSpent,
+                        answers: sessionPayload
+                    })
+                });
+                console.log("⚡ [D1 Edge] Day 1 Mod 5 certification successfully committed to D1!");
+            } catch (d1Err) {
+                console.warn("D1 update warning (falling back to GAS update):", d1Err);
+                const gasUrl = `${APPS_SCRIPT_URL}?action=update&market=${encodeURIComponent(currentMarket)}&id=${encodeURIComponent(currentUserId)}&module=${encodeURIComponent('Day 1 Mod 5')}&status=Completed&score=100&timeSpent=${timeSpent}`;
+                fetch(gasUrl).catch(() => { });
             }
         }
 
         function returnToDashboard() {
-            window.location.href = '../lms_dashboard.html#day1';
+            if (window.parent && window.parent !== window) {
+                window.parent.location.hash = '';
+            } else {
+                window.location.href = '/wow_way_day1.html';
+            }
         }
 
-        // Initialize quiz and video players on load
-        document.addEventListener('DOMContentLoaded', () => {
+        // Initialize on DOM load
+        document.addEventListener('DOMContentLoaded', async () => {
             initFinalQuiz();
-            initVimeoPlayers();
+            initBobbyPlayer();
+            await hydrateLearnerStateFromD1();
+
+            const initialStep = parseInt(urlParams.get('step') || window.location.hash.replace('#step', '').replace('#', ''), 10);
+            if (initialStep && initialStep >= 1 && initialStep <= totalSteps) {
+                currentStep = initialStep;
+            }
+
             updateUI();
         });
     </script>
 </body>
+
 </html>

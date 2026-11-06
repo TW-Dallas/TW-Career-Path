@@ -3,13 +3,17 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Module 4: Order Entry Practice</title>
+<title>Module 4: Order Entry Practice (Stage 0)</title>
   
-<!-- LINK TO YOUR GLOBALS -->
+<!-- MASTER BRAND CDN & LOCAL FOUNDATIONS -->
 <link rel="icon" type="image/png" href="../image/tile_blue.png">
-<link rel="stylesheet" href="Globals/LMS_Global_Styles.css">  
+<link rel="stylesheet" href="https://teamwow-assets.pages.dev/brand_master.css">
 <link rel="stylesheet" href="Globals/LMS_Master_hitboxes.css">
+    <link rel="stylesheet" href="Globals/pos_simulator.css?v=1.1">
 <script src="Globals/lms_feedback.js"></script>
+<script src="Globals/pos_stage_switcher.js" defer></script>
+
+<!-- Unified POS Workstation CSS loaded via Globals/pos_simulator.css -->
 
 </head>
 <body>
@@ -19,268 +23,547 @@
         <p>This POS simulator requires a larger screen. You must use a Laptop or Desktop to complete this module.</p>
     </div>
 
-    <!-- UNIFIED MODULE BRAND NAVBAR (POS SIMULATOR) -->
-    <header style="background: linear-gradient(135deg, var(--dark-blue), var(--brand-blue)); border-bottom: 4px solid var(--brand-red); padding: 0.8rem 2rem; display: flex; justify-content: space-between; align-items: center; position: sticky; top: 0; z-index: 100; box-shadow: 0 2px 4px rgba(0,0,0,0.1); width: 100%; box-sizing: border-box;">
-        <div style="display: flex; align-items: center; gap: 20px;">
-            <img src="../New_Logo_v2.png" alt="Team Wow Logo" style="height: 35px; width: auto; user-select: none;">
-            <a href="lms_dashboard.html#day1" class="back-link" style="color: var(--crust-base); text-decoration: none; font-family: 'OneDotCd-Bold'; font-size: 1.05rem; opacity: 0.85; transition: opacity 0.2s; display: inline-flex; align-items: center; gap: 6px;" onmouseover="this.style.opacity='1'" onmouseout="this.style.opacity='0.85'">
-                &#8592; Back to Day 1
-            </a>
-        </div>
-        
-        <div style="display: flex; align-items: center; gap: 15px;">
-            <span style="font-family: 'OneDotCd-Bold'; font-size: 1.1rem; color: var(--crust-base); text-transform: uppercase; letter-spacing: 0.5px;">Module 4: Order Entry Practice</span>
-            <span id="step-counter" style="background: rgba(254, 250, 246, 0.15); color: var(--crust-base); padding: 0.3rem 0.8rem; border-radius: 20px; font-family: 'OneDotCd-Bold'; font-size: 0.9rem; border: 1px solid rgba(254, 250, 246, 0.25);">Simulator</span>
+    <!-- STANDARDIZED MASTER CDN HEADER -->
+    <header class="portal-header">
+        <div class="portal-header-inner">
+            <div class="header-left">
+                <a href="/wow_way_day1"
+                    onclick="if(window.parent&&window.parent!==window){window.parent.location.hash='';return false;}"
+                    class="logo-link" title="Back to Day 1">
+                    <img src="https://teamwow-assets.pages.dev/New_Logo_v2.png"
+                        onerror="this.src='../New_Logo_v2.png'" alt="Team Wow Logo" class="header-logo">
+                </a>
+                <div class="header-titles">
+                    <h1>MODULE 4: ORDER ENTRY PRACTICE</h1>
+                    <p>DAY 1 TRAINING &bull; <span id="header-stage-counter">STAGE 0: TUTORIAL</span></p>
+                </div>
+            </div>
+
+            <div class="header-actions">
+                <a href="/wow_way_day1"
+                    onclick="if(window.parent&&window.parent!==window){window.parent.location.hash='';return false;}"
+                    class="header-action-btn">
+                    &#8592; Back to Day 1
+                </a>
+                <button type="button" id="beta-feedback-trigger-custom" class="header-action-btn"
+                    onclick="window.openBetaFeedbackModal ? window.openBetaFeedbackModal() : null">
+                    <img src="https://teamwow-assets.pages.dev/image/custom-emojis/support_gear.png"
+                        onerror="this.src='../image/custom-emojis/support_gear.png'" alt="Support"
+                        style="width: 14px; height: 14px; object-fit: contain;"> Report Issue
+                </button>
+            </div>
         </div>
     </header>
 
-    <!-- Main Wrapper -->
-    <div id="simulator-wrapper">
-        
-        <!-- LEFT: Instructions Panel -->
+    <!-- Main Classroom Workstation Wrapper -->
+    <main class="pos-workstation-main">
+        <div id="simulator-wrapper" class="pos-workstation-card">
+            
+            <!-- LEFT: Instructions Panel -->
             <div id="instruction-panel">
+                <div class="pos-step-header">
+                    <div class="pos-step-topline">
+                        <span class="pos-step-badge badge-tutorial" id="pos-step-badge">TUTORIAL</span>
+                        <span class="pos-step-counter" id="pos-step-counter">STEP 1 OF 33</span>
+                    </div>
+                    <div class="pos-progress-track">
+                        <div class="pos-progress-fill" id="pos-progress-fill" style="width: 3%;"></div>
+                    </div>
+                </div>
+
+                <h1 class="pos-step-title" id="pos-step-title">System Login</h1>
+                <p class="pos-step-desc" id="pos-step-desc"></p>
+
+                <!-- Hidden Audio Elements -->
                 <audio id="global-audio-player"></audio>
+
+                <!-- Live Call Audio Card -->
                 <div id="audio-control-panel" style="display: none;"></div>
 
-                <div id="instruction-text">
-                    <!-- JavaScript will inject the text/tickets here -->
+                <!-- MIDDLE SCROLLABLE CONTENT (Audio / Tickets / Tips) -->
+                <div class="pos-step-content" id="pos-step-content">
+                    <div id="instruction-text">
+                        <!-- Dynamic tickets, tips, or guidance will be injected here -->
+                    </div>
                 </div>
-                <div id="error-message" class="error-msg">❌ Incorrect Click. Try again.</div>
 
-                <div class="nav-strip">
-                    <button class="btn" onclick="goBack()">
-                        <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z"/></svg><span>Back</span>
+                <div id="error-message" class="error-msg" style="display: none; align-items: center; gap: 8px; ">
+                    <img src="https://teamwow-assets.pages.dev/image/custom-emojis/no.png" alt="Incorrect" style="width: 22px; height: 22px; object-fit: contain; flex-shrink: 0;">
+                    <span id="error-message-text">Incorrect Click. Try again.</span>
+                </div>
+
+                <!-- UNIFIED BOTTOM DOCK (Back + YOUR MOVE Action Bar) -->
+                <div class="pos-dock-strip">
+                    <button class="pos-btn-back" onclick="goBack()">
+                        <svg width="15" height="15" viewBox="0 0 24 24" aria-hidden="true">
+                            <path d="M19 12H5M11 6l-6 6 6 6" stroke="currentColor" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                        <span>Back</span>
                     </button>
+                    <div class="pos-action-strip" id="pos-action-strip">
+                        <span class="pos-action-icon-pill">
+                            <img src="https://teamwow-assets.pages.dev/image/custom-emojis/your_move.png" alt="Action">
+                        </span>
+                        <div class="pos-action-text-col">
+                            <span class="pos-action-eyebrow">YOUR MOVE</span>
+                            <span class="pos-action-instruction" id="pos-action-instruction">Listen to the audio message, then click anywhere on the POS screen to begin.</span>
+                        </div>
+                    </div>
                 </div>
             </div>
-      
-        <!-- RIGHT: POS Screen & Hitboxes -->
-        <div id="pos-container">
-            <div id="hitbox-wrapper">
-                <img id="pos-image" src="resources/POS_assets/Stage_0/POS_0.png" alt="POS Screen">
-                <!-- HITBOXES WILL BE INJECTED HERE BY JAVASCRIPT -->
+          
+            <!-- RIGHT: POS Screen & Hitboxes -->
+            <div id="pos-container">
+                <div id="hitbox-wrapper">
+                    <img id="pos-image" src="resources/POS_assets/Stage_0/POS_0.png" alt="POS Screen">
+                    <!-- HITBOXES WILL BE INJECTED HERE BY JAVASCRIPT -->
 
-                <!-- STORE WI-FI RELOAD SCREEN OVERLAY -->
-                <div id="reload-screen-overlay" style="display: none; position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: rgba(10, 25, 47, 0.94); z-index: 999; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 24px; box-sizing: border-box;">
-                    <div style="font-size: 2.8rem; margin-bottom: 10px;">📶</div>
-                    <div style="font-family: 'OneDotCd-Bold', sans-serif; font-size: 1.35rem; color: #fefaf6; margin-bottom: 6px; text-transform: uppercase; letter-spacing: 0.5px;">Store Connection Hiccup</div>
-                    <p style="font-family: 'OneDotCd', sans-serif; font-size: 1.05rem; color: #ccd6f6; margin: 0 0 20px 0; max-width: 420px; line-height: 1.4;">
-                        The POS screen image paused while downloading over store Wi-Fi. Hitboxes are safely locked.
-                    </p>
-                    <button id="reload-screen-btn" class="btn" style="background-color: #0090e2; color: #fff; border: 2px solid #fff; padding: 10px 24px; border-radius: 50px; font-family: 'OneDotCd-Bold', sans-serif; font-size: 1.05rem; cursor: pointer; box-shadow: 0 4px 15px rgba(0,144,226,0.4);" onclick="retryLoadPosImage()">
-                        🔄 Tap to Reload Screen
-                    </button>
+                    <!-- STORE WI-FI RELOAD SCREEN OVERLAY -->
+                    <div id="reload-screen-overlay" style="display: none; position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: rgba(10, 25, 47, 0.94); z-index: 999; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 24px; box-sizing: border-box;">
+                        <div style="font-size: 2.8rem; margin-bottom: 10px;">📶</div>
+                        <div style="font-family: 'OneDotCd-Bold', sans-serif; font-size: 1.35rem; color: #fefaf6; margin-bottom: 6px; text-transform: uppercase; letter-spacing: 0.5px;">Store Connection Hiccup</div>
+                        <p style="font-family: 'OneDotCd', sans-serif; font-size: 1.05rem; color: #ccd6f6; margin: 0 0 20px 0; max-width: 420px; line-height: 1.4;">
+                            The POS screen image paused while downloading over store Wi-Fi. Hitboxes are safely locked.
+                        </p>
+                        <button id="reload-screen-btn" class="btn" style="background-color: #0090e2; color: #fff; border: 2px solid #fff; padding: 10px 24px; border-radius: 50px; font-family: 'OneDotCd-Bold', sans-serif; font-size: 1.05rem; cursor: pointer; box-shadow: 0 4px 15px rgba(0,144,226,0.4);" onclick="retryLoadPosImage()">
+                            🔄 Tap to Reload Screen
+                        </button>
+                    </div>
                 </div>
+            </div>
+
+        </div>
+    </main>
+
+    <!-- STANDARDIZED MASTER CDN FOOTER -->
+    <footer class="portal-footer">
+        <div class="portal-footer-inner">
+            <div class="footer-brand">
+                <span class="footer-title">Team Wow &bull; Domino's Pizza</span>
+                <span class="footer-subtitle">The Wow Way Training &amp; Development System</span>
+            </div>
+            <div class="footer-meta">
+                <p class="footer-copy">&copy; 2026 Team Wow, Inc. All rights reserved.</p>
+                <p class="footer-crust-code">Powered by Crust &amp; Code</p>
             </div>
         </div>
-
-    </div>
+    </footer>
 
     <!-- JAVASCRIPT FOR STAGE 0 -->
     <script>
         // Sequence Data
         const sequence = [
             {
-                "step": 0,
-                "image": "resources/POS_assets/Stage_0/POS_0.png",
-                "activeHitbox": "hb-anywhere",
-                "instruction": "<p style='font-size: 0.85rem; color: #8085a6; margin-bottom: 4px; text-transform: uppercase; letter-spacing: 0.05em;'>Tutorial</p><p style='margin-bottom: 16px;'><strong>System Login</strong></p><p style='margin-bottom: 24px;'>Welcome to the POS Simulator. Listen to the quick kickoff message before accessing the system.</p><p style='font-size: 1rem; margin-top: 24px;'>👉 <strong>Action:</strong> Listen to the audio message, then click anywhere on the POS screen to begin.</p>",
-                "audio": {
-                    "file": "resources/POS_assets/Stage_3_audio/POS_Intro.m4a",
-                    "requireAllPlayed": true
+                step: 0,
+                image: "resources/POS_assets/Stage_0/POS_0.png",
+                activeHitbox: "hb-anywhere",
+                badge: "TUTORIAL",
+                title: "System Login",
+                desc: "Welcome to the POS Simulator. Listen to the quick kickoff message before accessing the system.",
+                action: "Listen to the audio message, then click anywhere on the POS screen to begin.",
+                audio: {
+                    file: "resources/POS_assets/Stage_3_audio/POS_Intro.m4a",
+                    requireAllPlayed: true
                 }
             },
             {
-                "step": 1,
-                "image": "resources/POS_assets/Stage_0/POS_1.png",
-                "activeHitbox": "hb-order-entry",
-                "instruction": "<p style='font-size: 0.85rem; color: #8085a6; margin-bottom: 4px; text-transform: uppercase; letter-spacing: 0.05em;'>Tutorial</p><p style='margin-bottom: 16px;'><strong>System Login</strong></p><p style='margin-bottom: 24px;'>Welcome to the POS Simulator. Before we can take an order, we need to access the system.</p><p style='font-size: 1rem; margin-top: 24px;'>👉 <strong>Action:</strong> Click the 'Order Entry' button on the top left.</p>"
+                step: 1,
+                image: "resources/POS_assets/Stage_0/POS_1.png",
+                activeHitbox: "hb-order-entry",
+                badge: "TUTORIAL",
+                title: "System Login",
+                desc: "Welcome to the POS Simulator. Before we can take an order, we need to access the system.",
+                action: "Click the 'Order Entry' button on the top left."
             },
             {
-                "step": 2,
-                "image": "resources/POS_assets/Stage_0/POS_2.png",
-                "activeHitbox": "hb-time-clock",
-                "instruction": "<p style='font-size: 0.85rem; color: #8085a6; margin-bottom: 4px; text-transform: uppercase; letter-spacing: 0.05em;'>Tutorial</p><p style='margin-bottom: 16px;'><strong>Shift Management</strong></p><p style='margin-bottom: 24px;'>This is the Caller ID screen. Before you can log in, you must clock in for your shift.</p><p style='font-size: 1rem; margin-top: 24px;'>👉 <strong>Action:</strong> Click the blue 'Time Clock' button at the bottom.</p>"
+                step: 2,
+                image: "resources/POS_assets/Stage_0/POS_2.png",
+                activeHitbox: "hb-time-clock",
+                badge: "TUTORIAL",
+                title: "Shift Management",
+                desc: "This is the Caller ID screen. Before you can log in, you must clock in for your shift.",
+                action: "Click the blue 'Time Clock' button at the bottom."
             },
             {
-                "step": 3,
-                "image": "resources/POS_assets/Stage_0/POS_3.png",
-                "activeHitbox": "hb-numpad-ok",
-                "instruction": "<p style='font-size: 0.85rem; color: #8085a6; margin-bottom: 4px; text-transform: uppercase; letter-spacing: 0.05em;'>Tutorial</p><p style='margin-bottom: 16px;'><strong>Employee ID Entry</strong></p><p style='margin-bottom: 24px;'>Enter your employee ID using the keypad, then click OK.</p><p style='font-size: 1rem; margin-top: 24px;'>👉 <strong>Action:</strong> For this practice, assume your ID is already entered. Click the green 'OK' checkmark.</p>"
+                step: 3,
+                image: "resources/POS_assets/Stage_0/POS_3.png",
+                activeHitbox: "hb-numpad-ok",
+                badge: "TUTORIAL",
+                title: "Employee ID Entry",
+                desc: "Enter your employee ID using the keypad, then click OK.",
+                action: "For this practice, assume your ID is already entered. Click the green 'OK' checkmark."
             },
             {
-                "step": 4,
-                "image": "resources/POS_assets/Stage_0/POS_4.png",
-                "activeHitbox": "hb-pink-clock",
-                "instruction": "<p style='font-size: 0.85rem; color: #8085a6; margin-bottom: 4px; text-transform: uppercase; letter-spacing: 0.05em;'>Tutorial</p><p style='margin-bottom: 16px;'><strong>Shift Verification</strong></p><p style='margin-bottom: 24px;'>Verify your shift details on the right.</p><p style='font-size: 1rem; margin-top: 24px;'>👉 <strong>Action:</strong> Click the pink 'Clock In' icon at the top left to confirm.</p>"
+                step: 4,
+                image: "resources/POS_assets/Stage_0/POS_4.png",
+                activeHitbox: "hb-pink-clock",
+                badge: "TUTORIAL",
+                title: "Shift Verification",
+                desc: "Verify your shift details on the right.",
+                action: "Click the pink 'Clock In' icon at the top left to confirm."
             },
             {
-                "step": 5,
-                "image": "resources/POS_assets/Stage_0/POS_5.png",
-                "activeHitbox": "hb-qwerty-enter",
-                "instruction": "<p style='font-size: 0.85rem; color: #8085a6; margin-bottom: 4px; text-transform: uppercase; letter-spacing: 0.05em;'>Tutorial</p><p style='margin-bottom: 16px;'><strong>Secure Authentication</strong></p><p style='margin-bottom: 24px;'>Enter your secure password.</p><p style='font-size: 1rem; margin-top: 24px;'>👉 <strong>Action:</strong> Assume your password is entered. Click the 'Enter' door icon to finalize clock-in.</p>"
+                step: 5,
+                image: "resources/POS_assets/Stage_0/POS_5.png",
+                activeHitbox: "hb-qwerty-enter",
+                badge: "TUTORIAL",
+                title: "Secure Authentication",
+                desc: "Enter your secure password.",
+                action: "Assume your password is entered. Click the 'Enter' door icon to finalize clock-in."
             },
             {
-                "step": 6,
-                "image": "resources/POS_assets/Stage_0/POS_2.png",
-                "activeHitbox": "hb-log-in",
-                "instruction": "<p style='font-size: 0.85rem; color: #8085a6; margin-bottom: 4px; text-transform: uppercase; letter-spacing: 0.05em;'>Tutorial</p><p style='margin-bottom: 16px;'><strong>Logging In</strong></p><p style='margin-bottom: 24px;'>Excellent. You are now clocked in.<br><br>Now you must log in to access the order taking capabilities.</p><p style='font-size: 1rem; margin-top: 24px;'>👉 <strong>Action:</strong> Click the green 'Log In' button in the bottom left corner.</p>"
+                step: 6,
+                image: "resources/POS_assets/Stage_0/POS_2.png",
+                activeHitbox: "hb-log-in",
+                badge: "TUTORIAL",
+                title: "Logging In",
+                desc: "Excellent. You are now clocked in.<br><br>Now you must log in to access the order taking capabilities.",
+                action: "Click the green 'Log In' button in the bottom left corner."
             },
             {
-                "step": 7,
-                "image": "resources/POS_assets/Stage_0/POS_6.png",
-                "activeHitbox": "hb-log-in-OK",
-                "instruction": "<p style='font-size: 0.85rem; color: #8085a6; margin-bottom: 4px; text-transform: uppercase; letter-spacing: 0.05em;'>Tutorial</p><p style='margin-bottom: 16px;'><strong>System Access</strong></p><p style='margin-bottom: 24px;'>Enter your employee ID again to log in.</p><p style='font-size: 1rem; margin-top: 24px;'>👉 <strong>Action:</strong> Assume your ID is entered. Click the green 'OK' checkmark.</p>"
+                step: 7,
+                image: "resources/POS_assets/Stage_0/POS_6.png",
+                activeHitbox: "hb-log-in-OK",
+                badge: "TUTORIAL",
+                title: "System Access",
+                desc: "Enter your employee ID again to log in.",
+                action: "Assume your ID is entered. Click the green 'OK' checkmark."
             },
             {
-                "step": 8,
-                "image": "resources/POS_assets/Stage_0/POS_7.png",
-                "activeHitbox": "hb-carryout",
-                "instruction": "<p style='font-size: 0.85rem; color: #8085a6; margin-bottom: 4px; text-transform: uppercase; letter-spacing: 0.05em;'>Tutorial</p><p style='margin-bottom: 16px;'><strong>Main Dispatch Overview</strong></p><p style='margin-bottom: 24px;'>You are now fully logged in.<br><br>Let's review the main sections of this screen before taking an order.<br><br><ul><li><strong>Caller ID Lines (Orange):</strong> These display incoming phone calls.</li><li><strong>Training Mode (Top Right):</strong> Used to practice orders without sending them to the kitchen.</li><li><strong>Carryout (Bottom Right):</strong> Used for walk-in customers at the counter.</li></ul></p><p style='font-size: 1rem; margin-top: 24px;'>👉 <strong>Action:</strong> For today's practice, click the orange 'Carryout' button.</p>"
+                step: 8,
+                image: "resources/POS_assets/Stage_0/POS_7.png",
+                activeHitbox: "hb-carryout",
+                badge: "TUTORIAL",
+                title: "Main Dispatch Overview",
+                desc: "You are now fully logged in.<br><br>Let's review the main sections of this screen before taking an order.<br><br><ul><li><strong>Caller ID Lines (Orange):</strong> These display incoming phone calls.</li><li><strong>Training Mode (Top Right):</strong> Used to practice orders without sending them to the kitchen.</li><li><strong>Carryout (Bottom Right):</strong> Used for walk-in customers at the counter.</li></ul>",
+                action: "For today's practice, click the orange 'Carryout' button."
             },
             {
-                "step": 9,
-                "image": "resources/POS_assets/Stage_0/POS_8.png",
-                "activeHitbox": "hb-cust-add",
-                "instruction": "<p style='font-size: 0.85rem; color: #8085a6; margin-bottom: 4px; text-transform: uppercase; letter-spacing: 0.05em;'>Tutorial</p><p style='margin-bottom: 16px;'><strong>Customer Verification</strong></p><p style='margin-bottom: 24px;'>Every order begins by verifying the customer's information.</p><div class='pos-ticket' style='margin-bottom: 16px;'><div class='pos-ticket-header'>📋 CUSTOMER DETAILS</div><strong>Phone:</strong> (000) 000-0000<br><strong>Name:</strong> Training<br><strong>Address:</strong> 4550 Eldorado Pkwy, McKinney, TX 75070</div><p style='font-size: 1rem; margin-top: 24px;'>👉 <strong>Action:</strong> Click the 'Customer Address' tab on the right.</p>"
+                step: 9,
+                image: "resources/POS_assets/Stage_0/POS_8.png",
+                activeHitbox: "hb-cust-add",
+                badge: "TUTORIAL",
+                title: "Customer Verification",
+                desc: "Every order begins by verifying the customer's information.",
+                ticket: [
+                    { type: "customer", title: "CUSTOMER DETAILS", items: [
+                        { label: "Phone", value: "(000) 000-0000" },
+                        { label: "Name", value: "Training" },
+                        { label: "Address", value: "4550 Eldorado Pkwy, McKinney, TX 75070" }
+                    ]}
+                ],
+                action: "Click the 'Customer Address' tab on the right."
             },
             {
-                "step": 10,
-                "image": "resources/POS_assets/Stage_0/POS_9.png",
-                "activeHitbox": "hb-phone-field",
-                "instruction": "<p style='font-size: 0.85rem; color: #8085a6; margin-bottom: 4px; text-transform: uppercase; letter-spacing: 0.05em;'>Tutorial</p><p style='margin-bottom: 16px;'><strong>Data Input Entry</strong></p><p style='margin-bottom: 24px;'>This is the Customer Address screen.</p><div class='pos-ticket' style='margin-bottom: 16px;'><div class='pos-ticket-header'>📋 CUSTOMER DETAILS</div><strong>Phone:</strong> (000) 000-0000<br><strong>Name:</strong> Training<br><strong>Address:</strong> 4550 Eldorado Pkwy, McKinney, TX 75070</div><p style='font-size: 1rem; margin-top: 24px;'>👉 <strong>Action:</strong> Click the 'Phone #' field to begin entering the customer's information.</p>"
+                step: 10,
+                image: "resources/POS_assets/Stage_0/POS_9.png",
+                activeHitbox: "hb-phone-field",
+                badge: "TUTORIAL",
+                title: "Data Input Entry",
+                desc: "This is the Customer Address screen.",
+                ticket: [
+                    { type: "customer", title: "CUSTOMER DETAILS", items: [
+                        { label: "Phone", value: "(000) 000-0000" },
+                        { label: "Name", value: "Training" },
+                        { label: "Address", value: "4550 Eldorado Pkwy, McKinney, TX 75070" }
+                    ]}
+                ],
+                action: "Click the 'Phone #' field to begin entering the customer's information."
             },
             {
-                "step": 11,
-                "image": "resources/POS_assets/Stage_0/POS_10.png",
-                "activeHitbox": "hb-address-section",
-                "instruction": "<p style='font-size: 0.85rem; color: #8085a6; margin-bottom: 4px; text-transform: uppercase; letter-spacing: 0.05em;'>Tutorial</p><p style='margin-bottom: 16px;'><strong>Warning System Flag</strong></p><p style='margin-bottom: 24px;'>The customer's information pops up, but notice the incorrect address and the warning indicators at the bottom and right of the screen.</p><div class='pos-ticket' style='margin-bottom: 16px;'><div class='pos-ticket-header'>📋 CUSTOMER DETAILS</div><strong>Phone:</strong> (000) 000-0000<br><strong>Name:</strong> Training<br><strong>Address:</strong> 4550 Eldorado Pkwy, McKinney, TX 75070</div><p style='font-size: 1rem; margin-top: 24px;'>👉 <strong>Action:</strong> Click the address section to populate the safe address.</p>"
+                step: 11,
+                image: "resources/POS_assets/Stage_0/POS_10.png",
+                activeHitbox: "hb-address-section",
+                badge: "TUTORIAL",
+                title: "Warning System Flag",
+                desc: "The customer's information pops up, but notice the incorrect address and the warning indicators at the bottom and right of the screen.",
+                ticket: [
+                    { type: "customer", title: "CUSTOMER DETAILS", items: [
+                        { label: "Phone", value: "(000) 000-0000" },
+                        { label: "Name", value: "Training" },
+                        { label: "Address", value: "4550 Eldorado Pkwy, McKinney, TX 75070" }
+                    ]}
+                ],
+                action: "Click the address section to populate the safe address."
             },
             {
-                "step": 12,
-                "image": "resources/POS_assets/Stage_0/POS_11.png",
-                "activeHitbox": "hb-rewards-checker",
-                "instruction": "<p style='font-size: 0.85rem; color: #8085a6; margin-bottom: 4px; text-transform: uppercase; letter-spacing: 0.05em;'>Tutorial</p><p style='margin-bottom: 16px;'><strong>Customer Loyalty Verification</strong></p><p style='margin-bottom: 24px;'>The address is now marked as safe. However, there is a warning that the Rewards status is missing.</p><div class='pos-ticket' style='margin-bottom: 16px;'><div class='pos-ticket-header'>📋 CUSTOMER DETAILS</div><strong>Phone:</strong> (000) 000-0000<br><strong>Name:</strong> Training<br><strong>Address:</strong> 4550 Eldorado Pkwy, McKinney, TX 75070</div><p style='font-size: 1rem; margin-top: 24px;'>👉 <strong>Action:</strong> Click the 'Rewards Status' button.</p>"
+                step: 12,
+                image: "resources/POS_assets/Stage_0/POS_11.png",
+                activeHitbox: "hb-rewards-checker",
+                badge: "TUTORIAL",
+                title: "Customer Loyalty Verification",
+                desc: "The address is now marked as safe. However, there is a warning that the Rewards status is missing.",
+                ticket: [
+                    { type: "customer", title: "CUSTOMER DETAILS", items: [
+                        { label: "Phone", value: "(000) 000-0000" },
+                        { label: "Name", value: "Training" },
+                        { label: "Address", value: "4550 Eldorado Pkwy, McKinney, TX 75070" }
+                    ]}
+                ],
+                action: "Click the 'Rewards Status' button."
             },
             {
-                "step": 13,
-                "image": "resources/POS_assets/Stage_0/POS_12.png",
-                "activeHitbox": ["hb-rewards-ok", "hb-rewards-missing-ok"],
-                "instruction": "<p style='font-size: 0.85rem; color: #8085a6; margin-bottom: 4px; text-transform: uppercase; letter-spacing: 0.05em;'>Tutorial</p><p style='margin-bottom: 16px;'><strong>Closing Dialog Checks</strong></p><p style='margin-bottom: 24px;'>Click <strong>OK</strong> to search for accounts listed under the current phone number. Click <strong>Not a Rewards Customer</strong> if no results are found.</p><div class='pos-ticket' style='margin-bottom: 16px;'><div class='pos-ticket-header'>📋 CUSTOMER DETAILS</div><strong>Phone:</strong> (000) 000-0000<br><strong>Name:</strong> Training<br><strong>Address:</strong> 4550 Eldorado Pkwy, McKinney, TX 75070</div><p style='font-size: 1rem; margin-top: 24px;'>👉 <strong>Action:</strong> Click <strong>OK</strong> or <strong>Not a Rewards Customer</strong> to continue.</p>"
+                step: 13,
+                image: "resources/POS_assets/Stage_0/POS_12.png",
+                activeHitbox: ["hb-rewards-ok", "hb-rewards-missing-ok"],
+                badge: "TUTORIAL",
+                title: "Closing Dialog Checks",
+                desc: "Click <strong>OK</strong> to search for accounts listed under the current phone number. Click <strong>Not a Rewards Customer</strong> if no results are found.",
+                ticket: [
+                    { type: "customer", title: "CUSTOMER DETAILS", items: [
+                        { label: "Phone", value: "(000) 000-0000" },
+                        { label: "Name", value: "Training" },
+                        { label: "Address", value: "4550 Eldorado Pkwy, McKinney, TX 75070" }
+                    ]}
+                ],
+                action: "Click <strong>OK</strong> or <strong>Not a Rewards Customer</strong> to continue."
             },
             {
-                "step": 14,
-                "image": "resources/POS_assets/Stage_0/POS_13.png",
-                "activeHitbox": "hb-greeting-tab",
-                "instruction": "<p style='font-size: 0.85rem; color: #8085a6; margin-bottom: 4px; text-transform: uppercase; letter-spacing: 0.05em;'>Tutorial</p><p style='margin-bottom: 16px;'><strong>Verified Customer Record</strong></p><p style='margin-bottom: 24px;'>The address section is now completely correct and verified.</p><div class='pos-ticket' style='margin-bottom: 16px;'><div class='pos-ticket-header'>📋 CUSTOMER DETAILS</div><strong>Phone:</strong> (000) 000-0000<br><strong>Name:</strong> Training<br><strong>Address:</strong> 4550 Eldorado Pkwy, McKinney, TX 75070</div><p style='font-size: 1rem; margin-top: 24px;'>👉 <strong>Action:</strong> Click the 'Greetings/Specials' tab on the right to return to the main menu.</p>"
+                step: 14,
+                image: "resources/POS_assets/Stage_0/POS_13.png",
+                activeHitbox: "hb-greeting-tab",
+                badge: "TUTORIAL",
+                title: "Verified Customer Record",
+                desc: "The address section is now completely correct and verified.",
+                ticket: [
+                    { type: "customer", title: "CUSTOMER DETAILS", items: [
+                        { label: "Phone", value: "(000) 000-0000" },
+                        { label: "Name", value: "Training" },
+                        { label: "Address", value: "4550 Eldorado Pkwy, McKinney, TX 75070" }
+                    ]}
+                ],
+                action: "Click the 'Greetings/Specials' tab on the right to return to the main menu."
             },
             {
-                "step": 15,
-                "image": "resources/POS_assets/Stage_0/POS_14.png",
-                "activeHitbox": "hb-delivery-service",
-                "instruction": "<p style='font-size: 0.85rem; color: #8085a6; margin-bottom: 4px; text-transform: uppercase; letter-spacing: 0.05em;'>Tutorial</p><p style='margin-bottom: 16px;'><strong>Service Routing Method</strong></p><p style='margin-bottom: 24px;'>Now we need to choose the service method for this order.</p><div class='pos-ticket' style='margin-bottom: 16px;'><div class='pos-ticket-header'>📋 SERVICE METHOD</div><strong>Type:</strong> Delivery</div><p style='font-size: 1rem; margin-top: 24px;'>👉 <strong>Action:</strong> Click the 'Delivery' button.</p>"
+                step: 15,
+                image: "resources/POS_assets/Stage_0/POS_14.png",
+                activeHitbox: "hb-delivery-service",
+                badge: "TUTORIAL",
+                title: "Service Routing Method",
+                desc: "Now we need to choose the service method for this order.",
+                ticket: [
+                    { type: "service", title: "SERVICE METHOD", items: [
+                        { label: "Type", value: "Delivery" }
+                    ]}
+                ],
+                action: "Click the 'Delivery' button."
             },
             {
-                "step": 16,
-                "image": "resources/POS_assets/Stage_0/POS_15.png",
-                "activeHitbox": "hb-pizzas-tab",
-                "instruction": "<p style='font-size: 0.85rem; color: #8085a6; margin-bottom: 4px; text-transform: uppercase; letter-spacing: 0.05em;'>Tutorial</p><p style='margin-bottom: 16px;'><strong>Service Status Complete</strong></p><p style='margin-bottom: 24px;'>Delivery is now selected. Notice that both arrows on the right are now green, meaning we are ready to proceed.</p><div class='pos-ticket' style='margin-bottom: 16px;'><div class='pos-ticket-header'>📋 SERVICE METHOD</div><strong>Type:</strong> Delivery</div><p style='font-size: 1rem; margin-top: 24px;'>👉 <strong>Action:</strong> Click the 'Pizzas' tab.</p>"
+                step: 16,
+                image: "resources/POS_assets/Stage_0/POS_15.png",
+                activeHitbox: "hb-pizzas-tab",
+                badge: "TUTORIAL",
+                title: "Service Status Complete",
+                desc: "Delivery is now selected. Notice that both arrows on the right are now green, meaning we are ready to proceed.",
+                ticket: [
+                    { type: "service", title: "SERVICE METHOD", items: [
+                        { label: "Type", value: "Delivery" }
+                    ]}
+                ],
+                action: "Click the 'Pizzas' tab."
             },
             {
-                "step": 17,
-                "image": "resources/POS_assets/Stage_0/POS_16.png",
-                "activeHitbox": "hb-size-14",
-                "instruction": "<p style='font-size: 0.85rem; color: #8085a6; margin-bottom: 4px; text-transform: uppercase; letter-spacing: 0.05em;'>Tutorial</p><p style='margin-bottom: 16px;'><strong>Item Configurator</strong></p><p style='margin-bottom: 24px;'>This is the Pizza Builder.<br><br>Notice that 'Original Sauce' and 'Pizza Cheese' are selected by default. You build a pizza from top to bottom: Size, Crust, then Toppings.</p><div class='pos-ticket' style='margin-bottom: 16px;'><div class='pos-ticket-header'>🍴 ORDER ITEMS</div><span style='color: var(--med-blue); margin-right: 4px; font-weight: bold;'>•</span> 14\" Pizza</div><p style='font-size: 1rem; margin-top: 24px;'>👉 <strong>Action:</strong> Select the 14\" size.</p>"
+                step: 17,
+                image: "resources/POS_assets/Stage_0/POS_16.png",
+                activeHitbox: "hb-size-14",
+                badge: "TUTORIAL",
+                title: "Item Configurator",
+                desc: "This is the Pizza Builder.<br><br>Notice that 'Original Sauce' and 'Pizza Cheese' are selected by default. You build a pizza from top to bottom: Size, Crust, then Toppings.",
+                ticket: [
+                    { type: "order", title: "ORDER ITEMS", items: ["14\" Pizza"] }
+                ],
+                action: "Select the 14\" size."
             },
             {
-                "step": 18,
-                "image": "resources/POS_assets/Stage_0/POS_17.png",
-                "activeHitbox": "hb-crust-hand-tossed",
-                "instruction": "<p style='font-size: 0.85rem; color: #8085a6; margin-bottom: 4px; text-transform: uppercase; letter-spacing: 0.05em;'>Tutorial</p><p style='margin-bottom: 16px;'><strong>System Exception Resolution</strong></p><p style='margin-bottom: 24px;'>Notice the red 'Missing Crust' banner? The system will always flag incomplete items.</p><div class='pos-ticket' style='margin-bottom: 16px;'><div class='pos-ticket-header'>🍴 ORDER ITEMS</div><span style='color: var(--med-blue); margin-right: 4px; font-weight: bold;'>•</span> 14\" Hand-Tossed</div><p style='font-size: 1rem; margin-top: 24px;'>👉 <strong>Action:</strong> Resolve the error by clicking the 'Hand Tossed' crust option.</p>"
+                step: 18,
+                image: "resources/POS_assets/Stage_0/POS_17.png",
+                activeHitbox: "hb-crust-hand-tossed",
+                badge: "TUTORIAL",
+                title: "System Exception Resolution",
+                desc: "Notice the red 'Missing Crust' banner? The system will always flag incomplete items.",
+                ticket: [
+                    { type: "order", title: "ORDER ITEMS", items: ["14\" Hand-Tossed"] }
+                ],
+                action: "Resolve the error by clicking the 'Hand Tossed' crust option."
             },
             {
-                "step": 19,
-                "image": "resources/POS_assets/Stage_0/POS_18.png",
-                "activeHitbox": "hb-pepperoni",
-                "instruction": "<p style='font-size: 0.85rem; color: #8085a6; margin-bottom: 4px; text-transform: uppercase; letter-spacing: 0.05em;'>Tutorial</p><p style='margin-bottom: 16px;'><strong>Applying Toppings</strong></p><p style='margin-bottom: 24px;'>Excellent. The crust error is resolved. Since sauce and cheese are already selected, this is a complete cheese pizza.<br><br>Let's add a topping.</p><div class='pos-ticket' style='margin-bottom: 16px;'><div class='pos-ticket-header'>🍴 ORDER ITEMS</div><span style='color: var(--med-blue); margin-right: 4px; font-weight: bold;'>•</span> 14\" Hand-Tossed</div><p style='font-size: 1rem; margin-top: 24px;'>👉 <strong>Action:</strong> Click the 'Pepperoni' button.</p>"
+                step: 19,
+                image: "resources/POS_assets/Stage_0/POS_18.png",
+                activeHitbox: "hb-pepperoni",
+                badge: "TUTORIAL",
+                title: "Applying Toppings",
+                desc: "Excellent. The crust error is resolved. Since sauce and cheese are already selected, this is a complete cheese pizza.<br><br>Let's add a topping.",
+                ticket: [
+                    { type: "order", title: "ORDER ITEMS", items: ["14\" Hand-Tossed"] }
+                ],
+                action: "Click the 'Pepperoni' button."
             },
             {
-                "step": 20,
-                "image": "resources/POS_assets/Stage_0/POS_19.png",
-                "activeHitbox": "hb-half-and-half",
-                "instruction": "<p style='font-size: 0.85rem; color: #8085a6; margin-bottom: 4px; text-transform: uppercase; letter-spacing: 0.05em;'>Tutorial</p><p style='margin-bottom: 16px;'><strong>Sub-Menu Navigation</strong></p><p style='margin-bottom: 24px;'>The Pepperoni button turns orange, and the topping is added to the receipt on the left.<br><br>Now let's explore the sub-menus at the bottom.</p><div class='pos-ticket' style='margin-bottom: 16px;'><div class='pos-ticket-header'>🍴 ORDER ITEMS</div><span style='color: var(--med-blue); margin-right: 4px; font-weight: bold;'>•</span> 14\" Hand-Tossed — Pepperoni</div><p style='font-size: 1rem; margin-top: 24px;'>👉 <strong>Action:</strong> Click the 'Half and Half' tab.</p>"
+                step: 20,
+                image: "resources/POS_assets/Stage_0/POS_19.png",
+                activeHitbox: "hb-half-and-half",
+                badge: "TUTORIAL",
+                title: "Sub-Menu Navigation",
+                desc: "The Pepperoni button turns orange, and the topping is added to the receipt on the left.<br><br>Now let's explore the sub-menus at the bottom.",
+                ticket: [
+                    { type: "order", title: "ORDER ITEMS", items: ["14\" Hand-Tossed — Pepperoni"] }
+                ],
+                action: "Click the 'Half and Half' tab."
             },
             {
-                "step": 21,
-                "image": "resources/POS_assets/Stage_0/POS_20.png",
-                "activeHitbox": "hb-specialty",
-                "instruction": "<p style='font-size: 0.85rem; color: #8085a6; margin-bottom: 4px; text-transform: uppercase; letter-spacing: 0.05em;'>Tutorial</p><p style='margin-bottom: 16px;'><strong>Segmented Builds</strong></p><p style='margin-bottom: 24px;'>This is the Half and Half page.</p><div class='pos-ticket' style='margin-bottom: 16px;'><div class='pos-ticket-header'>🍴 ORDER ITEMS</div><span style='color: var(--med-blue); margin-right: 4px; font-weight: bold;'>•</span> 14\" Hand-Tossed — Pepperoni</div><p style='font-size: 1rem; margin-top: 24px;'>👉 <strong>Action:</strong> Click the 'Specialty' tab.</p>"
+                step: 21,
+                image: "resources/POS_assets/Stage_0/POS_20.png",
+                activeHitbox: "hb-specialty",
+                badge: "TUTORIAL",
+                title: "Segmented Builds",
+                desc: "This is the Half and Half page.",
+                ticket: [
+                    { type: "order", title: "ORDER ITEMS", items: ["14\" Hand-Tossed — Pepperoni"] }
+                ],
+                action: "Click the 'Specialty' tab."
             },
             {
-                "step": 22,
-                "image": "resources/POS_assets/Stage_0/POS_21.png",
-                "activeHitbox": "hb-cooking-instructions",
-                "instruction": "<p style='font-size: 0.85rem; color: #8085a6; margin-bottom: 4px; text-transform: uppercase; letter-spacing: 0.05em;'>Tutorial</p><p style='margin-bottom: 16px;'><strong>Preset Specialty Recipies</strong></p><p style='margin-bottom: 24px;'>This is the Specialty pizzas page.</p><div class='pos-ticket' style='margin-bottom: 16px;'><div class='pos-ticket-header'>🍴 ORDER ITEMS</div><span style='color: var(--med-blue); margin-right: 4px; font-weight: bold;'>•</span> 14\" Hand-Tossed — Pepperoni</div><p style='font-size: 1rem; margin-top: 24px;'>👉 <strong>Action:</strong> Click the 'Cooking Instructions' tab.</p>"
+                step: 22,
+                image: "resources/POS_assets/Stage_0/POS_21.png",
+                activeHitbox: "hb-cooking-instructions",
+                badge: "TUTORIAL",
+                title: "Preset Specialty Recipes",
+                desc: "This is the Specialty pizzas page.",
+                ticket: [
+                    { type: "order", title: "ORDER ITEMS", items: ["14\" Hand-Tossed — Pepperoni"] }
+                ],
+                action: "Click the 'Cooking Instructions' tab."
             },
             {
-                "step": 23,
-                "image": "resources/POS_assets/Stage_0/POS_22.png",
-                "activeHitbox": "hb-everything-else-tab",
-                "instruction": "<p style='font-size: 0.85rem; color: #8085a6; margin-bottom: 4px; text-transform: uppercase; letter-spacing: 0.05em;'>Tutorial</p><p style='margin-bottom: 16px;'><strong>Cook-Style Parameters</strong></p><p style='margin-bottom: 24px;'>This is the Cooking Instructions page, where you can specify well-done, light bake, etc.</p><div class='pos-ticket' style='margin-bottom: 16px;'><div class='pos-ticket-header'>🍴 ORDER ITEMS</div><span style='color: var(--med-blue); margin-right: 4px; font-weight: bold;'>•</span> 14\" Hand-Tossed — Pepperoni</div><p style='font-size: 1rem; margin-top: 24px;'>👉 <strong>Action:</strong> Click the 'Everything Else' tab on the right to leave the pizza builder.</p>"
+                step: 23,
+                image: "resources/POS_assets/Stage_0/POS_22.png",
+                activeHitbox: "hb-everything-else-tab",
+                badge: "TUTORIAL",
+                title: "Cook-Style Parameters",
+                desc: "This is the Cooking Instructions page, where you can specify well-done, light bake, etc.",
+                ticket: [
+                    { type: "order", title: "ORDER ITEMS", items: ["14\" Hand-Tossed — Pepperoni"] }
+                ],
+                action: "Click the 'Everything Else' tab on the right to leave the pizza builder."
             },
             {
-                "step": 24,
-                "image": "resources/POS_assets/Stage_0/POS_23.png",
-                "activeHitbox": "hb-coupons-tab",
-                "instruction": "<p style='font-size: 0.85rem; color: #8085a6; margin-bottom: 4px; text-transform: uppercase; letter-spacing: 0.05em;'>Tutorial</p><p style='margin-bottom: 16px;'><strong>Non-Pizza Categories</strong></p><p style='margin-bottom: 24px;'>This is the 'Everything Else' tab. This is where you will find Breads, Desserts, Wings, Drinks, and other non-pizza items.</p><div class='pos-ticket' style='margin-bottom: 16px;'><div class='pos-ticket-header'>🍴 ORDER ITEMS</div><span style='color: var(--med-blue); margin-right: 4px; font-weight: bold;'>•</span> 14\" Hand-Tossed — Pepperoni</div><p style='font-size: 1rem; margin-top: 24px;'>👉 <strong>Action:</strong> Click the 'Coupons' tab on the right.</p>"
+                step: 24,
+                image: "resources/POS_assets/Stage_0/POS_23.png",
+                activeHitbox: "hb-coupons-tab",
+                badge: "TUTORIAL",
+                title: "Non-Pizza Categories",
+                desc: "This is the 'Everything Else' tab. This is where you will find Breads, Desserts, Wings, Drinks, and other non-pizza items.",
+                ticket: [
+                    { type: "order", title: "ORDER ITEMS", items: ["14\" Hand-Tossed — Pepperoni"] }
+                ],
+                action: "Click the 'Coupons' tab on the right."
             },
             {
-                "step": 25,
-                "image": "resources/POS_assets/Stage_0/POS_24.png",
-                "activeHitbox": "hb-payments-tab",
-                "instruction": "<p style='font-size: 0.85rem; color: #8085a6; margin-bottom: 4px; text-transform: uppercase; letter-spacing: 0.05em;'>Tutorial</p><p style='margin-bottom: 16px;'><strong>Promotion Engine</strong></p><p style='margin-bottom: 24px;'>This is the Coupons tab. You can select coupons from the list or use the 'Find Coupon by Code' button at the top.</p><div class='pos-ticket' style='margin-bottom: 16px;'><div class='pos-ticket-header'>🍴 ORDER ITEMS</div><span style='color: var(--med-blue); margin-right: 4px; font-weight: bold;'>•</span> 14\" Hand-Tossed — Pepperoni</div><p style='font-size: 1rem; margin-top: 24px;'>👉 <strong>Action:</strong> Click the 'Payments' tab on the right to proceed.</p>"
+                step: 25,
+                image: "resources/POS_assets/Stage_0/POS_24.png",
+                activeHitbox: "hb-payments-tab",
+                badge: "TUTORIAL",
+                title: "Promotion Engine",
+                desc: "This is the Coupons tab. You can select coupons from the list or use the 'Find Coupon by Code' button at the top.",
+                ticket: [
+                    { type: "order", title: "ORDER ITEMS", items: ["14\" Hand-Tossed — Pepperoni"] }
+                ],
+                action: "Click the 'Payments' tab on the right to proceed."
             },
             {
-                "step": 26,
-                "image": "resources/POS_assets/Stage_0/POS_25.png",
-                "activeHitbox": "hb-cash-later",
-                "instruction": "<p style='font-size: 0.85rem; color: #8085a6; margin-bottom: 4px; text-transform: uppercase; letter-spacing: 0.05em;'>Tutorial</p><p style='margin-bottom: 16px;'><strong>Checking Out</strong></p><p style='margin-bottom: 24px;'>This is the Payments screen. Here you will see the final total and select the payment method.</p><div class='pos-ticket' style='margin-bottom: 16px;'><div class='pos-ticket-header'>💳 PAYMENT METHOD</div><strong>Method:</strong> Cash (Later)</div><p style='font-size: 1rem; margin-top: 24px;'>👉 <strong>Action:</strong> Click the 'Cash (Later)' button since this is a delivery order.</p>"
+                step: 26,
+                image: "resources/POS_assets/Stage_0/POS_25.png",
+                activeHitbox: "hb-cash-later",
+                badge: "TUTORIAL",
+                title: "Checking Out",
+                desc: "This is the Payments screen. Here you will see the final total and select the payment method.",
+                ticket: [
+                    { type: "payment", title: "PAYMENT METHOD", items: [
+                        { label: "Method", value: "Cash (Later)" }
+                    ]}
+                ],
+                action: "Click the 'Cash (Later)' button since this is a delivery order."
             },
             {
-                "step": 27,
-                "image": "resources/POS_assets/Stage_0/POS_26.png",
-                "activeHitbox": "hb-finish-tab",
-                "instruction": "<p style='font-size: 0.85rem; color: #8085a6; margin-bottom: 4px; text-transform: uppercase; letter-spacing: 0.05em;'>Tutorial</p><p style='margin-bottom: 16px;'><strong>Order Review Confirmation</strong></p><p style='margin-bottom: 24px;'>Payment method selected.</p><div class='pos-ticket' style='margin-bottom: 16px;'><div class='pos-ticket-header'>💳 PAYMENT METHOD</div><strong>Method:</strong> Cash (Later)</div><p style='font-size: 1rem; margin-top: 24px;'>👉 <strong>Action:</strong> Click the 'Finish' tab on the bottom right.</p>"
+                step: 27,
+                image: "resources/POS_assets/Stage_0/POS_26.png",
+                activeHitbox: "hb-finish-tab",
+                badge: "TUTORIAL",
+                title: "Order Review Confirmation",
+                desc: "Payment method selected.",
+                ticket: [
+                    { type: "payment", title: "PAYMENT METHOD", items: [
+                        { label: "Method", value: "Cash (Later)" }
+                    ]}
+                ],
+                action: "Click the 'Finish' tab on the bottom right."
             },
             {
-                "step": 28,
-                "image": "resources/POS_assets/Stage_0/POS_27.png",
-                "activeHitbox": "hb-finish-checkout",
-                "instruction": "<p style='font-size: 0.85rem; color: #8085a6; margin-bottom: 4px; text-transform: uppercase; letter-spacing: 0.05em;'>Tutorial</p><p style='margin-bottom: 16px;'><strong>Order Completed Review</strong></p><p style='margin-bottom: 24px;'>Order Complete.</p><div class='pos-ticket' style='margin-bottom: 16px;'><div class='pos-ticket-header'>📋 CUSTOMER DETAILS</div><strong>Phone:</strong> (000) 000-0000<br><strong>Name:</strong> Training<br><strong>Address:</strong> 4550 Eldorado Pkwy, McKinney, TX 75070<div class='pos-ticket-header' style='margin-top: 12px;'>📋 SERVICE METHOD</div><strong>Type:</strong> Delivery<div class='pos-ticket-header' style='margin-top: 12px;'>🍴 ORDER ITEMS</div><span style='color: var(--med-blue); margin-right: 4px; font-weight: bold;'>•</span> 14\" Hand-Tossed — Pepperoni<div class='pos-ticket-header' style='margin-top: 12px;'>💳 PAYMENT METHOD</div><strong>Method:</strong> Cash (Later)</div><p style='font-size: 1rem; margin-top: 24px;'>👉 <strong>Action:</strong> Click 'Accept' to return to the main screen.</p>"
+                step: 28,
+                image: "resources/POS_assets/Stage_0/POS_27.png",
+                activeHitbox: "hb-finish-checkout",
+                badge: "TUTORIAL",
+                title: "Order Completed Review",
+                desc: "Order Complete. Review all customer, service, item, and payment details before returning to dispatch.",
+                ticket: [
+                    { type: "customer", title: "CUSTOMER DETAILS", items: [
+                        { label: "Phone", value: "(000) 000-0000" },
+                        { label: "Name", value: "Training" },
+                        { label: "Address", value: "4550 Eldorado Pkwy, McKinney, TX 75070" }
+                    ]},
+                    { type: "service", title: "SERVICE METHOD", items: [
+                        { label: "Type", value: "Delivery" }
+                    ]},
+                    { type: "order", title: "ORDER ITEMS", items: [
+                        "14\" Hand-Tossed — Pepperoni"
+                    ]},
+                    { type: "payment", title: "PAYMENT METHOD", items: [
+                        { label: "Method", value: "Cash (Later)" }
+                    ]}
+                ],
+                action: "Click 'Accept' to return to the main screen."
             },
             {
-                "step": 29,
-                "image": "resources/POS_assets/Stage_0/POS_7.png",
-                "activeHitbox": "hb-todays-orders-tab",
-                "instruction": "<p style='font-size: 0.85rem; color: #8085a6; margin-bottom: 4px; text-transform: uppercase; letter-spacing: 0.05em;'>Tutorial</p><p style='margin-bottom: 16px;'><strong>Administrative Modules</strong></p><p style='margin-bottom: 24px;'>You are back on the main screen, ready for the next customer.<br><br>Now let's look at a few administrative tabs.</p><p style='font-size: 1rem; margin-top: 24px;'>👉 <strong>Action:</strong> Click the 'Today's Orders' tab.</p>"
+                step: 29,
+                image: "resources/POS_assets/Stage_0/POS_7.png",
+                activeHitbox: "hb-todays-orders-tab",
+                badge: "TUTORIAL",
+                title: "Administrative Modules",
+                desc: "You are back on the main screen, ready for the next customer.<br><br>Now let's look at a few administrative tabs.",
+                action: "Click the 'Today's Orders' tab."
             },
             {
-                "step": 30,
-                "image": "resources/POS_assets/Stage_0/POS_28.png",
-                "activeHitbox": "hb-quick-payments-tab",
-                "instruction": "<p style='font-size: 0.85rem; color: #8085a6; margin-bottom: 4px; text-transform: uppercase; letter-spacing: 0.05em;'>Tutorial</p><p style='margin-bottom: 16px;'><strong>Audit Records Ledger</strong></p><p style='margin-bottom: 24px;'>This is the Today's Orders tab. Here, you can see all orders that have been placed since the store opened. You can filter the results as well as search for specific information, such as phone number, address, or name.<br>You can also find information regarding order status.</p><p style='font-size: 1rem; margin-top: 24px;'>👉 <strong>Action:</strong> Click the 'Quick Payments' tab.</p>"
+                step: 30,
+                image: "resources/POS_assets/Stage_0/POS_28.png",
+                activeHitbox: "hb-quick-payments-tab",
+                badge: "TUTORIAL",
+                title: "Audit Records Ledger",
+                desc: "This is the Today's Orders tab. Here, you can see all orders that have been placed since the store opened. You can filter the results as well as search for specific information, such as phone number, address, or name.<br><br>You can also find information regarding order status.",
+                action: "Click the 'Quick Payments' tab."
             },
             {
-                "step": 31,
-                "image": "resources/POS_assets/Stage_0/POS_29.png",
-                "activeHitbox": "hb-caller-ID",
-                "instruction": "<p style='font-size: 0.85rem; color: #8085a6; margin-bottom: 4px; text-transform: uppercase; letter-spacing: 0.05em;'>Tutorial</p><p style='margin-bottom: 16px;'><strong>Pending Ledger Clearances</strong></p><p style='margin-bottom: 24px;'>This is the Quick Payments tab.<br>This tab contains all cash orders that have not been paid for. It is important to check here for carryout customers.</p><p style='font-size: 1rem; margin-top: 24px;'>👉 <strong>Action:</strong> Click on the <strong>Caller ID</strong> button to go back to the main screen. We'll practice some examples next.</p>"
+                step: 31,
+                image: "resources/POS_assets/Stage_0/POS_29.png",
+                activeHitbox: "hb-caller-ID",
+                badge: "TUTORIAL",
+                title: "Pending Ledger Clearances",
+                desc: "This is the Quick Payments tab.<br><br>This tab contains all cash orders that have not been paid for. It is important to check here for carryout customers.",
+                action: "Click on the 'Caller ID' button to go back to the main screen. We'll practice some examples next."
             },
             {
-                "step": 32,
-                "image": "resources/POS_assets/Stage_3/POS_F.png",
-                "activeHitbox": "hb-anywhere",
-                "instruction": "<p style='font-size: 0.85rem; color: #8085a6; margin-bottom: 4px; text-transform: uppercase; letter-spacing: 0.05em;'>Stage 0 Complete</p><p style='margin-bottom: 16px;'><strong>POS Overview Finished!</strong><br><br>Great job! You've successfully toured the main screens, tabs, and payment ledgers of the POS system.</p><p style='margin-bottom: 24px;'>Next up in Stage 1, you'll start building real pizza orders—selecting sizes, crust options, specialty sauces, and custom topping combinations.</p><p style='font-size: 1rem; margin-top: 24px;'>👉 <strong>Action:</strong> Click anywhere on the POS screen to proceed to Stage 1.</p>"
+                step: 32,
+                image: "resources/POS_assets/Stage_3/POS_F.png",
+                activeHitbox: "hb-anywhere",
+                badge: "STAGE 0 COMPLETE",
+                badgeClass: "badge-live",
+                title: "POS Overview Finished!",
+                desc: "Great job! You've successfully toured the main screens, tabs, and payment ledgers of the POS system.<br><br>Next up in Stage 1, you'll start building real pizza orders—selecting sizes, crust options, specialty sauces, and custom topping combinations.",
+                cardHtml: `<div class="pos-card-guidance" style="text-align: center; padding: 18px 12px; margin-top: 10px;">
+                    <img src="https://teamwow-assets.pages.dev/image/custom-emojis/celebration_popper.png" style="width: 56px; height: 56px; object-fit: contain; margin-bottom: 8px;" alt="Celebration">
+                    <div style="font-family: 'Header2', sans-serif; font-size: 1.25rem; color: var(--lava-1100); text-transform: uppercase;">Overview Conquered!</div>
+                    <p style="font-family: 'Condensed', sans-serif; font-size: 0.95rem; color: var(--lava-1000); margin: 6px 0 0 0;">You have mastered the layout and navigation of Pulse POS.</p>
+                </div>`,
+                action: "Click anywhere on the POS screen to proceed to Stage 1."
             }
         ];
 
@@ -494,22 +777,26 @@
 
             if (audioPanel) audioPanel.style.display = 'block';
 
-            let html = `<div class="audio-header"><span class="audio-pulse-indicator"></span> Live Audio Call</div>`;
-            html += `<div class="audio-track-stack">`;
+            let html = `<div class="pos-card-audio-compact">`;
 
             tracks.forEach((track, index) => {
                 const isLocked = isSequential && index > 0;
                 const lockClass = isLocked ? 'locked' : '';
                 const lockIcon = isLocked ? '🔒 ' : '';
+                const label = track.label || "Kickoff Message";
 
                 html += `
-                    <div id="track-row-${index}" class="audio-track-row ${lockClass}">
-                        <div class="track-label">${lockIcon}${track.label}</div>
-                        <div style="display: flex; gap: 6px; align-items: center;">
-                            <span id="badge-track-${index}" class="track-badge pending">Unheard</span>
-                            <button id="btn-track-${index}" class="audio-btn" style="padding: 4px 10px; font-size: 0.8rem;" 
-                                ${isLocked ? 'disabled' : ''} onclick="playTrack(${index})">
-                                ▶ Play
+                    <div id="track-row-${index}" class="pos-audio-row-compact ${lockClass}">
+                        <div class="pos-audio-left">
+                            <img src="https://teamwow-assets.pages.dev/image/custom-emojis/phone.png" alt="Audio" class="pos-audio-mini-icon">
+                            <span class="pos-audio-dot"></span>
+                            <span class="pos-audio-label">${lockIcon}${label}</span>
+                        </div>
+                        <div class="pos-audio-right">
+                            <span id="badge-track-${index}" class="pos-audio-badge">UNHEARD</span>
+                            <button id="btn-track-${index}" class="pos-audio-play-btn" ${isLocked ? 'disabled' : ''} onclick="playTrack(${index})">
+                                <svg width="11" height="11" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3l15 9-15 9z" fill="#FFFFFF"/></svg>
+                                <span id="btn-text-${index}">Play</span>
                             </button>
                         </div>
                     </div>
@@ -533,16 +820,22 @@
             if (!stepData || !stepData.audio) return;
 
             const tracks = stepData.audio.tracks || [
-                { id: "track-0", label: "Live Call", file: stepData.audio.file }
+                { id: "track-0", label: "Kickoff Message", file: stepData.audio.file }
             ];
 
             const targetTrack = tracks[index];
             if (!targetTrack) return;
 
-            if (currentPlayingTrackIndex === index && !audioPlayer.paused) {
-                audioPlayer.pause();
-                updateTrackUI(index, 'paused');
-                return;
+            if (currentPlayingTrackIndex === index) {
+                if (!audioPlayer.paused) {
+                    audioPlayer.pause();
+                    updateTrackUI(index, 'paused');
+                    return;
+                } else if (audioPlayer.src && !audioPlayer.ended) {
+                    audioPlayer.play().catch(err => console.warn("Audio resume error:", err));
+                    updateTrackUI(index, 'playing');
+                    return;
+                }
             }
 
             audioPlayer.src = targetTrack.file;
@@ -584,21 +877,315 @@
             if (!badge || !btn) return;
 
             if (state === 'playing') {
-                badge.className = 'track-badge playing';
-                badge.innerText = 'Playing';
-                btn.innerHTML = '⏸ Pause';
+                badge.className = 'pos-audio-badge playing';
+                badge.innerText = 'PLAYING';
+                btn.innerHTML = `<svg width="12" height="12" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="4" width="4" height="16" fill="#FFFFFF"/><rect x="14" y="4" width="4" height="16" fill="#FFFFFF"/></svg><span>Pause</span>`;
             } else if (state === 'paused') {
-                badge.className = 'track-badge pending';
-                badge.innerText = 'Paused';
-                btn.innerHTML = '▶ Resume';
+                badge.className = 'pos-audio-badge';
+                badge.innerText = 'PAUSED';
+                btn.innerHTML = `<svg width="12" height="12" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3l15 9-15 9z" fill="#FFFFFF"/></svg><span>Resume</span>`;
             } else if (state === 'complete') {
-                badge.className = 'track-badge complete';
-                badge.innerText = '✓ Complete';
-                btn.innerHTML = '🔄 Replay';
+                badge.className = 'pos-audio-badge complete';
+                badge.innerText = '✓ COMPLETE';
+                btn.innerHTML = `<svg width="12" height="12" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5V1L7 6l5 5V7c3.31 0 6 2.69 6 6 0 1.01-.25 1.97-.7 2.8l1.46 1.46C19.54 15.95 20 14.53 20 13c0-4.42-3.58-8-8-8zm-6 8c0-1.01.25-1.97.7-2.8L5.24 8.74C4.46 10.05 4 11.47 4 13c0 4.42 3.58 8 8 8v4l5-5-5-5v4c-3.31 0-6-2.69-6-6z" fill="#FFFFFF"/></svg><span>Replay</span>`;
             } else if (state === 'pending') {
-                badge.className = 'track-badge pending';
-                badge.innerText = 'Unheard';
-                btn.innerHTML = '▶ Play';
+                badge.className = 'pos-audio-badge';
+                badge.innerText = 'UNHEARD';
+                btn.innerHTML = `<svg width="12" height="12" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3l15 9-15 9z" fill="#FFFFFF"/></svg><span>Play</span>`;
+            }
+        }
+
+        function formatActionDirective(rawText) {
+            if (!rawText) return '';
+            let clean = rawText.replace(/^👉\s*/, '').replace(/^Action:\s*/i, '').trim();
+            // Convert bold/strong tags to token
+            clean = clean.replace(/<strong[^>]*>(.*?)<\/strong>/gi, '<KEYCHIP>$1</KEYCHIP>');
+            // Convert single quotes to token
+            clean = clean.replace(/'([^']+)'/g, '<KEYCHIP>$1</KEYCHIP>');
+            // Convert double quotes to token
+            clean = clean.replace(/"([^"]+)"/g, '<KEYCHIP>$1</KEYCHIP>');
+            // Convert brackets to token
+            clean = clean.replace(/\[([^\]]+)\]/g, '<KEYCHIP>$1</KEYCHIP>');
+            // Also chip pizza sizes (10", 12", 14", 16") with inch marks
+            clean = clean.replace(/\b(10"|12"|14"|16")/gi, '<KEYCHIP>$1</KEYCHIP>');
+            // Finalize tokens into white pos-key-chip spans
+            clean = clean.replace(/<KEYCHIP>(.*?)<\/KEYCHIP>/gi, '<span class="pos-key-chip">$1</span>');
+            // Clean any nested duplicates
+            clean = clean.replace(/<span class="pos-key-chip">\s*<span class="pos-key-chip">(.*?)<\/span>\s*<\/span>/gi, '<span class="pos-key-chip">$1</span>');
+            return clean;
+        }
+
+        function renderTicketBlock(ticketData) {
+            if (!ticketData) return '';
+            if (typeof ticketData === 'string') {
+                return formatTicketHtml(ticketData);
+            }
+            if (Array.isArray(ticketData)) {
+                let out = '';
+                ticketData.forEach(sec => {
+                    let iconSrc = 'https://teamwow-assets.pages.dev/image/custom-emojis/cust-detail.png';
+                    if (sec.type === 'order') iconSrc = 'https://teamwow-assets.pages.dev/image/custom-emojis/dominos_box_3d.png';
+                    if (sec.type === 'payment') iconSrc = 'https://teamwow-assets.pages.dev/image/custom-emojis/payment.png';
+                    if (sec.type === 'service') iconSrc = 'https://teamwow-assets.pages.dev/image/custom-emojis/cartop_3d_right.png';
+
+                    out += `<div class="pos-card-ticket" style="margin-bottom: 10px;">
+                        <div class="pos-ticket-title-row">
+                            <img src="${iconSrc}" class="pos-ticket-icon" alt="${sec.title}">
+                            <span class="pos-ticket-title">${sec.title}</span>
+                        </div>`;
+                    if (sec.type === 'order') {
+                        sec.items.forEach(item => {
+                            out += `<div class="pos-ticket-item-row" style="margin-top: 4px;">
+                                <span class="pos-ticket-item-bullet">•</span>
+                                <span>${item}</span>
+                            </div>`;
+                        });
+                    } else {
+                        sec.items.forEach(item => {
+                            out += `<div class="pos-ticket-row" style="margin-top: 4px;">
+                                <span class="pos-ticket-label">${item.label}:</span>
+                                <span class="pos-ticket-value">${item.value}</span>
+                            </div>`;
+                        });
+                    }
+                    out += `</div>`;
+                });
+                return out;
+            }
+            return '';
+        }
+
+        function formatTicketHtml(rawHtml) {
+            if (!rawHtml) return '';
+            const tempDiv = document.createElement('div');
+            tempDiv.innerHTML = rawHtml;
+
+            const headers = tempDiv.querySelectorAll('.pos-ticket-header');
+            if (headers.length === 0) {
+                return rawHtml.replace(/class=['"]pos-ticket['"]/gi, 'class="pos-ticket-card"');
+            }
+
+            let cardsHtml = '<div class="pos-ticket-container">';
+
+            headers.forEach(hdr => {
+                let cleanTitle = hdr.textContent.replace(/[📋🍴💳]\s*/g, '').trim();
+                let iconSrc = 'https://teamwow-assets.pages.dev/image/custom-emojis/custinfov3.png';
+                let fallbackSrc = '../image/custom-emojis/custinfov3.png';
+                if (/order|item/i.test(cleanTitle)) {
+                    iconSrc = 'https://teamwow-assets.pages.dev/image/custom-emojis/boxv2.png';
+                    fallbackSrc = '../image/custom-emojis/boxv2.png';
+                } else if (/payment|tender/i.test(cleanTitle)) {
+                    iconSrc = 'https://teamwow-assets.pages.dev/image/custom-emojis/paymentv3.png';
+                    fallbackSrc = '../image/custom-emojis/paymentv3.png';
+                } else if (/service|method/i.test(cleanTitle)) {
+                    iconSrc = 'https://teamwow-assets.pages.dev/image/custom-emojis/cartop_simple.png';
+                    fallbackSrc = '../image/custom-emojis/cartop_simple.png';
+                }
+
+                // Extract all nodes between this header and the next header
+                let bodyContent = '';
+                let sibling = hdr.nextSibling;
+                while (sibling && (!sibling.classList || !sibling.classList.contains('pos-ticket-header'))) {
+                    if (sibling.nodeType === Node.TEXT_NODE) {
+                        const txt = sibling.textContent.trim();
+                        if (txt) bodyContent += txt + ' ';
+                    } else if (sibling.nodeType === Node.ELEMENT_NODE) {
+                        bodyContent += sibling.outerHTML;
+                    }
+                    sibling = sibling.nextSibling;
+                }
+
+                // Format bullet items (with styled separator between pizza size/crust and toppings)
+                let formattedBody = bodyContent.replace(/(?:<span[^>]*>[•*]<\/span>|•)\s*([\s\S]*?)(?=(?:<span[^>]*>[•*]<\/span>|•|<br\s*\/?>|$))/gi, function(_, text) {
+                    let itemText = text.replace(/<br\s*\/?>\s*$/i, '').trim();
+                    itemText = itemText.replace(/<span[^>]*>(\[[^\]]+\])<\/span>/gi, '<span class="pos-item-modifier">$1</span>');
+                    if (itemText.includes('[') && !itemText.includes('pos-item-modifier')) {
+                        itemText = itemText.replace(/(\[[^\]]+\])/g, '<span class="pos-item-modifier">$1</span>');
+                    }
+                    const pizzaRegex = /^(\d+["']?\s*(?:Hand-Tossed|Pan|Thin Crust|Thin|New York|Gluten Free|Brooklyn|Hand Tossed)(?:\s*Pizza)?)\s*(?:[-–—]\s*)?([A-Za-z].*)$/i;
+                    if (pizzaRegex.test(itemText)) {
+                        itemText = itemText.replace(pizzaRegex, '<span class="pos-item-base">$1</span> <span class="pos-item-sep">&ndash;</span> <span class="pos-item-toppings">$2</span>');
+                    }
+                    return `<div class="pos-ticket-item-row"><span class="pos-ticket-item-bullet">•</span><span class="pos-ticket-item-text">${itemText}</span></div>`;
+                });
+
+                // Format key-value pairs
+                formattedBody = formattedBody.replace(/<strong>(Phone|Name|Type|Method|Address):<\/strong>\s*([^<]+)/gi, function(_, label, val) {
+                    return `<div class="pos-ticket-data-row"><span class="pos-ticket-label">${label.toUpperCase()}:</span> <span class="pos-ticket-value">${val.trim()}</span></div>`;
+                });
+
+                // Clean any leftover double tags or spaces
+                formattedBody = formattedBody.replace(/(?:<br\s*\/?>\s*)+/gi, '').trim();
+
+                cardsHtml += `
+                    <div class="pos-ticket-card">
+                        <div class="pos-ticket-header-row">
+                            <img src="${iconSrc}" onerror="this.src='${fallbackSrc}'" class="pos-ticket-icon" alt="${cleanTitle}">
+                            <span class="pos-ticket-title">${cleanTitle}</span>
+                        </div>
+                        <div class="pos-ticket-card-body">
+                            ${formattedBody}
+                        </div>
+                    </div>
+                `;
+            });
+
+            cardsHtml += '</div>';
+            return cardsHtml;
+        }
+
+        function showError(text) {
+            const errorTextEl = document.getElementById('error-message-text');
+            if (errorTextEl) {
+                errorTextEl.innerText = text;
+            } else {
+                errorMsg.innerText = text;
+            }
+            errorMsg.style.display = 'flex';
+        }
+
+        function renderStepInstruction(stepData, stepIndex) {
+            const badgeEl = document.getElementById('pos-step-badge');
+            const counterEl = document.getElementById('pos-step-counter');
+            const fillEl = document.getElementById('pos-progress-fill');
+            const titleEl = document.getElementById('pos-step-title');
+            const descEl = document.getElementById('pos-step-desc');
+            const cardSlot = document.getElementById('instruction-text');
+            const actionEl = document.getElementById('pos-action-instruction');
+
+            const totalSteps = sequence.length;
+            const currentStepNum = stepIndex + 1;
+            const pct = Math.round((currentStepNum / totalSteps) * 100);
+
+            if (counterEl) counterEl.textContent = `STEP ${currentStepNum} OF ${totalSteps}`;
+            if (fillEl) fillEl.style.width = `${pct}%`;
+
+            if (stepData.title) {
+                if (badgeEl) {
+                    badgeEl.textContent = stepData.badge || 'TUTORIAL';
+                    badgeEl.className = 'pos-step-badge ' + (stepData.badgeClass || 'badge-tutorial');
+                }
+                if (titleEl) titleEl.textContent = stepData.title;
+                if (descEl) descEl.innerHTML = '';
+
+                let bodyHtml = '';
+                if (stepData.ticket) {
+                    bodyHtml = renderTicketBlock(stepData.ticket);
+                } else if (stepData.cardHtml) {
+                    bodyHtml = stepData.cardHtml;
+                } else if (stepData.desc) {
+                    bodyHtml = `<p class="pos-body-text">${stepData.desc}</p>`;
+                }
+                if (cardSlot) cardSlot.innerHTML = bodyHtml;
+                if (actionEl) actionEl.innerHTML = formatActionDirective(stepData.action || '');
+                return;
+            }
+
+            // Fallback parsing for legacy HTML strings
+            const raw = stepData.instruction || '';
+            const temp = document.createElement('div');
+            temp.innerHTML = raw;
+
+            const firstP = temp.querySelector('p');
+            let badgeText = 'TUTORIAL';
+            if (firstP && firstP.textContent) {
+                const txt = firstP.textContent.trim().toUpperCase();
+                if (txt && !txt.includes('ACTION')) badgeText = txt;
+            }
+            if (badgeEl) {
+                badgeEl.textContent = badgeText;
+                badgeEl.className = 'pos-step-badge ' + (badgeText.includes('LIVE') ? 'badge-live' : 'badge-tutorial');
+            }
+
+            const ticketEl = temp.querySelector('.pos-ticket, .pos-card-ticket');
+            let ticketHtml = '';
+            if (ticketEl) {
+                ticketHtml = formatTicketHtml(ticketEl.outerHTML);
+                ticketEl.remove();
+            }
+
+            const strongEl = temp.querySelector('strong');
+            let titleText = 'Tutorial Walkthrough';
+            if (strongEl) {
+                const sTxt = strongEl.textContent.trim();
+                if (!sTxt.toLowerCase().includes('action')) {
+                    titleText = sTxt;
+                }
+            }
+
+            // Topic change steps show the header title. Active ticket steps hide it!
+            const isTopicChange = !ticketHtml || stepIndex === 0 || stepIndex >= totalSteps - 2;
+            if (titleEl) {
+                if (isTopicChange) {
+                    titleEl.style.display = 'block';
+                    titleEl.textContent = titleText;
+                } else {
+                    titleEl.style.display = 'none';
+                    titleEl.textContent = '';
+                }
+            }
+
+                        // Clean DOM Action extraction and empty tags purge
+            let actionText = stepData.action || '';
+            if (!actionText && temp) {
+                const actionRegex = /(?:<br\s*\/?>)*\s*(?:👉\s*)?(?:<strong>\s*)?Action:\s*(?:<\/strong>\s*)?([\s\S]*)$/i;
+                const match = temp.innerHTML.match(actionRegex);
+                if (match) {
+                    actionText = match[1].replace(/<\/p>$/i, '').trim();
+                    temp.innerHTML = temp.innerHTML.replace(actionRegex, '').trim();
+                }
+            }
+            // Purge empty elements so no phantom gap is left behind
+            temp.querySelectorAll('p, div, span').forEach(el => {
+                if (!el.textContent.trim() && !el.querySelector('img')) {
+                    el.remove();
+                }
+            });
+            const actionStrip = document.getElementById('pos-action-strip');
+            if (actionText && actionText.trim() && !/follow the on-screen/i.test(actionText)) {
+                if (actionStrip) actionStrip.style.display = 'flex';
+                if (actionEl) actionEl.innerHTML = formatActionDirective(actionText);
+            } else {
+                if (actionStrip) actionStrip.style.display = 'none';
+                if (actionEl) actionEl.innerHTML = '';
+            }
+
+            if (descEl) descEl.innerHTML = '';
+            if (cardSlot) {
+                let combined = '';
+                const narrative = temp.innerHTML.trim();
+
+                // 1. ANCHOR ORDER TICKET AT THE TOP
+                if (ticketHtml) {
+                    combined += ticketHtml;
+                }
+
+                // 2. PRONOUNCED STEP GUIDANCE BELOW THE TICKET
+                if (narrative) {
+                    if (ticketHtml) {
+                        combined += `
+                            <div class="pos-step-guidance-card">
+                                <div class="pos-guidance-header">
+                                    <img src="https://teamwow-assets.pages.dev/image/custom-emojis/Lightbulb.png" onerror="this.src='../image/custom-emojis/Lightbulb.png'" alt="Guidance" class="dominos-emoji" style="width: 16px; height: 16px; object-fit: contain;">
+                                    <span class="pos-guidance-label">STEP GUIDANCE</span>
+                                </div>
+                                <div class="pos-guidance-body">
+                                    ${narrative}
+                                </div>
+                            </div>
+                        `;
+                    } else {
+                        combined += `<div class="pos-step-narrative" style="margin-bottom: 10px; font-family: 'Condensed', sans-serif; font-size: 1.05rem; line-height: 1.35; color: var(--lava-1100);">${narrative}</div>`;
+                    }
+                }
+                cardSlot.innerHTML = combined;
+
+                // Automatic follow-along scrolling (trainee never gets lost)
+                const contentContainer = document.getElementById('pos-step-content');
+                requestAnimationFrame(() => {
+                    if (contentContainer) contentContainer.scrollTop = contentContainer.scrollHeight;
+                    if (cardSlot) cardSlot.scrollTop = cardSlot.scrollHeight;
+                });
             }
         }
 
@@ -617,13 +1204,11 @@
                 if (stepData && stepData.audio && (stepData.audio.requireAllPlayed || (stepData.audio.tracks && stepData.audio.tracks.length > 1))) {
                     const totalTracks = stepData.audio.tracks ? stepData.audio.tracks.length : 1;
                     if (completedTracks.size < totalTracks) {
-                        errorMsg.innerText = "🎧 Please finish listening to the audio recording to continue.";
-                        errorMsg.style.display = 'block';
+                        showError("Please finish listening to the audio recording to continue.");
                         return;
                     }
                 }
-                errorMsg.innerText = "❌ Incorrect Click. Try again.";
-                errorMsg.style.display = 'block';
+                showError("Incorrect Click. Try again.");
                 wrongClicks++; // Increments the error counter
             });
 
@@ -661,14 +1246,30 @@
             // Save that Stage 0 is complete and Stage 1 is up next
             const answers = {
                 "currentStage": 1, // <--- Stage 1 is next!
+                "currentStep": 0,
                 "Stage 0 Wrong Clicks": wrongClicks,
                 "Stage 0 Status": "Completed"
             };
             const answersStr = encodeURIComponent(JSON.stringify(answers));
 
+            // Sync directly to Cloudflare D1 edge database
+            fetch('/api/lms', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                    action: 'update',
+                    id: id,
+                    market: market,
+                    module: moduleName,
+                    timeSpent: timeSpent,
+                    status: status,
+                    answers: answers
+                }),
+                keepalive: true
+            }).catch(() => {});
+
             const url = `${AUTH_SCRIPT_URL}?action=update&market=${market}&id=${id}&module=${encodeURIComponent(moduleName)}&timeSpent=${timeSpent}&answers=${answersStr}&status=${status}`;
-            
-            fetch(url, { method: 'GET', credentials: 'omit' });
+            fetch(url, { method: 'GET', credentials: 'omit', keepalive: true }).catch(() => {});
         }
 
         let imageRetryTimer = null;
@@ -732,8 +1333,19 @@
                     if (activeHb) {
                         activeHb.style.display = 'block';
                         
-                        // Flip arrow to bottom on Steps 0 and 1, top for all other steps
-                        if (stepIndex === 0 || stepIndex === 1) {
+                        // Dynamically determine if hitbox is near top of screen (<20% or top band element) -> come from below
+                        const topHitboxIds = [
+                            'hb-order-entry', 'hb-pink-clock', 'hb-quantity-down', 'hb-quantity-up', 
+                            'hb-quantity-box', 'hb-new-pizza', 'hb-delete-item', 'hb-new-bread', 
+                            'hb-new-wings', 'hb-new-pasta', 'hb-new-sandwich', 'hb-new-drink', 
+                            'hb-find-coupon-code', 'hb-exit-order'
+                        ];
+                        const hbRect = activeHb.getBoundingClientRect();
+                        const wrapRect = hitboxWrapper ? hitboxWrapper.getBoundingClientRect() : null;
+                        const relTop = wrapRect ? (hbRect.top - wrapRect.top) : activeHb.offsetTop;
+                        const topPct = (wrapRect && wrapRect.height > 0) ? ((relTop / wrapRect.height) * 100) : 100;
+                        const isTopHitbox = topHitboxIds.includes(hbId) || topPct < 20 || relTop < 90;
+                        if (isTopHitbox) {
                             activeHb.classList.add('arrow-bottom');
                         } else {
                             activeHb.classList.remove('arrow-bottom'); 
@@ -751,6 +1363,9 @@
         }
 
         function loadStep(stepIndex) {
+            currentStep = stepIndex;
+            window.currentStep = stepIndex;
+            window.sequence = sequence;
             const currentUserId = localStorage.getItem('tw_id') || 'guest';
 
             if (stepIndex >= sequence.length) {
@@ -773,7 +1388,7 @@
             });
 
             const stepData = sequence[stepIndex];
-            instructionText.innerHTML = stepData.instruction;
+            renderStepInstruction(stepData, stepIndex);
 
             // Preload next 3 steps in background for instant transitions
             for (let i = 1; i <= 3; i++) {
@@ -799,37 +1414,6 @@
                 loadStep(currentStep);
             }        
         }
-
-        document.addEventListener("DOMContentLoaded", function() {
-            if (localStorage.getItem('tw_admin_mode') === 'true') {
-                const headerRight = document.querySelector('header > div:last-child');
-                if (headerRight) {
-                    const select = document.createElement('select');
-                    select.style.cssText = "background: #ffc107; color: #000; border: none; border-radius: 20px; padding: 0.3rem 0.8rem; font-family: 'OneDotCd-Bold'; font-size: 0.9rem; cursor: pointer;";
-                    select.onchange = function() { window.location.href = this.value; };
-                    
-                    const currentFile = window.location.pathname.split('/').pop() || 'POS_Simulator_Stage_0.html';
-                    
-                    const stages = [
-                        { file: 'POS_Simulator_Stage_0.html', label: '👑 Stage 0 (Tutorial)' },
-                        { file: 'POS_Simulator_Stage_1.html', label: '👑 Stage 1 (Basic Order)' },
-                        { file: 'POS_Simulator_Stage_2.html', label: '👑 Stage 2 (Advanced)' },
-                        { file: 'POS_Simulator_Stage_3.html', label: '👑 Stage 3 (Phone Orders)' },
-                        { file: 'POS_Simulator_Stage_4.html', label: '👑 Stage 4 (Evaluation)' }
-                    ];
-
-                    stages.forEach(st => {
-                        const opt = document.createElement('option');
-                        opt.value = st.file;
-                        opt.textContent = st.label;
-                        if (currentFile.includes(st.file)) opt.selected = true;
-                        select.appendChild(opt);
-                    });
-
-                    headerRight.appendChild(select);
-                }
-            }
-        });
     </script>
 </body>
 </html>

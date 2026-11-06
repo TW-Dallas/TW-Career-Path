@@ -125,8 +125,16 @@
             display: inline-flex;
             align-items: center;
             gap: 10px;
-            flex-wrap: wrap;
+            flex-wrap: nowrap;
             justify-content: flex-end;
+        }
+
+        .custom-emoji {
+            width: 16px;
+            height: 16px;
+            object-fit: contain;
+            vertical-align: -2px;
+            display: inline-block;
         }
 
         .market-pill {
@@ -349,10 +357,21 @@
                 max-height: none;
             }
 
+            .column-right {
+                display: flex !important;
+                flex-direction: column !important;
+                gap: 14px !important;
+            }
+
             #panel-class-selection {
                 height: auto !important;
                 max-height: none !important;
                 margin-bottom: 0;
+                padding: 16px 14px !important;
+            }
+
+            .search-row {
+                margin-bottom: 14px !important;
             }
 
             #classListContainer {
@@ -361,15 +380,72 @@
                 overflow: visible !important;
             }
 
+            /* On mobile: Hide empty roster placeholder until a class is actually selected */
+            #rosterPlaceholder {
+                display: none !important;
+            }
+
+            #rosterContainer:not(.has-active-roster) {
+                display: none !important;
+            }
+
             #rosterContainer {
+                display: flex !important;
+                flex-direction: column !important;
                 height: auto !important;
                 max-height: none !important;
                 margin-bottom: 0;
+                overflow: visible !important;
+                width: 100% !important;
+                box-sizing: border-box !important;
             }
 
             #rosterActiveView {
+                display: flex !important;
+                flex-direction: column !important;
                 height: auto !important;
                 max-height: none !important;
+                width: 100% !important;
+                box-sizing: border-box !important;
+            }
+
+            .roster-header-banner {
+                flex-direction: column !important;
+                align-items: stretch !important;
+                gap: 12px !important;
+                padding: 14px 16px !important;
+                width: 100% !important;
+                box-sizing: border-box !important;
+            }
+
+            .roster-action-toolbar {
+                display: grid !important;
+                grid-template-columns: repeat(3, 1fr) !important;
+                gap: 8px !important;
+                width: 100% !important;
+            }
+
+            .roster-action-toolbar .toolbar-btn {
+                display: flex !important;
+                align-items: center !important;
+                justify-content: center !important;
+                gap: 5px !important;
+                padding: 9px 4px !important;
+                font-size: 11.5px !important;
+                text-align: center !important;
+                white-space: nowrap !important;
+                width: 100% !important;
+                box-sizing: border-box !important;
+            }
+
+            .roster-notice-bar {
+                display: flex !important;
+                align-items: flex-start !important;
+                width: 100% !important;
+                box-sizing: border-box !important;
+                padding: 10px 14px !important;
+                font-size: 12.5px !important;
+                line-height: 1.4 !important;
             }
 
             #rosterActiveView .table-responsive {
@@ -377,10 +453,48 @@
                 height: auto !important;
                 overflow-y: visible !important;
                 overflow-x: auto !important;
+                width: 100% !important;
+                box-sizing: border-box !important;
+            }
+
+            #emptyRosterMsg {
+                width: 100% !important;
+                box-sizing: border-box !important;
+                padding: 24px 16px !important;
+                text-align: center !important;
+                line-height: 1.5 !important;
             }
 
             #panel-history-search {
                 margin-bottom: 0;
+            }
+
+            /* Mobile Filter Pills: Generous Spacing & Balanced Full-Width Grid */
+            .filter-section {
+                gap: 10px !important;
+                margin-bottom: 16px !important;
+            }
+
+            .filter-row {
+                display: flex !important;
+                gap: 8px !important;
+                width: 100% !important;
+                flex-wrap: nowrap !important;
+            }
+
+            .filter-pill {
+                flex: 1 1 0 !important;
+                text-align: center !important;
+                justify-content: center !important;
+                align-items: center !important;
+                display: inline-flex !important;
+                padding: 4px 2px !important;
+                font-size: 14px !important;
+                letter-spacing: 0.25px !important;
+                white-space: nowrap !important;
+                min-height: 36px !important;
+                max-height: 36px !important;
+                box-sizing: border-box !important;
             }
         }
 
@@ -542,10 +656,11 @@
             background: var(--crust-light);
             border: 1px solid var(--crust-med);
             color: var(--crust-deep);
-            padding: 3px 10px;
+            padding: 2px 10px;
             border-radius: var(--radius-pill);
             font-family: 'Subhead1', 'OneDotCd-Bold', sans-serif;
-            font-size: 11.5px;
+            font-size: 13.5px;
+            letter-spacing: 0.2px;
             cursor: pointer;
             transition: all 0.15s ease;
             user-select: none;
@@ -925,7 +1040,7 @@
             border: 1px solid var(--crust-med);
         }
 
-        /* MODALS */
+        /* MODALS (CANONICAL LMS COLORED TOP BAR MODAL SYSTEM) */
         .modal-overlay {
             position: fixed;
             top: 0;
@@ -950,44 +1065,81 @@
         }
 
         .modal-card {
-            background: white;
-            border-radius: var(--border-radius);
-            max-width: 520px;
-            width: 100%;
+            background: var(--crust-base, #fefaf6);
+            border-radius: 14px;
+            max-width: 540px;
+            width: 92%;
             border: 2px solid var(--crust-med);
-            box-shadow: 0 16px 40px rgba(0, 0, 0, 0.3);
+            border-top: 6px solid var(--brand-blue);
+            box-shadow: 0 16px 48px rgba(71, 43, 16, 0.28);
             overflow: hidden;
             display: flex;
             flex-direction: column;
             max-height: 90vh;
+            position: relative;
+            box-sizing: border-box;
+            animation: modalFadeIn 0.25s ease-out;
+        }
+
+        #historyModal .modal-card {
+            max-width: 580px;
+            width: 94%;
+        }
+
+        @keyframes modalFadeIn {
+            from { opacity: 0; transform: translateY(12px) scale(0.98); }
+            to { opacity: 1; transform: translateY(0) scale(1); }
         }
 
         .modal-header {
-            background: var(--dark-blue);
-            color: white;
-            padding: 12px 18px;
+            background: transparent;
+            padding: 20px 22px 6px 22px;
             display: flex;
             justify-content: space-between;
-            align-items: center;
-            border-bottom: 3px solid var(--brand-red);
+            align-items: flex-start;
+            border-bottom: none;
+            position: relative;
         }
 
-        .modal-header h3 {
-            font-family: 'Subhead1', 'OneDotCd-Bold', sans-serif;
-            font-size: 17px;
+        .modal-header-titles {
+            display: flex;
+            flex-direction: column;
+            gap: 2px;
+            padding-right: 28px;
+        }
+
+        .modal-header h3, #historyModalTitle {
+            font-family: 'PizzaPress', 'Header1', sans-serif;
+            font-size: 1.45rem;
             margin: 0;
             letter-spacing: 0.5px;
             text-transform: uppercase;
+            color: var(--dark-blue) !important;
+            font-weight: normal !important;
+            line-height: 1.15;
+        }
+
+        .modal-subtitle {
+            font-family: 'Subhead2', sans-serif;
+            font-size: 12.5px;
+            color: var(--crust-deep);
+            margin: 0;
+            line-height: 1.35;
         }
 
         .modal-close-btn {
+            position: absolute;
+            top: 14px;
+            right: 16px;
             background: none;
             border: none;
-            color: white;
-            font-size: 22px;
+            color: var(--crust-dark);
+            font-size: 26px;
             cursor: pointer;
             line-height: 1;
-            padding: 0 4px;
+            padding: 2px 6px;
+            border-radius: 6px;
+            transition: color 0.2s;
         }
 
         .modal-close-btn:hover {
@@ -995,8 +1147,14 @@
         }
 
         .modal-body {
-            padding: 20px;
+            padding: 10px 22px 22px 22px;
             overflow-y: auto;
+            overflow-x: hidden;
+        }
+
+        #historyModal .modal-body {
+            padding: 10px 20px 22px 20px;
+            overflow-x: hidden;
         }
 
         .qr-display-wrap {
@@ -1078,6 +1236,118 @@
             transform: translateY(0);
             opacity: 1;
         }
+
+        /* ─── INLAID FORM MODAL SYSTEM (Standardized to Domino's Inlaid Card) ─── */
+        .inlaid-modal-overlay {
+            position: fixed;
+            top: 0; left: 0; right: 0; bottom: 0;
+            width: 100vw;
+            height: 100vh;
+            background-color: rgba(30, 20, 10, 0.65);
+            backdrop-filter: blur(4px);
+            -webkit-backdrop-filter: blur(4px);
+            z-index: 1000005;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 16px;
+            box-sizing: border-box;
+        }
+        .inlaid-modal-overlay.hidden {
+            display: none !important;
+        }
+        .inlaid-modal-card {
+            background: #ffffff;
+            border-radius: var(--radius-card, 16px);
+            box-shadow: 0 16px 48px rgba(71, 43, 16, 0.28);
+            border-top: 5px solid var(--brand-blue);
+            border-left: 2px solid var(--crust-med);
+            border-right: 2px solid var(--crust-med);
+            border-bottom: 2px solid var(--crust-med);
+            padding: 1.5rem 2rem 1.6rem 2rem;
+            max-width: 520px;
+            width: 100%;
+            max-height: 90vh;
+            overflow-y: auto;
+            position: relative;
+            box-sizing: border-box;
+            animation: fadeInModal 0.2s ease-out;
+            text-align: center;
+        }
+        .inlaid-modal-close {
+            position: absolute;
+            top: 14px;
+            right: 16px;
+            font-size: 26px;
+            line-height: 1;
+            cursor: pointer;
+            color: var(--crust-dark);
+            padding: 2px 6px;
+            border-radius: 6px;
+            transition: all 0.2s;
+            user-select: none;
+            z-index: 5;
+        }
+        .inlaid-modal-close:hover {
+            color: var(--brand-red);
+        }
+        .inlaid-modal-card .modal-icon-wrap {
+            text-align: center;
+            margin-bottom: 0.25rem;
+        }
+        .inlaid-modal-card .modal-title {
+            margin: 0 0 0.35rem 0;
+            font-family: 'PizzaPress', 'Header1', sans-serif;
+            font-size: 1.55rem;
+            color: var(--dark-blue);
+            text-align: center;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+            border-bottom: none !important;
+            padding-bottom: 0 !important;
+        }
+        .inlaid-modal-card .modal-subtitle {
+            font-family: 'Subhead2', sans-serif;
+            font-size: 0.92rem;
+            color: var(--crust-deep);
+            text-align: center;
+            margin-top: 0;
+            margin-bottom: 1.1rem;
+            line-height: 1.35;
+        }
+        .auth-error-banner {
+            background: var(--red-soft-bg, #fff1f1);
+            border: 1.5px solid var(--dark-red, #910000);
+            color: var(--dark-red, #910000);
+            padding: 9px 13px;
+            border-radius: 8px;
+            font-size: 13px;
+            margin-bottom: 11px;
+            line-height: 1.35;
+            text-align: left;
+            font-family: 'Subhead2', sans-serif;
+        }
+        .auth-error-banner.hidden, .hidden {
+            display: none !important;
+        }
+        .auth-unlock-btn {
+            display: inline-block;
+            width: 100%;
+            padding: 12px 20px;
+            font-size: 15px;
+            font-family: 'Subhead1', sans-serif;
+            border: none;
+            border-radius: var(--radius-pill, 9999px);
+            cursor: pointer;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            box-shadow: 0 3px 8px rgba(0, 92, 145, 0.25);
+            transition: all 0.2s ease;
+        }
+        @keyframes fadeInModal {
+            from { opacity: 0; transform: scale(0.97); }
+            to { opacity: 1; transform: scale(1); }
+        }
     </style>
 </head>
 
@@ -1099,58 +1369,169 @@
                 <a href="classes.html" class="header-action-btn">← Class Schedule</a>
                 <div class="market-pill">Dallas Market</div>
                 <button type="button" id="beta-feedback-trigger-custom" class="header-action-btn" onclick="window.openBetaFeedbackModal ? window.openBetaFeedbackModal() : null">
-                    <img src="image/custom-emojis/support_gear.png" alt="Support" style="width: 14px; height: 14px; object-fit: contain;"> Report Issue
+                    <img src="https://teamwow-assets.pages.dev/image/custom-emojis/support_gear.png" alt="Support" style="width: 14px; height: 14px; object-fit: contain;"> Report Issue
                 </button>
             </div>
         </div>
     </header>
 
     <!-- TRAINER PIN AUTHENTICATION GATE OVERLAY -->
-    <div id="trainerPinOverlay" class="modal-overlay active" style="display: flex; z-index: 999999; backdrop-filter: blur(8px); background: rgba(0, 46, 77, 0.90);">
-        <div class="modal-card" style="max-width: 440px; margin: auto; border: 3px solid var(--crust-med); box-shadow: 0 20px 50px rgba(0,0,0,0.5);">
-            <div class="modal-header" style="background: var(--dark-blue); border-bottom: 4px solid var(--brand-red); text-align: center; justify-content: center; position: relative;">
-                <h3 style="font-family: 'Subhead1', 'OneDotCd-Bold', sans-serif; font-size: 19px; letter-spacing: 0.5px; display: inline-flex; align-items: center; justify-content: center; gap: 8px;"><img src="image/custom-emojis/manager_lock.png" alt="Lock" style="width: 18px; height: 18px; object-fit: contain;"> MIT Trainer Portal Login</h3>
+    <div id="trainerPinOverlay" class="inlaid-modal-overlay active" style="display: flex; z-index: 999999;">
+        <div class="inlaid-modal-card" style="max-width: 460px; width: 92%;">
+            <div class="modal-icon-wrap">
+                <img src="/image/custom-emojis/key.png" alt="Trainer PIN" style="height: 48px; object-fit: contain;">
             </div>
-            <div class="modal-body" style="padding: 26px 24px; text-align: center; background: white;">
-                <p style="font-size: 14.5px; color: var(--crust-deep); margin-bottom: 20px; line-height: 1.45;">
-                    Enter your registered 4-digit <strong>Trainer PIN</strong> to unlock MIT session rosters, attendance verification, and in-class QR certification codes.
-                </p>
+            <h2 class="modal-title">MIT Trainer Portal Login</h2>
+            <div class="modal-subtitle">
+                Enter your registered 4-digit <strong>Trainer PIN</strong> to unlock MIT session rosters, attendance verification, and in-class QR certification codes.
+            </div>
 
-                <form id="trainerPinForm" onsubmit="handleTrainerPinSubmit(event)">
-                    <div style="margin-bottom: 16px;">
-                        <input type="password" id="trainerPinInput" inputmode="numeric" maxlength="4" pattern="[0-9]{4}" placeholder="••••" required autofocus
-                               style="width: 160px; font-size: 32px; letter-spacing: 12px; text-align: center; padding: 10px 14px; border: 2.5px solid var(--crust-med); border-radius: var(--radius-md); font-family: monospace; color: var(--crust-burnt); background: var(--crust-light); outline: none;">
-                    </div>
-
-                    <div id="pinErrorAlert" style="display: none; background: var(--red-soft-bg); border: 1.5px solid var(--dark-red); color: var(--dark-red); padding: 10px 14px; border-radius: 8px; font-size: 13.5px; margin-bottom: 16px; line-height: 1.4; text-align: left;">
-                        <span id="pinErrorMsg">Invalid PIN.</span>
-                    </div>
-
-                    <button type="submit" id="btnUnlockPortal" class="register-btn" style="width: 100%; padding: 12px 20px; font-size: 16px; font-family: 'Subhead1', sans-serif; background-color: var(--brand-red); color: white; border: none; border-radius: var(--radius-pill); cursor: pointer; transition: background-color 0.2s ease;">
-                        Unlock Dashboard
-                    </button>
-                </form>
-
-                <div style="margin-top: 22px; padding-top: 16px; border-top: 1px solid var(--crust-med); font-size: 13px; color: var(--crust-deep);">
-                    <span>Don't have an active Trainer PIN?</span><br>
-                    <a href="https://docs.google.com/forms/d/e/1FAIpQLSeLS8vmu11QtHzaSbcaZALhTD6ySuEsVq7qMy_HPtGSMaYmdw/viewform" target="_blank" style="color: var(--brand-blue); font-weight: bold; text-decoration: underline; margin-top: 4px; display: inline-block;">
-                        Open Trainer Credential Generator ↗
-                    </a>
+            <form id="trainerPinForm" onsubmit="handleTrainerPinSubmit(event)">
+                <div style="margin-bottom: 16px; text-align: center;">
+                    <input type="password" id="trainerPinInput" inputmode="numeric" maxlength="4" pattern="[0-9]{4}" placeholder="••••" required autofocus
+                           style="width: 170px; font-size: 32px; letter-spacing: 12px; text-align: center; padding: 10px 14px; border: 2.5px solid var(--crust-med); border-radius: var(--radius-md, 10px); font-family: monospace; color: var(--crust-burnt); background: var(--crust-light); outline: none;">
                 </div>
+
+                <div id="pinErrorAlert" style="display: none; background: var(--red-soft-bg); border: 1.5px solid var(--dark-red); color: var(--dark-red); padding: 10px 14px; border-radius: 8px; font-size: 13.5px; margin-bottom: 16px; line-height: 1.4; text-align: left;">
+                    <span id="pinErrorMsg">Invalid PIN.</span>
+                </div>
+
+                <button type="submit" id="btnUnlockPortal" class="auth-unlock-btn" style="width: 100%; max-width: 280px; margin: 0 auto; display: block; padding: 11px 24px; font-size: 15px; font-family: 'Subhead1', sans-serif; text-transform: uppercase; letter-spacing: 0.5px; background-color: var(--brand-blue); color: white; border: none; border-radius: 50px; cursor: pointer; transition: all 0.2s ease; box-shadow: 0 3px 8px rgba(0, 144, 226, 0.25);">
+                    Unlock Dashboard
+                </button>
+            </form>
+
+            <div style="margin-top: 20px; padding-top: 14px; border-top: 1px solid var(--crust-med); font-size: 13px; color: var(--crust-deep); font-family: 'Subhead2', sans-serif; text-align: center;">
+                <span>Don't have an active Trainer PIN?</span><br>
+                <button type="button" onclick="openPinRegistrationModal()" style="background: none; border: none; color: var(--brand-blue); font-weight: bold; text-decoration: underline; margin-top: 4px; display: inline-block; cursor: pointer; font-size: 13.5px; font-family: inherit;">
+                    Register Trainer PIN ↗
+                </button>
             </div>
         </div>
     </div>
+
+    <!-- Manager & Trainer PIN Registration Modal -->
+    <div id="pinRegistrationModal" class="inlaid-modal-overlay hidden" style="z-index: 1000005;" onclick="if(event.target===this) closePinRegistrationModal()">
+        <div class="inlaid-modal-card" style="max-width: 560px; width: 94%;">
+            <span class="inlaid-modal-close" onclick="closePinRegistrationModal()">&times;</span>
+            <div class="modal-icon-wrap">
+                <img src="/image/custom-emojis/key.png" alt="Trainer PIN" style="height: 48px; object-fit: contain;">
+            </div>
+            <h2 class="modal-title">Manager &amp; Trainer PIN Registration</h2>
+            <div class="modal-subtitle">
+                Register your individual 4-digit PIN for training &amp; management systems.
+            </div>
+
+            <div id="regErrorBanner" class="auth-error-banner hidden"></div>
+
+                <!-- REGISTRATION FORM VIEW -->
+                <div id="pinRegFormView">
+                    <form id="pinRegForm" onsubmit="submitTrainerPinRegistration(event)" style="display: flex; flex-direction: column; gap: 11px;">
+                        <!-- ACCOUNT TYPE SELECTOR -->
+                        <div>
+                            <div style="display: flex; gap: 6px; background: var(--crust-light, #faf2e9); padding: 4px; border-radius: 12px; border: 1.5px solid var(--crust-med);">
+                                <button type="button" id="regTypeStoreBtn" onclick="setRegAccountType('store')" style="flex: 1; padding: 7px 10px; border: none; border-radius: 8px; font-family: 'Subhead1', sans-serif; font-size: 13px; text-transform: uppercase; cursor: pointer; background: var(--brand-blue); color: var(--crust-base); box-shadow: 0 2px 4px rgba(0,0,0,0.12); transition: all 0.2s ease;">
+                                    Store Team
+                                </button>
+                                <button type="button" id="regTypeAboveBtn" onclick="setRegAccountType('above')" style="flex: 1; padding: 7px 10px; border: none; border-radius: 8px; font-family: 'Subhead1', sans-serif; font-size: 13px; text-transform: uppercase; cursor: pointer; background: transparent; color: var(--crust-deep); transition: all 0.2s ease;">
+                                    Above-Store / DO
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- ROW 1: FULL NAME -->
+                        <div>
+                            <label style="font-family: 'Subhead2', sans-serif; font-size: 12px; color: var(--crust-deep); text-transform: uppercase; font-weight: bold; display: block; margin-bottom: 3px;">Full Name *</label>
+                            <input type="text" id="regFullName" required placeholder="e.g. Jane Doe" style="width: 100%; padding: 9px 12px; border: 1.5px solid var(--crust-med); border-radius: 8px; font-family: 'Subhead2', sans-serif; font-size: 14.5px; box-sizing: border-box; outline: none; background: var(--crust-light, #fbf2e9); color: var(--dark-blue);">
+                        </div>
+
+                        <!-- ROW 2: MARKET + ROLE / STORE # -->
+                        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px;">
+                            <div>
+                                <label style="font-family: 'Subhead2', sans-serif; font-size: 12px; color: var(--crust-deep); text-transform: uppercase; font-weight: bold; display: block; margin-bottom: 3px;">Market *</label>
+                                <select id="regMarket" required style="width: 100%; padding: 9px 12px; border: 1.5px solid var(--crust-med); border-radius: 8px; font-family: 'Subhead2', sans-serif; font-size: 14px; box-sizing: border-box; outline: none; background: var(--crust-light, #fbf2e9); color: var(--dark-blue);">
+                                    <option value="" disabled selected>Select Market...</option>
+                                    <option value="Dallas">Dallas</option>
+                                    <option value="Denver">Denver</option>
+                                    <option value="El Paso">El Paso</option>
+                                    <option value="LA">LA</option>
+                                    <option value="All Markets" id="regMarketAllOpt" class="hidden">All Markets (Executive)</option>
+                                </select>
+                            </div>
+                            <div id="regStoreCol">
+                                <label style="font-family: 'Subhead2', sans-serif; font-size: 12px; color: var(--crust-deep); text-transform: uppercase; font-weight: bold; display: block; margin-bottom: 3px;">Store # *</label>
+                                <input type="text" id="regStoreNum" placeholder="e.g. 6824" inputmode="numeric" style="width: 100%; padding: 9px 12px; border: 1.5px solid var(--crust-med); border-radius: 8px; font-family: 'Subhead2', sans-serif; font-size: 14.5px; box-sizing: border-box; outline: none; background: var(--crust-light, #fbf2e9); color: var(--dark-blue);">
+                            </div>
+                            <div id="regAboveRoleCol" class="hidden">
+                                <label style="font-family: 'Subhead2', sans-serif; font-size: 12px; color: var(--crust-deep); text-transform: uppercase; font-weight: bold; display: block; margin-bottom: 3px;">Role *</label>
+                                <select id="regAboveRole" style="width: 100%; padding: 9px 12px; border: 1.5px solid var(--crust-med); border-radius: 8px; font-family: 'Subhead2', sans-serif; font-size: 13.5px; box-sizing: border-box; outline: none; background: var(--crust-light, #fbf2e9); color: var(--dark-blue);">
+                                    <option value="" disabled selected>Select Role...</option>
+                                    <option value="Director of Ops">Director of Ops</option>
+                                    <option value="Training Director">Training Director</option>
+                                    <option value="Market Leader">Market Leader</option>
+                                    <option value="Executive">Executive</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <!-- ROW 3: EMAIL (Visible for Both Store and Above-Store) -->
+                        <div id="regEmailRow">
+                            <label id="regEmailLabel" style="font-family: 'Subhead2', sans-serif; font-size: 12px; color: var(--crust-deep); text-transform: uppercase; font-weight: bold; display: block; margin-bottom: 3px;">Email *</label>
+                            <input type="email" id="regEmail" required placeholder="e.g. petezah@gmail.com" style="width: 100%; padding: 9px 12px; border: 1.5px solid var(--crust-med); border-radius: 8px; font-family: 'Subhead2', sans-serif; font-size: 14.5px; box-sizing: border-box; outline: none; background: var(--crust-light, #fbf2e9); color: var(--dark-blue);">
+                        </div>
+
+                        <!-- ROW 4: USER ID / PULSE ID + PIN -->
+                        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px;">
+                            <div id="regPulseCol">
+                                <label id="regPulseLabel" style="font-family: 'Subhead2', sans-serif; font-size: 12px; color: var(--crust-deep); text-transform: uppercase; font-weight: bold; display: block; margin-bottom: 3px;">Pulse ID *</label>
+                                <input type="text" id="regPulseId" required placeholder="e.g. jdoe24" style="width: 100%; padding: 9px 12px; border: 1.5px solid var(--crust-med); border-radius: 8px; font-family: 'Subhead2', sans-serif; font-size: 14.5px; box-sizing: border-box; outline: none; background: var(--crust-light, #fbf2e9); color: var(--dark-blue);">
+                            </div>
+                            <div>
+                                <label style="font-family: 'Subhead2', sans-serif; font-size: 12px; color: var(--crust-deep); text-transform: uppercase; font-weight: bold; display: block; margin-bottom: 3px;">4-Digit PIN *</label>
+                                <input type="password" id="regPin" required maxlength="4" inputmode="numeric" pattern="[0-9]*" placeholder="••••" style="width: 100%; padding: 9px 12px; border: 1.5px solid var(--crust-med); border-radius: 8px; font-family: 'ExtraBold', monospace, sans-serif; font-size: 18px; letter-spacing: 5px; text-align: center; box-sizing: border-box; outline: none; background: var(--crust-light, #fbf2e9); color: var(--dark-blue);">
+                            </div>
+                        </div>
+
+                        <!-- ABOVE-STORE SECURITY NOTICE -->
+                        <div id="regAboveNotice" class="hidden" style="background: rgba(0, 92, 145, 0.08); border-left: 3.5px solid var(--brand-blue); border-radius: 6px; padding: 7px 11px; font-size: 12px; color: var(--dark-blue); line-height: 1.35; font-family: 'OneDotCd', 'Condensed', sans-serif;">
+                            🔒 <strong>Above-Store Security:</strong> Credentials routed strictly to your company email. Store accounts are never messaged.
+                        </div>
+
+                        <div style="margin-top: 4px;">
+                            <button type="submit" id="regSubmitBtn" style="width: 100%; padding: 11px; background: var(--brand-blue); color: var(--crust-base); border: none; border-radius: 25px; font-family: 'Subhead1', sans-serif; font-size: 14.5px; text-transform: uppercase; letter-spacing: 0.5px; cursor: pointer; box-shadow: 0 3px 8px rgba(0, 92, 145, 0.25);">
+                                Register Trainer PIN
+                            </button>
+                        </div>
+                    </form>
+                </div>
+
+                <!-- REGISTRATION SUCCESS CONFIRMATION VIEW -->
+                <div id="pinRegSuccessView" class="hidden" style="text-align: center; padding-top: 6px;">
+                    <div style="font-size: 40px; margin-bottom: 8px;">🎉</div>
+                    <h4 id="regSuccessTitle" style="margin: 0 0 6px 0; color: var(--dark-blue); font-family: 'Subhead1', 'OneDotCd-Bold', sans-serif; font-size: 20px; text-transform: uppercase;">PIN Registered!</h4>
+                    <p id="regSuccessMessage" style="font-size: 14.5px; line-height: 1.45; color: var(--crust-burnt); margin: 0 0 14px 0; font-family: 'Subhead2', sans-serif;">
+                        Your 4-digit PIN is now active.
+                    </p>
+                    <div id="regSuccessSubtext" style="background: rgba(0, 92, 145, 0.08); border-left: 4px solid var(--brand-blue); border-radius: 6px; padding: 10px 14px; margin-bottom: 16px; text-align: left; font-size: 13.5px; color: var(--dark-blue); line-height: 1.4; font-family: 'OneDotCd', 'Condensed', sans-serif;">
+                        An authorization alert has been sent to Mike Jacobs for MIT Trainer Portal access.
+                    </div>
+                    <button type="button" onclick="closePinRegistrationModal()" class="auth-unlock-btn" style="background: var(--brand-blue); color: var(--crust-base); border-radius: 50px; padding: 10px 24px; border: none; cursor: pointer; font-family: 'Subhead1', sans-serif; max-width: 260px; margin: 0 auto; display: block;">
+                        Done &amp; Return
+                    </button>
+                </div>
+            </div>
+        </div>
 
     <main class="app-container">
         <!-- PROTOCOLS ACCORDION -->
         <div class="notice-accordion">
             <div class="notice-header" onclick="toggleNotice()">
-                <span>⚠️ Trainer Protocols &amp; Guidelines (Tap to Expand)</span>
+                <span><img src="https://teamwow-assets.pages.dev/image/custom-emojis/caution-v3.png" class="custom-emoji" alt="Notice"> Trainer Protocols &amp; Guidelines (Tap to Expand)</span>
                 <span id="accordionArrow">▼</span>
             </div>
             <div id="noticeBody" class="notice-content">
                 <p style="margin-bottom: 6px;">
-                    <strong>🛑 Cancellations &amp; Low Enrollment:</strong> If you have <strong>fewer than 3 enrollments</strong> or need to cancel/reschedule a session, you must obtain <strong>prior approval from Bobby</strong>. Trainers are responsible for notifying the registered Team Members and their General Managers.
+                    <strong><img src="https://teamwow-assets.pages.dev/image/custom-emojis/caution-v3.png" class="custom-emoji" alt="Alert"> Cancellations &amp; Low Enrollment:</strong> If you have <strong>fewer than 3 enrollments</strong> or need to cancel/reschedule a session, you must obtain <strong>prior approval from Bobby</strong>. Trainers are responsible for notifying the registered Team Members and their General Managers.
                 </p>
                 <p style="margin-bottom: 0;">
                     <strong>📅 Schedule Management:</strong> To add, adjust, or reschedule sessions, coordinate with <strong>Mike</strong> or use the <strong>Admin Hub MIT Scheduler</strong>.
@@ -1164,7 +1545,7 @@
                 <section class="brand-card" id="panel-class-selection">
                     <div class="card-header-band">
                         <div class="card-title-group">
-                            <h2 class="card-title"><span>📋</span> Select an Upcoming Class Session</h2>
+                            <h2 class="card-title"><span><img src="https://teamwow-assets.pages.dev/image/custom-emojis/clipboard.png" class="custom-emoji" style="width: 18px; height: 18px;" alt="Classes"></span> Select an Upcoming Class Session</h2>
                         </div>
                         <span id="classCountBadge" style="font-family: 'Subhead1', 'OneDotCd-Bold', sans-serif; font-size: 12px; color: var(--crust-deep); background: var(--crust-light); padding: 3px 8px; border-radius: var(--radius-pill);">
                             Loading upcoming sessions...
@@ -1174,19 +1555,18 @@
                     <!-- Instant Search Input -->
                     <div class="search-row">
                         <div class="search-input-wrapper">
-                            <span class="search-icon">🔍</span>
+                            <span class="search-icon"><img src="https://teamwow-assets.pages.dev/image/custom-emojis/search_lens.png" class="custom-emoji" alt="Search"></span>
                             <input type="text" id="classSearchInput" class="search-input" placeholder="Search by course name, trainer, location, or store #..." oninput="handleClassSearch()">
                             <button type="button" id="searchClearBtn" class="search-clear-btn" onclick="clearClassSearch()">&times;</button>
                         </div>
                     </div>
 
-                    <!-- Location & Level Filter Pills -->
+                    <!-- Location & Level Filter Pills (Dallas Physical Centers: McKinney & Mesquite) -->
                     <div class="filter-section">
                         <div class="filter-row">
-                            <button type="button" class="filter-pill active" data-filter-type="location" data-val="ALL" onclick="setFilter('location', 'ALL', this)">All</button>
+                            <button type="button" class="filter-pill active" data-filter-type="location" data-val="ALL" onclick="setFilter('location', 'ALL', this)">All Locations</button>
                             <button type="button" class="filter-pill" data-filter-type="location" data-val="McKinney" onclick="setFilter('location', 'McKinney', this)">McKinney</button>
                             <button type="button" class="filter-pill" data-filter-type="location" data-val="Mesquite" onclick="setFilter('location', 'Mesquite', this)">Mesquite</button>
-                            <button type="button" class="filter-pill" data-filter-type="location" data-val="Virtual" onclick="setFilter('location', 'Virtual', this)">Virtual</button>
                         </div>
                         <div class="filter-row">
                             <button type="button" class="filter-pill active" data-filter-type="level" data-val="ALL" onclick="setFilter('level', 'ALL', this)">All Levels</button>
@@ -1211,7 +1591,7 @@
                 <section id="rosterContainer" class="brand-card roster-container">
                     <!-- Default Empty / Placeholder State -->
                     <div id="rosterPlaceholder" style="flex: 1 1 0; min-height: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 28px 20px; color: var(--crust-deep); background: var(--crust-light);">
-                        <div style="font-size: 36px; margin-bottom: 10px; line-height: 1;">📋</div>
+                        <div style="margin-bottom: 10px; line-height: 1;"><img src="https://teamwow-assets.pages.dev/image/custom-emojis/clipboard.png" style="width: 44px; height: 44px; object-fit: contain;" alt="Roster"></div>
                         <h3 style="font-family: 'PizzaPress', 'ExtraBlack', serif; font-size: 18px; color: var(--dark-blue); text-transform: uppercase; margin-bottom: 6px;">Select a Class Session</h3>
                         <p style="font-size: 13.5px; max-width: 320px; line-height: 1.45; color: var(--crust-deep); margin: 0;">
                             Choose an upcoming session from the schedule on the left to view the candidate roster, display the in-class QR code, or copy the completion link.
@@ -1230,21 +1610,21 @@
                                 </div>
                             </div>
                             <div class="roster-action-toolbar">
-                                <button type="button" class="toolbar-btn toolbar-btn-blue" onclick="openQrModal()">
-                                    🔳 In-Class QR
+                                <button type="button" class="toolbar-btn toolbar-btn-outline" onclick="openQrModal()">
+                                    <img src="https://teamwow-assets.pages.dev/image/custom-emojis/qr-code.png" class="custom-emoji" alt="QR"> In-Class QR
                                 </button>
                                 <button type="button" class="toolbar-btn toolbar-btn-outline" onclick="copyCompletionLink()">
-                                    📋 Copy Link
+                                    <img src="https://teamwow-assets.pages.dev/image/custom-emojis/copy.png" class="custom-emoji" alt="Copy"> Copy Link
                                 </button>
                                 <a id="openFormExternalBtn" href="mit_completion.html" target="_blank" class="toolbar-btn toolbar-btn-outline">
-                                    ↗️ Open Form
+                                    <img src="https://teamwow-assets.pages.dev/image/custom-emojis/open-form.png" class="custom-emoji" alt="Open"> Open Form
                                 </a>
                             </div>
                         </div>
 
                         <!-- Ground Truth Explainer Notice -->
                         <div class="roster-notice-bar">
-                            <span>💡</span>
+                            <span><img src="https://teamwow-assets.pages.dev/image/custom-emojis/Lightbulb.png" class="custom-emoji" alt="Notice"></span>
                             <span>Pre-registered candidates represent expected rosters. Ground-truth completion is recorded via QR scan.</span>
                         </div>
 
@@ -1279,7 +1659,7 @@
                 <section class="brand-card" id="panel-history-search">
                     <div class="card-header-band" style="margin-bottom: 6px;">
                         <div class="card-title-group">
-                            <h2 class="card-title" style="font-size: 16px;"><span>🔍</span> Trainee Class History Lookup</h2>
+                            <h2 class="card-title" style="font-size: 16px;"><span><img src="https://teamwow-assets.pages.dev/image/custom-emojis/search_lens.png" class="custom-emoji" style="width: 17px; height: 17px;" alt="Search"></span> Trainee Class History Lookup</h2>
                         </div>
                     </div>
                     <p style="font-size: 13px; color: var(--crust-deep); margin-bottom: 8px;">
@@ -1294,11 +1674,14 @@
         </div>
     </main>
 
-    <!-- IN-CLASS QR CODE MODAL -->
+    <!-- IN-CLASS QR CODE MODAL (CANONICAL LMS COLORED TOP BAR) -->
     <div id="qrModal" class="modal-overlay">
         <div class="modal-card">
             <div class="modal-header">
-                <h3>In-Class Completion QR Code</h3>
+                <div class="modal-header-titles">
+                    <h3>In-Class Completion QR</h3>
+                    <p class="modal-subtitle">Official MIT Attendance &amp; Form Link</p>
+                </div>
                 <button type="button" class="modal-close-btn" onclick="closeQrModal()">&times;</button>
             </div>
             <div class="modal-body qr-display-wrap">
@@ -1321,11 +1704,14 @@
         </div>
     </div>
 
-    <!-- HISTORICAL TRAINEE SEARCH RESULTS MODAL -->
+    <!-- HISTORICAL TRAINEE SEARCH RESULTS MODAL (CANONICAL LMS COLORED TOP BAR) -->
     <div id="historyModal" class="modal-overlay">
         <div class="modal-card">
             <div class="modal-header">
-                <h3 id="historyModalTitle">Trainee Class History</h3>
+                <div class="modal-header-titles">
+                    <h3 id="historyModalTitle">Trainee Class History</h3>
+                    <p class="modal-subtitle">Look up completed MIT records and certified dates across Dallas</p>
+                </div>
                 <button type="button" class="modal-close-btn" onclick="closeHistoryModal()">&times;</button>
             </div>
             <div class="modal-body" id="historyModalBody">
@@ -1355,7 +1741,7 @@
 
     <script>
         const AUTH_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbyRM9OqqGMhDmrssDQ3MMEleWEsWbYra9xtuwlJJYLct4WeBA5j15B53Bzcmla54Pcfig/exec";
-        const D1_API_URL = "https://tw-dallas-staffing.pages.dev/api/staffing";
+        const D1_API_URL = "https://tw-staffing.pages.dev/api/staffing";
         const GAS_API_URL = "https://script.google.com/macros/s/AKfycby7wgQnR7shWLeL78Fy4f0g0TD-Ch9NgEpIwYnwpUJZYsXvTv0A95IFBGe5k0shg4owEw/exec";
         const GAS_HISTORICAL_URL = "https://script.google.com/macros/s/AKfycbwyjGiK8CCoQWsY1eThGg3_g_8IMw88yq58laaywe0EZYnNcBkvfMCOJW_I2FAqknYKug/exec";
 
@@ -1369,6 +1755,235 @@
             level: 'ALL',
             search: ''
         };
+
+        // =========================================================================
+        // MANAGER & TRAINER PIN REGISTRATION MODAL CONTROLLERS (MIT PORTAL)
+        // =========================================================================
+        let currentRegType = 'store';
+
+        function setRegAccountType(type) {
+            currentRegType = type;
+            const storeBtn = document.getElementById('regTypeStoreBtn');
+            const aboveBtn = document.getElementById('regTypeAboveBtn');
+            const storeCol = document.getElementById('regStoreCol');
+            const aboveRoleCol = document.getElementById('regAboveRoleCol');
+            const roleInput = document.getElementById('regAboveRole');
+            const emailLabel = document.getElementById('regEmailLabel');
+            const emailInput = document.getElementById('regEmail');
+            const storeInput = document.getElementById('regStoreNum');
+            const pulseLabel = document.getElementById('regPulseLabel');
+            const submitBtn = document.getElementById('regSubmitBtn');
+            const noticeEl = document.getElementById('regAboveNotice');
+            const allOpt = document.getElementById('regMarketAllOpt');
+            const marketSelect = document.getElementById('regMarket');
+
+            if (type === 'above') {
+                if (allOpt) allOpt.classList.remove('hidden');
+                if (storeBtn) { storeBtn.style.background = 'transparent'; storeBtn.style.color = 'var(--crust-deep)'; storeBtn.style.boxShadow = 'none'; }
+                if (aboveBtn) { aboveBtn.style.background = 'var(--brand-blue)'; aboveBtn.style.color = 'var(--crust-base)'; aboveBtn.style.boxShadow = '0 2px 4px rgba(0,0,0,0.12)'; }
+                if (storeCol) storeCol.classList.add('hidden');
+                if (aboveRoleCol) aboveRoleCol.classList.remove('hidden');
+                if (roleInput) {
+                    roleInput.required = true;
+                    roleInput.onchange = function () {
+                        if (this.value === 'Executive' && marketSelect) {
+                            marketSelect.value = 'All Markets';
+                        }
+                    };
+                }
+                if (emailLabel) emailLabel.innerText = 'Company Email *';
+                if (emailInput) {
+                    emailInput.placeholder = 'e.g. petezah@team-wow.com';
+                    emailInput.required = true;
+                }
+                if (storeInput) storeInput.required = false;
+                if (pulseLabel) pulseLabel.innerText = 'Pulse / User ID *';
+                if (noticeEl) noticeEl.classList.remove('hidden');
+                if (submitBtn) submitBtn.innerText = 'Request Above-Store PIN';
+            } else {
+                if (allOpt) {
+                    allOpt.classList.add('hidden');
+                    if (marketSelect && marketSelect.value === 'All Markets') marketSelect.value = '';
+                }
+                if (aboveBtn) { aboveBtn.style.background = 'transparent'; aboveBtn.style.color = 'var(--crust-deep)'; aboveBtn.style.boxShadow = 'none'; }
+                if (storeBtn) { storeBtn.style.background = 'var(--brand-blue)'; storeBtn.style.color = 'var(--crust-base)'; storeBtn.style.boxShadow = '0 2px 4px rgba(0,0,0,0.12)'; }
+                if (storeCol) storeCol.classList.remove('hidden');
+                if (aboveRoleCol) aboveRoleCol.classList.add('hidden');
+                if (roleInput) roleInput.required = false;
+                if (emailLabel) emailLabel.innerText = 'Email *';
+                if (emailInput) {
+                    emailInput.placeholder = 'e.g. petezah@gmail.com';
+                    emailInput.required = true;
+                }
+                if (storeInput) storeInput.required = true;
+                if (pulseLabel) pulseLabel.innerText = 'Pulse ID *';
+                if (noticeEl) noticeEl.classList.add('hidden');
+                if (submitBtn) submitBtn.innerText = 'Register Trainer PIN';
+            }
+        }
+
+        function openPinRegistrationModal() {
+            const modal = document.getElementById('pinRegistrationModal');
+            if (modal) {
+                modal.classList.remove('hidden');
+                modal.style.display = 'flex';
+            }
+
+            const formView = document.getElementById('pinRegFormView');
+            const successView = document.getElementById('pinRegSuccessView');
+            if (formView) formView.classList.remove('hidden');
+            if (successView) successView.classList.add('hidden');
+
+            const errEl = document.getElementById('regErrorBanner');
+            if (errEl) errEl.classList.add('hidden');
+
+            const form = document.getElementById('pinRegForm');
+            if (form) form.reset();
+            const marketSelect = document.getElementById('regMarket');
+            if (marketSelect) marketSelect.value = '';
+            const roleSelect = document.getElementById('regAboveRole');
+            if (roleSelect) roleSelect.value = '';
+            setRegAccountType('store');
+
+            setTimeout(() => {
+                const nameInp = document.getElementById('regFullName');
+                if (nameInp) nameInp.focus();
+            }, 120);
+        }
+
+        function closePinRegistrationModal() {
+            const modal = document.getElementById('pinRegistrationModal');
+            if (modal) {
+                modal.classList.add('hidden');
+                modal.style.display = 'none';
+            }
+        }
+
+        async function submitTrainerPinRegistration(e) {
+            if (e && e.preventDefault) e.preventDefault();
+            const errEl = document.getElementById('regErrorBanner');
+            const submitBtn = document.getElementById('regSubmitBtn');
+            const formView = document.getElementById('pinRegFormView');
+            const successView = document.getElementById('pinRegSuccessView');
+            const successTitle = document.getElementById('regSuccessTitle');
+            const successMsg = document.getElementById('regSuccessMessage');
+            const successSub = document.getElementById('regSuccessSubtext');
+
+            const isAboveStore = (currentRegType === 'above');
+            const name = (document.getElementById('regFullName')?.value || '').trim();
+            const pulseId = (document.getElementById('regPulseId')?.value || '').trim();
+            const email = (document.getElementById('regEmail')?.value || '').trim();
+            const store = isAboveStore ? 'Above-Store' : (document.getElementById('regStoreNum')?.value || '').trim();
+            const market = (document.getElementById('regMarket')?.value || '').trim();
+            const role = isAboveStore ? (document.getElementById('regAboveRole')?.value || '').trim() : 'Trainer';
+            const pin = (document.getElementById('regPin')?.value || '').trim();
+
+            if (!market) {
+                if (errEl) {
+                    errEl.innerText = 'Please select your Market.';
+                    errEl.classList.remove('hidden');
+                }
+                return;
+            }
+
+            if (!email) {
+                if (errEl) {
+                    errEl.innerText = isAboveStore ? 'Please enter your Corporate Email.' : 'Please enter your Email address.';
+                    errEl.classList.remove('hidden');
+                }
+                return;
+            }
+
+            if (isAboveStore) {
+                if (!role) {
+                    if (errEl) {
+                        errEl.innerText = 'Please select your Leadership Role.';
+                        errEl.classList.remove('hidden');
+                    }
+                    return;
+                }
+                if (!name || (!pulseId && !email) || pin.length !== 4) {
+                    if (errEl) {
+                        errEl.innerText = 'Please complete all required fields. Corporate Email & 4-digit PIN are required.';
+                        errEl.classList.remove('hidden');
+                    }
+                    return;
+                }
+            } else {
+                if (!name || !pulseId || !store || pin.length !== 4) {
+                    if (errEl) {
+                        errEl.innerText = 'Please complete all required fields. Email & 4-digit PIN are required.';
+                        errEl.classList.remove('hidden');
+                    }
+                    return;
+                }
+            }
+
+            if (errEl) errEl.classList.add('hidden');
+            if (submitBtn) {
+                submitBtn.disabled = true;
+                submitBtn.innerText = isAboveStore ? 'Requesting Above-Store PIN...' : 'Registering PIN...';
+            }
+
+            try {
+                const apiBase = D1_API_URL;
+
+                const res = await fetch(`${apiBase}?action=registerTrainerPin`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        name,
+                        pulseId: pulseId || (email ? email.split('@')[0] : ''),
+                        store,
+                        market,
+                        pin,
+                        isAboveStore,
+                        email,
+                        role,
+                        portal: 'MIT Trainer Portal'
+                    })
+                });
+
+                const data = await res.json();
+                if (!res.ok || !data.success) {
+                    throw new Error(data.error || 'Failed to register PIN.');
+                }
+
+                const isAuthorizedRole = data.user && (data.user.is_mit_trainer || data.user.is_do || data.user.is_admin || data.user.is_exec);
+
+                if (formView) formView.classList.add('hidden');
+                if (successView) successView.classList.remove('hidden');
+
+                if (isAuthorizedRole) {
+                    if (successTitle) successTitle.innerText = 'MIT Access Confirmed!';
+                    if (successMsg) successMsg.innerHTML = `Welcome <strong>${name}</strong>! Your credentials have been authorized. Unlocking MIT Trainer Portal...`;
+                    if (successSub) successSub.innerText = 'Session rosters and attendance verification active. Opening portal...';
+
+                    setTimeout(() => {
+                        closePinRegistrationModal();
+                        const mainPinInput = document.getElementById('trainerPinInput');
+                        if (mainPinInput) {
+                            mainPinInput.value = pin;
+                            handleTrainerPinSubmit();
+                        }
+                    }, 1500);
+                } else {
+                    if (successTitle) successTitle.innerText = 'Approval Request Sent to Mike Jacobs!';
+                    if (successMsg) successMsg.innerHTML = `Your profile (<strong>${name}</strong>) has been registered in Cloudflare D1.`;
+                    if (successSub) successSub.innerHTML = `Mike Jacobs has been sent a 1-click mobile authorization link to enable your <strong>MIT Trainer Portal</strong> access. Once approved, your 4-digit PIN (${pin}) will unlock the portal immediately.`;
+                }
+            } catch (err) {
+                if (errEl) {
+                    errEl.innerText = err.message || 'An error occurred during registration. Please try again.';
+                    errEl.classList.remove('hidden');
+                }
+            } finally {
+                if (submitBtn) {
+                    submitBtn.disabled = false;
+                    submitBtn.innerText = isAboveStore ? 'Request Above-Store PIN' : 'Register Trainer PIN';
+                }
+            }
+        }
 
         // --- TRAINER PORTAL PIN AUTHENTICATION ---
         function checkTrainerAuth() {
@@ -1429,9 +2044,17 @@
             errBox.style.display = 'none';
 
             try {
-                const verifyUrl = `${AUTH_SCRIPT_URL}?action=verifyTrainerPin&pin=${encodeURIComponent(pin)}&module=MIT+Trainer+Portal&portal=mit`;
-                const res = await fetch(verifyUrl, { method: 'GET', credentials: 'omit' });
-                const data = await res.json();
+                const primaryUrl = `/api/wow-way-training?action=verifyTrainerPin&pin=${encodeURIComponent(pin)}&module=MIT+Trainer+Portal&portal=mit`;
+                const fallbackUrl = `${AUTH_SCRIPT_URL}?action=verifyTrainerPin&pin=${encodeURIComponent(pin)}&module=MIT+Trainer+Portal&portal=mit`;
+                
+                let data;
+                try {
+                    const res = await fetch(primaryUrl, { method: 'GET', credentials: 'omit' });
+                    data = await res.json();
+                } catch (_) {
+                    const res = await fetch(fallbackUrl, { method: 'GET', credentials: 'omit' });
+                    data = await res.json();
+                }
 
                 if (data && data.success) {
                     sessionStorage.setItem('tw_mit_trainer_auth', JSON.stringify({
@@ -1666,7 +2289,8 @@
                                     ${(cls.location || 'McKinney').replace(/\s*Center\s*/gi, '').trim()}
                                 </span>
                                 <span class="class-meta-item">
-                                    👤 ${cls.trainer || 'Team Wow'}
+                                    <img src="https://teamwow-assets.pages.dev/image/custom-emojis/grad_blue.png" class="custom-emoji" style="width: 14px; height: 14px; vertical-align: -1px;" alt="Trainer">
+                                    ${cls.trainer || 'Team Wow'}
                                 </span>
                             </div>
                         </div>
@@ -1709,7 +2333,12 @@
             const emptyMsg = document.getElementById('emptyRosterMsg');
 
             if (placeholder) placeholder.style.display = 'none';
-            if (activeView) activeView.style.display = 'flex';
+            if (activeView) {
+                activeView.style.display = 'flex';
+                activeView.style.flexDirection = 'column';
+            }
+            const rosterContainer = document.getElementById('rosterContainer');
+            if (rosterContainer) rosterContainer.classList.add('has-active-roster');
 
             document.getElementById('rosterClassName').innerText = cls ? `${cls.name} (Level ${cls.level || 1})` : 'Class Roster';
             document.getElementById('rosterLocation').innerText = cls ? (cls.location || 'Dallas').replace(/\s*Center\s*/gi, '').trim() : 'Dallas';
@@ -1838,45 +2467,236 @@
             }, 3000);
         }
 
+        // --- DALLAS MIT COURSE LEVEL HELPER ---
+        function getDallasCourseLevel(item) {
+            if (item.level) return `Level ${item.level}`;
+            const course = String(item.class || item.course || item.name || '').trim().toLowerCase();
+            if (course.includes('customer experience') || course.includes('operations assessment') || course.includes('product quality')) {
+                return 'Level 1';
+            }
+            if (course.includes('smooth operator') || course.includes('train the trainer')) {
+                return 'Level 2';
+            }
+            if (course.includes('cost management') || course.includes('p&l') || course.includes('profit')) {
+                return 'Level 3';
+            }
+            return '---';
+        }
+
+        // Levenshtein distance for fuzzy typo suggestions
+        function levenshteinDistance(s1, s2) {
+            const a = (s1 || '').toLowerCase().trim();
+            const b = (s2 || '').toLowerCase().trim();
+            const m = a.length, n = b.length;
+            if (m === 0) return n;
+            if (n === 0) return m;
+            const d = [];
+            for (let i = 0; i <= m; i++) d[i] = [i];
+            for (let j = 0; j <= n; j++) d[0][j] = j;
+            for (let i = 1; i <= m; i++) {
+                for (let j = 1; j <= n; j++) {
+                    const cost = a[i - 1] === b[j - 1] ? 0 : 1;
+                    d[i][j] = Math.min(d[i - 1][j] + 1, d[i][j - 1] + 1, d[i - 1][j - 1] + cost);
+                }
+            }
+            return d[m][n];
+        }
+
+        function openHistoryModalWithSearch() {
+            const modal = document.getElementById('historyModal');
+            const body = document.getElementById('historyModalBody');
+            body.innerHTML = `
+                <div style="margin-bottom: 14px;">
+                    <div style="display: flex; gap: 8px;">
+                        <input type="text" id="modalHistoryInput" class="search-input" placeholder="Search candidate name or store #..." onkeydown="if(event.key==='Enter') executeHistorySearch(this.value)">
+                        <button type="button" class="toolbar-btn toolbar-btn-blue" style="padding: 7px 16px; font-size: 13px; white-space: nowrap;" onclick="executeHistorySearch(document.getElementById('modalHistoryInput').value)">Search</button>
+                    </div>
+                </div>
+                <div id="modalHistoryResults">
+                    <p style="text-align: center; padding: 25px; color: var(--crust-deep); font-size: 14px;">Enter a candidate name or store number above to view historical class records.</p>
+                </div>
+            `;
+            modal.classList.add('active');
+            setTimeout(() => {
+                document.getElementById('modalHistoryInput')?.focus();
+            }, 100);
+        }
+
         // --- HISTORICAL TRAINEE SEARCH ---
-        async function executeHistorySearch() {
-            const query = document.getElementById('traineeSearchInput').value.trim();
+        async function executeHistorySearch(customQuery) {
+            let query = (typeof customQuery === 'string' ? customQuery : document.getElementById('traineeSearchInput')?.value || '').trim();
+            if (!query) {
+                const modalInp = document.getElementById('modalHistoryInput');
+                if (modalInp) query = modalInp.value.trim();
+            }
             if (!query) {
                 alert("Please enter a trainee name or store number.");
                 return;
             }
 
+            // Sync page search input if present
+            const pageInput = document.getElementById('traineeSearchInput');
+            if (pageInput) pageInput.value = query;
+
             const modal = document.getElementById('historyModal');
             const body = document.getElementById('historyModalBody');
-            body.innerHTML = '<p style="text-align: center; padding: 25px; color: var(--crust-deep);">Searching historical class records across Dallas...</p>';
+
+            body.innerHTML = `
+                <div style="margin-bottom: 14px;">
+                    <div style="display: flex; gap: 8px;">
+                        <input type="text" id="modalHistoryInput" class="search-input" value="${query.replace(/"/g, '&quot;')}" placeholder="Search candidate name or store #..." onkeydown="if(event.key==='Enter') executeHistorySearch(this.value)">
+                        <button type="button" class="toolbar-btn toolbar-btn-blue" style="padding: 7px 16px; font-size: 13px; white-space: nowrap;" onclick="executeHistorySearch(document.getElementById('modalHistoryInput').value)">Search</button>
+                    </div>
+                </div>
+                <div id="modalHistoryResults">
+                    <p style="text-align: center; padding: 25px; color: var(--crust-deep);">Searching historical class records across Dallas...</p>
+                </div>
+            `;
             modal.classList.add('active');
+
+            const resultsContainer = document.getElementById('modalHistoryResults');
 
             try {
                 const res = await fetch(`${GAS_HISTORICAL_URL}?action=search&market=Dallas&query=${encodeURIComponent(query)}`);
                 const data = await res.json();
 
                 if (data.status === 'success' && Array.isArray(data.data) && data.data.length > 0) {
-                    let html = `<p style="margin-bottom: 12px; font-weight: bold; color: var(--dark-blue);">Found ${data.data.length} completed class record(s):</p>`;
-                    html += '<table style="width: 100%; border-collapse: collapse; font-size: 14.5px;">';
-                    html += '<thead><tr style="background: var(--dark-blue); color: white;"><th style="padding: 8px 10px;">Name</th><th style="padding: 8px 10px;">Store</th><th style="padding: 8px 10px;">Class Completed</th><th style="padding: 8px 10px;">Date</th></tr></thead><tbody>';
-
+                    // Group records by trainee name
+                    const groups = {};
                     data.data.forEach(item => {
-                        html += `
-                            <tr style="border-bottom: 1px solid var(--crust-med);">
-                                <td style="padding: 8px 10px; font-weight: bold; color: var(--dark-blue);">${item.name}</td>
-                                <td style="padding: 8px 10px;">Store #${item.store}</td>
-                                <td style="padding: 8px 10px;">${item.class}</td>
-                                <td style="padding: 8px 10px;">${item.date}</td>
-                            </tr>
-                        `;
+                        const nameKey = (item.name || 'Candidate').trim();
+                        if (!groups[nameKey]) {
+                            groups[nameKey] = {
+                                name: nameKey,
+                                store: item.store || '---',
+                                records: []
+                            };
+                        }
+                        groups[nameKey].records.push(item);
                     });
-                    html += '</tbody></table>';
-                    body.innerHTML = html;
+
+                    let html = '';
+                    const groupNames = Object.keys(groups);
+
+                    groupNames.forEach(nameKey => {
+                        const grp = groups[nameKey];
+                        // Sort records latest first
+                        grp.records.sort((a, b) => {
+                            const dateA = new Date(a.date || 0).getTime();
+                            const dateB = new Date(b.date || 0).getTime();
+                            return dateB - dateA;
+                        });
+
+                        html += `
+                            <div style="background: var(--crust-light); border: 1.5px solid var(--crust-med); border-left: 5px solid var(--dark-blue); border-radius: 8px; padding: 10px 14px; margin-bottom: 12px;">
+                                <div style="font-family: 'Subhead1', sans-serif; font-size: 15px; color: var(--dark-blue); text-transform: uppercase;">
+                                    Showing historical records for <strong>${grp.name}</strong>
+                                </div>
+                                <div style="font-size: 12.5px; color: var(--crust-deep); margin-top: 2px;">
+                                    Store #${grp.store} • ${grp.records.length} completed class${grp.records.length === 1 ? '' : 'es'}
+                                </div>
+                            </div>
+
+                            <table style="width: 100%; border-collapse: collapse; font-size: 13.5px; margin-bottom: 18px; table-layout: fixed;">
+                                <thead>
+                                    <tr style="background: var(--dark-blue); color: var(--crust-base);">
+                                        <th style="padding: 8px 8px; text-align: center; font-family: 'Subhead1', sans-serif; font-size: 12px; letter-spacing: 0.5px; text-transform: uppercase; width: 72px;">Level</th>
+                                        <th style="padding: 8px 10px; text-align: left; font-family: 'Subhead1', sans-serif; font-size: 12px; letter-spacing: 0.5px; text-transform: uppercase;">Class Completed</th>
+                                        <th style="padding: 8px 10px; text-align: right; font-family: 'Subhead1', sans-serif; font-size: 12px; letter-spacing: 0.5px; text-transform: uppercase; width: 84px;">Date</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                        `;
+
+                        grp.records.forEach((item, idx) => {
+                            const levelStr = getDallasCourseLevel(item);
+                            const rowBg = idx % 2 === 1 ? 'background-color: var(--crust-light);' : 'background-color: #ffffff;';
+                            html += `
+                                <tr style="border-bottom: 1px solid var(--crust-med); ${rowBg}">
+                                    <td style="padding: 8px 8px; text-align: center; white-space: nowrap;">
+                                        <span class="level-badge" style="display: inline-block; padding: 2px 7px; font-size: 10.5px; font-weight: bold; background: #eef7fd; border: 1px solid #bee5eb; color: var(--dark-blue); border-radius: 9999px;">${levelStr}</span>
+                                    </td>
+                                    <td style="padding: 8px 10px; color: var(--crust-burnt); font-weight: 500; overflow-wrap: break-word;">${item.class}</td>
+                                    <td style="padding: 8px 10px; text-align: right; white-space: nowrap; color: var(--crust-deep); font-size: 13px;">${item.date}</td>
+                                </tr>
+                            `;
+                        });
+
+                        html += '</tbody></table>';
+                    });
+
+                    resultsContainer.innerHTML = html;
                 } else {
-                    body.innerHTML = '<p style="text-align:center; padding: 25px; color: var(--crust-deep);">No historical class records found matching your query.</p>';
+                    // Try to find typo suggestions (Did you mean...?)
+                    let suggestionHtml = '';
+                    const words = query.split(/\s+/).filter(w => w.length >= 3);
+                    if (words.length > 0) {
+                        try {
+                            const tokensToTry = [words[0]];
+                            if (words.length > 1 && words[words.length - 1] !== words[0]) {
+                                tokensToTry.push(words[words.length - 1]);
+                            }
+
+                            let fbData = null;
+                            for (const tok of tokensToTry) {
+                                const fbRes = await fetch(`${GAS_HISTORICAL_URL}?action=search&market=Dallas&query=${encodeURIComponent(tok)}`);
+                                const parsed = await fbRes.json();
+                                if (parsed.status === 'success' && Array.isArray(parsed.data) && parsed.data.length > 0) {
+                                    fbData = parsed;
+                                    break;
+                                }
+                            }
+
+                            if (fbData && Array.isArray(fbData.data) && fbData.data.length > 0) {
+                                const seen = {};
+                                const candidateList = [];
+                                fbData.data.forEach(r => {
+                                    const n = (r.name || '').trim();
+                                    if (n && !seen[n.toLowerCase()]) {
+                                        seen[n.toLowerCase()] = true;
+                                        candidateList.push({ name: n, store: r.store || '---' });
+                                    }
+                                });
+
+                                const scored = candidateList.map(cand => {
+                                    const fullDist = levenshteinDistance(query, cand.name);
+                                    const candWords = cand.name.split(/\s+/);
+                                    const lastDist = words.length > 1 && candWords.length > 1 ? levenshteinDistance(words[words.length - 1], candWords[candWords.length - 1]) : fullDist;
+                                    return {
+                                        ...cand,
+                                        score: Math.min(fullDist, lastDist)
+                                    };
+                                }).filter(cand => cand.score <= 3).sort((a, b) => a.score - b.score).slice(0, 3);
+
+                                if (scored.length > 0) {
+                                    suggestionHtml = `
+                                        <div style="background: var(--crust-light); border: 1.5px solid var(--crust-med); border-radius: 10px; padding: 18px 16px; text-align: center; margin: 16px 0;">
+                                            <p style="margin: 0 0 10px 0; font-size: 14px; color: var(--crust-deep);">
+                                                No exact historical records found for "<strong>${query}</strong>".
+                                            </p>
+                                            <div style="font-family: 'Subhead1', sans-serif; font-size: 13.5px; color: var(--dark-blue); text-transform: uppercase; margin-bottom: 12px; letter-spacing: 0.5px;">
+                                                <img src="https://teamwow-assets.pages.dev/image/custom-emojis/Lightbulb.png" class="custom-emoji" style="width: 16px; height: 16px; vertical-align: -2px; margin-right: 4px;" alt="Idea"> Did you mean:
+                                            </div>
+                                            <div style="display: flex; flex-direction: column; gap: 8px; align-items: center;">
+                                                ${scored.map(m => `
+                                                    <button type="button" class="toolbar-btn toolbar-btn-blue" style="font-size: 13.5px; padding: 8px 20px; border-radius: var(--radius-pill); cursor: pointer; text-decoration: none;" onclick="executeHistorySearch('${m.name.replace(/'/g, "\\'")}')">
+                                                        <img src="https://teamwow-assets.pages.dev/image/custom-emojis/grad_blue.png" class="custom-emoji" style="width: 15px; height: 15px; vertical-align: -2px; margin-right: 5px;" alt="Candidate"> ${m.name} &bull; Store #${m.store}
+                                                    </button>
+                                                `).join('')}
+                                            </div>
+                                        </div>
+                                    `;
+                                }
+                            }
+                        } catch (fuzzyErr) {
+                            console.warn("Fuzzy search error:", fuzzyErr);
+                        }
+                    }
+
+                    resultsContainer.innerHTML = suggestionHtml || '<p style="text-align:center; padding: 25px; color: var(--crust-deep);">No historical class records found matching your query.</p>';
                 }
             } catch (err) {
-                body.innerHTML = `<p style="text-align:center; padding: 25px; color: var(--brand-red);">Error connecting to class archives: ${err.message}</p>`;
+                resultsContainer.innerHTML = `<p style="text-align:center; padding: 25px; color: var(--brand-red);">Error connecting to class archives: ${err.message}</p>`;
             }
         }
 

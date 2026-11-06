@@ -14,9 +14,9 @@
     <link rel="stylesheet" href="https://teamwow-assets.pages.dev/brand_master.css">
     
     <style>
-        /* --- MASTER DOMINO'S FONT LOADING --- */
+        /* --- MASTER DOMINO'S FONT LOADING (ALL WEIGHT: NORMAL TO PREVENT FALLBACK) --- */
         @font-face {
-            font-family: 'PizzaPress';
+            font-family: 'Header1';
             src: url('fonts/Dominos%20Sans%20Header%201.ttf') format('truetype'),
                  url('fonts/Dominos Sans Header 1.ttf') format('truetype');
             font-weight: normal;
@@ -27,34 +27,70 @@
             font-family: 'PizzaPress';
             src: url('fonts/Dominos%20Sans%20Header%201.ttf') format('truetype'),
                  url('fonts/Dominos Sans Header 1.ttf') format('truetype');
-            font-weight: bold;
+            font-weight: normal;
+            font-style: normal;
+            font-display: swap;
+        }
+        @font-face {
+            font-family: 'ExtraBlack';
+            src: url('fonts/Dominos%20Sans%20Header%201.ttf') format('truetype'),
+                 url('fonts/Dominos Sans Header 1.ttf') format('truetype');
+            font-weight: normal;
+            font-style: normal;
+            font-display: swap;
+        }
+        @font-face {
+            font-family: 'Header2';
+            src: url('fonts/Dominos%20Sans%20Header%202.ttf') format('truetype'),
+                 url('fonts/Dominos Sans Header 2.ttf') format('truetype');
+            font-weight: normal;
+            font-style: normal;
+            font-display: swap;
+        }
+        @font-face {
+            font-family: 'ExtraBold';
+            src: url('fonts/Dominos%20Sans%20Header%202.ttf') format('truetype'),
+                 url('fonts/Dominos Sans Header 2.ttf') format('truetype');
+            font-weight: normal;
+            font-style: normal;
+            font-display: swap;
+        }
+        @font-face {
+            font-family: 'Subhead1';
+            src: url('fonts/Dominos%20Sans%20Subhead%201.ttf') format('truetype'),
+                 url('fonts/Dominos Sans Subhead 1.ttf') format('truetype');
+            font-weight: normal;
             font-style: normal;
             font-display: swap;
         }
         @font-face {
             font-family: 'OneDotCd-Bold';
             src: url('fonts/Dominos%20Sans%20Subhead%201.ttf') format('truetype'),
-                 url('fonts/Dominos Sans Subhead 1.ttf') format('truetype'),
-                 url('fonts/Dominos%20Sans%20Bold.ttf') format('truetype'),
-                 url('fonts/Dominos Sans Bold.ttf') format('truetype');
+                 url('fonts/Dominos Sans Subhead 1.ttf') format('truetype');
             font-weight: normal;
             font-style: normal;
             font-display: swap;
         }
         @font-face {
-            font-family: 'OneDotCd-Bold';
-            src: url('fonts/Dominos%20Sans%20Bold.ttf') format('truetype'),
-                 url('fonts/Dominos Sans Bold.ttf') format('truetype');
-            font-weight: bold;
+            font-family: 'Subhead2';
+            src: url('fonts/Dominos%20Sans%20Subhead%202.ttf') format('truetype'),
+                 url('fonts/Dominos Sans Subhead 2.ttf') format('truetype');
+            font-weight: normal;
+            font-style: normal;
+            font-display: swap;
+        }
+        @font-face {
+            font-family: 'Condensed';
+            src: url('fonts/Dominos%20Sans%20Body%20Condensed.ttf') format('truetype'),
+                 url('fonts/Dominos Sans Body Condensed.ttf') format('truetype');
+            font-weight: normal;
             font-style: normal;
             font-display: swap;
         }
         @font-face {
             font-family: 'OneDotCd';
-            src: url('fonts/Dominos%20Sans%20Body%20Compact.ttf') format('truetype'),
-                 url('fonts/Dominos Sans Body Compact.ttf') format('truetype'),
-                 url('fonts/Dominos%20Sans%20Body.ttf') format('truetype'),
-                 url('fonts/Dominos Sans Body.ttf') format('truetype');
+            src: url('fonts/Dominos%20Sans%20Body%20Condensed.ttf') format('truetype'),
+                 url('fonts/Dominos Sans Body Condensed.ttf') format('truetype');
             font-weight: normal;
             font-style: normal;
             font-display: swap;
@@ -85,7 +121,8 @@
         * { margin: 0; padding: 0; box-sizing: border-box; }
 
         body {
-            font-family: 'OneDotCd', 'Arial Narrow', sans-serif;
+            font-family: 'Condensed', 'OneDotCd', 'Arial Narrow', sans-serif;
+            font-weight: normal;
             background-color: var(--crust-light);
             color: var(--crust-deep);
             line-height: 1.5;
@@ -162,12 +199,13 @@
         }
 
         h2 {
-            font-family: 'OneDotCd-Bold', sans-serif;
+            font-family: 'Header2', 'Subhead1', sans-serif;
+            font-weight: normal !important;
             color: var(--dark-blue);
-            font-size: 1.05rem;
+            font-size: 1.22rem;
             margin: 0;
             text-transform: uppercase;
-            letter-spacing: 0.3px;
+            letter-spacing: 0.5px;
         }
 
         /* Executive Level Styling */
@@ -176,7 +214,8 @@
         }
 
         .role-details {
-            font-family: 'OneDotCd', sans-serif;
+            font-family: 'Condensed', 'OneDotCd', sans-serif;
+            font-weight: normal;
             max-height: 0;
             overflow: hidden;
             transition: max-height 0.4s ease-out;
@@ -228,7 +267,8 @@
             width: 90%;
             max-width: 500px;
             box-shadow: 0 4px 8px rgba(0,0,0,0.2);
-            font-family: 'OneDotCd', sans-serif;
+            font-family: 'Condensed', 'OneDotCd', sans-serif;
+            font-weight: normal;
             position: absolute;
             top: 50%;
             left: 50%;
@@ -281,7 +321,7 @@
         }
 
     </style>
-    <script src="LMS_Files/Globals/lms_feedback.js?v=20261005b" defer></script>
+    <script src="LMS_Files/Globals/lms_feedback.js?v=20261018c" defer></script>
 </head>
 <body>
     
@@ -300,7 +340,7 @@
             <a href="https://driver-rewards.pages.dev" target="_blank" class="header-action-btn" title="Driver Rewards Portal">
                 <span>🚗</span> <span class="btn-text-full">Driver Rewards</span><span class="btn-text-short">Rewards</span>
             </a>
-            <a href="wow_way_training.html" class="header-action-btn" title="The Wow Way Training Hub">
+            <a href="wow_way_hub.html" class="header-action-btn" title="The Wow Way Training Hub">
                 <span>🎓</span> <span class="btn-text-full">Wow Way Hub</span><span class="btn-text-short">Wow Way</span>
             </a>
             <button type="button" id="beta-feedback-trigger-custom" class="header-action-btn" onclick="window.openBetaFeedbackModal ? window.openBetaFeedbackModal() : null" title="Report an Issue">
@@ -440,7 +480,7 @@
                     </a>
                     </div>
                     <div style="margin-top: 15px; padding-top: 15px; border-top: 1px solid #eee;">
-                        <button onclick="showSITInfo(event)" style="background: var(--brand-blue); color: var(--crust-base); border: none; padding: 10px 16px; border-radius: 4px; cursor: pointer; width: 100%; font-family: 'OneDotCd-Bold'; font-size: 1rem; text-transform: uppercase; letter-spacing: 0.5px;">
+                        <button onclick="showSITInfo(event)" style="background: var(--brand-blue); color: var(--crust-base); border: none; padding: 10px 16px; border-radius: 4px; cursor: pointer; width: 100%; font-family: 'Subhead1', 'OneDotCd-Bold', sans-serif; font-weight: normal; font-size: 1rem; text-transform: uppercase; letter-spacing: 0.5px;">
                             👉 View Requirements & Apply
                         </button>
                     </div>
@@ -497,7 +537,7 @@
 
     <!-- Add this Modal HTML first (hidden by default) -->
     <div id="sit-modal" style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.8); z-index: 1000; align-items: center; justify-content: center;">
-        <div style="background: var(--crust-base); padding: 2rem; border-radius: 12px; max-width: 500px; width: 90%; position: relative; font-family: 'OneDotCd', sans-serif;">
+        <div style="background: var(--crust-base); padding: 2rem; border-radius: 12px; max-width: 500px; width: 90%; position: relative; font-family: 'Condensed', 'OneDotCd', sans-serif; font-weight: normal;">
             
             <h2 style="color: var(--dark-blue); margin-bottom: 1rem;">DO-IT Program Requirements</h2>
             
@@ -534,7 +574,7 @@
                 Apply Now
             </button>
             
-            <button onclick="closeSITInfo()" style="background: #eee; color: #444; border: none; padding: 10px; width: 100%; border-radius: 8px; cursor: pointer; font-family: 'OneDotCd-Bold'; text-transform: uppercase; letter-spacing: 0.5px;">
+            <button onclick="closeSITInfo()" style="background: #eee; color: #444; border: none; padding: 10px; width: 100%; border-radius: 8px; cursor: pointer; font-family: 'Subhead1', 'OneDotCd-Bold', sans-serif; font-weight: normal; text-transform: uppercase; letter-spacing: 0.5px;">
                 Close
             </button>
         </div>
@@ -545,7 +585,7 @@
         
         <!-- Header Bar -->
         <div style="width: 90%; max-width: 800px; background: #333; color: var(--crust-base); padding: 10px; display: flex; justify-content: space-between; align-items: center; border-radius: 8px 8px 0 0;">
-            <span style="font-family: 'OneDotCd-Bold'; text-transform: uppercase;">Document Viewer</span>
+            <span style="font-family: 'Subhead1', 'OneDotCd-Bold', sans-serif; font-weight: normal; text-transform: uppercase;">Document Viewer</span>
             <button onclick="closeViewer()" style="background: var(--brand-red); color: var(--crust-base); border: none; padding: 5px 15px; border-radius: 4px; cursor: pointer; font-weight: bold;">CLOSE X</button>
         </div>
 

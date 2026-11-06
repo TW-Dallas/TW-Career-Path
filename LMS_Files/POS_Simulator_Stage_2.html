@@ -6,11 +6,15 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Module 4: Order Entry Practice (Stage 2)</title>
 
-    <!-- LINK TO YOUR GLOBALS -->
+    <!-- MASTER BRAND CDN & LOCAL FOUNDATIONS -->
     <link rel="icon" type="image/png" href="../image/tile_blue.png">
-    <link rel="stylesheet" href="Globals/LMS_Global_Styles.css">
+    <link rel="stylesheet" href="https://teamwow-assets.pages.dev/brand_master.css">
     <link rel="stylesheet" href="Globals/LMS_Master_hitboxes.css">
+    <link rel="stylesheet" href="Globals/pos_simulator.css?v=1.1">
     <script src="Globals/lms_feedback.js"></script>
+    <script src="Globals/pos_stage_switcher.js" defer></script>
+
+    <!-- Unified POS Workstation CSS loaded via Globals/pos_simulator.css -->
 
 </head>
 
@@ -21,68 +25,134 @@
         <p>This POS simulator requires a larger screen. You must use a Laptop or Desktop to complete this module.</p>
     </div>
 
-    <!-- UNIFIED MODULE BRAND NAVBAR (POS SIMULATOR) -->
-    <header
-        style="background: linear-gradient(135deg, var(--dark-blue), var(--brand-blue)); border-bottom: 4px solid var(--brand-red); padding: 0.8rem 2rem; display: flex; justify-content: space-between; align-items: center; position: sticky; top: 0; z-index: 100; box-shadow: 0 2px 4px rgba(0,0,0,0.1); width: 100%; box-sizing: border-box;">
-        <div style="display: flex; align-items: center; gap: 20px;">
-            <img src="../New_Logo_v2.png" alt="Team Wow Logo" style="height: 35px; width: auto; user-select: none;">
-            <a href="lms_dashboard.html#day1" class="back-link"
-                style="color: var(--crust-base); text-decoration: none; font-family: 'OneDotCd-Bold'; font-size: 1.05rem; opacity: 0.85; transition: opacity 0.2s; display: inline-flex; align-items: center; gap: 6px;"
-                onmouseover="this.style.opacity='1'" onmouseout="this.style.opacity='0.85'">
-                &#8592; Back to Day 1
-            </a>
-        </div>
+    <!-- STANDARDIZED MASTER CDN HEADER -->
+    <header class="portal-header">
+        <div class="portal-header-inner">
+            <div class="header-left">
+                <a href="/wow_way_day1"
+                    onclick="if(window.parent&&window.parent!==window){window.parent.location.hash='';return false;}"
+                    class="logo-link" title="Back to Day 1">
+                    <img src="https://teamwow-assets.pages.dev/New_Logo_v2.png"
+                        onerror="this.src='../New_Logo_v2.png'" alt="Team Wow Logo" class="header-logo">
+                </a>
+                <div class="header-titles">
+                    <h1>MODULE 4: ORDER ENTRY PRACTICE</h1>
+                    <p>DAY 1 TRAINING &bull; <span id="header-stage-counter">STAGE 2: SIDES &amp; DESSERTS</span></p>
+                </div>
+            </div>
 
-        <div style="display: flex; align-items: center; gap: 15px;">
-            <span
-                style="font-family: 'OneDotCd-Bold'; font-size: 1.1rem; color: var(--crust-base); text-transform: uppercase; letter-spacing: 0.5px;">Module
-                4: Order Entry Practice</span>
-            <span id="step-counter"
-                style="background: rgba(254, 250, 246, 0.15); color: var(--crust-base); padding: 0.3rem 0.8rem; border-radius: 20px; font-family: 'OneDotCd-Bold'; font-size: 0.9rem; border: 1px solid rgba(254, 250, 246, 0.25);">Practice
-                Simulator</span>
+            <div class="header-actions">
+                <a href="/wow_way_day1"
+                    onclick="if(window.parent&&window.parent!==window){window.parent.location.hash='';return false;}"
+                    class="header-action-btn">
+                    &#8592; Back to Day 1
+                </a>
+                <button type="button" id="beta-feedback-trigger-custom" class="header-action-btn"
+                    onclick="window.openBetaFeedbackModal ? window.openBetaFeedbackModal() : null">
+                    <img src="https://teamwow-assets.pages.dev/image/custom-emojis/support_gear.png"
+                        onerror="this.src='../image/custom-emojis/support_gear.png'" alt="Support"
+                        style="width: 14px; height: 14px; object-fit: contain;"> Report Issue
+                </button>
+            </div>
         </div>
     </header>
 
-    <!-- Main Wrapper -->
-    <div id="simulator-wrapper">
+    <!-- Main Classroom Workstation Wrapper -->
+    <main class="pos-workstation-main">
+        <div id="simulator-wrapper" class="pos-workstation-card">
 
-        <!-- LEFT: Instructions Panel -->
-        <div id="instruction-panel">
-            <div id="instruction-text">
-                <!-- JavaScript will inject the text/tickets here -->
-            </div>
-            <div id="error-message" class="error-msg">❌ Incorrect Click. Try again.</div>
+            <!-- LEFT: Instructions Panel -->
+            <div id="instruction-panel">
+                <div class="pos-step-header">
+                    <div class="pos-step-topline">
+                        <span class="pos-step-badge badge-tutorial" id="pos-step-badge">ORDER 1</span>
+                        <span class="pos-step-counter" id="pos-step-counter">STEP 1 OF 112</span>
+                    </div>
+                    <div class="pos-progress-track">
+                        <div class="pos-progress-fill" id="pos-progress-fill" style="width: 1%;"></div>
+                    </div>
+                </div>
 
-            <div class="nav-strip">
-                <button class="btn" onclick="goBack()">
-                    <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z"/></svg><span>Back</span>
-                </button>
-                <button class="btn" id="finish-sim-btn" style="display: none; background-color: var(--brand-red);"
-                    onclick="endSimulation()">Finish</button>
-            </div>
-        </div>
+                <h1 class="pos-step-title" id="pos-step-title">Placing Side Orders</h1>
+                <p class="pos-step-desc" id="pos-step-desc"></p>
 
-        <!-- RIGHT: POS Screen & Hitboxes -->
-        <div id="pos-container">
-            <div id="hitbox-wrapper">
-                <img id="pos-image" src="resources/POS_assets/Stage_0/POS_7.png" alt="POS Screen">
-                <!-- 3. HITBOXES WILL BE INJECTED HERE BY JAVASCRIPT -->
+                <!-- MIDDLE SCROLLABLE CONTENT (Tickets / Guidance) -->
+                <div class="pos-step-content" id="pos-step-content">
+                    <div id="assist-display-box" style="display: none;"></div>
+                    <div id="instruction-text">
+                        <!-- Dynamic tickets, tips, or guidance will be injected here -->
+                    </div>
+                </div>
 
-                <!-- STORE WI-FI RELOAD SCREEN OVERLAY -->
-                <div id="reload-screen-overlay" style="display: none; position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: rgba(10, 25, 47, 0.94); z-index: 999; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 24px; box-sizing: border-box;">
-                    <div style="font-size: 2.8rem; margin-bottom: 10px;">📶</div>
-                    <div style="font-family: 'OneDotCd-Bold', sans-serif; font-size: 1.35rem; color: #fefaf6; margin-bottom: 6px; text-transform: uppercase; letter-spacing: 0.5px;">Store Connection Hiccup</div>
-                    <p style="font-family: 'OneDotCd', sans-serif; font-size: 1.05rem; color: #ccd6f6; margin: 0 0 20px 0; max-width: 420px; line-height: 1.4;">
-                        The POS screen image paused while downloading over store Wi-Fi. Hitboxes are safely locked.
-                    </p>
-                    <button id="reload-screen-btn" class="btn" style="background-color: #0090e2; color: #fff; border: 2px solid #fff; padding: 10px 24px; border-radius: 50px; font-family: 'OneDotCd-Bold', sans-serif; font-size: 1.05rem; cursor: pointer; box-shadow: 0 4px 15px rgba(0,144,226,0.4);" onclick="retryLoadPosImage()">
-                        🔄 Tap to Reload Screen
+                <div id="error-message" class="error-msg" style="display: none; align-items: center; gap: 8px; ">
+                    <img src="https://teamwow-assets.pages.dev/image/custom-emojis/no.png" alt="Incorrect" style="width: 22px; height: 22px; object-fit: contain; flex-shrink: 0;">
+                    <span id="error-message-text">Incorrect Click. Try again.</span>
+                </div>
+
+                <!-- UNIFIED BOTTOM DOCK (Back + YOUR MOVE Action Bar) -->
+                <div class="pos-dock-strip">
+                    <button class="pos-btn-back" onclick="goBack()">
+                        <svg width="15" height="15" viewBox="0 0 24 24" aria-hidden="true">
+                            <path d="M19 12H5M11 6l-6 6 6 6" stroke="currentColor" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                        <span>Back</span>
                     </button>
+                    <div class="pos-action-strip" id="pos-action-strip">
+                        <span class="pos-action-icon-pill">
+                            <img src="https://teamwow-assets.pages.dev/image/custom-emojis/your_move.png" alt="Action">
+                        </span>
+                        <div class="pos-action-text-col">
+                            <span class="pos-action-eyebrow">YOUR MOVE</span>
+                            <span class="pos-action-instruction" id="pos-action-instruction">Follow the on-screen instructions to proceed.</span>
+                        </div>
+                    </div>
+                                    <div class="pos-dock-actions" id="pos-dock-actions">
+                        <button id="btn-request-hint" class="btn btn-hint" onclick="triggerHint()">
+                            <img src="https://teamwow-assets.pages.dev/image/custom-emojis/Lightbulb.png" onerror="this.src='../image/custom-emojis/Lightbulb.png'" alt="Hint" class="dominos-emoji" style="width: 14px; height: 14px; object-fit: contain;"><span>Hint</span>
+                        </button>
+                        <button id="btn-request-answer" class="btn btn-answer" onclick="triggerDirectAnswer()">
+                            <img src="https://teamwow-assets.pages.dev/image/custom-emojis/answer.png" onerror="this.src='../image/custom-emojis/answer.png'" alt="Answer" class="dominos-emoji" style="width: 14px; height: 14px; object-fit: contain;"><span>Answer</span>
+                        </button>
+                    </div>
                 </div>
             </div>
-        </div>
 
-    </div>
+            <!-- RIGHT: POS Screen & Hitboxes -->
+            <div id="pos-container">
+                <div id="hitbox-wrapper">
+                    <img id="pos-image" src="resources/POS_assets/Stage_0/POS_7.png" alt="POS Screen">
+                    <!-- HITBOXES WILL BE INJECTED HERE BY JAVASCRIPT -->
+
+                    <!-- STORE WI-FI RELOAD SCREEN OVERLAY -->
+                    <div id="reload-screen-overlay" style="display: none; position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: rgba(10, 25, 47, 0.94); z-index: 999; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 24px; box-sizing: border-box;">
+                        <div style="font-size: 2.8rem; margin-bottom: 10px;">📶</div>
+                        <div style="font-family: 'OneDotCd-Bold', sans-serif; font-size: 1.35rem; color: #fefaf6; margin-bottom: 6px; text-transform: uppercase; letter-spacing: 0.5px;">Store Connection Hiccup</div>
+                        <p style="font-family: 'OneDotCd', sans-serif; font-size: 1.05rem; color: #ccd6f6; margin: 0 0 20px 0; max-width: 420px; line-height: 1.4;">
+                            The POS screen image paused while downloading over store Wi-Fi. Hitboxes are safely locked.
+                        </p>
+                        <button id="reload-screen-btn" class="btn" style="background-color: #0090e2; color: #fff; border: 2px solid #fff; padding: 10px 24px; border-radius: 50px; font-family: 'OneDotCd-Bold', sans-serif; font-size: 1.05rem; cursor: pointer; box-shadow: 0 4px 15px rgba(0,144,226,0.4);" onclick="retryLoadPosImage()">
+                            🔄 Tap to Reload Screen
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <!-- STANDARDIZED MASTER CDN FOOTER -->
+    <footer class="portal-footer">
+        <div class="portal-footer-inner">
+            <div class="footer-brand">
+                <span class="footer-title">Team Wow &bull; Domino's Pizza</span>
+                <span class="footer-subtitle">The Wow Way Training &amp; Development System</span>
+            </div>
+            <div class="footer-meta">
+                <p class="footer-copy">&copy; 2026 Team Wow, Inc. All rights reserved.</p>
+                <p class="footer-crust-code">Powered by Crust &amp; Code</p>
+            </div>
+        </div>
+    </footer>
 
     <!-- JAVASCRIPT FOR STAGE 2.0 -->
     <script>
@@ -136,361 +206,421 @@
                 "step": 0,
                 "image": "resources/POS_assets/Stage_0/POS_7.png",
                 "activeHitbox": "hb-carryout",
-                "instruction": "<p style='font-size: 0.85rem; color: #8085a6; margin-bottom: 4px; text-transform: uppercase; letter-spacing: 0.05em;'>Practice</p><p style='margin-bottom: 8px;'><br><strong>Placing Side Orders</strong><br><br>Now, we are going to review the non-pizza items. Similar to the pizza section, we'll give you the exact details. Enter them in the order you saw in the tutorial and see below. This will always be the order of operations you will follow.</p><p style='margin-bottom: 32px;'>Go back to the carry out tab to access the order taking screen.</p><p style='font-size: 1rem; margin-top: 24px;'>👉 <strong>Action:</strong> Click the <strong>Carry Out</strong> button to continue.</p>"
+                "action": "Click the <strong>Carry Out</strong> button to continue.",
+                "instruction": "<p style='font-size: 0.85rem; color: #8085a6; margin-bottom: 4px; text-transform: uppercase; letter-spacing: 0.05em;'>Practice</p><p style='margin-bottom: 8px;'><br><strong>Placing Side Orders</strong><br><br>Now, we are going to review the non-pizza items. Similar to the pizza section, we'll give you the exact details. Enter them in the order you saw in the tutorial and see below. This will always be the order of operations you will follow.</p><p style='margin-bottom: 32px;'>Go back to the carry out tab to access the order taking screen.</p>"
             },
             {
                 "step": 1,
                 "image": "resources/POS_assets/Stage_0/POS_8.png",
                 "activeHitbox": "hb-cust-add",
-                "instruction": "<p style='font-size: 0.85rem; color: #8085a6; margin-bottom: 4px; text-transform: uppercase; letter-spacing: 0.05em;'>Practice</p><p style='margin-bottom: 24px;'>📋 <strong>Greeting:</strong> Remember to use the proper greeting for all customers!</p><p style='font-size: 1rem; margin-top: 24px;'>👉 <strong>Action:</strong> Click the <strong>Customer Address</strong> button to continue.</p>"
+                "action": "Click the <strong>Customer Address</strong> button to continue.",
+                "instruction": "<p style='font-size: 0.85rem; color: #8085a6; margin-bottom: 4px; text-transform: uppercase; letter-spacing: 0.05em;'>Practice</p><p style='margin-bottom: 24px;'>📋 <strong>Greeting:</strong> Remember to use the proper greeting for all customers!</p>"
             },
             {
                 "step": 2,
                 "image": "resources/POS_assets/Stage_0/POS_9.png",
                 "activeHitbox": "hb-phone-field",
-                "instruction": "<p style='font-size: 0.85rem; color: #8085a6; margin-bottom: 4px; text-transform: uppercase; letter-spacing: 0.05em;'>Practice</p><div class='pos-ticket' style='margin-bottom: 16px;'><div class='pos-ticket-header'>📋 CUSTOMER DETAILS</div><strong>Phone:</strong> (000) 000-0000</div><p style='font-size: 1rem; margin-top: 24px;'>👉 <strong>Action:</strong> Click the <strong>Phone #</strong> field to begin.</p>"
+                "action": "Click the <strong>Phone #</strong> field to begin.",
+                "instruction": "<p style='font-size: 0.85rem; color: #8085a6; margin-bottom: 4px; text-transform: uppercase; letter-spacing: 0.05em;'>Practice</p><div class='pos-ticket' style='margin-bottom: 16px;'><div class='pos-ticket-header'>📋 CUSTOMER DETAILS</div><strong>Phone:</strong> (000) 000-0000</div>"
             },
             {
                 "step": 3,
                 "image": "resources/POS_assets/Stage_1.1/POS_1.1.png",
                 "activeHitbox": "hb-phone-0",
-                "instruction": "<p style='font-size: 0.85rem; color: #8085a6; margin-bottom: 4px; text-transform: uppercase; letter-spacing: 0.05em;'>Practice</p><div class='pos-ticket' style='margin-bottom: 16px;'><div class='pos-ticket-header'>📋 CUSTOMER DETAILS</div><strong>Phone:</strong> (000) 000-0000</div><p style='font-size: 1rem; margin-top: 24px;'>👉 <strong>Action:</strong> Click '0'.</p>"
+                "action": "Click '0'.",
+                "instruction": "<p style='font-size: 0.85rem; color: #8085a6; margin-bottom: 4px; text-transform: uppercase; letter-spacing: 0.05em;'>Practice</p><div class='pos-ticket' style='margin-bottom: 16px;'><div class='pos-ticket-header'>📋 CUSTOMER DETAILS</div><strong>Phone:</strong> (000) 000-0000</div>"
             },
             {
                 "step": 4,
                 "image": "resources/POS_assets/Stage_1.1/POS_1.2.png",
                 "activeHitbox": "hb-phone-OK",
-                "instruction": "<p style='font-size: 0.85rem; color: #8085a6; margin-bottom: 4px; text-transform: uppercase; letter-spacing: 0.05em;'>Practice</p><div class='pos-ticket' style='margin-bottom: 16px;'><div class='pos-ticket-header'>📋 CUSTOMER DETAILS</div><strong>Phone:</strong> (000) 000-0000</div><p style='font-size: 1rem; margin-top: 24px;'>👉 <strong>Action:</strong> Click <strong>OK</strong> to close the phone field.</p>"
+                "action": "Click <strong>OK</strong> to close the phone field.",
+                "instruction": "<p style='font-size: 0.85rem; color: #8085a6; margin-bottom: 4px; text-transform: uppercase; letter-spacing: 0.05em;'>Practice</p><div class='pos-ticket' style='margin-bottom: 16px;'><div class='pos-ticket-header'>📋 CUSTOMER DETAILS</div><strong>Phone:</strong> (000) 000-0000</div>"
             },
             {
                 "step": 5,
                 "image": "resources/POS_assets/Stage_1.1/POS_1.3.png",
                 "activeHitbox": "hb-cust-name",
-                "instruction": "<p style='font-size: 0.85rem; color: #8085a6; margin-bottom: 4px; text-transform: uppercase; letter-spacing: 0.05em;'>Practice</p><div class='pos-ticket' style='margin-bottom: 16px;'><div class='pos-ticket-header'>📋 CUSTOMER DETAILS</div><strong>Phone:</strong> (000) 000-0000<br><strong>Name:</strong> Training</div><p style='font-size: 1rem; margin-top: 24px;'>👉 <strong>Action:</strong> Click anywhere in the <strong>Name</strong> field to continue.</p>"
+                "action": "Click anywhere in the <strong>Name</strong> field to continue.",
+                "instruction": "<p style='font-size: 0.85rem; color: #8085a6; margin-bottom: 4px; text-transform: uppercase; letter-spacing: 0.05em;'>Practice</p><div class='pos-ticket' style='margin-bottom: 16px;'><div class='pos-ticket-header'>📋 CUSTOMER DETAILS</div><strong>Phone:</strong> (000) 000-0000<br><strong>Name:</strong> Training</div>"
             },
             {
                 "step": 6,
                 "image": "resources/POS_assets/Stage_1.1/POS_1.4.png",
                 "activeHitbox": "hb-add-number",
-                "instruction": "<p style='font-size: 0.85rem; color: #8085a6; margin-bottom: 4px; text-transform: uppercase; letter-spacing: 0.05em;'>Practice</p><div class='pos-ticket' style='margin-bottom: 16px;'><div class='pos-ticket-header'>📋 CUSTOMER DETAILS</div><strong>Phone:</strong> (000) 000-0000<br><strong>Name:</strong> Training<br><strong>Address:</strong> 4550</div><p style='font-size: 1rem; margin-top: 24px;'>👉 <strong>Action:</strong> Click the first address field to enter the address number.</p>"
+                "action": "Click the first address field to enter the address number.",
+                "instruction": "<p style='font-size: 0.85rem; color: #8085a6; margin-bottom: 4px; text-transform: uppercase; letter-spacing: 0.05em;'>Practice</p><div class='pos-ticket' style='margin-bottom: 16px;'><div class='pos-ticket-header'>📋 CUSTOMER DETAILS</div><strong>Phone:</strong> (000) 000-0000<br><strong>Name:</strong> Training<br><strong>Address:</strong> 4550</div>"
             },
             {
                 "step": 7,
                 "image": "resources/POS_assets/Stage_1.1/POS_1.5.png",
                 "activeHitbox": "hb-street-name",
-                "instruction": "<p style='font-size: 0.85rem; color: #8085a6; margin-bottom: 4px; text-transform: uppercase; letter-spacing: 0.05em;'>Practice</p><div class='pos-ticket' style='margin-bottom: 16px;'><div class='pos-ticket-header'>📋 CUSTOMER DETAILS</div><strong>Phone:</strong> (000) 000-0000<br><strong>Name:</strong> Training<br><strong>Address:</strong> 4550 Eldorado Pkwy</div><p style='font-size: 1rem; margin-top: 24px;'>👉 <strong>Action:</strong> Click the next address field to enter the street name.</p>"
+                "action": "Click the next address field to enter the street name.",
+                "instruction": "<p style='font-size: 0.85rem; color: #8085a6; margin-bottom: 4px; text-transform: uppercase; letter-spacing: 0.05em;'>Practice</p><div class='pos-ticket' style='margin-bottom: 16px;'><div class='pos-ticket-header'>📋 CUSTOMER DETAILS</div><strong>Phone:</strong> (000) 000-0000<br><strong>Name:</strong> Training<br><strong>Address:</strong> 4550 Eldorado Pkwy</div>"
             },
             {
                 "step": 8,
                 "image": "resources/POS_assets/Stage_1.1/POS_1.6.png",
                 "activeHitbox": "hb-street-select",
-                "instruction": "<p style='font-size: 0.85rem; color: #8085a6; margin-bottom: 4px; text-transform: uppercase; letter-spacing: 0.05em;'>Practice</p><div class='pos-ticket' style='margin-bottom: 16px;'><div class='pos-ticket-header'>📋 CUSTOMER DETAILS</div><strong>Phone:</strong> (000) 000-0000<br><strong>Name:</strong> Training<br><strong>Address:</strong> 4550 Eldorado Pkwy, McKinney, TX 75070</div><p style='font-size: 1rem; margin-top: 24px;'>👉 <strong>Action:</strong> Select the corresponding street name.</p>"
+                "action": "Select the corresponding street name.",
+                "instruction": "<p style='font-size: 0.85rem; color: #8085a6; margin-bottom: 4px; text-transform: uppercase; letter-spacing: 0.05em;'>Practice</p><div class='pos-ticket' style='margin-bottom: 16px;'><div class='pos-ticket-header'>📋 CUSTOMER DETAILS</div><strong>Phone:</strong> (000) 000-0000<br><strong>Name:</strong> Training<br><strong>Address:</strong> 4550 Eldorado Pkwy, McKinney, TX 75070</div>"
             },
             {
                 "step": 9,
                 "image": "resources/POS_assets/Stage_0/POS_11.png",
                 "activeHitbox": "hb-rewards-checker",
-                "instruction": "<p style='font-size: 0.85rem; color: #8085a6; margin-bottom: 4px; text-transform: uppercase; letter-spacing: 0.05em;'>Practice</p><div class='pos-ticket' style='margin-bottom: 16px;'><div class='pos-ticket-header'>📋 CUSTOMER DETAILS</div><strong>Phone:</strong> (000) 000-0000<br><strong>Name:</strong> Training<br><strong>Address:</strong> 4550 Eldorado Pkwy, McKinney, TX 75070</div><p style='font-size: 1rem; margin-top: 24px;'>👉 <strong>Action:</strong> Confirm the Rewards Status.</p>"
+                "action": "Confirm the Rewards Status.",
+                "instruction": "<p style='font-size: 0.85rem; color: #8085a6; margin-bottom: 4px; text-transform: uppercase; letter-spacing: 0.05em;'>Practice</p><div class='pos-ticket' style='margin-bottom: 16px;'><div class='pos-ticket-header'>📋 CUSTOMER DETAILS</div><strong>Phone:</strong> (000) 000-0000<br><strong>Name:</strong> Training<br><strong>Address:</strong> 4550 Eldorado Pkwy, McKinney, TX 75070</div>"
             },
             {
                 "step": 10,
                 "image": "resources/POS_assets/Stage_0/POS_12.png",
                 "activeHitbox": ["hb-rewards-ok", "hb-rewards-missing-ok"],
-                "instruction": "<p style='font-size: 0.85rem; color: #8085a6; margin-bottom: 4px; text-transform: uppercase; letter-spacing: 0.05em;'>Practice</p><div class='pos-ticket' style='margin-bottom: 16px;'><div class='pos-ticket-header'>📋 CUSTOMER DETAILS</div><strong>Phone:</strong> (000) 000-0000<br><strong>Name:</strong> Training<br><strong>Address:</strong> 4550 Eldorado Pkwy, McKinney, TX 75070</div><p style='font-size: 1rem; margin-top: 24px;'>👉 <strong>Action:</strong> Click <strong>OK</strong> or <strong>Not a Rewards Customer</strong> to continue.</p>"
+                "action": "Click <strong>OK</strong> or <strong>Not a Rewards Customer</strong> to continue.",
+                "instruction": "<p style='font-size: 0.85rem; color: #8085a6; margin-bottom: 4px; text-transform: uppercase; letter-spacing: 0.05em;'>Practice</p><div class='pos-ticket' style='margin-bottom: 16px;'><div class='pos-ticket-header'>📋 CUSTOMER DETAILS</div><strong>Phone:</strong> (000) 000-0000<br><strong>Name:</strong> Training<br><strong>Address:</strong> 4550 Eldorado Pkwy, McKinney, TX 75070</div>"
             },
             {
                 "step": 11,
                 "image": "resources/POS_assets/Stage_0/POS_13.png",
                 "activeHitbox": "hb-greeting-tab",
-                "instruction": "<p style='font-size: 0.85rem; color: #8085a6; margin-bottom: 4px; text-transform: uppercase; letter-spacing: 0.05em;'>Practice</p><div class='pos-ticket' style='margin-bottom: 16px;'><div class='pos-ticket-header'>📋 CUSTOMER DETAILS</div><strong>Phone:</strong> (000) 000-0000<br><strong>Name:</strong> Training<br><strong>Address:</strong> 4550 Eldorado Pkwy, McKinney, TX 75070</div><p style='font-size: 1rem; margin-top: 24px;'>👉 <strong>Action:</strong> After verifying all information is correct, navigate back to the <strong>Greetings/Specials</strong> screen to continue.</p>"
+                "action": "After verifying all information is correct, navigate back to the <strong>Greetings/Specials</strong> screen to continue.",
+                "instruction": "<p style='font-size: 0.85rem; color: #8085a6; margin-bottom: 4px; text-transform: uppercase; letter-spacing: 0.05em;'>Practice</p><div class='pos-ticket' style='margin-bottom: 16px;'><div class='pos-ticket-header'>📋 CUSTOMER DETAILS</div><strong>Phone:</strong> (000) 000-0000<br><strong>Name:</strong> Training<br><strong>Address:</strong> 4550 Eldorado Pkwy, McKinney, TX 75070</div>"
             },
             {
                 "step": 12,
                 "image": "resources/POS_assets/Stage_0/POS_14.png",
                 "activeHitbox": "hb-delivery-service",
-                "instruction": "<p style='font-size: 0.85rem; color: #8085a6; margin-bottom: 4px; text-transform: uppercase; letter-spacing: 0.05em;'>Practice</p><div class='pos-ticket' style='margin-bottom: 16px;'><div class='pos-ticket-header'>📋 SERVICE METHOD</div><strong>Type:</strong> Delivery</div><p style='font-size: 1rem; margin-top: 24px;'>👉 <strong>Action:</strong> Click <strong>Delivery</strong>.</p>"
+                "action": "Click <strong>Delivery</strong>.",
+                "instruction": "<p style='font-size: 0.85rem; color: #8085a6; margin-bottom: 4px; text-transform: uppercase; letter-spacing: 0.05em;'>Practice</p><div class='pos-ticket' style='margin-bottom: 16px;'><div class='pos-ticket-header'>📋 SERVICE METHOD</div><strong>Type:</strong> Delivery</div>"
             },
             {
                 "step": 13,
                 "image": "resources/POS_assets/Stage_0/POS_15.png",
                 "activeHitbox": "hb-everything-else-tab",
-                "instruction": "<p style='font-size: 0.85rem; color: #8085a6; margin-bottom: 4px; text-transform: uppercase; letter-spacing: 0.05em;'>Practice</p><div class='pos-ticket' style='margin-bottom: 16px;'><div class='pos-ticket-header'>📋 SERVICE METHOD</div><strong>Type:</strong> Delivery</div><p style='font-size: 1rem; margin-top: 24px;'>👉 <strong>Action:</strong> Click the <strong>Everything Else</strong> tab.</p>"
+                "action": "Click the <strong>Everything Else</strong> tab.",
+                "instruction": "<p style='font-size: 0.85rem; color: #8085a6; margin-bottom: 4px; text-transform: uppercase; letter-spacing: 0.05em;'>Practice</p><div class='pos-ticket' style='margin-bottom: 16px;'><div class='pos-ticket-header'>📋 SERVICE METHOD</div><strong>Type:</strong> Delivery</div>"
             },
             {
                 "step": 14,
                 "image": "resources/POS_assets/Stage_2/POS_2.1.png",
                 "activeHitbox": "hb-wings-tab",
-                "instruction": "<p style='font-size: 0.85rem; color: #8085a6; margin-bottom: 4px; text-transform: uppercase; letter-spacing: 0.05em;'>Practice</p><div class='pos-ticket' style='margin-bottom: 16px;'><div class='pos-ticket-header'>📋 SERVICE METHOD</div><strong>Type:</strong> Delivery</div><p style='margin-bottom: 24px;'>From this section, you can access the menu for all non-pizza items.</p><p style='font-size: 1rem; margin-top: 24px;'>👉 <strong>Action:</strong> Click the <strong>Wings</strong> tab.</p>"
+                "action": "Click the <strong>Wings</strong> tab.",
+                "instruction": "<p style='font-size: 0.85rem; color: #8085a6; margin-bottom: 4px; text-transform: uppercase; letter-spacing: 0.05em;'>Practice</p><div class='pos-ticket' style='margin-bottom: 16px;'><div class='pos-ticket-header'>📋 SERVICE METHOD</div><strong>Type:</strong> Delivery</div><p style='margin-bottom: 24px;'>From this section, you can access the menu for all non-pizza items.</p>"
             },
             {
                 "step": 15,
                 "image": "resources/POS_assets/Stage_2/POS_2.2.png",
                 "activeHitbox": "hb-wings-size-8",
-                "instruction": "<p style='font-size: 0.85rem; color: #8085a6; margin-bottom: 4px; text-transform: uppercase; letter-spacing: 0.05em;'>Practice</p><div class='pos-ticket' style='margin-bottom: 16px;'><div class='pos-ticket-header'>🍴 ORDER ITEMS</div><span style='color: var(--med-blue); margin-right: 4px; font-weight: bold;'>•</span> 8-Piece Honey BBQ Wings — 2 Ranch Dip Cups</div><p style='font-size: 1rem; margin-top: 24px;'>👉 <strong>Action:</strong> Select the 8-Piece size.</p>"
+                "action": "Select the 8-Piece size.",
+                "instruction": "<p style='font-size: 0.85rem; color: #8085a6; margin-bottom: 4px; text-transform: uppercase; letter-spacing: 0.05em;'>Practice</p><div class='pos-ticket' style='margin-bottom: 16px;'><div class='pos-ticket-header'>🍴 ORDER ITEMS</div><span style='color: var(--med-blue); margin-right: 4px; font-weight: bold;'>•</span> 8-Piece Honey BBQ Wings — 2 Ranch Dip Cups</div>"
             },
             {
                 "step": 16,
                 "image": "resources/POS_assets/Stage_2/POS_2.3.png",
                 "activeHitbox": "hb-wings-BBQ-loaded",
-                "instruction": "<p style='font-size: 0.85rem; color: #8085a6; margin-bottom: 4px; text-transform: uppercase; letter-spacing: 0.05em;'>Practice</p><div class='pos-ticket' style='margin-bottom: 16px;'><div class='pos-ticket-header'>🍴 ORDER ITEMS</div><span style='color: var(--med-blue); margin-right: 4px; font-weight: bold;'>•</span> 8-Piece Honey BBQ Wings — 2 Ranch Dip Cups</div><p style='margin-bottom: 24px;'>Good job! Notice that just like pizzas, the screen gives multiple indicators that the item is incomplete.<br><br>You may also have noticed that there are two different BBQ flavors.<br><br>Let's see what the incorrect pairing looks like first.</p><p style='font-size: 1rem; margin-top: 24px;'>👉 <strong>Action:</strong> Select the Sweet BBQ Bacon flavor.</p>"
+                "action": "Select the Sweet BBQ Bacon flavor.",
+                "instruction": "<p style='font-size: 0.85rem; color: #8085a6; margin-bottom: 4px; text-transform: uppercase; letter-spacing: 0.05em;'>Practice</p><div class='pos-ticket' style='margin-bottom: 16px;'><div class='pos-ticket-header'>🍴 ORDER ITEMS</div><span style='color: var(--med-blue); margin-right: 4px; font-weight: bold;'>•</span> 8-Piece Honey BBQ Wings — 2 Ranch Dip Cups</div><p style='margin-bottom: 24px;'>Good job! Notice that just like pizzas, the screen gives multiple indicators that the item is incomplete.<br><br>You may also have noticed that there are two different BBQ flavors.<br><br>Let's see what the incorrect pairing looks like first.</p>"
             },
             {
                 "step": 17,
                 "image": "resources/POS_assets/Stage_2/POS_2.4.png",
                 "activeHitbox": "hb-wings-BBQ",
-                "instruction": "<p style='font-size: 0.85rem; color: #8085a6; margin-bottom: 4px; text-transform: uppercase; letter-spacing: 0.05em;'>Practice</p><div class='pos-ticket' style='margin-bottom: 16px;'><div class='pos-ticket-header'>🍴 ORDER ITEMS</div><span style='color: var(--med-blue); margin-right: 4px; font-weight: bold;'>•</span> 8-Piece Honey BBQ Wings — 2 Ranch Dip Cups</div><p style='margin-bottom: 24px;'>With the incorrect option selected, you receive a red 'Invalid Product' warning. This helps prevent the wrong pairings.</p><p style='font-size: 1rem; margin-top: 24px;'>👉 <strong>Action:</strong> Select the Honey BBQ Wings flavor.</p>"
+                "action": "Select the Honey BBQ Wings flavor.",
+                "instruction": "<p style='font-size: 0.85rem; color: #8085a6; margin-bottom: 4px; text-transform: uppercase; letter-spacing: 0.05em;'>Practice</p><div class='pos-ticket' style='margin-bottom: 16px;'><div class='pos-ticket-header'>🍴 ORDER ITEMS</div><span style='color: var(--med-blue); margin-right: 4px; font-weight: bold;'>•</span> 8-Piece Honey BBQ Wings — 2 Ranch Dip Cups</div><p style='margin-bottom: 24px;'>With the incorrect option selected, you receive a red 'Invalid Product' warning. This helps prevent the wrong pairings.</p>"
             },
             {
                 "step": 18,
                 "image": "resources/POS_assets/Stage_2/POS_2.5.png",
                 "activeHitbox": "hb-wings-dip-2",
-                "instruction": "<p style='font-size: 0.85rem; color: #8085a6; margin-bottom: 4px; text-transform: uppercase; letter-spacing: 0.05em;'>Practice</p><div class='pos-ticket' style='margin-bottom: 16px;'><div class='pos-ticket-header'>🍴 ORDER ITEMS</div><span style='color: var(--med-blue); margin-right: 4px; font-weight: bold;'>•</span> 8-Piece Honey BBQ Wings — 2 Ranch Dip Cups</div><p style='margin-bottom: 24px;'>Now that the correct option is selected, you are ready to add the dip cups.<br>Hint: All light blue buttons function the same way: Click the button and tell it what to adjust.</p><p style='font-size: 1rem; margin-top: 24px;'>👉 <strong>Action:</strong> Select '2'.</p>"
+                "action": "Select '2'.",
+                "instruction": "<p style='font-size: 0.85rem; color: #8085a6; margin-bottom: 4px; text-transform: uppercase; letter-spacing: 0.05em;'>Practice</p><div class='pos-ticket' style='margin-bottom: 16px;'><div class='pos-ticket-header'>🍴 ORDER ITEMS</div><span style='color: var(--med-blue); margin-right: 4px; font-weight: bold;'>•</span> 8-Piece Honey BBQ Wings — 2 Ranch Dip Cups</div><p style='margin-bottom: 24px;'>Now that the correct option is selected, you are ready to add the dip cups.<br>Hint: All light blue buttons function the same way: Click the button and tell it what to adjust.</p>"
             },
             {
                 "step": 19,
                 "image": "resources/POS_assets/Stage_2/POS_2.6.png",
                 "activeHitbox": "hb-wings-dip-ranch",
-                "instruction": "<p style='font-size: 0.85rem; color: #8085a6; margin-bottom: 4px; text-transform: uppercase; letter-spacing: 0.05em;'>Practice</p><div class='pos-ticket' style='margin-bottom: 16px;'><div class='pos-ticket-header'>🍴 ORDER ITEMS</div><span style='color: var(--med-blue); margin-right: 4px; font-weight: bold;'>•</span> 8-Piece Honey BBQ Wings — 2 Ranch Dip Cups</div><p style='margin-bottom: 24px;'>Hint: All light blue buttons function the same way: Click the button and tell it what to adjust.</p><p style='font-size: 1rem; margin-top: 24px;'>👉 <strong>Action:</strong> Select 'Ranch Dip Cup'.</p>"
+                "action": "Select 'Ranch Dip Cup'.",
+                "instruction": "<p style='font-size: 0.85rem; color: #8085a6; margin-bottom: 4px; text-transform: uppercase; letter-spacing: 0.05em;'>Practice</p><div class='pos-ticket' style='margin-bottom: 16px;'><div class='pos-ticket-header'>🍴 ORDER ITEMS</div><span style='color: var(--med-blue); margin-right: 4px; font-weight: bold;'>•</span> 8-Piece Honey BBQ Wings — 2 Ranch Dip Cups</div><p style='margin-bottom: 24px;'>Hint: All light blue buttons function the same way: Click the button and tell it what to adjust.</p>"
             },
             {
                 "step": 20,
                 "image": "resources/POS_assets/Stage_2/POS_2.7.png",
                 "activeHitbox": "hb-new-wings",
-                "instruction": "<p style='font-size: 0.85rem; color: #8085a6; margin-bottom: 4px; text-transform: uppercase; letter-spacing: 0.05em;'>Practice</p><div class='pos-ticket' style='margin-bottom: 16px;'><div class='pos-ticket-header'>🍴 ORDER ITEMS</div><span style='color: var(--med-blue); margin-right: 4px; font-weight: bold;'>•</span> 8-Piece Honey BBQ Wings — 2 Ranch Dip Cups</div><p style='margin-bottom: 24px;'>Notice that the quantity '2x' appears on the Ranch Dip Cup button.<br><br>Review the order and ensure it is correct. After, you are ready to move to the next item.</p><p style='font-size: 1rem; margin-top: 24px;'>👉 <strong>Action:</strong> Select 'New Wings'.</p>"
+                "action": "Select 'New Wings'.",
+                "instruction": "<p style='font-size: 0.85rem; color: #8085a6; margin-bottom: 4px; text-transform: uppercase; letter-spacing: 0.05em;'>Practice</p><div class='pos-ticket' style='margin-bottom: 16px;'><div class='pos-ticket-header'>🍴 ORDER ITEMS</div><span style='color: var(--med-blue); margin-right: 4px; font-weight: bold;'>•</span> 8-Piece Honey BBQ Wings — 2 Ranch Dip Cups</div><p style='margin-bottom: 24px;'>Notice that the quantity '2x' appears on the Ranch Dip Cup button.<br><br>Review the order and ensure it is correct. After, you are ready to move to the next item.</p>"
             },
             {
                 "step": 21,
                 "image": "resources/POS_assets/Stage_2/POS_2.8.png",
                 "activeHitbox": "hb-wings-size-loaded",
-                "instruction": "<p style='font-size: 0.85rem; color: #8085a6; margin-bottom: 4px; text-transform: uppercase; letter-spacing: 0.05em;'>Practice</p><div class='pos-ticket' style='margin-bottom: 16px;'><div class='pos-ticket-header'>🍴 ORDER ITEMS</div><span style='color: var(--med-blue); margin-right: 4px; font-weight: bold;'>•</span> 8-Piece Honey BBQ Wings — 2 Ranch Dip Cups<br><span style='color: var(--med-blue); margin-right: 4px; font-weight: bold;'>•</span> Loaded Chicken — Spicy Jalapeno Pineapple — Light Jalapenos <span style='opacity: 0.75;'>[Well Done]</span></div><p style='font-size: 1rem; margin-top: 24px;'>👉 <strong>Action:</strong> Select 'Loaded Chicken' under 'size'.</p>"
+                "action": "Select 'Loaded Chicken' under 'size'.",
+                "instruction": "<p style='font-size: 0.85rem; color: #8085a6; margin-bottom: 4px; text-transform: uppercase; letter-spacing: 0.05em;'>Practice</p><div class='pos-ticket' style='margin-bottom: 16px;'><div class='pos-ticket-header'>🍴 ORDER ITEMS</div><span style='color: var(--med-blue); margin-right: 4px; font-weight: bold;'>•</span> 8-Piece Honey BBQ Wings — 2 Ranch Dip Cups<br><span style='color: var(--med-blue); margin-right: 4px; font-weight: bold;'>•</span> Loaded Chicken — Spicy Jalapeno Pineapple — Light Jalapenos <span style='opacity: 0.75;'>[Well Done]</span></div>"
             },
             {
                 "step": 22,
                 "image": "resources/POS_assets/Stage_2/POS_2.9.png",
                 "activeHitbox": "hb-wings-jalapeno-loaded",
-                "instruction": "<p style='font-size: 0.85rem; color: #8085a6; margin-bottom: 4px; text-transform: uppercase; letter-spacing: 0.05em;'>Practice</p><div class='pos-ticket' style='margin-bottom: 16px;'><div class='pos-ticket-header'>🍴 ORDER ITEMS</div><span style='color: var(--med-blue); margin-right: 4px; font-weight: bold;'>•</span> 8-Piece Honey BBQ Wings — 2 Ranch Dip Cups<br><span style='color: var(--med-blue); margin-right: 4px; font-weight: bold;'>•</span> Loaded Chicken — Spicy Jalapeno Pineapple — Light Jalapenos <span style='opacity: 0.75;'>[Well Done]</span></div><p style='font-size: 1rem; margin-top: 24px;'>👉 <strong>Action:</strong> Select 'Spicy Jalapeno Pineapple' under 'Flavor'.</p>"
+                "action": "Select 'Spicy Jalapeno Pineapple' under 'Flavor'.",
+                "instruction": "<p style='font-size: 0.85rem; color: #8085a6; margin-bottom: 4px; text-transform: uppercase; letter-spacing: 0.05em;'>Practice</p><div class='pos-ticket' style='margin-bottom: 16px;'><div class='pos-ticket-header'>🍴 ORDER ITEMS</div><span style='color: var(--med-blue); margin-right: 4px; font-weight: bold;'>•</span> 8-Piece Honey BBQ Wings — 2 Ranch Dip Cups<br><span style='color: var(--med-blue); margin-right: 4px; font-weight: bold;'>•</span> Loaded Chicken — Spicy Jalapeno Pineapple — Light Jalapenos <span style='opacity: 0.75;'>[Well Done]</span></div>"
             },
             {
                 "step": 23,
                 "image": "resources/POS_assets/Stage_2/POS_2.10.png",
                 "activeHitbox": "hb-wings-toppings",
-                "instruction": "<p style='font-size: 0.85rem; color: #8085a6; margin-bottom: 4px; text-transform: uppercase; letter-spacing: 0.05em;'>Practice</p><div class='pos-ticket' style='margin-bottom: 16px;'><div class='pos-ticket-header'>🍴 ORDER ITEMS</div><span style='color: var(--med-blue); margin-right: 4px; font-weight: bold;'>•</span> 8-Piece Honey BBQ Wings — 2 Ranch Dip Cups<br><span style='color: var(--med-blue); margin-right: 4px; font-weight: bold;'>•</span> Loaded Chicken — Spicy Jalapeno Pineapple — Light Jalapenos <span style='opacity: 0.75;'>[Well Done]</span></div><p style='font-size: 1rem; margin-top: 24px;'>👉 <strong>Action:</strong> Select 'Chicken Toppings' to open the toppings menu.</p>"
+                "action": "Select 'Chicken Toppings' to open the toppings menu.",
+                "instruction": "<p style='font-size: 0.85rem; color: #8085a6; margin-bottom: 4px; text-transform: uppercase; letter-spacing: 0.05em;'>Practice</p><div class='pos-ticket' style='margin-bottom: 16px;'><div class='pos-ticket-header'>🍴 ORDER ITEMS</div><span style='color: var(--med-blue); margin-right: 4px; font-weight: bold;'>•</span> 8-Piece Honey BBQ Wings — 2 Ranch Dip Cups<br><span style='color: var(--med-blue); margin-right: 4px; font-weight: bold;'>•</span> Loaded Chicken — Spicy Jalapeno Pineapple — Light Jalapenos <span style='opacity: 0.75;'>[Well Done]</span></div>"
             },
             {
                 "step": 24,
                 "image": "resources/POS_assets/Stage_2/POS_2.11.png",
                 "activeHitbox": "hb-wings-light",
-                "instruction": "<p style='font-size: 0.85rem; color: #8085a6; margin-bottom: 4px; text-transform: uppercase; letter-spacing: 0.05em;'>Practice</p><div class='pos-ticket' style='margin-bottom: 16px;'><div class='pos-ticket-header'>🍴 ORDER ITEMS</div><span style='color: var(--med-blue); margin-right: 4px; font-weight: bold;'>•</span> 8-Piece Honey BBQ Wings — 2 Ranch Dip Cups<br><span style='color: var(--med-blue); margin-right: 4px; font-weight: bold;'>•</span> Loaded Chicken — Spicy Jalapeno Pineapple — Light Jalapenos <span style='opacity: 0.75;'>[Well Done]</span></div><p style='font-size: 1rem; margin-top: 24px;'>👉 <strong>Action:</strong> Select 'Light'.</p>"
+                "action": "Select 'Light'.",
+                "instruction": "<p style='font-size: 0.85rem; color: #8085a6; margin-bottom: 4px; text-transform: uppercase; letter-spacing: 0.05em;'>Practice</p><div class='pos-ticket' style='margin-bottom: 16px;'><div class='pos-ticket-header'>🍴 ORDER ITEMS</div><span style='color: var(--med-blue); margin-right: 4px; font-weight: bold;'>•</span> 8-Piece Honey BBQ Wings — 2 Ranch Dip Cups<br><span style='color: var(--med-blue); margin-right: 4px; font-weight: bold;'>•</span> Loaded Chicken — Spicy Jalapeno Pineapple — Light Jalapenos <span style='opacity: 0.75;'>[Well Done]</span></div>"
             },
             {
                 "step": 25,
                 "image": "resources/POS_assets/Stage_2/POS_2.12.png",
                 "activeHitbox": "hb-wings-jalapenos",
-                "instruction": "<p style='font-size: 0.85rem; color: #8085a6; margin-bottom: 4px; text-transform: uppercase; letter-spacing: 0.05em;'>Practice</p><div class='pos-ticket' style='margin-bottom: 16px;'><div class='pos-ticket-header'>🍴 ORDER ITEMS</div><span style='color: var(--med-blue); margin-right: 4px; font-weight: bold;'>•</span> 8-Piece Honey BBQ Wings — 2 Ranch Dip Cups<br><span style='color: var(--med-blue); margin-right: 4px; font-weight: bold;'>•</span> Loaded Chicken — Spicy Jalapeno Pineapple — Light Jalapenos <span style='opacity: 0.75;'>[Well Done]</span></div><p style='font-size: 1rem; margin-top: 24px;'>👉 <strong>Action:</strong> Select 'Jalapenos'.</p>"
+                "action": "Select 'Jalapenos'.",
+                "instruction": "<p style='font-size: 0.85rem; color: #8085a6; margin-bottom: 4px; text-transform: uppercase; letter-spacing: 0.05em;'>Practice</p><div class='pos-ticket' style='margin-bottom: 16px;'><div class='pos-ticket-header'>🍴 ORDER ITEMS</div><span style='color: var(--med-blue); margin-right: 4px; font-weight: bold;'>•</span> 8-Piece Honey BBQ Wings — 2 Ranch Dip Cups<br><span style='color: var(--med-blue); margin-right: 4px; font-weight: bold;'>•</span> Loaded Chicken — Spicy Jalapeno Pineapple — Light Jalapenos <span style='opacity: 0.75;'>[Well Done]</span></div>"
             },
             {
                 "step": 26,
                 "image": "resources/POS_assets/Stage_2/POS_2.13.png",
                 "activeHitbox": "hb-wings-cooking-instructions",
-                "instruction": "<p style='font-size: 0.85rem; color: #8085a6; margin-bottom: 4px; text-transform: uppercase; letter-spacing: 0.05em;'>Practice</p><div class='pos-ticket' style='margin-bottom: 16px;'><div class='pos-ticket-header'>🍴 ORDER ITEMS</div><span style='color: var(--med-blue); margin-right: 4px; font-weight: bold;'>•</span> 8-Piece Honey BBQ Wings — 2 Ranch Dip Cups<br><span style='color: var(--med-blue); margin-right: 4px; font-weight: bold;'>•</span> Loaded Chicken — Spicy Jalapeno Pineapple — Light Jalapenos <span style='opacity: 0.75;'>[Well Done]</span></div><p style='font-size: 1rem; margin-top: 24px;'>👉 <strong>Action:</strong> Navigate to 'Cooking Instructions'.</p>"
+                "action": "Navigate to 'Cooking Instructions'.",
+                "instruction": "<p style='font-size: 0.85rem; color: #8085a6; margin-bottom: 4px; text-transform: uppercase; letter-spacing: 0.05em;'>Practice</p><div class='pos-ticket' style='margin-bottom: 16px;'><div class='pos-ticket-header'>🍴 ORDER ITEMS</div><span style='color: var(--med-blue); margin-right: 4px; font-weight: bold;'>•</span> 8-Piece Honey BBQ Wings — 2 Ranch Dip Cups<br><span style='color: var(--med-blue); margin-right: 4px; font-weight: bold;'>•</span> Loaded Chicken — Spicy Jalapeno Pineapple — Light Jalapenos <span style='opacity: 0.75;'>[Well Done]</span></div>"
             },
             {
                 "step": 27,
                 "image": "resources/POS_assets/Stage_2/POS_2.79.png",
                 "activeHitbox": "hb-wings-well-done",
-                "instruction": "<p style='font-size: 0.85rem; color: #8085a6; margin-bottom: 4px; text-transform: uppercase; letter-spacing: 0.05em;'>Practice</p><div class='pos-ticket' style='margin-bottom: 16px;'><div class='pos-ticket-header'>🍴 ORDER ITEMS</div><span style='color: var(--med-blue); margin-right: 4px; font-weight: bold;'>•</span> 8-Piece Honey BBQ Wings — 2 Ranch Dip Cups<br><span style='color: var(--med-blue); margin-right: 4px; font-weight: bold;'>•</span> Loaded Chicken — Spicy Jalapeno Pineapple — Light Jalapenos <span style='opacity: 0.75;'>[Well Done]</span></div><p style='font-size: 1rem; margin-top: 24px;'>👉 <strong>Action:</strong> Select 'Well Done'.</p>"
+                "action": "Select 'Well Done'.",
+                "instruction": "<p style='font-size: 0.85rem; color: #8085a6; margin-bottom: 4px; text-transform: uppercase; letter-spacing: 0.05em;'>Practice</p><div class='pos-ticket' style='margin-bottom: 16px;'><div class='pos-ticket-header'>🍴 ORDER ITEMS</div><span style='color: var(--med-blue); margin-right: 4px; font-weight: bold;'>•</span> 8-Piece Honey BBQ Wings — 2 Ranch Dip Cups<br><span style='color: var(--med-blue); margin-right: 4px; font-weight: bold;'>•</span> Loaded Chicken — Spicy Jalapeno Pineapple — Light Jalapenos <span style='opacity: 0.75;'>[Well Done]</span></div>"
             },
             {
                 "step": 28,
                 "image": "resources/POS_assets/Stage_2/POS_2.80.png",
                 "activeHitbox": "hb-everything-else-bottom",
-                "instruction": "<p style='font-size: 0.85rem; color: #8085a6; margin-bottom: 4px; text-transform: uppercase; letter-spacing: 0.05em;'>Practice</p><div class='pos-ticket' style='margin-bottom: 16px;'><div class='pos-ticket-header'>🍴 ORDER ITEMS</div><span style='color: var(--med-blue); margin-right: 4px; font-weight: bold;'>•</span> 8-Piece Honey BBQ Wings — 2 Ranch Dip Cups<br><span style='color: var(--med-blue); margin-right: 4px; font-weight: bold;'>•</span> Loaded Chicken — Spicy Jalapeno Pineapple — Light Jalapenos <span style='opacity: 0.75;'>[Well Done]</span></div><p style='margin-bottom: 24px;'>Ensure everything is correct, and then return to the 'Everything Else' menu. This time, use the bottom tab to return.</p><p style='font-size: 1rem; margin-top: 24px;'>👉 <strong>Action:</strong> Select 'Everything Else' at the bottom of the POS screen.</p>"
+                "action": "Select 'Everything Else' at the bottom of the POS screen.",
+                "instruction": "<p style='font-size: 0.85rem; color: #8085a6; margin-bottom: 4px; text-transform: uppercase; letter-spacing: 0.05em;'>Practice</p><div class='pos-ticket' style='margin-bottom: 16px;'><div class='pos-ticket-header'>🍴 ORDER ITEMS</div><span style='color: var(--med-blue); margin-right: 4px; font-weight: bold;'>•</span> 8-Piece Honey BBQ Wings — 2 Ranch Dip Cups<br><span style='color: var(--med-blue); margin-right: 4px; font-weight: bold;'>•</span> Loaded Chicken — Spicy Jalapeno Pineapple — Light Jalapenos <span style='opacity: 0.75;'>[Well Done]</span></div><p style='margin-bottom: 24px;'>Ensure everything is correct, and then return to the 'Everything Else' menu. This time, use the bottom tab to return.</p>"
             },
             {
                 "step": 29,
                 "image": "resources/POS_assets/Stage_2/POS_2.14.png",
                 "activeHitbox": "hb-bread-tab",
-                "instruction": "<p style='font-size: 0.85rem; color: #8085a6; margin-bottom: 4px; text-transform: uppercase; letter-spacing: 0.05em;'>Practice</p><div class='pos-ticket' style='margin-bottom: 16px;'><div class='pos-ticket-header'>🍴 ORDER ITEMS</div><span style='color: var(--med-blue); margin-right: 4px; font-weight: bold;'>•</span> 8-Piece Honey BBQ Wings — 2 Ranch Dip Cups<br><span style='color: var(--med-blue); margin-right: 4px; font-weight: bold;'>•</span> Loaded Chicken — Spicy Jalapeno Pineapple — Light Jalapenos <span style='opacity: 0.75;'>[Well Done]</span><br><span style='color: var(--med-blue); margin-right: 4px; font-weight: bold;'>•</span> 8-Piece Stuffed Cheesy Bread — 1 Marinara Dip Cup</div><p style='font-size: 1rem; margin-top: 24px;'>👉 <strong>Action:</strong> Select 'Breads/Desserts'.</p>"
+                "action": "Select 'Breads/Desserts'.",
+                "instruction": "<p style='font-size: 0.85rem; color: #8085a6; margin-bottom: 4px; text-transform: uppercase; letter-spacing: 0.05em;'>Practice</p><div class='pos-ticket' style='margin-bottom: 16px;'><div class='pos-ticket-header'>🍴 ORDER ITEMS</div><span style='color: var(--med-blue); margin-right: 4px; font-weight: bold;'>•</span> 8-Piece Honey BBQ Wings — 2 Ranch Dip Cups<br><span style='color: var(--med-blue); margin-right: 4px; font-weight: bold;'>•</span> Loaded Chicken — Spicy Jalapeno Pineapple — Light Jalapenos <span style='opacity: 0.75;'>[Well Done]</span><br><span style='color: var(--med-blue); margin-right: 4px; font-weight: bold;'>•</span> 8-Piece Stuffed Cheesy Bread — 1 Marinara Dip Cup</div>"
             },
             {
                 "step": 30,
                 "image": "resources/POS_assets/Stage_2/POS_2.15.png",
                 "activeHitbox": "hb-bread-stuffed-cheesy",
-                "instruction": "<p style='font-size: 0.85rem; color: #8085a6; margin-bottom: 4px; text-transform: uppercase; letter-spacing: 0.05em;'>Practice</p><div class='pos-ticket' style='margin-bottom: 16px;'><div class='pos-ticket-header'>🍴 ORDER ITEMS</div><span style='color: var(--med-blue); margin-right: 4px; font-weight: bold;'>•</span> 8-Piece Honey BBQ Wings — 2 Ranch Dip Cups<br><span style='color: var(--med-blue); margin-right: 4px; font-weight: bold;'>•</span> Loaded Chicken — Spicy Jalapeno Pineapple — Light Jalapenos <span style='opacity: 0.75;'>[Well Done]</span><br><span style='color: var(--med-blue); margin-right: 4px; font-weight: bold;'>•</span> 8-Piece Stuffed Cheesy Bread — 1 Marinara Dip Cup</div><p style='margin-bottom: 24px;'>Hint: Cheesy Bread only comes in 8-Piece. Choosing the size is not necessary.</p><p style='font-size: 1rem; margin-top: 24px;'>👉 <strong>Action:</strong> Select 'Stuffed Cheesy Bread'.</p>"
+                "action": "Select 'Stuffed Cheesy Bread'.",
+                "instruction": "<p style='font-size: 0.85rem; color: #8085a6; margin-bottom: 4px; text-transform: uppercase; letter-spacing: 0.05em;'>Practice</p><div class='pos-ticket' style='margin-bottom: 16px;'><div class='pos-ticket-header'>🍴 ORDER ITEMS</div><span style='color: var(--med-blue); margin-right: 4px; font-weight: bold;'>•</span> 8-Piece Honey BBQ Wings — 2 Ranch Dip Cups<br><span style='color: var(--med-blue); margin-right: 4px; font-weight: bold;'>•</span> Loaded Chicken — Spicy Jalapeno Pineapple — Light Jalapenos <span style='opacity: 0.75;'>[Well Done]</span><br><span style='color: var(--med-blue); margin-right: 4px; font-weight: bold;'>•</span> 8-Piece Stuffed Cheesy Bread — 1 Marinara Dip Cup</div><p style='margin-bottom: 24px;'>Hint: Cheesy Bread only comes in 8-Piece. Choosing the size is not necessary.</p>"
             },
             {
                 "step": 31,
                 "image": "resources/POS_assets/Stage_2/POS_2.16.png",
                 "activeHitbox": "hb-bread-dip-marinara",
-                "instruction": "<p style='font-size: 0.85rem; color: #8085a6; margin-bottom: 4px; text-transform: uppercase; letter-spacing: 0.05em;'>Practice</p><div class='pos-ticket' style='margin-bottom: 16px;'><div class='pos-ticket-header'>🍴 ORDER ITEMS</div><span style='color: var(--med-blue); margin-right: 4px; font-weight: bold;'>•</span> 8-Piece Honey BBQ Wings — 2 Ranch Dip Cups<br><span style='color: var(--med-blue); margin-right: 4px; font-weight: bold;'>•</span> Loaded Chicken — Spicy Jalapeno Pineapple — Light Jalapenos <span style='opacity: 0.75;'>[Well Done]</span><br><span style='color: var(--med-blue); margin-right: 4px; font-weight: bold;'>•</span> 8-Piece Stuffed Cheesy Bread — 1 Marinara Dip Cup</div><p style='margin-bottom: 24px;'>Hint: If you do not choose a quantity, the default amount is 1.</p><p style='font-size: 1rem; margin-top: 24px;'>👉 <strong>Action:</strong> Select 'Marinara'.</p>"
+                "action": "Select 'Marinara'.",
+                "instruction": "<p style='font-size: 0.85rem; color: #8085a6; margin-bottom: 4px; text-transform: uppercase; letter-spacing: 0.05em;'>Practice</p><div class='pos-ticket' style='margin-bottom: 16px;'><div class='pos-ticket-header'>🍴 ORDER ITEMS</div><span style='color: var(--med-blue); margin-right: 4px; font-weight: bold;'>•</span> 8-Piece Honey BBQ Wings — 2 Ranch Dip Cups<br><span style='color: var(--med-blue); margin-right: 4px; font-weight: bold;'>•</span> Loaded Chicken — Spicy Jalapeno Pineapple — Light Jalapenos <span style='opacity: 0.75;'>[Well Done]</span><br><span style='color: var(--med-blue); margin-right: 4px; font-weight: bold;'>•</span> 8-Piece Stuffed Cheesy Bread — 1 Marinara Dip Cup</div><p style='margin-bottom: 24px;'>Hint: If you do not choose a quantity, the default amount is 1.</p>"
             },
             {
                 "step": 32,
                 "image": "resources/POS_assets/Stage_2/POS_2.17.png",
                 "activeHitbox": "hb-new-bread",
-                "instruction": "<p style='font-size: 0.85rem; color: #8085a6; margin-bottom: 4px; text-transform: uppercase; letter-spacing: 0.05em;'>Practice</p><div class='pos-ticket' style='margin-bottom: 16px;'><div class='pos-ticket-header'>🍴 ORDER ITEMS</div><span style='color: var(--med-blue); margin-right: 4px; font-weight: bold;'>•</span> 8-Piece Honey BBQ Wings — 2 Ranch Dip Cups<br><span style='color: var(--med-blue); margin-right: 4px; font-weight: bold;'>•</span> Loaded Chicken — Spicy Jalapeno Pineapple — Light Jalapenos <span style='opacity: 0.75;'>[Well Done]</span><br><span style='color: var(--med-blue); margin-right: 4px; font-weight: bold;'>•</span> 8-Piece Stuffed Cheesy Bread — 1 Marinara Dip Cup<br><span style='color: var(--med-blue); margin-right: 4px; font-weight: bold;'>•</span> 16-Piece Cinnamon Bread Bites — 3 Icing Dip Cups</div><p style='margin-bottom: 24px;'>After reviewing the item, move to the next item.</p><p style='font-size: 1rem; margin-top: 24px;'>👉 <strong>Action:</strong> Select 'New Bread'.</p>"
+                "action": "Select 'New Bread'.",
+                "instruction": "<p style='font-size: 0.85rem; color: #8085a6; margin-bottom: 4px; text-transform: uppercase; letter-spacing: 0.05em;'>Practice</p><div class='pos-ticket' style='margin-bottom: 16px;'><div class='pos-ticket-header'>🍴 ORDER ITEMS</div><span style='color: var(--med-blue); margin-right: 4px; font-weight: bold;'>•</span> 8-Piece Honey BBQ Wings — 2 Ranch Dip Cups<br><span style='color: var(--med-blue); margin-right: 4px; font-weight: bold;'>•</span> Loaded Chicken — Spicy Jalapeno Pineapple — Light Jalapenos <span style='opacity: 0.75;'>[Well Done]</span><br><span style='color: var(--med-blue); margin-right: 4px; font-weight: bold;'>•</span> 8-Piece Stuffed Cheesy Bread — 1 Marinara Dip Cup<br><span style='color: var(--med-blue); margin-right: 4px; font-weight: bold;'>•</span> 16-Piece Cinnamon Bread Bites — 3 Icing Dip Cups</div><p style='margin-bottom: 24px;'>After reviewing the item, move to the next item.</p>"
             },
             {
                 "step": 33,
                 "image": "resources/POS_assets/Stage_2/POS_2.18.png",
                 "activeHitbox": "hb-bread-size-16",
-                "instruction": "<p style='font-size: 0.85rem; color: #8085a6; margin-bottom: 4px; text-transform: uppercase; letter-spacing: 0.05em;'>Practice</p><div class='pos-ticket' style='margin-bottom: 16px;'><div class='pos-ticket-header'>🍴 ORDER ITEMS</div><span style='color: var(--med-blue); margin-right: 4px; font-weight: bold;'>•</span> 8-Piece Honey BBQ Wings — 2 Ranch Dip Cups<br><span style='color: var(--med-blue); margin-right: 4px; font-weight: bold;'>•</span> Loaded Chicken — Spicy Jalapeno Pineapple — Light Jalapenos <span style='opacity: 0.75;'>[Well Done]</span><br><span style='color: var(--med-blue); margin-right: 4px; font-weight: bold;'>•</span> 8-Piece Stuffed Cheesy Bread — 1 Marinara Dip Cup<br><span style='color: var(--med-blue); margin-right: 4px; font-weight: bold;'>•</span> 16-Piece Cinnamon Bread Bites — 3 Icing Dip Cups</div><p style='font-size: 1rem; margin-top: 24px;'>👉 <strong>Action:</strong> Select '16-Piece'.</p>"
+                "action": "Select '16-Piece'.",
+                "instruction": "<p style='font-size: 0.85rem; color: #8085a6; margin-bottom: 4px; text-transform: uppercase; letter-spacing: 0.05em;'>Practice</p><div class='pos-ticket' style='margin-bottom: 16px;'><div class='pos-ticket-header'>🍴 ORDER ITEMS</div><span style='color: var(--med-blue); margin-right: 4px; font-weight: bold;'>•</span> 8-Piece Honey BBQ Wings — 2 Ranch Dip Cups<br><span style='color: var(--med-blue); margin-right: 4px; font-weight: bold;'>•</span> Loaded Chicken — Spicy Jalapeno Pineapple — Light Jalapenos <span style='opacity: 0.75;'>[Well Done]</span><br><span style='color: var(--med-blue); margin-right: 4px; font-weight: bold;'>•</span> 8-Piece Stuffed Cheesy Bread — 1 Marinara Dip Cup<br><span style='color: var(--med-blue); margin-right: 4px; font-weight: bold;'>•</span> 16-Piece Cinnamon Bread Bites — 3 Icing Dip Cups</div>"
             },
             {
                 "step": 34,
                 "image": "resources/POS_assets/Stage_2/POS_2.19.png",
                 "activeHitbox": "hb-bread-cinnamon-bites",
-                "instruction": "<p style='font-size: 0.85rem; color: #8085a6; margin-bottom: 4px; text-transform: uppercase; letter-spacing: 0.05em;'>Practice</p><div class='pos-ticket' style='margin-bottom: 16px;'><div class='pos-ticket-header'>🍴 ORDER ITEMS</div><span style='color: var(--med-blue); margin-right: 4px; font-weight: bold;'>•</span> 8-Piece Honey BBQ Wings — 2 Ranch Dip Cups<br><span style='color: var(--med-blue); margin-right: 4px; font-weight: bold;'>•</span> Loaded Chicken — Spicy Jalapeno Pineapple — Light Jalapenos <span style='opacity: 0.75;'>[Well Done]</span><br><span style='color: var(--med-blue); margin-right: 4px; font-weight: bold;'>•</span> 8-Piece Stuffed Cheesy Bread — 1 Marinara Dip Cup<br><span style='color: var(--med-blue); margin-right: 4px; font-weight: bold;'>•</span> 16-Piece Cinnamon Bread Bites — 3 Icing Dip Cups</div><p style='font-size: 1rem; margin-top: 24px;'>👉 <strong>Action:</strong> Select 'Cinnamon Bread Bites'.</p>"
+                "action": "Select 'Cinnamon Bread Bites'.",
+                "instruction": "<p style='font-size: 0.85rem; color: #8085a6; margin-bottom: 4px; text-transform: uppercase; letter-spacing: 0.05em;'>Practice</p><div class='pos-ticket' style='margin-bottom: 16px;'><div class='pos-ticket-header'>🍴 ORDER ITEMS</div><span style='color: var(--med-blue); margin-right: 4px; font-weight: bold;'>•</span> 8-Piece Honey BBQ Wings — 2 Ranch Dip Cups<br><span style='color: var(--med-blue); margin-right: 4px; font-weight: bold;'>•</span> Loaded Chicken — Spicy Jalapeno Pineapple — Light Jalapenos <span style='opacity: 0.75;'>[Well Done]</span><br><span style='color: var(--med-blue); margin-right: 4px; font-weight: bold;'>•</span> 8-Piece Stuffed Cheesy Bread — 1 Marinara Dip Cup<br><span style='color: var(--med-blue); margin-right: 4px; font-weight: bold;'>•</span> 16-Piece Cinnamon Bread Bites — 3 Icing Dip Cups</div>"
             },
             {
                 "step": 35,
                 "image": "resources/POS_assets/Stage_2/POS_2.20.png",
                 "activeHitbox": "hb-bread-dip-3",
-                "instruction": "<p style='font-size: 0.85rem; color: #8085a6; margin-bottom: 4px; text-transform: uppercase; letter-spacing: 0.05em;'>Practice</p><div class='pos-ticket' style='margin-bottom: 16px;'><div class='pos-ticket-header'>🍴 ORDER ITEMS</div><span style='color: var(--med-blue); margin-right: 4px; font-weight: bold;'>•</span> 8-Piece Honey BBQ Wings — 2 Ranch Dip Cups<br><span style='color: var(--med-blue); margin-right: 4px; font-weight: bold;'>•</span> Loaded Chicken — Spicy Jalapeno Pineapple — Light Jalapenos <span style='opacity: 0.75;'>[Well Done]</span><br><span style='color: var(--med-blue); margin-right: 4px; font-weight: bold;'>•</span> 8-Piece Stuffed Cheesy Bread — 1 Marinara Dip Cup<br><span style='color: var(--med-blue); margin-right: 4px; font-weight: bold;'>•</span> 16-Piece Cinnamon Bread Bites — 3 Icing Dip Cups</div><p style='font-size: 1rem; margin-top: 24px;'>👉 <strong>Action:</strong> Select '3' in the lower 'Sauce' portion of the screen.</p>"
+                "action": "Select '3' in the lower 'Sauce' portion of the screen.",
+                "instruction": "<p style='font-size: 0.85rem; color: #8085a6; margin-bottom: 4px; text-transform: uppercase; letter-spacing: 0.05em;'>Practice</p><div class='pos-ticket' style='margin-bottom: 16px;'><div class='pos-ticket-header'>🍴 ORDER ITEMS</div><span style='color: var(--med-blue); margin-right: 4px; font-weight: bold;'>•</span> 8-Piece Honey BBQ Wings — 2 Ranch Dip Cups<br><span style='color: var(--med-blue); margin-right: 4px; font-weight: bold;'>•</span> Loaded Chicken — Spicy Jalapeno Pineapple — Light Jalapenos <span style='opacity: 0.75;'>[Well Done]</span><br><span style='color: var(--med-blue); margin-right: 4px; font-weight: bold;'>•</span> 8-Piece Stuffed Cheesy Bread — 1 Marinara Dip Cup<br><span style='color: var(--med-blue); margin-right: 4px; font-weight: bold;'>•</span> 16-Piece Cinnamon Bread Bites — 3 Icing Dip Cups</div>"
             },
             {
                 "step": 36,
                 "image": "resources/POS_assets/Stage_2/POS_2.21.png",
                 "activeHitbox": "hb-bread-dip-icing",
-                "instruction": "<p style='font-size: 0.85rem; color: #8085a6; margin-bottom: 4px; text-transform: uppercase; letter-spacing: 0.05em;'>Practice</p><div class='pos-ticket' style='margin-bottom: 16px;'><div class='pos-ticket-header'>🍴 ORDER ITEMS</div><span style='color: var(--med-blue); margin-right: 4px; font-weight: bold;'>•</span> 8-Piece Honey BBQ Wings — 2 Ranch Dip Cups<br><span style='color: var(--med-blue); margin-right: 4px; font-weight: bold;'>•</span> Loaded Chicken — Spicy Jalapeno Pineapple — Light Jalapenos <span style='opacity: 0.75;'>[Well Done]</span><br><span style='color: var(--med-blue); margin-right: 4px; font-weight: bold;'>•</span> 8-Piece Stuffed Cheesy Bread — 1 Marinara Dip Cup<br><span style='color: var(--med-blue); margin-right: 4px; font-weight: bold;'>•</span> 16-Piece Cinnamon Bread Bites — 3 Icing Dip Cups</div><p style='font-size: 1rem; margin-top: 24px;'>👉 <strong>Action:</strong> Select 'Icing'.</p>"
+                "action": "Select 'Icing'.",
+                "instruction": "<p style='font-size: 0.85rem; color: #8085a6; margin-bottom: 4px; text-transform: uppercase; letter-spacing: 0.05em;'>Practice</p><div class='pos-ticket' style='margin-bottom: 16px;'><div class='pos-ticket-header'>🍴 ORDER ITEMS</div><span style='color: var(--med-blue); margin-right: 4px; font-weight: bold;'>•</span> 8-Piece Honey BBQ Wings — 2 Ranch Dip Cups<br><span style='color: var(--med-blue); margin-right: 4px; font-weight: bold;'>•</span> Loaded Chicken — Spicy Jalapeno Pineapple — Light Jalapenos <span style='opacity: 0.75;'>[Well Done]</span><br><span style='color: var(--med-blue); margin-right: 4px; font-weight: bold;'>•</span> 8-Piece Stuffed Cheesy Bread — 1 Marinara Dip Cup<br><span style='color: var(--med-blue); margin-right: 4px; font-weight: bold;'>•</span> 16-Piece Cinnamon Bread Bites — 3 Icing Dip Cups</div>"
             },
             {
                 "step": 37,
                 "image": "resources/POS_assets/Stage_2/POS_2.22.png",
                 "activeHitbox": "hb-everything-else-bottom",
-                "instruction": "<p style='font-size: 0.85rem; color: #8085a6; margin-bottom: 4px; text-transform: uppercase; letter-spacing: 0.05em;'>Practice</p><div class='pos-ticket' style='margin-bottom: 16px;'><div class='pos-ticket-header'>🍴 ORDER ITEMS</div><span style='color: var(--med-blue); margin-right: 4px; font-weight: bold;'>•</span> 8-Piece Honey BBQ Wings — 2 Ranch Dip Cups<br><span style='color: var(--med-blue); margin-right: 4px; font-weight: bold;'>•</span> Loaded Chicken — Spicy Jalapeno Pineapple — Light Jalapenos <span style='opacity: 0.75;'>[Well Done]</span><br><span style='color: var(--med-blue); margin-right: 4px; font-weight: bold;'>•</span> 8-Piece Stuffed Cheesy Bread — 1 Marinara Dip Cup<br><span style='color: var(--med-blue); margin-right: 4px; font-weight: bold;'>•</span> 16-Piece Cinnamon Bread Bites — 3 Icing Dip Cups</div><p style='margin-bottom: 24px;'>Review the order for accuracy, then return to the 'Everything Else' tab.</p><p style='font-size: 1rem; margin-top: 24px;'>👉 <strong>Action:</strong> Select 'Everything Else' at the bottom of your screen.</p>"
+                "action": "Select 'Everything Else' at the bottom of your screen.",
+                "instruction": "<p style='font-size: 0.85rem; color: #8085a6; margin-bottom: 4px; text-transform: uppercase; letter-spacing: 0.05em;'>Practice</p><div class='pos-ticket' style='margin-bottom: 16px;'><div class='pos-ticket-header'>🍴 ORDER ITEMS</div><span style='color: var(--med-blue); margin-right: 4px; font-weight: bold;'>•</span> 8-Piece Honey BBQ Wings — 2 Ranch Dip Cups<br><span style='color: var(--med-blue); margin-right: 4px; font-weight: bold;'>•</span> Loaded Chicken — Spicy Jalapeno Pineapple — Light Jalapenos <span style='opacity: 0.75;'>[Well Done]</span><br><span style='color: var(--med-blue); margin-right: 4px; font-weight: bold;'>•</span> 8-Piece Stuffed Cheesy Bread — 1 Marinara Dip Cup<br><span style='color: var(--med-blue); margin-right: 4px; font-weight: bold;'>•</span> 16-Piece Cinnamon Bread Bites — 3 Icing Dip Cups</div><p style='margin-bottom: 24px;'>Review the order for accuracy, then return to the 'Everything Else' tab.</p>"
             },
             {
                 "step": 38,
                 "image": "resources/POS_assets/Stage_2/POS_2.81.png",
                 "activeHitbox": "hb-sandwich-tab",
-                "instruction": "<p style='font-size: 0.85rem; color: #8085a6; margin-bottom: 4px; text-transform: uppercase; letter-spacing: 0.05em;'>Practice</p><div class='pos-ticket' style='margin-bottom: 16px;'><div class='pos-ticket-header'>🍴 ORDER ITEMS</div><span style='color: var(--med-blue); margin-right: 4px; font-weight: bold;'>•</span> 8-Piece Honey BBQ Wings — 2 Ranch Dip Cups<br><span style='color: var(--med-blue); margin-right: 4px; font-weight: bold;'>•</span> Loaded Chicken — Spicy Jalapeno Pineapple — Light Jalapenos <span style='opacity: 0.75;'>[Well Done]</span><br><span style='color: var(--med-blue); margin-right: 4px; font-weight: bold;'>•</span> 8-Piece Stuffed Cheesy Bread — 1 Marinara Dip Cup<br><span style='color: var(--med-blue); margin-right: 4px; font-weight: bold;'>•</span> 16-Piece Cinnamon Bread Bites — 3 Icing Dip Cups<br><span style='color: var(--med-blue); margin-right: 4px; font-weight: bold;'>•</span> Italian Sandwich — No Ham | Light Banana Peppers <span style='opacity: 0.75;'>[Lightly Done]</span></div><p style='font-size: 1rem; margin-top: 24px;'>👉 <strong>Action:</strong> Select 'Sandwich'.</p>"
+                "action": "Select 'Sandwich'.",
+                "instruction": "<p style='font-size: 0.85rem; color: #8085a6; margin-bottom: 4px; text-transform: uppercase; letter-spacing: 0.05em;'>Practice</p><div class='pos-ticket' style='margin-bottom: 16px;'><div class='pos-ticket-header'>🍴 ORDER ITEMS</div><span style='color: var(--med-blue); margin-right: 4px; font-weight: bold;'>•</span> 8-Piece Honey BBQ Wings — 2 Ranch Dip Cups<br><span style='color: var(--med-blue); margin-right: 4px; font-weight: bold;'>•</span> Loaded Chicken — Spicy Jalapeno Pineapple — Light Jalapenos <span style='opacity: 0.75;'>[Well Done]</span><br><span style='color: var(--med-blue); margin-right: 4px; font-weight: bold;'>•</span> 8-Piece Stuffed Cheesy Bread — 1 Marinara Dip Cup<br><span style='color: var(--med-blue); margin-right: 4px; font-weight: bold;'>•</span> 16-Piece Cinnamon Bread Bites — 3 Icing Dip Cups<br><span style='color: var(--med-blue); margin-right: 4px; font-weight: bold;'>•</span> Italian Sandwich — No Ham | Light Banana Peppers <span style='opacity: 0.75;'>[Lightly Done]</span></div>"
             },
             {
                 "step": 39,
                 "image": "resources/POS_assets/Stage_2/POS_2.23.png",
                 "activeHitbox": "hb-flavor-sandwich",
-                "instruction": "<p style='font-size: 0.85rem; color: #8085a6; margin-bottom: 4px; text-transform: uppercase; letter-spacing: 0.05em;'>Practice</p><div class='pos-ticket' style='margin-bottom: 16px;'><div class='pos-ticket-header'>🍴 ORDER ITEMS</div><span style='color: var(--med-blue); margin-right: 4px; font-weight: bold;'>•</span> 8-Piece Honey BBQ Wings — 2 Ranch Dip Cups<br><span style='color: var(--med-blue); margin-right: 4px; font-weight: bold;'>•</span> Loaded Chicken — Spicy Jalapeno Pineapple — Light Jalapenos <span style='opacity: 0.75;'>[Well Done]</span><br><span style='color: var(--med-blue); margin-right: 4px; font-weight: bold;'>•</span> 8-Piece Stuffed Cheesy Bread — 1 Marinara Dip Cup<br><span style='color: var(--med-blue); margin-right: 4px; font-weight: bold;'>•</span> 16-Piece Cinnamon Bread Bites — 3 Icing Dip Cups<br><span style='color: var(--med-blue); margin-right: 4px; font-weight: bold;'>•</span> Italian Sandwich — No Ham | Light Banana Peppers <span style='opacity: 0.75;'>[Lightly Done]</span></div><p style='margin-bottom: 24px;'>Hint: Selecting either option under 'Size' or 'Flavor' will automatically select the other.<br>For this example, use the 'Flavor' section.</p><p style='font-size: 1rem; margin-top: 24px;'>👉 <strong>Action:</strong> Select 'Sandwich Bread'.</p>"
+                "action": "Select 'Sandwich Bread'.",
+                "instruction": "<p style='font-size: 0.85rem; color: #8085a6; margin-bottom: 4px; text-transform: uppercase; letter-spacing: 0.05em;'>Practice</p><div class='pos-ticket' style='margin-bottom: 16px;'><div class='pos-ticket-header'>🍴 ORDER ITEMS</div><span style='color: var(--med-blue); margin-right: 4px; font-weight: bold;'>•</span> 8-Piece Honey BBQ Wings — 2 Ranch Dip Cups<br><span style='color: var(--med-blue); margin-right: 4px; font-weight: bold;'>•</span> Loaded Chicken — Spicy Jalapeno Pineapple — Light Jalapenos <span style='opacity: 0.75;'>[Well Done]</span><br><span style='color: var(--med-blue); margin-right: 4px; font-weight: bold;'>•</span> 8-Piece Stuffed Cheesy Bread — 1 Marinara Dip Cup<br><span style='color: var(--med-blue); margin-right: 4px; font-weight: bold;'>•</span> 16-Piece Cinnamon Bread Bites — 3 Icing Dip Cups<br><span style='color: var(--med-blue); margin-right: 4px; font-weight: bold;'>•</span> Italian Sandwich — No Ham | Light Banana Peppers <span style='opacity: 0.75;'>[Lightly Done]</span></div><p style='margin-bottom: 24px;'>Hint: Selecting either option under 'Size' or 'Flavor' will automatically select the other.<br>For this example, use the 'Flavor' section.</p>"
             },
             {
                 "step": 40,
                 "image": "resources/POS_assets/Stage_2/POS_2.24.png",
                 "activeHitbox": "hb-sandwich-italian",
-                "instruction": "<p style='font-size: 0.85rem; color: #8085a6; margin-bottom: 4px; text-transform: uppercase; letter-spacing: 0.05em;'>Practice</p><div class='pos-ticket' style='margin-bottom: 16px;'><div class='pos-ticket-header'>🍴 ORDER ITEMS</div><span style='color: var(--med-blue); margin-right: 4px; font-weight: bold;'>•</span> 8-Piece Honey BBQ Wings — 2 Ranch Dip Cups<br><span style='color: var(--med-blue); margin-right: 4px; font-weight: bold;'>•</span> Loaded Chicken — Spicy Jalapeno Pineapple — Light Jalapenos <span style='opacity: 0.75;'>[Well Done]</span><br><span style='color: var(--med-blue); margin-right: 4px; font-weight: bold;'>•</span> 8-Piece Stuffed Cheesy Bread — 1 Marinara Dip Cup<br><span style='color: var(--med-blue); margin-right: 4px; font-weight: bold;'>•</span> 16-Piece Cinnamon Bread Bites — 3 Icing Dip Cups<br><span style='color: var(--med-blue); margin-right: 4px; font-weight: bold;'>•</span> Italian Sandwich — No Ham | Light Banana Peppers <span style='opacity: 0.75;'>[Lightly Done]</span></div><p style='font-size: 1rem; margin-top: 24px;'>👉 <strong>Action:</strong> Under the 'Specialty' section, select 'Italian'.</p>"
+                "action": "Under the 'Specialty' section, select 'Italian'.",
+                "instruction": "<p style='font-size: 0.85rem; color: #8085a6; margin-bottom: 4px; text-transform: uppercase; letter-spacing: 0.05em;'>Practice</p><div class='pos-ticket' style='margin-bottom: 16px;'><div class='pos-ticket-header'>🍴 ORDER ITEMS</div><span style='color: var(--med-blue); margin-right: 4px; font-weight: bold;'>•</span> 8-Piece Honey BBQ Wings — 2 Ranch Dip Cups<br><span style='color: var(--med-blue); margin-right: 4px; font-weight: bold;'>•</span> Loaded Chicken — Spicy Jalapeno Pineapple — Light Jalapenos <span style='opacity: 0.75;'>[Well Done]</span><br><span style='color: var(--med-blue); margin-right: 4px; font-weight: bold;'>•</span> 8-Piece Stuffed Cheesy Bread — 1 Marinara Dip Cup<br><span style='color: var(--med-blue); margin-right: 4px; font-weight: bold;'>•</span> 16-Piece Cinnamon Bread Bites — 3 Icing Dip Cups<br><span style='color: var(--med-blue); margin-right: 4px; font-weight: bold;'>•</span> Italian Sandwich — No Ham | Light Banana Peppers <span style='opacity: 0.75;'>[Lightly Done]</span></div>"
             },
             {
                 "step": 41,
                 "image": "resources/POS_assets/Stage_2/POS_2.25.png",
                 "activeHitbox": "hb-sandwich-toppings",
-                "instruction": "<p style='font-size: 0.85rem; color: #8085a6; margin-bottom: 4px; text-transform: uppercase; letter-spacing: 0.05em;'>Practice</p><div class='pos-ticket' style='margin-bottom: 16px;'><div class='pos-ticket-header'>🍴 ORDER ITEMS</div><span style='color: var(--med-blue); margin-right: 4px; font-weight: bold;'>•</span> 8-Piece Honey BBQ Wings — 2 Ranch Dip Cups<br><span style='color: var(--med-blue); margin-right: 4px; font-weight: bold;'>•</span> Loaded Chicken — Spicy Jalapeno Pineapple — Light Jalapenos <span style='opacity: 0.75;'>[Well Done]</span><br><span style='color: var(--med-blue); margin-right: 4px; font-weight: bold;'>•</span> 8-Piece Stuffed Cheesy Bread — 1 Marinara Dip Cup<br><span style='color: var(--med-blue); margin-right: 4px; font-weight: bold;'>•</span> 16-Piece Cinnamon Bread Bites — 3 Icing Dip Cups<br><span style='color: var(--med-blue); margin-right: 4px; font-weight: bold;'>•</span> Italian Sandwich — No Ham | Light Banana Peppers <span style='opacity: 0.75;'>[Lightly Done]</span></div><p style='margin-bottom: 24px;'>Hint: If a customer asks about what toppings are included, you can view and modify the recipe in the 'Sandwich Toppings' section.</p><p style='font-size: 1rem; margin-top: 24px;'>👉 <strong>Action:</strong> Select 'Sandwich Toppings' at the bottom of the screen.</p>"
+                "action": "Select 'Sandwich Toppings' at the bottom of the screen.",
+                "instruction": "<p style='font-size: 0.85rem; color: #8085a6; margin-bottom: 4px; text-transform: uppercase; letter-spacing: 0.05em;'>Practice</p><div class='pos-ticket' style='margin-bottom: 16px;'><div class='pos-ticket-header'>🍴 ORDER ITEMS</div><span style='color: var(--med-blue); margin-right: 4px; font-weight: bold;'>•</span> 8-Piece Honey BBQ Wings — 2 Ranch Dip Cups<br><span style='color: var(--med-blue); margin-right: 4px; font-weight: bold;'>•</span> Loaded Chicken — Spicy Jalapeno Pineapple — Light Jalapenos <span style='opacity: 0.75;'>[Well Done]</span><br><span style='color: var(--med-blue); margin-right: 4px; font-weight: bold;'>•</span> 8-Piece Stuffed Cheesy Bread — 1 Marinara Dip Cup<br><span style='color: var(--med-blue); margin-right: 4px; font-weight: bold;'>•</span> 16-Piece Cinnamon Bread Bites — 3 Icing Dip Cups<br><span style='color: var(--med-blue); margin-right: 4px; font-weight: bold;'>•</span> Italian Sandwich — No Ham | Light Banana Peppers <span style='opacity: 0.75;'>[Lightly Done]</span></div><p style='margin-bottom: 24px;'>Hint: If a customer asks about what toppings are included, you can view and modify the recipe in the 'Sandwich Toppings' section.</p>"
             },
             {
                 "step": 42,
                 "image": "resources/POS_assets/Stage_2/POS_2.26.png",
                 "activeHitbox": "hb-sandwich-top-ham",
-                "instruction": "<p style='font-size: 0.85rem; color: #8085a6; margin-bottom: 4px; text-transform: uppercase; letter-spacing: 0.05em;'>Practice</p><div class='pos-ticket' style='margin-bottom: 16px;'><div class='pos-ticket-header'>🍴 ORDER ITEMS</div><span style='color: var(--med-blue); margin-right: 4px; font-weight: bold;'>•</span> 8-Piece Honey BBQ Wings — 2 Ranch Dip Cups<br><span style='color: var(--med-blue); margin-right: 4px; font-weight: bold;'>•</span> Loaded Chicken — Spicy Jalapeno Pineapple — Light Jalapenos <span style='opacity: 0.75;'>[Well Done]</span><br><span style='color: var(--med-blue); margin-right: 4px; font-weight: bold;'>•</span> 8-Piece Stuffed Cheesy Bread — 1 Marinara Dip Cup<br><span style='color: var(--med-blue); margin-right: 4px; font-weight: bold;'>•</span> 16-Piece Cinnamon Bread Bites — 3 Icing Dip Cups<br><span style='color: var(--med-blue); margin-right: 4px; font-weight: bold;'>•</span> Italian Sandwich — No Ham | Light Banana Peppers <span style='opacity: 0.75;'>[Lightly Done]</span></div><p style='margin-bottom: 24px;'>Hint: Remove a topping the same way one is added.</p><p style='font-size: 1rem; margin-top: 24px;'>👉 <strong>Action:</strong> Click 'Ham'.</p>"
+                "action": "Click 'Ham'.",
+                "instruction": "<p style='font-size: 0.85rem; color: #8085a6; margin-bottom: 4px; text-transform: uppercase; letter-spacing: 0.05em;'>Practice</p><div class='pos-ticket' style='margin-bottom: 16px;'><div class='pos-ticket-header'>🍴 ORDER ITEMS</div><span style='color: var(--med-blue); margin-right: 4px; font-weight: bold;'>•</span> 8-Piece Honey BBQ Wings — 2 Ranch Dip Cups<br><span style='color: var(--med-blue); margin-right: 4px; font-weight: bold;'>•</span> Loaded Chicken — Spicy Jalapeno Pineapple — Light Jalapenos <span style='opacity: 0.75;'>[Well Done]</span><br><span style='color: var(--med-blue); margin-right: 4px; font-weight: bold;'>•</span> 8-Piece Stuffed Cheesy Bread — 1 Marinara Dip Cup<br><span style='color: var(--med-blue); margin-right: 4px; font-weight: bold;'>•</span> 16-Piece Cinnamon Bread Bites — 3 Icing Dip Cups<br><span style='color: var(--med-blue); margin-right: 4px; font-weight: bold;'>•</span> Italian Sandwich — No Ham | Light Banana Peppers <span style='opacity: 0.75;'>[Lightly Done]</span></div><p style='margin-bottom: 24px;'>Hint: Remove a topping the same way one is added.</p>"
             },
             {
                 "step": 43,
                 "image": "resources/POS_assets/Stage_2/POS_2.27.png",
                 "activeHitbox": "hb-sandwich-top-light",
-                "instruction": "<p style='font-size: 0.85rem; color: #8085a6; margin-bottom: 4px; text-transform: uppercase; letter-spacing: 0.05em;'>Practice</p><div class='pos-ticket' style='margin-bottom: 16px;'><div class='pos-ticket-header'>🍴 ORDER ITEMS</div><span style='color: var(--med-blue); margin-right: 4px; font-weight: bold;'>•</span> 8-Piece Honey BBQ Wings — 2 Ranch Dip Cups<br><span style='color: var(--med-blue); margin-right: 4px; font-weight: bold;'>•</span> Loaded Chicken — Spicy Jalapeno Pineapple — Light Jalapenos <span style='opacity: 0.75;'>[Well Done]</span><br><span style='color: var(--med-blue); margin-right: 4px; font-weight: bold;'>•</span> 8-Piece Stuffed Cheesy Bread — 1 Marinara Dip Cup<br><span style='color: var(--med-blue); margin-right: 4px; font-weight: bold;'>•</span> 16-Piece Cinnamon Bread Bites — 3 Icing Dip Cups<br><span style='color: var(--med-blue); margin-right: 4px; font-weight: bold;'>•</span> Italian Sandwich — No Ham | Light Banana Peppers <span style='opacity: 0.75;'>[Lightly Done]</span></div><p style='font-size: 1rem; margin-top: 24px;'>👉 <strong>Action:</strong> Click 'Light'.</p>"
+                "action": "Click 'Light'.",
+                "instruction": "<p style='font-size: 0.85rem; color: #8085a6; margin-bottom: 4px; text-transform: uppercase; letter-spacing: 0.05em;'>Practice</p><div class='pos-ticket' style='margin-bottom: 16px;'><div class='pos-ticket-header'>🍴 ORDER ITEMS</div><span style='color: var(--med-blue); margin-right: 4px; font-weight: bold;'>•</span> 8-Piece Honey BBQ Wings — 2 Ranch Dip Cups<br><span style='color: var(--med-blue); margin-right: 4px; font-weight: bold;'>•</span> Loaded Chicken — Spicy Jalapeno Pineapple — Light Jalapenos <span style='opacity: 0.75;'>[Well Done]</span><br><span style='color: var(--med-blue); margin-right: 4px; font-weight: bold;'>•</span> 8-Piece Stuffed Cheesy Bread — 1 Marinara Dip Cup<br><span style='color: var(--med-blue); margin-right: 4px; font-weight: bold;'>•</span> 16-Piece Cinnamon Bread Bites — 3 Icing Dip Cups<br><span style='color: var(--med-blue); margin-right: 4px; font-weight: bold;'>•</span> Italian Sandwich — No Ham | Light Banana Peppers <span style='opacity: 0.75;'>[Lightly Done]</span></div>"
             },
             {
                 "step": 44,
                 "image": "resources/POS_assets/Stage_2/POS_2.28.png",
                 "activeHitbox": "hb-sandwich-top-banana-pep",
-                "instruction": "<p style='font-size: 0.85rem; color: #8085a6; margin-bottom: 4px; text-transform: uppercase; letter-spacing: 0.05em;'>Practice</p><div class='pos-ticket' style='margin-bottom: 16px;'><div class='pos-ticket-header'>🍴 ORDER ITEMS</div><span style='color: var(--med-blue); margin-right: 4px; font-weight: bold;'>•</span> 8-Piece Honey BBQ Wings — 2 Ranch Dip Cups<br><span style='color: var(--med-blue); margin-right: 4px; font-weight: bold;'>•</span> Loaded Chicken — Spicy Jalapeno Pineapple — Light Jalapenos <span style='opacity: 0.75;'>[Well Done]</span><br><span style='color: var(--med-blue); margin-right: 4px; font-weight: bold;'>•</span> 8-Piece Stuffed Cheesy Bread — 1 Marinara Dip Cup<br><span style='color: var(--med-blue); margin-right: 4px; font-weight: bold;'>•</span> 16-Piece Cinnamon Bread Bites — 3 Icing Dip Cups<br><span style='color: var(--med-blue); margin-right: 4px; font-weight: bold;'>•</span> Italian Sandwich — No Ham | Light Banana Peppers <span style='opacity: 0.75;'>[Lightly Done]</span></div><p style='margin-bottom: 24px;'>Hint: Choose where to apply 'Light'.</p><p style='font-size: 1rem; margin-top: 24px;'>👉 <strong>Action:</strong> Click 'Banana Peppers'.</p>"
+                "action": "Click 'Banana Peppers'.",
+                "instruction": "<p style='font-size: 0.85rem; color: #8085a6; margin-bottom: 4px; text-transform: uppercase; letter-spacing: 0.05em;'>Practice</p><div class='pos-ticket' style='margin-bottom: 16px;'><div class='pos-ticket-header'>🍴 ORDER ITEMS</div><span style='color: var(--med-blue); margin-right: 4px; font-weight: bold;'>•</span> 8-Piece Honey BBQ Wings — 2 Ranch Dip Cups<br><span style='color: var(--med-blue); margin-right: 4px; font-weight: bold;'>•</span> Loaded Chicken — Spicy Jalapeno Pineapple — Light Jalapenos <span style='opacity: 0.75;'>[Well Done]</span><br><span style='color: var(--med-blue); margin-right: 4px; font-weight: bold;'>•</span> 8-Piece Stuffed Cheesy Bread — 1 Marinara Dip Cup<br><span style='color: var(--med-blue); margin-right: 4px; font-weight: bold;'>•</span> 16-Piece Cinnamon Bread Bites — 3 Icing Dip Cups<br><span style='color: var(--med-blue); margin-right: 4px; font-weight: bold;'>•</span> Italian Sandwich — No Ham | Light Banana Peppers <span style='opacity: 0.75;'>[Lightly Done]</span></div><p style='margin-bottom: 24px;'>Hint: Choose where to apply 'Light'.</p>"
             },
             {
                 "step": 45,
                 "image": "resources/POS_assets/Stage_2/POS_2.29.png",
                 "activeHitbox": "hb-sandwich-cooking-instructions",
-                "instruction": "<p style='font-size: 0.85rem; color: #8085a6; margin-bottom: 4px; text-transform: uppercase; letter-spacing: 0.05em;'>Practice</p><div class='pos-ticket' style='margin-bottom: 16px;'><div class='pos-ticket-header'>🍴 ORDER ITEMS</div><span style='color: var(--med-blue); margin-right: 4px; font-weight: bold;'>•</span> 8-Piece Honey BBQ Wings — 2 Ranch Dip Cups<br><span style='color: var(--med-blue); margin-right: 4px; font-weight: bold;'>•</span> Loaded Chicken — Spicy Jalapeno Pineapple — Light Jalapenos <span style='opacity: 0.75;'>[Well Done]</span><br><span style='color: var(--med-blue); margin-right: 4px; font-weight: bold;'>•</span> 8-Piece Stuffed Cheesy Bread — 1 Marinara Dip Cup<br><span style='color: var(--med-blue); margin-right: 4px; font-weight: bold;'>•</span> 16-Piece Cinnamon Bread Bites — 3 Icing Dip Cups<br><span style='color: var(--med-blue); margin-right: 4px; font-weight: bold;'>•</span> Italian Sandwich — No Ham | Light Banana Peppers <span style='opacity: 0.75;'>[Lightly Done]</span></div><p style='font-size: 1rem; margin-top: 24px;'>👉 <strong>Action:</strong> Click 'Cooking Instructions'.</p>"
+                "action": "Click 'Cooking Instructions'.",
+                "instruction": "<p style='font-size: 0.85rem; color: #8085a6; margin-bottom: 4px; text-transform: uppercase; letter-spacing: 0.05em;'>Practice</p><div class='pos-ticket' style='margin-bottom: 16px;'><div class='pos-ticket-header'>🍴 ORDER ITEMS</div><span style='color: var(--med-blue); margin-right: 4px; font-weight: bold;'>•</span> 8-Piece Honey BBQ Wings — 2 Ranch Dip Cups<br><span style='color: var(--med-blue); margin-right: 4px; font-weight: bold;'>•</span> Loaded Chicken — Spicy Jalapeno Pineapple — Light Jalapenos <span style='opacity: 0.75;'>[Well Done]</span><br><span style='color: var(--med-blue); margin-right: 4px; font-weight: bold;'>•</span> 8-Piece Stuffed Cheesy Bread — 1 Marinara Dip Cup<br><span style='color: var(--med-blue); margin-right: 4px; font-weight: bold;'>•</span> 16-Piece Cinnamon Bread Bites — 3 Icing Dip Cups<br><span style='color: var(--med-blue); margin-right: 4px; font-weight: bold;'>•</span> Italian Sandwich — No Ham | Light Banana Peppers <span style='opacity: 0.75;'>[Lightly Done]</span></div>"
             },
             {
                 "step": 46,
                 "image": "resources/POS_assets/Stage_2/POS_2.30.png",
                 "activeHitbox": "hb-sandwich-lightly-done",
-                "instruction": "<p style='font-size: 0.85rem; color: #8085a6; margin-bottom: 4px; text-transform: uppercase; letter-spacing: 0.05em;'>Practice</p><div class='pos-ticket' style='margin-bottom: 16px;'><div class='pos-ticket-header'>🍴 ORDER ITEMS</div><span style='color: var(--med-blue); margin-right: 4px; font-weight: bold;'>•</span> 8-Piece Honey BBQ Wings — 2 Ranch Dip Cups<br><span style='color: var(--med-blue); margin-right: 4px; font-weight: bold;'>•</span> Loaded Chicken — Spicy Jalapeno Pineapple — Light Jalapenos <span style='opacity: 0.75;'>[Well Done]</span><br><span style='color: var(--med-blue); margin-right: 4px; font-weight: bold;'>•</span> 8-Piece Stuffed Cheesy Bread — 1 Marinara Dip Cup<br><span style='color: var(--med-blue); margin-right: 4px; font-weight: bold;'>•</span> 16-Piece Cinnamon Bread Bites — 3 Icing Dip Cups<br><span style='color: var(--med-blue); margin-right: 4px; font-weight: bold;'>•</span> Italian Sandwich — No Ham | Light Banana Peppers <span style='opacity: 0.75;'>[Lightly Done]</span></div><p style='font-size: 1rem; margin-top: 24px;'>👉 <strong>Action:</strong> Click 'Lightly Done'.</p>"
+                "action": "Click 'Lightly Done'.",
+                "instruction": "<p style='font-size: 0.85rem; color: #8085a6; margin-bottom: 4px; text-transform: uppercase; letter-spacing: 0.05em;'>Practice</p><div class='pos-ticket' style='margin-bottom: 16px;'><div class='pos-ticket-header'>🍴 ORDER ITEMS</div><span style='color: var(--med-blue); margin-right: 4px; font-weight: bold;'>•</span> 8-Piece Honey BBQ Wings — 2 Ranch Dip Cups<br><span style='color: var(--med-blue); margin-right: 4px; font-weight: bold;'>•</span> Loaded Chicken — Spicy Jalapeno Pineapple — Light Jalapenos <span style='opacity: 0.75;'>[Well Done]</span><br><span style='color: var(--med-blue); margin-right: 4px; font-weight: bold;'>•</span> 8-Piece Stuffed Cheesy Bread — 1 Marinara Dip Cup<br><span style='color: var(--med-blue); margin-right: 4px; font-weight: bold;'>•</span> 16-Piece Cinnamon Bread Bites — 3 Icing Dip Cups<br><span style='color: var(--med-blue); margin-right: 4px; font-weight: bold;'>•</span> Italian Sandwich — No Ham | Light Banana Peppers <span style='opacity: 0.75;'>[Lightly Done]</span></div>"
             },
             {
                 "step": 47,
                 "image": "resources/POS_assets/Stage_2/POS_2.31.png",
                 "activeHitbox": "hb-everything-else-tab",
-                "instruction": "<p style='font-size: 0.85rem; color: #8085a6; margin-bottom: 4px; text-transform: uppercase; letter-spacing: 0.05em;'>Practice</p><div class='pos-ticket' style='margin-bottom: 16px;'><div class='pos-ticket-header'>🍴 ORDER ITEMS</div><span style='color: var(--med-blue); margin-right: 4px; font-weight: bold;'>•</span> 8-Piece Honey BBQ Wings — 2 Ranch Dip Cups<br><span style='color: var(--med-blue); margin-right: 4px; font-weight: bold;'>•</span> Loaded Chicken — Spicy Jalapeno Pineapple — Light Jalapenos <span style='opacity: 0.75;'>[Well Done]</span><br><span style='color: var(--med-blue); margin-right: 4px; font-weight: bold;'>•</span> 8-Piece Stuffed Cheesy Bread — 1 Marinara Dip Cup<br><span style='color: var(--med-blue); margin-right: 4px; font-weight: bold;'>•</span> 16-Piece Cinnamon Bread Bites — 3 Icing Dip Cups<br><span style='color: var(--med-blue); margin-right: 4px; font-weight: bold;'>•</span> Italian Sandwich — No Ham | Light Banana Peppers <span style='opacity: 0.75;'>[Lightly Done]</span></div><p style='margin-bottom: 24px;'>Review the order for accuracy and then return to the 'Everything Else' menu.</p><p style='font-size: 1rem; margin-top: 24px;'>👉 <strong>Action:</strong> This time, use the 'Everything Else' button on the right side of the screen.</p>"
+                "action": "This time, use the 'Everything Else' button on the right side of the screen.",
+                "instruction": "<p style='font-size: 0.85rem; color: #8085a6; margin-bottom: 4px; text-transform: uppercase; letter-spacing: 0.05em;'>Practice</p><div class='pos-ticket' style='margin-bottom: 16px;'><div class='pos-ticket-header'>🍴 ORDER ITEMS</div><span style='color: var(--med-blue); margin-right: 4px; font-weight: bold;'>•</span> 8-Piece Honey BBQ Wings — 2 Ranch Dip Cups<br><span style='color: var(--med-blue); margin-right: 4px; font-weight: bold;'>•</span> Loaded Chicken — Spicy Jalapeno Pineapple — Light Jalapenos <span style='opacity: 0.75;'>[Well Done]</span><br><span style='color: var(--med-blue); margin-right: 4px; font-weight: bold;'>•</span> 8-Piece Stuffed Cheesy Bread — 1 Marinara Dip Cup<br><span style='color: var(--med-blue); margin-right: 4px; font-weight: bold;'>•</span> 16-Piece Cinnamon Bread Bites — 3 Icing Dip Cups<br><span style='color: var(--med-blue); margin-right: 4px; font-weight: bold;'>•</span> Italian Sandwich — No Ham | Light Banana Peppers <span style='opacity: 0.75;'>[Lightly Done]</span></div><p style='margin-bottom: 24px;'>Review the order for accuracy and then return to the 'Everything Else' menu.</p>"
             },
             {
                 "step": 48,
                 "image": "resources/POS_assets/Stage_2/POS_2.32.png",
                 "activeHitbox": "hb-extras-tab",
-                "instruction": "<p style='font-size: 0.85rem; color: #8085a6; margin-bottom: 4px; text-transform: uppercase; letter-spacing: 0.05em;'>Practice</p><div class='pos-ticket' style='margin-bottom: 16px;'><div class='pos-ticket-header'>🍴 ORDER ITEMS</div><span style='color: var(--med-blue); margin-right: 4px; font-weight: bold;'>•</span> 8-Piece Honey BBQ Wings — 2 Ranch Dip Cups<br><span style='color: var(--med-blue); margin-right: 4px; font-weight: bold;'>•</span> Loaded Chicken — Spicy Jalapeno Pineapple — Light Jalapenos <span style='opacity: 0.75;'>[Well Done]</span><br><span style='color: var(--med-blue); margin-right: 4px; font-weight: bold;'>•</span> 8-Piece Stuffed Cheesy Bread — 1 Marinara Dip Cup<br><span style='color: var(--med-blue); margin-right: 4px; font-weight: bold;'>•</span> 16-Piece Cinnamon Bread Bites — 3 Icing Dip Cups<br><span style='color: var(--med-blue); margin-right: 4px; font-weight: bold;'>•</span> Italian Sandwich — No Ham | Light Banana Peppers <span style='opacity: 0.75;'>[Lightly Done]</span><br><span style='color: var(--med-blue); margin-right: 4px; font-weight: bold;'>•</span> 2 Mango Habanero Dip Cups</div><p style='font-size: 1rem; margin-top: 24px;'>👉 <strong>Action:</strong> Select 'Extras'.</p>"
+                "action": "Select 'Extras'.",
+                "instruction": "<p style='font-size: 0.85rem; color: #8085a6; margin-bottom: 4px; text-transform: uppercase; letter-spacing: 0.05em;'>Practice</p><div class='pos-ticket' style='margin-bottom: 16px;'><div class='pos-ticket-header'>🍴 ORDER ITEMS</div><span style='color: var(--med-blue); margin-right: 4px; font-weight: bold;'>•</span> 8-Piece Honey BBQ Wings — 2 Ranch Dip Cups<br><span style='color: var(--med-blue); margin-right: 4px; font-weight: bold;'>•</span> Loaded Chicken — Spicy Jalapeno Pineapple — Light Jalapenos <span style='opacity: 0.75;'>[Well Done]</span><br><span style='color: var(--med-blue); margin-right: 4px; font-weight: bold;'>•</span> 8-Piece Stuffed Cheesy Bread — 1 Marinara Dip Cup<br><span style='color: var(--med-blue); margin-right: 4px; font-weight: bold;'>•</span> 16-Piece Cinnamon Bread Bites — 3 Icing Dip Cups<br><span style='color: var(--med-blue); margin-right: 4px; font-weight: bold;'>•</span> Italian Sandwich — No Ham | Light Banana Peppers <span style='opacity: 0.75;'>[Lightly Done]</span><br><span style='color: var(--med-blue); margin-right: 4px; font-weight: bold;'>•</span> 2 Mango Habanero Dip Cups</div>"
             },
             {
                 "step": 49,
                 "image": "resources/POS_assets/Stage_2/POS_2.33.png",
                 "activeHitbox": "hb-extras-dip-mango",
-                "instruction": "<p style='font-size: 0.85rem; color: #8085a6; margin-bottom: 4px; text-transform: uppercase; letter-spacing: 0.05em;'>Practice</p><div class='pos-ticket' style='margin-bottom: 16px;'><div class='pos-ticket-header'>🍴 ORDER ITEMS</div><span style='color: var(--med-blue); margin-right: 4px; font-weight: bold;'>•</span> 8-Piece Honey BBQ Wings — 2 Ranch Dip Cups<br><span style='color: var(--med-blue); margin-right: 4px; font-weight: bold;'>•</span> Loaded Chicken — Spicy Jalapeno Pineapple — Light Jalapenos <span style='opacity: 0.75;'>[Well Done]</span><br><span style='color: var(--med-blue); margin-right: 4px; font-weight: bold;'>•</span> 8-Piece Stuffed Cheesy Bread — 1 Marinara Dip Cup<br><span style='color: var(--med-blue); margin-right: 4px; font-weight: bold;'>•</span> 16-Piece Cinnamon Bread Bites — 3 Icing Dip Cups<br><span style='color: var(--med-blue); margin-right: 4px; font-weight: bold;'>•</span> Italian Sandwich — No Ham | Light Banana Peppers <span style='opacity: 0.75;'>[Lightly Done]</span><br><span style='color: var(--med-blue); margin-right: 4px; font-weight: bold;'>•</span> 2 Mango Habanero Dip Cups</div><p style='font-size: 1rem; margin-top: 24px;'>👉 <strong>Action:</strong> Select 'Mango Habanero Dip Cup'.</p>"
+                "action": "Select 'Mango Habanero Dip Cup'.",
+                "instruction": "<p style='font-size: 0.85rem; color: #8085a6; margin-bottom: 4px; text-transform: uppercase; letter-spacing: 0.05em;'>Practice</p><div class='pos-ticket' style='margin-bottom: 16px;'><div class='pos-ticket-header'>🍴 ORDER ITEMS</div><span style='color: var(--med-blue); margin-right: 4px; font-weight: bold;'>•</span> 8-Piece Honey BBQ Wings — 2 Ranch Dip Cups<br><span style='color: var(--med-blue); margin-right: 4px; font-weight: bold;'>•</span> Loaded Chicken — Spicy Jalapeno Pineapple — Light Jalapenos <span style='opacity: 0.75;'>[Well Done]</span><br><span style='color: var(--med-blue); margin-right: 4px; font-weight: bold;'>•</span> 8-Piece Stuffed Cheesy Bread — 1 Marinara Dip Cup<br><span style='color: var(--med-blue); margin-right: 4px; font-weight: bold;'>•</span> 16-Piece Cinnamon Bread Bites — 3 Icing Dip Cups<br><span style='color: var(--med-blue); margin-right: 4px; font-weight: bold;'>•</span> Italian Sandwich — No Ham | Light Banana Peppers <span style='opacity: 0.75;'>[Lightly Done]</span><br><span style='color: var(--med-blue); margin-right: 4px; font-weight: bold;'>•</span> 2 Mango Habanero Dip Cups</div>"
             },
             {
                 "step": 50,
                 "image": "resources/POS_assets/Stage_2/POS_2.34.png",
                 "activeHitbox": "hb-quantity-box",
-                "instruction": "<p style='font-size: 0.85rem; color: #8085a6; margin-bottom: 4px; text-transform: uppercase; letter-spacing: 0.05em;'>Practice</p><div class='pos-ticket' style='margin-bottom: 16px;'><div class='pos-ticket-header'>🍴 ORDER ITEMS</div><span style='color: var(--med-blue); margin-right: 4px; font-weight: bold;'>•</span> 8-Piece Honey BBQ Wings — 2 Ranch Dip Cups<br><span style='color: var(--med-blue); margin-right: 4px; font-weight: bold;'>•</span> Loaded Chicken — Spicy Jalapeno Pineapple — Light Jalapenos <span style='opacity: 0.75;'>[Well Done]</span><br><span style='color: var(--med-blue); margin-right: 4px; font-weight: bold;'>•</span> 8-Piece Stuffed Cheesy Bread — 1 Marinara Dip Cup<br><span style='color: var(--med-blue); margin-right: 4px; font-weight: bold;'>•</span> 16-Piece Cinnamon Bread Bites — 3 Icing Dip Cups<br><span style='color: var(--med-blue); margin-right: 4px; font-weight: bold;'>•</span> Italian Sandwich — No Ham | Light Banana Peppers <span style='opacity: 0.75;'>[Lightly Done]</span><br><span style='color: var(--med-blue); margin-right: 4px; font-weight: bold;'>•</span> 2 Mango Habanero Dip Cups</div><p style='margin-bottom: 24px;'>Notice that this section does not have the light-blue buttons to change the quantity.<br>Instead, you will use the quantity arrows at the top of the screen.</p><p style='font-size: 1rem; margin-top: 24px;'>👉 <strong>Action:</strong> Click the Quantity (Qty) box with '1' at the top between the two black arrows.</p>"
+                "action": "Click the Quantity (Qty) box with '1' at the top between the two black arrows.",
+                "instruction": "<p style='font-size: 0.85rem; color: #8085a6; margin-bottom: 4px; text-transform: uppercase; letter-spacing: 0.05em;'>Practice</p><div class='pos-ticket' style='margin-bottom: 16px;'><div class='pos-ticket-header'>🍴 ORDER ITEMS</div><span style='color: var(--med-blue); margin-right: 4px; font-weight: bold;'>•</span> 8-Piece Honey BBQ Wings — 2 Ranch Dip Cups<br><span style='color: var(--med-blue); margin-right: 4px; font-weight: bold;'>•</span> Loaded Chicken — Spicy Jalapeno Pineapple — Light Jalapenos <span style='opacity: 0.75;'>[Well Done]</span><br><span style='color: var(--med-blue); margin-right: 4px; font-weight: bold;'>•</span> 8-Piece Stuffed Cheesy Bread — 1 Marinara Dip Cup<br><span style='color: var(--med-blue); margin-right: 4px; font-weight: bold;'>•</span> 16-Piece Cinnamon Bread Bites — 3 Icing Dip Cups<br><span style='color: var(--med-blue); margin-right: 4px; font-weight: bold;'>•</span> Italian Sandwich — No Ham | Light Banana Peppers <span style='opacity: 0.75;'>[Lightly Done]</span><br><span style='color: var(--med-blue); margin-right: 4px; font-weight: bold;'>•</span> 2 Mango Habanero Dip Cups</div><p style='margin-bottom: 24px;'>Notice that this section does not have the light-blue buttons to change the quantity.<br>Instead, you will use the quantity arrows at the top of the screen.</p>"
             },
             {
                 "step": 51,
                 "image": "resources/POS_assets/Stage_2/POS_2.35.png",
                 "activeHitbox": "hb-qty-2",
-                "instruction": "<p style='font-size: 0.85rem; color: #8085a6; margin-bottom: 4px; text-transform: uppercase; letter-spacing: 0.05em;'>Practice</p><div class='pos-ticket' style='margin-bottom: 16px;'><div class='pos-ticket-header'>🍴 ORDER ITEMS</div><span style='color: var(--med-blue); margin-right: 4px; font-weight: bold;'>•</span> 8-Piece Honey BBQ Wings — 2 Ranch Dip Cups<br><span style='color: var(--med-blue); margin-right: 4px; font-weight: bold;'>•</span> Loaded Chicken — Spicy Jalapeno Pineapple — Light Jalapenos <span style='opacity: 0.75;'>[Well Done]</span><br><span style='color: var(--med-blue); margin-right: 4px; font-weight: bold;'>•</span> 8-Piece Stuffed Cheesy Bread — 1 Marinara Dip Cup<br><span style='color: var(--med-blue); margin-right: 4px; font-weight: bold;'>•</span> 16-Piece Cinnamon Bread Bites — 3 Icing Dip Cups<br><span style='color: var(--med-blue); margin-right: 4px; font-weight: bold;'>•</span> Italian Sandwich — No Ham | Light Banana Peppers <span style='opacity: 0.75;'>[Lightly Done]</span><br><span style='color: var(--med-blue); margin-right: 4px; font-weight: bold;'>•</span> 2 Mango Habanero Dip Cups</div><p style='margin-bottom: 24px;'>Notice that this section does not have the light-blue buttons to change the quantity.<br>The black arrows can be used to increase or decrease the selected item by a value of 1. The numpad is used to type the exact quantity.<br>For this practice scenario, use the numpad to type the exact quantity requested.</p><p style='font-size: 1rem; margin-top: 24px;'>👉 <strong>Action:</strong> Press '2'.</p>"
+                "action": "Press '2'.",
+                "instruction": "<p style='font-size: 0.85rem; color: #8085a6; margin-bottom: 4px; text-transform: uppercase; letter-spacing: 0.05em;'>Practice</p><div class='pos-ticket' style='margin-bottom: 16px;'><div class='pos-ticket-header'>🍴 ORDER ITEMS</div><span style='color: var(--med-blue); margin-right: 4px; font-weight: bold;'>•</span> 8-Piece Honey BBQ Wings — 2 Ranch Dip Cups<br><span style='color: var(--med-blue); margin-right: 4px; font-weight: bold;'>•</span> Loaded Chicken — Spicy Jalapeno Pineapple — Light Jalapenos <span style='opacity: 0.75;'>[Well Done]</span><br><span style='color: var(--med-blue); margin-right: 4px; font-weight: bold;'>•</span> 8-Piece Stuffed Cheesy Bread — 1 Marinara Dip Cup<br><span style='color: var(--med-blue); margin-right: 4px; font-weight: bold;'>•</span> 16-Piece Cinnamon Bread Bites — 3 Icing Dip Cups<br><span style='color: var(--med-blue); margin-right: 4px; font-weight: bold;'>•</span> Italian Sandwich — No Ham | Light Banana Peppers <span style='opacity: 0.75;'>[Lightly Done]</span><br><span style='color: var(--med-blue); margin-right: 4px; font-weight: bold;'>•</span> 2 Mango Habanero Dip Cups</div><p style='margin-bottom: 24px;'>Notice that this section does not have the light-blue buttons to change the quantity.<br>The black arrows can be used to increase or decrease the selected item by a value of 1. The numpad is used to type the exact quantity.<br>For this practice scenario, use the numpad to type the exact quantity requested.</p>"
             },
             {
                 "step": 52,
                 "image": "resources/POS_assets/Stage_2/POS_2.36.png",
                 "activeHitbox": "hb-qty-OK",
-                "instruction": "<p style='font-size: 0.85rem; color: #8085a6; margin-bottom: 4px; text-transform: uppercase; letter-spacing: 0.05em;'>Practice</p><div class='pos-ticket' style='margin-bottom: 16px;'><div class='pos-ticket-header'>🍴 ORDER ITEMS</div><span style='color: var(--med-blue); margin-right: 4px; font-weight: bold;'>•</span> 8-Piece Honey BBQ Wings — 2 Ranch Dip Cups<br><span style='color: var(--med-blue); margin-right: 4px; font-weight: bold;'>•</span> Loaded Chicken — Spicy Jalapeno Pineapple — Light Jalapenos <span style='opacity: 0.75;'>[Well Done]</span><br><span style='color: var(--med-blue); margin-right: 4px; font-weight: bold;'>•</span> 8-Piece Stuffed Cheesy Bread — 1 Marinara Dip Cup<br><span style='color: var(--med-blue); margin-right: 4px; font-weight: bold;'>•</span> 16-Piece Cinnamon Bread Bites — 3 Icing Dip Cups<br><span style='color: var(--med-blue); margin-right: 4px; font-weight: bold;'>•</span> Italian Sandwich — No Ham | Light Banana Peppers <span style='opacity: 0.75;'>[Lightly Done]</span><br><span style='color: var(--med-blue); margin-right: 4px; font-weight: bold;'>•</span> 2 Mango Habanero Dip Cups</div><p style='margin-bottom: 24px;'>Notice that this section does not have the light-blue buttons to change the quantity.<br>Like any other pop-up, the green 'OK' button saves the information and closes the box.</p><p style='font-size: 1rem; margin-top: 24px;'>👉 <strong>Action:</strong> Click 'OK'.</p>"
+                "action": "Click 'OK'.",
+                "instruction": "<p style='font-size: 0.85rem; color: #8085a6; margin-bottom: 4px; text-transform: uppercase; letter-spacing: 0.05em;'>Practice</p><div class='pos-ticket' style='margin-bottom: 16px;'><div class='pos-ticket-header'>🍴 ORDER ITEMS</div><span style='color: var(--med-blue); margin-right: 4px; font-weight: bold;'>•</span> 8-Piece Honey BBQ Wings — 2 Ranch Dip Cups<br><span style='color: var(--med-blue); margin-right: 4px; font-weight: bold;'>•</span> Loaded Chicken — Spicy Jalapeno Pineapple — Light Jalapenos <span style='opacity: 0.75;'>[Well Done]</span><br><span style='color: var(--med-blue); margin-right: 4px; font-weight: bold;'>•</span> 8-Piece Stuffed Cheesy Bread — 1 Marinara Dip Cup<br><span style='color: var(--med-blue); margin-right: 4px; font-weight: bold;'>•</span> 16-Piece Cinnamon Bread Bites — 3 Icing Dip Cups<br><span style='color: var(--med-blue); margin-right: 4px; font-weight: bold;'>•</span> Italian Sandwich — No Ham | Light Banana Peppers <span style='opacity: 0.75;'>[Lightly Done]</span><br><span style='color: var(--med-blue); margin-right: 4px; font-weight: bold;'>•</span> 2 Mango Habanero Dip Cups</div><p style='margin-bottom: 24px;'>Notice that this section does not have the light-blue buttons to change the quantity.<br>Like any other pop-up, the green 'OK' button saves the information and closes the box.</p>"
             },
             {
                 "step": 53,
                 "image": "resources/POS_assets/Stage_2/POS_2.37.png",
                 "activeHitbox": "hb-payments-tab",
-                "instruction": "<p style='font-size: 0.85rem; color: #8085a6; margin-bottom: 4px; text-transform: uppercase; letter-spacing: 0.05em;'>Practice</p><div class='pos-ticket' style='margin-bottom: 16px;'><div class='pos-ticket-header'>💳 PAYMENT METHOD</div><strong>Type:</strong> Cash</div><p style='margin-bottom: 24px;'><strong>Great job!</strong><br><br>Next, you will practice the skill you just learned without guidance.</p><p style='font-size: 1rem; margin-top: 24px;'>👉 <strong>Action:</strong> Wrap up this order by navigating through the 'Cash - Later' steps.</p>"
+                "action": "Wrap up this order by navigating through the 'Cash - Later' steps.",
+                "instruction": "<p style='font-size: 0.85rem; color: #8085a6; margin-bottom: 4px; text-transform: uppercase; letter-spacing: 0.05em;'>Practice</p><div class='pos-ticket' style='margin-bottom: 16px;'><div class='pos-ticket-header'>💳 PAYMENT METHOD</div><strong>Type:</strong> Cash</div><p style='margin-bottom: 24px;'><strong>Great job!</strong><br><br>Next, you will practice the skill you just learned without guidance.</p>"
             },
             {
                 "step": 54,
                 "image": "resources/POS_assets/Stage_2/POS_2.38.png",
                 "activeHitbox": "hb-cash",
-                "instruction": "<p style='font-size: 0.85rem; color: #8085a6; margin-bottom: 4px; text-transform: uppercase; letter-spacing: 0.05em;'>Practice</p><div class='pos-ticket' style='margin-bottom: 16px;'><div class='pos-ticket-header'>💳 PAYMENT METHOD</div><strong>Type:</strong> Cash</div><p style='font-size: 1rem; margin-top: 0px;'>👉 <strong>Action:</strong> Wrap up this order by navigating through the 'Cash - Later' steps.</p>"
+                "action": "Wrap up this order by navigating through the 'Cash - Later' steps.",
+                "instruction": "<p style='font-size: 0.85rem; color: #8085a6; margin-bottom: 4px; text-transform: uppercase; letter-spacing: 0.05em;'>Practice</p><div class='pos-ticket' style='margin-bottom: 16px;'><div class='pos-ticket-header'>💳 PAYMENT METHOD</div><strong>Type:</strong> Cash</div>"
             },
             {
                 "step": 55,
                 "image": "resources/POS_assets/Stage_2/POS_2.39.png",
                 "activeHitbox": "hb-pay-later",
-                "instruction": "<p style='font-size: 0.85rem; color: #8085a6; margin-bottom: 4px; text-transform: uppercase; letter-spacing: 0.05em;'>Practice</p><div class='pos-ticket' style='margin-bottom: 16px;'><div class='pos-ticket-header'>💳 PAYMENT METHOD</div><strong>Type:</strong> Cash</div><p style='font-size: 1rem; margin-top: 0px;'>👉 <strong>Action:</strong> Wrap up this order by navigating through the 'Cash - Later' steps.</p>"
+                "action": "Wrap up this order by navigating through the 'Cash - Later' steps.",
+                "instruction": "<p style='font-size: 0.85rem; color: #8085a6; margin-bottom: 4px; text-transform: uppercase; letter-spacing: 0.05em;'>Practice</p><div class='pos-ticket' style='margin-bottom: 16px;'><div class='pos-ticket-header'>💳 PAYMENT METHOD</div><strong>Type:</strong> Cash</div>"
             },
             {
                 "step": 56,
                 "image": "resources/POS_assets/Stage_2/POS_2.40.png",
                 "activeHitbox": "hb-finish-tab",
-                "instruction": "<p style='font-size: 0.85rem; color: #8085a6; margin-bottom: 4px; text-transform: uppercase; letter-spacing: 0.05em;'>Practice</p><div class='pos-ticket' style='margin-bottom: 16px;'><div class='pos-ticket-header'>💳 PAYMENT METHOD</div><strong>Type:</strong> Cash</div><p style='font-size: 1rem; margin-top: 0px;'>👉 <strong>Action:</strong> Wrap up this order by navigating through the 'Cash - Later' steps.</p>"
+                "action": "Wrap up this order by navigating through the 'Cash - Later' steps.",
+                "instruction": "<p style='font-size: 0.85rem; color: #8085a6; margin-bottom: 4px; text-transform: uppercase; letter-spacing: 0.05em;'>Practice</p><div class='pos-ticket' style='margin-bottom: 16px;'><div class='pos-ticket-header'>💳 PAYMENT METHOD</div><strong>Type:</strong> Cash</div>"
             },
             {
                 "step": 57,
                 "image": "resources/POS_assets/Stage_2/POS_2.41.png",
                 "activeHitbox": "hb-finish-checkout",
-                "instruction": "<p style='font-size: 0.85rem; color: #8085a6; margin-bottom: 4px; text-transform: uppercase; letter-spacing: 0.05em;'>Practice</p><div class='pos-ticket' style='margin-bottom: 16px;'><div class='pos-ticket-header'>📋 CUSTOMER DETAILS</div><strong>Phone:</strong> (000) 000-0000<br><strong>Name:</strong> Training<br><strong>Address:</strong> 4550 Eldorado Pkwy, McKinney, TX 75070<div class='pos-ticket-header' style='margin-top: 12px;'>📋 SERVICE METHOD</div><strong>Type:</strong> Delivery<div class='pos-ticket-header' style='margin-top: 12px;'>🍴 ORDER ITEMS</div><span style='color: var(--med-blue); margin-right: 4px; font-weight: bold;'>•</span> 8-Piece Honey BBQ Wings — 2 Ranch Dip Cups<br><span style='color: var(--med-blue); margin-right: 4px; font-weight: bold;'>•</span> Loaded Chicken — Spicy Jalapeno Pineapple — Light Jalapenos <span style='opacity: 0.75;'>[Well Done]</span><br><span style='color: var(--med-blue); margin-right: 4px; font-weight: bold;'>•</span> 8-Piece Stuffed Cheesy Bread — 1 Marinara Dip Cup<br><span style='color: var(--med-blue); margin-right: 4px; font-weight: bold;'>•</span> 16-Piece Cinnamon Bread Bites — 3 Icing Dip Cups<br><span style='color: var(--med-blue); margin-right: 4px; font-weight: bold;'>•</span> Italian Sandwich — No Ham | Light Banana Peppers <span style='opacity: 0.75;'>[Lightly Done]</span><br><span style='color: var(--med-blue); margin-right: 4px; font-weight: bold;'>•</span> 2 Mango Habanero Dip Cups<div class='pos-ticket-header' style='margin-top: 12px;'>💳 PAYMENT METHOD</div><strong>Method:</strong> Cash (Later)</div><p style='font-size: 1rem; margin-top: 0px;'>👉 <strong>Action:</strong> Wrap up this order by navigating through the 'Cash - Later' steps.</p>"
+                "action": "Wrap up this order by navigating through the 'Cash - Later' steps.",
+                "instruction": "<p style='font-size: 0.85rem; color: #8085a6; margin-bottom: 4px; text-transform: uppercase; letter-spacing: 0.05em;'>Practice</p><div class='pos-ticket' style='margin-bottom: 16px;'><div class='pos-ticket-header'>📋 CUSTOMER DETAILS</div><strong>Phone:</strong> (000) 000-0000<br><strong>Name:</strong> Training<br><strong>Address:</strong> 4550 Eldorado Pkwy, McKinney, TX 75070<div class='pos-ticket-header' style='margin-top: 12px;'>📋 SERVICE METHOD</div><strong>Type:</strong> Delivery<div class='pos-ticket-header' style='margin-top: 12px;'>🍴 ORDER ITEMS</div><span style='color: var(--med-blue); margin-right: 4px; font-weight: bold;'>•</span> 8-Piece Honey BBQ Wings — 2 Ranch Dip Cups<br><span style='color: var(--med-blue); margin-right: 4px; font-weight: bold;'>•</span> Loaded Chicken — Spicy Jalapeno Pineapple — Light Jalapenos <span style='opacity: 0.75;'>[Well Done]</span><br><span style='color: var(--med-blue); margin-right: 4px; font-weight: bold;'>•</span> 8-Piece Stuffed Cheesy Bread — 1 Marinara Dip Cup<br><span style='color: var(--med-blue); margin-right: 4px; font-weight: bold;'>•</span> 16-Piece Cinnamon Bread Bites — 3 Icing Dip Cups<br><span style='color: var(--med-blue); margin-right: 4px; font-weight: bold;'>•</span> Italian Sandwich — No Ham | Light Banana Peppers <span style='opacity: 0.75;'>[Lightly Done]</span><br><span style='color: var(--med-blue); margin-right: 4px; font-weight: bold;'>•</span> 2 Mango Habanero Dip Cups<div class='pos-ticket-header' style='margin-top: 12px;'>💳 PAYMENT METHOD</div><strong>Method:</strong> Cash (Later)</div>"
             },
             {
                 "step": 58,
                 "image": "resources/POS_assets/Stage_2/POS_2.42.png",
                 "activeHitbox": "hb-send-order",
-                "instruction": "<p style='font-size: 0.85rem; color: #8085a6; margin-bottom: 4px; text-transform: uppercase; letter-spacing: 0.05em;'>Practice</p><div class='pos-ticket' style='margin-bottom: 16px;'><div class='pos-ticket-header'>📋 CUSTOMER DETAILS</div><strong>Phone:</strong> (000) 000-0000<br><strong>Name:</strong> Training<br><strong>Address:</strong> 4550 Eldorado Pkwy, McKinney, TX 75070<div class='pos-ticket-header' style='margin-top: 12px;'>📋 SERVICE METHOD</div><strong>Type:</strong> Delivery<div class='pos-ticket-header' style='margin-top: 12px;'>🍴 ORDER ITEMS</div><span style='color: var(--med-blue); margin-right: 4px; font-weight: bold;'>•</span> 8-Piece Honey BBQ Wings — 2 Ranch Dip Cups<br><span style='color: var(--med-blue); margin-right: 4px; font-weight: bold;'>•</span> Loaded Chicken — Spicy Jalapeno Pineapple — Light Jalapenos <span style='opacity: 0.75;'>[Well Done]</span><br><span style='color: var(--med-blue); margin-right: 4px; font-weight: bold;'>•</span> 8-Piece Stuffed Cheesy Bread — 1 Marinara Dip Cup<br><span style='color: var(--med-blue); margin-right: 4px; font-weight: bold;'>•</span> 16-Piece Cinnamon Bread Bites — 3 Icing Dip Cups<br><span style='color: var(--med-blue); margin-right: 4px; font-weight: bold;'>•</span> Italian Sandwich — No Ham | Light Banana Peppers <span style='opacity: 0.75;'>[Lightly Done]</span><br><span style='color: var(--med-blue); margin-right: 4px; font-weight: bold;'>•</span> 2 Mango Habanero Dip Cups<div class='pos-ticket-header' style='margin-top: 12px;'>💳 PAYMENT METHOD</div><strong>Method:</strong> Cash (Later)</div><p style='font-size: 1rem; margin-top: 0px;'>👉 <strong>Action:</strong> Wrap up this order by navigating through the 'Cash - Later' steps.</p>"
+                "action": "Wrap up this order by navigating through the 'Cash - Later' steps.",
+                "instruction": "<p style='font-size: 0.85rem; color: #8085a6; margin-bottom: 4px; text-transform: uppercase; letter-spacing: 0.05em;'>Practice</p><div class='pos-ticket' style='margin-bottom: 16px;'><div class='pos-ticket-header'>📋 CUSTOMER DETAILS</div><strong>Phone:</strong> (000) 000-0000<br><strong>Name:</strong> Training<br><strong>Address:</strong> 4550 Eldorado Pkwy, McKinney, TX 75070<div class='pos-ticket-header' style='margin-top: 12px;'>📋 SERVICE METHOD</div><strong>Type:</strong> Delivery<div class='pos-ticket-header' style='margin-top: 12px;'>🍴 ORDER ITEMS</div><span style='color: var(--med-blue); margin-right: 4px; font-weight: bold;'>•</span> 8-Piece Honey BBQ Wings — 2 Ranch Dip Cups<br><span style='color: var(--med-blue); margin-right: 4px; font-weight: bold;'>•</span> Loaded Chicken — Spicy Jalapeno Pineapple — Light Jalapenos <span style='opacity: 0.75;'>[Well Done]</span><br><span style='color: var(--med-blue); margin-right: 4px; font-weight: bold;'>•</span> 8-Piece Stuffed Cheesy Bread — 1 Marinara Dip Cup<br><span style='color: var(--med-blue); margin-right: 4px; font-weight: bold;'>•</span> 16-Piece Cinnamon Bread Bites — 3 Icing Dip Cups<br><span style='color: var(--med-blue); margin-right: 4px; font-weight: bold;'>•</span> Italian Sandwich — No Ham | Light Banana Peppers <span style='opacity: 0.75;'>[Lightly Done]</span><br><span style='color: var(--med-blue); margin-right: 4px; font-weight: bold;'>•</span> 2 Mango Habanero Dip Cups<div class='pos-ticket-header' style='margin-top: 12px;'>💳 PAYMENT METHOD</div><strong>Method:</strong> Cash (Later)</div>"
             },
             {
                 "step": 59,
                 "image": "resources/POS_assets/Stage_0/POS_7.png",
                 "activeHitbox": "hb-carryout",
-                "instruction": "<p style='font-size: 0.85rem; color: #8085a6; margin-bottom: 4px; text-transform: uppercase; letter-spacing: 0.05em;'>Order 2</p><p style='margin-bottom: 8px;'><strong>Nailed it!</strong></p><p style='margin-bottom: 16px;'>This time, you will navigate placing the order on your own.</p><p style='margin-bottom: 16px;'>Remember: Follow the order of operations as listed on the ticket.</p><p style='margin-bottom: 32px;'>You've got this. Good luck!</p><p style='font-size: 1rem; margin-top: 24px;'>👉 <strong>Action:</strong> Click the 'Carryout' button to begin.</p>"
+                "action": "Click the 'Carryout' button to begin.",
+                "instruction": "<p style='font-size: 0.85rem; color: #8085a6; margin-bottom: 4px; text-transform: uppercase; letter-spacing: 0.05em;'>Order 2</p><p style='margin-bottom: 8px;'><strong>Nailed it!</strong></p><p style='margin-bottom: 16px;'>This time, you will navigate placing the order on your own.</p><p style='margin-bottom: 16px;'>Remember: Follow the order of operations as listed on the ticket.</p><p style='margin-bottom: 32px;'>You've got this. Good luck!</p>"
             },
             {
                 "step": 60,
@@ -550,7 +680,8 @@
                 "step": 69,
                 "image": "resources/POS_assets/Stage_0/POS_12.png",
                 "activeHitbox": ["hb-rewards-ok", "hb-rewards-missing-ok"],
-                "instruction": "<p style='font-size: 0.85rem; color: #8085a6; margin-bottom: 4px; text-transform: uppercase; letter-spacing: 0.05em;'>Order 2</p><div class='pos-ticket' style='margin-bottom: 16px;'><div class='pos-ticket-header'>📋 CUSTOMER DETAILS</div><strong>Phone:</strong> (000) 000-0000<br><strong>Name:</strong> Training<br><strong>Address:</strong> 4550 Eldorado Pkwy, McKinney, TX 75070</div><p style='font-size: 1rem; margin-top: 24px;'>👉 <strong>Action:</strong> Click <strong>OK</strong> or <strong>Not a Rewards Customer</strong> to continue.</p>"
+                "action": "Click <strong>OK</strong> or <strong>Not a Rewards Customer</strong> to continue.",
+                "instruction": "<p style='font-size: 0.85rem; color: #8085a6; margin-bottom: 4px; text-transform: uppercase; letter-spacing: 0.05em;'>Order 2</p><div class='pos-ticket' style='margin-bottom: 16px;'><div class='pos-ticket-header'>📋 CUSTOMER DETAILS</div><strong>Phone:</strong> (000) 000-0000<br><strong>Name:</strong> Training<br><strong>Address:</strong> 4550 Eldorado Pkwy, McKinney, TX 75070</div>"
             },
             {
                 "step": 70,
@@ -802,7 +933,8 @@
                 "step": 111,
                 "image": "resources/POS_assets/Stage_3/POS_G.png",
                 "activeHitbox": "hb-anywhere",
-                "instruction": "<p style='font-size: 0.85rem; color: #8085a6; margin-bottom: 4px; text-transform: uppercase; letter-spacing: 0.05em;'>Stage 2 Complete</p><p style='margin-bottom: 16px;'><strong>Sides Order Entry Finished</strong><br><br>Awesome work! You've mastered adding sides, breads, desserts, and beverages from the 'Everything Else' tab.</p><p style='margin-bottom: 24px;'>Next up in Stage 3, you will put your skills to the test with live customer phone calls, call etiquette, and real-time order entry.</p><p style='font-size: 1rem; margin-top: 24px;'>👉 <strong>Action:</strong> Click anywhere on the POS screen to proceed to Stage 3.</p>"
+                "action": "Click anywhere on the POS screen to proceed to Stage 3.",
+                "instruction": "<p style='font-size: 0.85rem; color: #8085a6; margin-bottom: 4px; text-transform: uppercase; letter-spacing: 0.05em;'>Stage 2 Complete</p><p style='margin-bottom: 16px;'><strong>Sides Order Entry Finished</strong><br><br>Awesome work! You've mastered adding sides, breads, desserts, and beverages from the 'Everything Else' tab.</p><p style='margin-bottom: 24px;'>Next up in Stage 3, you will put your skills to the test with live customer phone calls, call etiquette, and real-time order entry.</p>"
             }
         ];
 
@@ -875,6 +1007,349 @@
             }
         };
 
+        function showError(text) {
+            const errorTextEl = document.getElementById('error-message-text');
+            if (errorTextEl) {
+                errorTextEl.innerText = text;
+            } else {
+                errorMsg.innerText = text;
+            }
+            errorMsg.style.display = 'flex';
+        }
+
+        function formatActionDirective(rawText) {
+            if (!rawText) return 'Follow the on-screen instructions to proceed.';
+            let clean = rawText.replace(/^👉\s*/, '').replace(/^Action:\s*/i, '').trim();
+            clean = clean.replace(/<strong[^>]*>(.*?)<\/strong>/gi, '<KEYCHIP>$1</KEYCHIP>');
+            clean = clean.replace(/'([^']+)'/g, '<KEYCHIP>$1</KEYCHIP>');
+            clean = clean.replace(/"([^"]+)"/g, '<KEYCHIP>$1</KEYCHIP>');
+            clean = clean.replace(/\[([^\]]+)\]/g, '<KEYCHIP>$1</KEYCHIP>');
+            // Also chip pizza sizes (10", 12", 14", 16") with inch marks
+            clean = clean.replace(/\b(10"|12"|14"|16")/gi, '<KEYCHIP>$1</KEYCHIP>');
+            clean = clean.replace(/<KEYCHIP>(.*?)<\/KEYCHIP>/gi, '<span class="pos-key-chip">$1</span>');
+            clean = clean.replace(/<span class="pos-key-chip">\s*<span class="pos-key-chip">(.*?)<\/span>\s*<\/span>/gi, '<span class="pos-key-chip">$1</span>');
+            return clean;
+        }
+
+        function formatTicketHtml(rawHtml) {
+            if (!rawHtml) return '';
+            const tempDiv = document.createElement('div');
+            tempDiv.innerHTML = rawHtml;
+
+            const headers = tempDiv.querySelectorAll('.pos-ticket-header');
+            if (headers.length === 0) {
+                return rawHtml.replace(/class=['"]pos-ticket['"]/gi, 'class="pos-ticket-card"');
+            }
+
+            let cardsHtml = '<div class="pos-ticket-container">';
+
+            headers.forEach(hdr => {
+                let cleanTitle = hdr.textContent.replace(/[📋🍴💳]\s*/g, '').trim();
+                let iconSrc = 'https://teamwow-assets.pages.dev/image/custom-emojis/custinfov3.png';
+                let fallbackSrc = '../image/custom-emojis/custinfov3.png';
+                if (/order|item/i.test(cleanTitle)) {
+                    iconSrc = 'https://teamwow-assets.pages.dev/image/custom-emojis/boxv2.png';
+                    fallbackSrc = '../image/custom-emojis/boxv2.png';
+                } else if (/payment|tender/i.test(cleanTitle)) {
+                    iconSrc = 'https://teamwow-assets.pages.dev/image/custom-emojis/paymentv3.png';
+                    fallbackSrc = '../image/custom-emojis/paymentv3.png';
+                } else if (/service|method/i.test(cleanTitle)) {
+                    iconSrc = 'https://teamwow-assets.pages.dev/image/custom-emojis/cartop_simple.png';
+                    fallbackSrc = '../image/custom-emojis/cartop_simple.png';
+                }
+
+                // Extract all nodes between this header and the next header
+                let bodyContent = '';
+                let sibling = hdr.nextSibling;
+                while (sibling && (!sibling.classList || !sibling.classList.contains('pos-ticket-header'))) {
+                    if (sibling.nodeType === Node.TEXT_NODE) {
+                        const txt = sibling.textContent.trim();
+                        if (txt) bodyContent += txt + ' ';
+                    } else if (sibling.nodeType === Node.ELEMENT_NODE) {
+                        bodyContent += sibling.outerHTML;
+                    }
+                    sibling = sibling.nextSibling;
+                }
+
+                // Format bullet items (with styled separator between pizza size/crust and toppings)
+                let formattedBody = bodyContent.replace(/(?:<span[^>]*>[•*]<\/span>|•)\s*([\s\S]*?)(?=(?:<span[^>]*>[•*]<\/span>|•|<br\s*\/?>|$))/gi, function(_, text) {
+                    let itemText = text.replace(/<br\s*\/?>\s*$/i, '').trim();
+                    itemText = itemText.replace(/<span[^>]*>(\[[^\]]+\])<\/span>/gi, '<span class="pos-item-modifier">$1</span>');
+                    if (itemText.includes('[') && !itemText.includes('pos-item-modifier')) {
+                        itemText = itemText.replace(/(\[[^\]]+\])/g, '<span class="pos-item-modifier">$1</span>');
+                    }
+                    const pizzaRegex = /^(\d+["']?\s*(?:Hand-Tossed|Pan|Thin Crust|Thin|New York|Gluten Free|Brooklyn|Hand Tossed)(?:\s*Pizza)?)\s*(?:[-–—]\s*)?([A-Za-z].*)$/i;
+                    if (pizzaRegex.test(itemText)) {
+                        itemText = itemText.replace(pizzaRegex, '<span class="pos-item-base">$1</span> <span class="pos-item-sep">&ndash;</span> <span class="pos-item-toppings">$2</span>');
+                    }
+                    return `<div class="pos-ticket-item-row"><span class="pos-ticket-item-bullet">•</span><span class="pos-ticket-item-text">${itemText}</span></div>`;
+                });
+
+                // Format key-value pairs
+                formattedBody = formattedBody.replace(/<strong>(Phone|Name|Type|Method|Address):<\/strong>\s*([^<]+)/gi, function(_, label, val) {
+                    return `<div class="pos-ticket-data-row"><span class="pos-ticket-label">${label.toUpperCase()}:</span> <span class="pos-ticket-value">${val.trim()}</span></div>`;
+                });
+
+                // Clean any leftover double tags or spaces
+                formattedBody = formattedBody.replace(/(?:<br\s*\/?>\s*)+/gi, '').trim();
+
+                cardsHtml += `
+                    <div class="pos-ticket-card">
+                        <div class="pos-ticket-header-row">
+                            <img src="${iconSrc}" onerror="this.src='${fallbackSrc}'" class="pos-ticket-icon" alt="${cleanTitle}">
+                            <span class="pos-ticket-title">${cleanTitle}</span>
+                        </div>
+                        <div class="pos-ticket-card-body">
+                            ${formattedBody}
+                        </div>
+                    </div>
+                `;
+            });
+
+            cardsHtml += '</div>';
+            return cardsHtml;
+        }
+
+        function renderStepInstruction(stepData, stepIndex) {
+            const badgeEl = document.getElementById('pos-step-badge');
+            const counterEl = document.getElementById('pos-step-counter');
+            const fillEl = document.getElementById('pos-progress-fill');
+            const titleEl = document.getElementById('pos-step-title');
+            const descEl = document.getElementById('pos-step-desc');
+            const cardSlot = document.getElementById('instruction-text');
+            const actionEl = document.getElementById('pos-action-instruction');
+
+            const totalSteps = sequence.length;
+            const currentStepNum = stepIndex + 1;
+            const pct = Math.round((currentStepNum / totalSteps) * 100);
+
+            if (counterEl) counterEl.textContent = `STEP ${currentStepNum} OF ${totalSteps}`;
+            if (fillEl) fillEl.style.width = `${pct}%`;
+
+            // If structured stepData exists
+            if (stepData.title) {
+                if (badgeEl) {
+                    badgeEl.textContent = stepData.badge || (stepIndex >= 59 ? 'ORDER 2' : 'ORDER 1');
+                    badgeEl.className = 'pos-step-badge ' + (stepData.badgeClass || (stepIndex >= 59 ? 'badge-live' : 'badge-tutorial'));
+                }
+                if (titleEl) titleEl.textContent = stepData.title;
+                if (descEl) descEl.innerHTML = stepData.desc || '';
+                if (cardSlot) cardSlot.innerHTML = stepData.cardHtml || '';
+                if (actionEl) actionEl.innerHTML = formatActionDirective(stepData.action || '');
+                return;
+            }
+
+            // Fallback parsing for legacy HTML strings
+            const raw = stepData.instruction || '';
+            const temp = document.createElement('div');
+            temp.innerHTML = raw;
+
+            // Extract badge
+            let badgeText = stepIndex >= 59 ? 'ORDER 2' : (stepIndex === 0 ? 'PRACTICE' : 'ORDER 1');
+            if (stepIndex === totalSteps - 1) badgeText = 'STAGE 2 COMPLETE';
+            const firstP = temp.querySelector('p');
+            if (firstP && firstP.textContent) {
+                const txt = firstP.textContent.trim().toUpperCase();
+                if (txt.includes('STAGE 2 COMPLETE')) badgeText = 'STAGE 2 COMPLETE';
+                else if (txt.includes('ORDER 2')) badgeText = 'ORDER 2';
+                else if (txt.includes('ORDER 1')) badgeText = 'ORDER 1';
+                else if (txt.includes('PRACTICE')) badgeText = 'PRACTICE';
+                firstP.remove();
+            }
+            if (badgeEl) {
+                badgeEl.textContent = badgeText;
+                badgeEl.className = 'pos-step-badge ' + ((badgeText === 'ORDER 2' || badgeText.includes('COMPLETE')) ? 'badge-live' : 'badge-tutorial');
+            }
+
+            // Extract Ticket
+            const ticketEl = temp.querySelector('.pos-ticket, .pos-card-ticket');
+            let ticketHtml = '';
+            if (ticketEl) {
+                ticketHtml = formatTicketHtml(ticketEl.outerHTML);
+                ticketEl.remove();
+            }
+
+                        // Clean DOM Action extraction and empty tags purge
+            let actionText = stepData.action || '';
+            if (!actionText && temp) {
+                const actionRegex = /(?:<br\s*\/?>)*\s*(?:👉\s*)?(?:<strong>\s*)?Action:\s*(?:<\/strong>\s*)?([\s\S]*)$/i;
+                const match = temp.innerHTML.match(actionRegex);
+                if (match) {
+                    actionText = match[1].replace(/<\/p>$/i, '').trim();
+                    temp.innerHTML = temp.innerHTML.replace(actionRegex, '').trim();
+                }
+            }
+            if (!actionText && stepIndex >= 59 && stepIndex < totalSteps - 1) {
+                actionText = 'Enter the items shown on the ticket to proceed.';
+            }
+            // Purge empty elements so no phantom gap is left behind
+            temp.querySelectorAll('p, div, span').forEach(el => {
+                if (!el.textContent.trim() && !el.querySelector('img')) {
+                    el.remove();
+                }
+            });
+            const actionStrip = document.getElementById('pos-action-strip');
+            if (actionText && actionText.trim() && !/follow the on-screen/i.test(actionText)) {
+                if (actionStrip) actionStrip.style.display = 'flex';
+                if (actionEl) actionEl.innerHTML = formatActionDirective(actionText);
+            } else {
+                if (actionStrip) actionStrip.style.display = 'none';
+                if (actionEl) actionEl.innerHTML = '';
+            }
+
+            if (descEl) descEl.innerHTML = '';
+            if (cardSlot) {
+                let combined = '';
+                const narrative = temp.innerHTML.trim();
+
+                // 1. ANCHOR ORDER TICKET AT THE TOP
+                if (ticketHtml) {
+                    combined += ticketHtml;
+                }
+
+                // 2. PRONOUNCED STEP GUIDANCE BELOW THE TICKET
+                if (narrative) {
+                    if (ticketHtml) {
+                        combined += `
+                            <div class="pos-step-guidance-card">
+                                <div class="pos-guidance-header">
+                                    <img src="https://teamwow-assets.pages.dev/image/custom-emojis/Lightbulb.png" onerror="this.src='../image/custom-emojis/Lightbulb.png'" alt="Guidance" class="dominos-emoji" style="width: 16px; height: 16px; object-fit: contain;">
+                                    <span class="pos-guidance-label">STEP GUIDANCE</span>
+                                </div>
+                                <div class="pos-guidance-body">
+                                    ${narrative}
+                                </div>
+                            </div>
+                        `;
+                    } else {
+                        combined += `<div class="pos-step-narrative" style="margin-bottom: 10px; font-family: 'Condensed', sans-serif; font-size: 1.05rem; line-height: 1.35; color: var(--lava-1100);">${narrative}</div>`;
+                    }
+                }
+                cardSlot.innerHTML = combined;
+
+                // Automatic follow-along scrolling (trainee never gets lost)
+                const contentContainer = document.getElementById('pos-step-content');
+                requestAnimationFrame(() => {
+                    if (contentContainer) contentContainer.scrollTop = contentContainer.scrollHeight;
+                    if (cardSlot) cardSlot.scrollTop = cardSlot.scrollHeight;
+                });
+            }
+        }
+
+        
+        // --- TACTICAL ASSISTANCE STATE & HELPERS ---
+        let hintsUsed = 0;
+        let answersUsed = 0;
+        let currentStepHintRevealed = false;
+        let currentStepAnswerRevealed = false;
+
+        const ICONS = {
+            hint: '<img src="https://teamwow-assets.pages.dev/image/custom-emojis/Lightbulb.png" onerror="this.src=\'../image/custom-emojis/Lightbulb.png\'" alt="Hint" class="dominos-emoji" style="width: 14px; height: 14px; object-fit: contain;">',
+            answer: '<img src="https://teamwow-assets.pages.dev/image/custom-emojis/answer.png" onerror="this.src=\'../image/custom-emojis/answer.png\'" alt="Answer" class="dominos-emoji" style="width: 14px; height: 14px; object-fit: contain;">',
+            caution: '<img src="https://teamwow-assets.pages.dev/image/custom-emojis/caution_red.png" onerror="this.src=\'../image/custom-emojis/caution_red.png\'" alt="Caution" class="dominos-emoji" style="width: 14px; height: 14px; object-fit: contain; vertical-align: -2px;">',
+            lock: '<svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M18 8h-1V6c0-2.76-2.24-5-5-5S7 3.24 7 6v2H6c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V10c0-1.1-.9-2-2-2zm-6 9c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2zm3.1-9H8.9V6c0-1.71 1.39-3.1 3.1-3.1 1.71 0 3.1 1.39 3.1 3.1v2z"/></svg>'
+        };
+
+        function updateAssistanceUI() {
+            const hintBtn = document.getElementById('btn-request-hint');
+            const answerBtn = document.getElementById('btn-request-answer');
+            if (!hintBtn || !answerBtn) return;
+            hintBtn.innerHTML = `${ICONS.hint}<span>Hint</span>`;
+            hintBtn.className = 'btn btn-hint';
+            answerBtn.innerHTML = `${ICONS.answer}<span>Answer</span>`;
+            answerBtn.className = 'btn btn-answer';
+        }
+
+        function removeVisualMarkers() {
+            const radar = document.getElementById('active-radar-pulse');
+            if (radar) radar.remove();
+            const arrow = document.getElementById('active-direct-arrow');
+            if (arrow) arrow.remove();
+        }
+
+        function showRegionRadarPulse(stepData) {
+            removeVisualMarkers();
+            const activeIds = getActiveHitboxIds(stepData);
+            if (!activeIds || activeIds.length === 0) return;
+            const targetId = activeIds[0];
+            const hb = document.getElementById(targetId);
+            if (!hb) return;
+            const hbWrap = document.getElementById('hitbox-wrapper');
+            if (!hbWrap) return;
+
+            const prevDisplay = hb.style.display;
+            if (prevDisplay === 'none' || !prevDisplay) hb.style.display = 'block';
+
+            const hbRect = hb.getBoundingClientRect();
+            const wrapRect = hbWrap.getBoundingClientRect();
+
+            const pulse = document.createElement('div');
+            pulse.id = 'active-radar-pulse';
+            pulse.className = 'region-radar-pulse';
+
+            const pulseSize = 130;
+            pulse.style.width = pulseSize + 'px';
+            pulse.style.height = pulseSize + 'px';
+
+            const centerX = (hbRect.left + hbRect.width / 2) - wrapRect.left;
+            const centerY = (hbRect.top + hbRect.height / 2) - wrapRect.top;
+
+            pulse.style.left = `${centerX - (pulseSize / 2)}px`;
+            pulse.style.top = `${centerY - (pulseSize / 2)}px`;
+
+            hbWrap.appendChild(pulse);
+        }
+
+        function showSpotlight(stepData) {
+            removeVisualMarkers();
+            const activeIds = getActiveHitboxIds(stepData);
+            if (!activeIds || activeIds.length === 0) return;
+            const targetId = activeIds[0];
+            const hb = document.getElementById(targetId);
+            if (!hb) return;
+            const hbWrap = document.getElementById('hitbox-wrapper');
+            if (!hbWrap) return;
+
+            const prevDisplay = hb.style.display;
+            if (prevDisplay === 'none' || !prevDisplay) hb.style.display = 'block';
+
+            const hbRect = hb.getBoundingClientRect();
+            const wrapRect = hbWrap.getBoundingClientRect();
+
+            const centerX = (hbRect.left + hbRect.width / 2) - wrapRect.left;
+            const topY = hbRect.top - wrapRect.top;
+
+            const arrow = document.createElement('div');
+            arrow.id = 'active-direct-arrow';
+            arrow.className = 'direct-answer-arrow';
+
+            const arrowSize = 40;
+            arrow.style.left = `${centerX - (arrowSize / 2)}px`;
+
+            if (topY < 80) {
+                const bottomY = (hbRect.bottom - wrapRect.top) + 6;
+                arrow.style.top = `${bottomY}px`;
+                arrow.classList.add('arrow-bottom');
+            } else {
+                arrow.style.top = `${topY - arrowSize - 6}px`;
+            }
+
+            hbWrap.appendChild(arrow);
+        }
+
+        function triggerHint() {
+            if (currentStep >= sequence.length) return;
+            const stepData = sequence[currentStep];
+            showRegionRadarPulse(stepData);
+        }
+
+        function triggerDirectAnswer() {
+            if (currentStep >= sequence.length) return;
+            const stepData = sequence[currentStep];
+            showSpotlight(stepData);
+            showRegionRadarPulse(stepData);
+        }
+
         function initializeSimulator() {
             // Bind listeners to all hitboxes to guarantee execution if inline onclick is missing
             document.querySelectorAll('.hitbox').forEach(hb => {
@@ -886,7 +1361,7 @@
             // Tracks incorrect clicks on the background image
             posImage.addEventListener('click', function () {
                 if (currentStep >= sequence.length) return;
-                errorMsg.style.display = 'block';
+                showError("Incorrect Click. Try again.");
                 wrongClicks++; // Increment wrong clicks for Stage 2
             });
 
@@ -929,15 +1404,31 @@
 
             // Save that Stage 2 is complete and Stage 3 is up next
             const answers = {
-                "currentStage": 3, // <--- Stage 1 is next!
+                "currentStage": 3,
+                "currentStep": 0,
                 "Stage 2 Wrong Clicks": wrongClicks,
                 "Stage 2 Status": "Completed"
             };
             const answersStr = encodeURIComponent(JSON.stringify(answers));
 
-            const url = `${AUTH_SCRIPT_URL}?action=update&market=${market}&id=${id}&module=${encodeURIComponent(moduleName)}&timeSpent=${timeSpent}&answers=${answersStr}&status=${status}`;
+            // Sync directly to Cloudflare D1 edge database
+            fetch('/api/lms', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                    action: 'update',
+                    id: id,
+                    market: market,
+                    module: moduleName,
+                    timeSpent: timeSpent,
+                    status: status,
+                    answers: answers
+                }),
+                keepalive: true
+            }).catch(() => {});
 
-            fetch(url, { method: 'GET', credentials: 'omit' });
+            const url = `${AUTH_SCRIPT_URL}?action=update&market=${market}&id=${id}&module=${encodeURIComponent(moduleName)}&timeSpent=${timeSpent}&answers=${answersStr}&status=${status}`;
+            fetch(url, { method: 'GET', credentials: 'omit', keepalive: true }).catch(() => {});
         }
 
         let imageRetryTimer = null;
@@ -1002,18 +1493,29 @@
                     if (activeHb) {
                         activeHb.style.display = 'block';
 
-                        // Flip arrow to bottom for Step 0
-                        if (stepIndex === 0) {
+                        // Dynamically determine if hitbox is near top of screen (<20% or top band element) -> come from below
+                        const topHitboxIds = [
+                            'hb-order-entry', 'hb-pink-clock', 'hb-quantity-down', 'hb-quantity-up', 
+                            'hb-quantity-box', 'hb-new-pizza', 'hb-delete-item', 'hb-new-bread', 
+                            'hb-new-wings', 'hb-new-pasta', 'hb-new-sandwich', 'hb-new-drink', 
+                            'hb-find-coupon-code', 'hb-exit-order'
+                        ];
+                        const hbRect = activeHb.getBoundingClientRect();
+                        const wrapRect = hitboxWrapper ? hitboxWrapper.getBoundingClientRect() : null;
+                        const relTop = wrapRect ? (hbRect.top - wrapRect.top) : activeHb.offsetTop;
+                        const topPct = (wrapRect && wrapRect.height > 0) ? ((relTop / wrapRect.height) * 100) : 100;
+                        const isTopHitbox = topHitboxIds.includes(id) || topPct < 20 || relTop < 90;
+                        if (isTopHitbox) {
                             activeHb.classList.add('arrow-bottom');
                         } else {
                             activeHb.classList.remove('arrow-bottom');
                         }
 
-                        // 2. HIDE ARROWS ON STEP 58 AND ABOVE (ORDER 2)
-                        if (stepIndex >= 59) {
-                            activeHb.classList.add('hide-arrow');    // Hide arrows on Step 59+
+                        // Hide arrows on Step 59+ (Order 2)
+                        if (stepIndex >= 59 && stepIndex < sequence.length - 1) {
+                            activeHb.classList.add('hide-arrow');
                         } else {
-                            activeHb.classList.remove('hide-arrow'); // Show arrows for Order 1
+                            activeHb.classList.remove('hide-arrow');
                         }
 
                         // Process text input overlays if step specifies an input
@@ -1035,6 +1537,10 @@
         }
 
         function loadStep(stepIndex) {
+            removeVisualMarkers();
+            currentStep = stepIndex;
+            window.currentStep = stepIndex;
+            window.sequence = sequence;
             const currentUserId = localStorage.getItem('tw_id') || 'guest';
 
             // 1. AUTO-REDIRECT TO STAGE 3 WHEN SEQUENCE ENDS
@@ -1058,7 +1564,7 @@
             });
 
             const stepData = sequence[stepIndex];
-            instructionText.innerHTML = stepData.instruction;
+            renderStepInstruction(stepData, stepIndex);
 
             // Preload next 3 steps in background for instant transitions
             for (let i = 1; i <= 3; i++) {
@@ -1080,41 +1586,12 @@
 
         function goBack() {
             if (currentStep > 0) {
+                removeVisualMarkers();
                 currentStep--;
                 loadStep(currentStep);
             }
         }
 
-        document.addEventListener("DOMContentLoaded", function () {
-            if (localStorage.getItem('tw_admin_mode') === 'true') {
-                const headerRight = document.querySelector('header > div:last-child');
-                if (headerRight) {
-                    const select = document.createElement('select');
-                    select.style.cssText = "background: #ffc107; color: #000; border: none; border-radius: 20px; padding: 0.3rem 0.8rem; font-family: 'OneDotCd-Bold'; font-size: 0.9rem; cursor: pointer;";
-                    select.onchange = function () { window.location.href = this.value; };
-
-                    const currentFile = window.location.pathname.split('/').pop() || 'POS_Simulator_Stage_2.html';
-
-                    const stages = [
-                        { file: 'POS_Simulator_Stage_0.html', label: '👑 Stage 0 (Tutorial)' },
-                        { file: 'POS_Simulator_Stage_1.html', label: '👑 Stage 1 (Basic Order)' },
-                        { file: 'POS_Simulator_Stage_2.html', label: '👑 Stage 2 (Advanced)' },
-                        { file: 'POS_Simulator_Stage_3.html', label: '👑 Stage 3 (Phone Orders)' },
-                        { file: 'POS_Simulator_Stage_4.html', label: '👑 Stage 4 (Evaluation)' }
-                    ];
-
-                    stages.forEach(st => {
-                        const opt = document.createElement('option');
-                        opt.value = st.file;
-                        opt.textContent = st.label;
-                        if (currentFile.includes(st.file)) opt.selected = true;
-                        select.appendChild(opt);
-                    });
-
-                    headerRight.appendChild(select);
-                }
-            }
-        });
     </script>
 </body>
 

@@ -1,0 +1,486 @@
+/* ==============================================================================
+   DAY 2 - MODULE 1: MORNING KICKOFF & TAPE REVIEW
+   1:1 Architectural Parity with Module 5 & Master Brand Design System
+   ============================================================================== */
+
+/* --- VIEWPORT ZERO-SCROLL LOCK --- */
+html,
+body {
+    height: 100vh;
+    max-height: 100vh;
+    margin: 0;
+    padding: 0;
+    background-color: var(--crust-light);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    box-sizing: border-box;
+    font-family: 'Compact', 'Condensed', sans-serif;
+    color: var(--crust-burnt);
+}
+
+@media (max-height: 560px),
+(max-width: 768px) {
+    html,
+    body {
+        height: auto;
+        max-height: none;
+        overflow-y: auto;
+    }
+}
+
+/* --- MAIN CLASSROOM WRAPPER --- */
+.classroom-main {
+    flex: 1 1 auto;
+    min-height: 520px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 12px 20px;
+    overflow: hidden;
+    box-sizing: border-box;
+}
+
+/* Standard Classroom Card (1,140px unified frame matching Module 3 & 5) */
+.classroom-card {
+    width: 100%;
+    max-width: 1140px;
+    height: 100%;
+    max-height: 100%;
+    min-height: 500px;
+    background: var(--crust-base);
+    border: 2px solid var(--crust-dark);
+    border-radius: 14px;
+    box-shadow: 0 10px 30px rgba(71, 43, 16, 0.18), 0 2px 8px rgba(71, 43, 16, 0.10);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    box-sizing: border-box;
+}
+
+/* --- INNER STEP STAGE HEADER (Matches Module 5 1:1) --- */
+.classroom-stage-header {
+    padding: 10px 24px;
+    background: var(--crust-med);
+    border-bottom: 2px solid var(--crust-dark);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-shrink: 0;
+    box-sizing: border-box;
+}
+
+.stage-pill-track {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    overflow-x: auto;
+}
+
+.stage-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 4px 12px;
+    border-radius: 20px;
+    font-family: 'Subhead2', sans-serif;
+    font-size: 0.82rem;
+    color: var(--crust-burnt);
+    background: var(--crust-base);
+    border: 1.5px solid var(--crust-dark);
+    white-space: nowrap;
+    transition: all 0.2s ease;
+    cursor: pointer;
+}
+
+.stage-pill:hover {
+    border-color: var(--brand-blue);
+    background: #ffffff;
+    color: var(--brand-blue);
+}
+
+.stage-pill.active {
+    background: var(--brand-blue);
+    color: #ffffff;
+    border-color: var(--brand-blue);
+    font-family: 'Subhead1', sans-serif;
+    box-shadow: 0 2px 6px rgba(0, 144, 226, 0.25);
+}
+
+.stage-pill.completed {
+    background: #e8f4fc;
+    color: var(--dark-blue);
+    border-color: #bde0fe;
+}
+
+.step-quick-status {
+    font-family: 'Subhead1', sans-serif;
+    font-size: 0.82rem;
+    color: var(--crust-burnt);
+}
+
+/* --- CLASSROOM BODY (Zero-Scroll Content Canvas) --- */
+.classroom-body {
+    flex: 1 1 0;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    padding: 14px 28px 12px;
+    overflow-y: auto;
+    box-sizing: border-box;
+    width: 100%;
+    background: var(--crust-base);
+}
+
+/* Headings matching Module 5 */
+.slide-center-title {
+    font-family: 'Header1', 'PizzaPress', serif;
+    color: var(--brand-blue);
+    font-size: 1.65rem;
+    margin: 0 0 4px 0;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    text-align: center;
+    line-height: 1.2;
+    flex-shrink: 0;
+    border-bottom: none !important;
+    padding-bottom: 0 !important;
+}
+
+.slide-subtitle {
+    font-family: 'Compact', sans-serif;
+    color: var(--crust-deep);
+    font-size: 0.96rem;
+    margin: 0 0 14px 0;
+    text-align: center;
+    max-width: 680px;
+    line-height: 1.35;
+    flex-shrink: 0;
+}
+
+/* --- STEP 1: DAY 1 TAPE REVIEW (Two-column: Audio + Coach on left, Points on right) --- */
+.tape-review-container {
+    width: 100%;
+    flex: 1 1 0;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.tape-two-col {
+    width: 100%;
+    max-width: 980px;
+    flex: 1 1 0;
+    min-height: 0;
+    display: grid;
+    grid-template-columns: 420px 1fr;
+    gap: 28px;
+    align-items: stretch;
+    margin: 2px auto 0;
+    box-sizing: border-box;
+}
+
+@media (max-width: 860px) {
+    .tape-two-col {
+        grid-template-columns: 1fr;
+        gap: 16px;
+        align-items: start;
+    }
+}
+
+.tape-left-col {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 10px;
+    height: 100%;
+    min-height: 0;
+}
+
+.tape-left-col .pos-audio-row-compact {
+    width: 100%;
+    box-sizing: border-box;
+    flex-shrink: 0;
+}
+
+.pos-audio-row-compact.playing .pos-audio-dot {
+    background: var(--brand-blue);
+}
+
+.pos-audio-row-compact.complete .pos-audio-dot {
+    background: var(--brand-blue);
+    animation: none;
+}
+
+.pos-audio-badge.complete {
+    background: rgba(0, 144, 226, 0.18) !important;
+    color: var(--dark-blue) !important;
+}
+
+.pos-audio-row-compact.pending .pos-audio-dot,
+.pos-audio-row-compact.paused .pos-audio-dot {
+    animation: none;
+}
+
+.tape-coach-wrap {
+    flex: 1 1 0;
+    min-height: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    overflow: hidden;
+}
+
+.tape-coach-img {
+    max-height: 100%;
+    max-width: 100%;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 10px;
+    box-shadow: 0 4px 12px rgba(71, 43, 16, 0.12);
+}
+
+.tape-right-col {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 8px;
+    height: 100%;
+    min-height: 0;
+    text-align: left;
+}
+
+.tape-point-item {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 8px 16px;
+    border-radius: 10px;
+    background: #ffffff;
+    border: 1.5px solid var(--crust-med);
+    border-left: 5px solid var(--crust-dark);
+    opacity: 0.35;
+    transform: translateY(2px);
+    transition: opacity 0.35s ease, transform 0.35s ease, border-left-color 0.3s ease, box-shadow 0.3s ease;
+    box-sizing: border-box;
+    flex: 1 1 0;
+    min-height: 0;
+}
+
+.tape-point-item.visible {
+    opacity: 0.85;
+    transform: translateY(0);
+}
+
+.tape-point-item.active {
+    opacity: 1;
+    transform: translateY(0);
+    border-left-color: var(--brand-red);
+    box-shadow: 0 3px 10px rgba(71, 43, 16, 0.08);
+}
+
+.tape-point-num {
+    font-family: 'Header2', 'PizzaPress', serif;
+    font-size: 1.45rem;
+    color: var(--brand-red);
+    line-height: 1.1;
+    flex-shrink: 0;
+}
+
+.tape-point-item.active .tape-point-num {
+    color: var(--brand-blue);
+}
+
+.tape-point-content {
+    flex: 1 1 auto;
+    min-width: 0;
+}
+
+.tape-point-title {
+    font-family: 'Subhead1', sans-serif;
+    font-size: 1.12rem;
+    color: var(--dark-blue);
+    text-transform: uppercase;
+    letter-spacing: 0.3px;
+    line-height: 1.2;
+    margin-bottom: 2px;
+}
+
+.tape-point-sub {
+    font-family: 'Compact', sans-serif;
+    font-size: 0.94rem;
+    color: var(--crust-burnt);
+    line-height: 1.35;
+}
+
+/* --- STEP 2: RANDOMIZED 7-QUESTION WARM-UP QUIZ (Matches Mod 5 & Mod 1 1:1) --- */
+.quiz-container {
+    width: 100%;
+    max-width: 640px;
+    margin: 0 auto;
+    text-align: left;
+    animation: fadeIn 0.3s ease-out;
+}
+
+.quiz-step-label {
+    font-family: 'Subhead2', sans-serif;
+    color: var(--brand-blue);
+    text-transform: uppercase;
+    font-size: 0.85rem;
+    letter-spacing: 0.5px;
+    margin-bottom: 6px;
+}
+
+.quiz-question {
+    font-family: 'Header2', 'Subhead1', sans-serif;
+    color: var(--crust-burnt);
+    font-size: 1.25rem;
+    line-height: 1.35;
+    margin-bottom: 1rem;
+}
+
+.quiz-option {
+    display: block;
+    width: 100%;
+    text-align: left;
+    background: #ffffff;
+    border: 1.5px solid var(--crust-med);
+    border-radius: 8px;
+    padding: 0.85rem 1.15rem;
+    margin-bottom: 0.65rem;
+    font-family: 'Compact', sans-serif;
+    font-size: 1.02rem;
+    color: var(--crust-burnt);
+    cursor: pointer;
+    transition: all 0.2s ease;
+    box-sizing: border-box;
+}
+
+.quiz-option:hover {
+    border-color: var(--brand-blue);
+    background: #eef7fc;
+    transform: translateX(3px);
+}
+
+.quiz-option.selected,
+.quiz-option.correct {
+    background: var(--brand-blue) !important;
+    color: #ffffff !important;
+    border-color: var(--brand-blue) !important;
+    font-family: 'Subhead1', sans-serif;
+    box-shadow: 0 2px 6px rgba(0, 144, 226, 0.3);
+}
+
+.quiz-option.wrong,
+.quiz-option.incorrect {
+    background: var(--brand-red) !important;
+    border-color: var(--brand-red) !important;
+    color: #ffffff !important;
+    font-family: 'Subhead1', sans-serif;
+}
+
+#quiz-feedback {
+    font-family: 'Subhead1', sans-serif;
+    font-size: 0.94rem;
+    color: var(--brand-red);
+    text-align: center;
+    margin-top: 8px;
+    margin-bottom: 0;
+}
+
+/* --- QUIZ COMPLETION INLINE CARD (Domino's Blue & Warm Crust - No Green) --- */
+.quiz-passed-box {
+    background: #ffffff;
+    border: 2px solid var(--crust-med);
+    border-left: 5px solid var(--brand-blue);
+    border-radius: 12px;
+    padding: 24px 28px;
+    text-align: center;
+    box-shadow: 0 4px 14px rgba(71, 43, 16, 0.08);
+    animation: fadeIn 0.3s ease-out;
+    margin: 24px auto 0;
+    max-width: 520px;
+    box-sizing: border-box;
+}
+
+.quiz-passed-title {
+    font-family: 'Header1', 'PizzaPress', serif;
+    font-size: 1.55rem;
+    color: var(--brand-blue);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin: 0 0 8px 0;
+}
+
+.quiz-passed-desc {
+    font-family: 'Compact', sans-serif;
+    font-size: 1.02rem;
+    color: var(--crust-burnt);
+    line-height: 1.4;
+    margin: 0;
+}
+
+/* --- CLASSROOM CARD FOOTER (Matches Module 5 1:1) --- */
+.classroom-card-footer {
+    padding: 12px 24px;
+    background: var(--crust-med);
+    border-top: 2px solid var(--crust-dark);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-shrink: 0;
+    box-sizing: border-box;
+}
+
+.classroom-card-footer .btn-pill-outline {
+    background: var(--crust-base);
+    border: 1.5px solid var(--crust-dark);
+    color: var(--crust-burnt);
+    padding: 8px 18px;
+    font-size: 0.95rem;
+    cursor: pointer;
+    border-radius: 50px;
+    font-family: 'Subhead1', sans-serif;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    transition: all 0.2s ease;
+}
+
+.classroom-card-footer .btn-pill-outline:hover {
+    background: #ffffff;
+    border-color: var(--brand-blue);
+    color: var(--brand-blue);
+    box-shadow: 0 2px 6px rgba(0, 144, 226, 0.2);
+    transform: translateY(-1px);
+}
+
+.footer-action-group {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-left: auto;
+}
+
+/* --- UTILITY ANIMATIONS --- */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(6px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.hidden {
+    display: none !important;
+}

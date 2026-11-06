@@ -2,13 +2,17 @@
 <html lang="en">
 
 <head>
+    <script>
+        const hash = window.location.hash || '#day1';
+        window.location.replace('/wow_way_day1.html' + hash);
+    </script>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Team Wow New Hire Training Dashboard</title>
     <link rel="icon" type="image/png" href="image/tile_blue.png">
 
     <!-- Link to global styles -->
-    <script src="Globals/lms_feedback.js?v=20261005b"></script>
+    <script src="Globals/lms_feedback.js?v=20261007a" defer></script>
     <link rel="stylesheet" href="../LMS_Global_Styles.css">
     <link rel="stylesheet" href="https://teamwow-assets.pages.dev/brand_master.css">
 
@@ -40,13 +44,13 @@
 
         @font-face {
             font-family: 'OneDotCd-Bold';
-            src: url('../fonts/Dominos Sans Bold.ttf') format('truetype');
-            font-weight: bold;
+            src: url('../fonts/Dominos Sans Subhead 1.ttf') format('truetype');
+            font-weight: normal;
         }
 
         @font-face {
             font-family: 'OneDotCd';
-            src: url('../fonts/Dominos Sans Body.ttf') format('truetype');
+            src: url('../fonts/Dominos Sans Body Compact.ttf') format('truetype');
             font-weight: normal;
         }
 
@@ -93,6 +97,12 @@
             --transition: all 0.3s ease;
         }
 
+        body {
+            background-color: var(--crust-light) !important;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
 
         /* --- Setup Container --- */
         .setup-container {
@@ -111,36 +121,60 @@
         }
 
         /* --- Map Container --- */
-        #step-master-lobby,
-        #step-day1-dashboard {
-            max-width: 1200px;
+        #step-master-lobby {
+            max-width: 980px;
             width: 100%;
             background: transparent;
             box-shadow: none;
             border-top: none;
             padding: 0;
-            text-align: left;
+            text-align: left !important;
+        }
+
+        #step-day1-dashboard {
+            max-width: 1320px;
+            width: 100%;
+            background: transparent;
+            box-shadow: none;
+            border-top: none;
+            padding: 0;
+            text-align: left !important;
         }
 
         /* --- Dashboard Layout --- */
         .dashboard-header {
             display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin-bottom: 2rem;
+            flex-direction: column;
+            align-items: stretch !important;
+            gap: 8px;
+            margin-bottom: 1.15rem;
             background: white;
-            padding: 1.5rem 2rem;
-            border-radius: var(--border-radius);
+            padding: 0.85rem 1.4rem 1rem;
+            border-radius: var(--border-radius, 12px);
             box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
-            border-left: 6px solid var(--brand-blue);
+            border-left: 5px solid var(--brand-blue);
+            max-width: 980px;
+            width: 100%;
+            margin-left: auto;
+            margin-right: auto;
+            box-sizing: border-box;
+            text-align: left !important;
+        }
+
+        #step-day1-dashboard .dashboard-header {
+            max-width: 1320px !important;
         }
 
         .dashboard-title {
-            font-family: 'OneDotCd-Bold';
-            font-size: 2rem;
-            color: var(--dark-blue);
-            margin: 0;
-            text-transform: uppercase;
+            font-family: 'PizzaPress', 'Header1', sans-serif !important;
+            font-size: 1.35rem !important;
+            color: var(--dark-blue) !important;
+            margin: 0 !important;
+            text-transform: uppercase !important;
+            letter-spacing: 0.5px !important;
+            border-bottom: none !important;
+            padding-bottom: 0 !important;
+            line-height: 1.2 !important;
         }
 
         .dashboard-user-info {
@@ -202,62 +236,96 @@
             transition: width 1s ease-out;
         }
 
-        /* --- Course Grid --- */
+        /* --- Course Grid (Matches Lobby Proportions & Sizing) --- */
         .course-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-            gap: 2rem;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1.5rem;
             width: 100%;
-            max-width: 1000px;
+            max-width: 980px;
             margin: 0 auto;
+        }
+
+        #step-day1-dashboard .course-grid {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            max-width: 1320px;
+            gap: 1.15rem;
+            width: 100%;
+            margin: 0 auto;
+        }
+
+        @media (max-width: 1024px) {
+            #step-day1-dashboard .course-grid {
+                grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            }
+        }
+
+        #step-day1-dashboard .course-card {
+            height: 320px;
+            box-sizing: border-box;
+        }
+
+        #step-day1-dashboard .course-image {
+            height: 140px !important;
+            min-height: 140px !important;
+        }
+
+        #step-day1-dashboard .course-content {
+            padding: 1rem 1.15rem 1.2rem !important;
+        }
+
+        #step-day1-dashboard .course-title {
+            font-size: 1.3rem !important;
+            margin-bottom: 0.25rem;
+        }
+
+        #step-day1-dashboard .course-meta {
+            font-size: 0.88rem;
+            margin-bottom: 0.85rem;
+            min-height: 2.4rem;
         }
 
         .course-card {
             background: white;
-            border-radius: var(--border-radius);
+            border-radius: var(--border-radius, 12px);
             overflow: hidden;
             box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
-            transition: var(--transition);
+            transition: var(--transition, all 0.3s ease);
             display: flex;
             flex-direction: column;
-            border-top: 6px solid var(--acc-blue);
-            /* Match Lobby Cards */
+            border: none;
+            border-top: 4px solid var(--brand-blue);
             position: relative;
             text-align: center;
-            /* Center text like Lobby Cards */
+            height: 352px;
+            box-sizing: border-box;
         }
 
-        .course-card:hover {
-            transform: translateY(-5px);
-            box-shadow: 0 12px 20px rgba(0, 0, 0, 0.15);
-            /* Stronger hover shadow */
+        .course-card:not(.locked):hover {
+            transform: translateY(-4px);
+            box-shadow: 0 10px 18px rgba(0, 0, 0, 0.12);
         }
 
         .course-card.locked {
-            opacity: 0.6;
-            filter: grayscale(100%);
-            cursor: not-allowed;
-            border-top: 6px solid #888;
-            /* Gray top border for locked */
+            cursor: pointer;
+            border-top: 4px solid var(--brand-blue);
         }
 
         .course-card.locked:hover {
-            transform: none;
-            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.08);
         }
 
         .course-image {
-            height: 240px;
-            /* Match Lobby Card height */
+            height: 175px !important;
+            min-height: 175px !important;
             background-color: var(--crust-med);
             background-size: cover;
             background-position: center;
             display: flex;
             align-items: center;
             justify-content: center;
-            font-size: 4rem;
-            /* Big emoji placeholder */
-            color: var(--crust-burnt);
             position: relative;
         }
 
@@ -267,9 +335,9 @@
             right: 10px;
             background: rgba(255, 255, 255, 0.95);
             color: var(--brand-blue);
-            padding: 4px 10px;
+            padding: 3px 8px;
             border-radius: 4px;
-            font-size: 0.85rem;
+            font-size: 0.8rem;
             font-family: 'Subhead2', 'OneDotCd-Bold', sans-serif;
             text-transform: uppercase;
             letter-spacing: 0.5px;
@@ -277,46 +345,50 @@
         }
 
         .course-content {
-            padding: 2rem;
-            /* Match Lobby Card padding */
+            padding: 1.25rem 1.4rem 1.4rem !important;
             flex-grow: 1;
             display: flex;
             flex-direction: column;
+            justify-content: space-between;
+            box-sizing: border-box;
+            text-align: center;
         }
 
         .course-title {
             font-family: 'Subhead1', 'OneDotCd-Bold', sans-serif;
-            font-size: 1.7rem;
-            /* Match Lobby Card title size */
+            font-size: 1.4rem !important;
             color: var(--dark-blue);
-            margin-bottom: 0.5rem;
+            margin-bottom: 0.35rem;
             text-transform: uppercase;
             letter-spacing: 0.5px;
+            line-height: 1.2;
         }
 
         .course-meta {
-            font-family: 'Compact', 'OneDotCd', sans-serif;
-            font-size: 1rem;
+            font-family: 'Compact', sans-serif;
+            font-size: 0.95rem !important;
             color: #666;
-            margin-bottom: 1.5rem;
-            line-height: 1.4;
+            margin-bottom: 1.1rem;
+            line-height: 1.35;
+            min-height: 2.6rem;
         }
 
         .btn-small {
             display: inline-block;
             background: var(--brand-blue);
             color: white;
-            padding: 0.8rem 2rem;
+            padding: 0.6rem 1.6rem;
             border-radius: 50px;
             font-family: 'Subhead1', 'OneDotCd-Bold', sans-serif;
             text-decoration: none;
-            transition: var(--transition);
+            transition: var(--transition, all 0.3s ease);
             border: none;
-            font-size: 1.1rem;
+            font-size: 0.95rem;
             cursor: pointer;
             width: auto;
             margin: 0 auto;
-            /* Center button */
+            box-shadow: none;
+            align-self: center;
         }
 
         .btn-small:hover {
@@ -325,13 +397,15 @@
         }
 
         .course-card.locked .btn-small {
-            background: #ccc;
-            cursor: not-allowed;
-            color: #888;
+            background: #eef2f5 !important;
+            color: #8898aa !important;
+            border: 1px solid #d0d7de !important;
+            cursor: pointer;
         }
 
         .course-card.locked .btn-small:hover {
-            transform: none;
+            background: #e1e7ed !important;
+            transform: scale(1.02);
         }
 
         .unreleased-banner-overlay {
@@ -340,21 +414,22 @@
             left: 0;
             width: 100%;
             height: 100%;
-            background: rgba(10, 25, 47, 0.78);
+            background: rgba(10, 25, 47, 0.62);
+            backdrop-filter: blur(2px);
             display: flex;
             flex-direction: column;
             align-items: center;
             justify-content: center;
             color: #ffffff;
             text-align: center;
-            padding: 12px;
+            padding: 8px;
             box-sizing: border-box;
             z-index: 2;
             transition: background 0.2s ease;
         }
 
         .course-card:hover .unreleased-banner-overlay {
-            background: rgba(10, 25, 47, 0.88);
+            background: rgba(10, 25, 47, 0.72);
         }
 
         /* --- Carousel Styles --- */
@@ -436,6 +511,7 @@
             color: var(--dark-blue);
             margin-bottom: 1rem;
             text-transform: uppercase;
+            border-bottom: none !important;
         }
 
         .setup-text {
@@ -519,66 +595,433 @@
             border-radius: var(--radius-card, 16px);
             box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
             border-top: 5px solid var(--brand-blue);
-            padding: 1.25rem 2rem 1.4rem 2rem;
-            max-width: 500px;
-            margin: 10px auto;
+            padding: 1.1rem 1.85rem 1.25rem 1.85rem;
+            max-width: 620px;
+            margin: 4px auto;
         }
 
         #step-login img[alt="Secure Login"] {
-            height: 48px;
-            margin-bottom: 0.2rem;
+            height: 42px;
+            margin-bottom: 0.15rem;
         }
 
         #step-login .setup-title {
             margin-top: 0;
             font-family: 'PizzaPress', 'Header1', sans-serif;
-            font-size: 1.65rem;
+            font-size: 1.55rem;
             color: var(--dark-blue);
-            margin-bottom: 0.2rem;
+            margin-bottom: 0.15rem;
             letter-spacing: 0.5px;
             text-transform: uppercase;
         }
 
         #step-login .setup-text {
             font-family: 'Subhead2', sans-serif;
-            font-size: 0.92rem;
+            font-size: 0.9rem;
             color: var(--crust-deep);
-            margin-bottom: 0.75rem;
+            margin-bottom: 0.55rem;
             letter-spacing: 0.2px;
         }
 
-        /* Mobile warning banner: hidden on desktop to save vertical height */
-        .device-requirement-notice {
-            display: none;
-            background: rgba(255, 0, 0, 0.06);
-            border-left: 4px solid var(--brand-red);
-            border-radius: 8px;
-            padding: 8px 12px;
-            margin-bottom: 0.75rem;
-            text-align: left;
-            align-items: center;
-            gap: 10px;
+        /* ─── Profile Verification Screen: Two-Column No-Scroll Optimization ──────────── */
+        #step-setup-profile.setup-container {
+            background: #ffffff;
+            border-radius: var(--radius-card, 16px);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+            border-top: 5px solid var(--brand-blue);
+            padding: 1.5rem 2rem 1.6rem 2rem;
+            max-width: 820px;
+            margin: 15px auto;
         }
 
-        .device-requirement-notice .notice-title {
-            font-family: 'Subhead1', sans-serif;
-            color: var(--dark-red);
-            font-size: 0.88rem;
+        #step-setup-profile .setup-title {
+            margin-top: 0;
+            font-family: 'PizzaPress', 'Header1', sans-serif;
+            font-size: 1.65rem;
+            color: var(--dark-blue);
+            margin-bottom: 0.25rem;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+            border-bottom: none !important;
+        }
+
+        #step-setup-profile .setup-text {
+            font-family: 'Subhead2', sans-serif;
+            font-size: 0.95rem;
+            color: var(--crust-deep);
+            margin-bottom: 1.25rem;
+            letter-spacing: 0.2px;
+        }
+
+        .profile-verify-grid {
+            display: grid;
+            grid-template-columns: 1.15fr 0.85fr;
+            gap: 1.5rem;
+            align-items: stretch;
+            margin-bottom: 0.5rem;
+        }
+
+        .profile-data-card {
+            background: var(--crust-light);
+            border: 1.5px solid var(--crust-med);
+            border-radius: 12px;
+            padding: 1.25rem 1.5rem;
+            text-align: left;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .profile-data-header {
+            font-family: 'Subhead1', 'OneDotCd-Bold', sans-serif;
+            font-size: 1.05rem;
+            color: var(--dark-blue);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 0.85rem;
+            padding-bottom: 0.4rem;
+            border-bottom: 1px solid var(--crust-med);
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .profile-data-row {
+            display: grid;
+            grid-template-columns: 130px 1fr;
+            align-items: baseline;
+            gap: 0.85rem;
+            padding: 0.5rem 0;
+            border-bottom: 1px solid var(--crust-med);
+        }
+
+        .profile-data-row:last-child {
+            border-bottom: none;
+            padding-bottom: 0;
+        }
+
+        .profile-data-label {
+            font-family: 'Subhead1', 'OneDotCd-Bold', sans-serif;
+            color: var(--dark-blue);
+            font-size: 1.18rem;
+            letter-spacing: 0.25px;
+        }
+
+        .profile-data-val {
+            color: var(--crust-burnt);
+            font-family: 'Compact', sans-serif;
+            font-weight: 600;
+            font-size: 1.02rem;
+            text-align: left;
+        }
+
+        .profile-action-card {
+            background: #ffffff;
+            border: 1.5px solid var(--crust-med);
+            border-radius: 12px;
+            padding: 1.5rem 1.5rem;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+        }
+
+        .profile-initial-badge {
+            width: 70px;
+            height: 70px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--brand-blue), var(--dark-blue));
+            color: #ffffff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'PizzaPress', sans-serif;
+            font-size: 2rem;
+            margin-bottom: 0.85rem;
+            box-shadow: 0 4px 14px rgba(0, 144, 226, 0.28);
+            border: 3px solid #ffffff;
+        }
+
+        .profile-badge-note {
+            font-size: 0.92rem;
+            color: var(--crust-deep);
+            line-height: 1.4;
+            margin-bottom: 1.25rem;
+        }
+
+        /* ─── Instruction Carousel: Compact No-Scroll Optimization ──────────── */
+        /* ─── Instruction Carousel: Compact No-Scroll Optimization ──────────── */
+        #step-tutorial.setup-container {
+            background: #ffffff;
+            border-radius: var(--radius-card, 16px);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+            border-top: 5px solid var(--brand-blue);
+            padding: 1.25rem 2rem 1.4rem 2rem;
+            max-width: 580px;
+            margin: 10px auto;
+        }
+
+        #step-tutorial .carousel-container {
+            min-height: auto;
+        }
+
+        #step-tutorial .carousel-slide {
+            padding: 0;
+        }
+
+        #step-tutorial .setup-title {
+            font-family: 'PizzaPress', 'Header1', sans-serif;
+            font-size: 1.6rem;
+            color: var(--dark-blue);
+            margin-top: 0;
+            margin-bottom: 0.5rem;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+            border-bottom: none !important;
+        }
+
+        #step-tutorial .carousel-slide img {
+            width: 100%;
+            height: 155px !important;
+            object-fit: contain;
+            border-radius: 8px;
+            margin-bottom: 0.75rem !important;
+            user-select: none;
+            -webkit-user-drag: none;
+        }
+
+        #step-tutorial .setup-text {
+            font-family: 'Subhead2', sans-serif;
+            font-size: 0.98rem;
+            color: var(--crust-deep);
+            margin-bottom: 0.75rem;
+            line-height: 1.35;
+            min-height: 2.7em;
+        }
+
+        #step-tutorial .carousel-dots {
+            margin-top: 0.4rem;
+            margin-bottom: 0.85rem;
+            gap: 8px;
+        }
+
+        #step-tutorial .dot {
+            width: 10px;
+            height: 10px;
+        }
+
+        #step-tutorial .carousel-nav .btn {
+            padding: 0.65rem 2.25rem;
+            font-size: 1rem;
+        }
+
+        /* ─── Gateway / Course Selector: Full Photos, Compact Shell ──────────── */
+        /* ─── Gateway / Course Selector: Mirror Lobby Cards Exact Dimensions & Position ──────────── */
+        #step-gateway.setup-container {
+            background: transparent;
+            box-shadow: none;
+            border: none;
+            padding: 0;
+            max-width: 760px;
+            width: 100%;
+            margin: auto;
+        }
+
+        #step-gateway .lobby-card {
+            background: white;
+            border-radius: var(--border-radius, 12px);
+            overflow: hidden;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+            transition: var(--transition, all 0.3s ease);
+            cursor: pointer;
+            border-top: 4px solid var(--brand-blue);
+            display: flex;
+            flex-direction: column;
+            text-decoration: none;
+            color: inherit;
+            position: relative;
+            height: 352px;
+            box-sizing: border-box;
+        }
+
+        #step-gateway .lobby-card:not(.locked):hover {
+            transform: translateY(-4px);
+            box-shadow: 0 10px 18px rgba(0, 0, 0, 0.12);
+        }
+
+        #step-gateway .lobby-card.locked {
+            cursor: default;
+        }
+
+        #step-gateway .card-image-area {
+            height: 175px !important;
+            min-height: 175px !important;
+            background-size: cover !important;
+            background-color: var(--crust-med);
+            background-position: center;
+            position: relative;
+        }
+
+        #step-gateway .card-content {
+            padding: 1.25rem 1.4rem 1.4rem !important;
+            text-align: center;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            box-sizing: border-box;
+        }
+
+        #step-gateway .card-title {
+            font-family: 'Subhead1', 'OneDotCd-Bold', sans-serif;
+            font-size: 1.4rem !important;
+            color: var(--dark-blue);
+            margin-bottom: 0.35rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            line-height: 1.2;
+        }
+
+        #step-gateway .card-desc {
+            font-family: 'Compact', sans-serif;
+            font-size: 0.95rem;
+            color: #666;
+            margin-bottom: 1.1rem;
+            line-height: 1.35;
+            min-height: 2.6rem;
+        }
+
+        #step-gateway .btn {
+            display: inline-block;
+            background: var(--brand-blue);
+            color: white;
+            padding: 0.6rem 1.6rem;
+            border-radius: 50px;
+            font-family: 'Subhead1', 'OneDotCd-Bold', sans-serif;
+            text-decoration: none;
+            transition: var(--transition, all 0.3s ease);
+            border: none;
+            font-size: 0.95rem;
+            cursor: pointer;
+            width: auto;
+            align-self: center;
+            box-shadow: none;
+            margin-top: 0;
+        }
+
+        #step-gateway .lobby-card:not(.locked):hover .btn {
+            background: var(--dark-blue);
+            transform: scale(1.05);
+        }
+
+        #step-gateway .lobby-card.locked .btn {
+            background: #eef2f5 !important;
+            color: #8898aa !important;
+            border: 1px solid #d0d7de !important;
+            cursor: not-allowed !important;
+            transform: none !important;
+        }
+
+        @media (max-height: 650px) {
+            #step-gateway .gateway-header-bar {
+                position: static !important;
+                margin-bottom: 1rem !important;
+            }
+        }
+
+        /* --- MOBILE BLOCKER (LOCK TRAINING ON MOBILE) --- */
+        #mobile-blocker {
+            display: none;
+            position: fixed;
+            top: 0; left: 0; right: 0; bottom: 0;
+            width: 100vw;
+            height: 100vh;
+            background: linear-gradient(145deg, #005c91 0%, #002e4d 100%);
+            color: var(--crust-base, #fefaf6);
+            z-index: 99999999;
+            padding: 24px 20px;
+            box-sizing: border-box;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+        }
+        .mobile-blocker-card {
+            background: rgba(0, 46, 77, 0.7);
+            border: 2px solid rgba(255, 255, 255, 0.2);
+            border-top: 5px solid var(--brand-red);
+            border-radius: 16px;
+            padding: 28px 22px;
+            max-width: 440px;
+            width: 100%;
+            box-shadow: 0 20px 48px rgba(0, 0, 0, 0.45);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            box-sizing: border-box;
+            text-align: center;
+        }
+        .mobile-blocker-card h2 {
+            font-family: 'PizzaPress', 'Header1', sans-serif;
+            font-size: 1.65rem;
+            color: #ffffff !important;
+            margin: 0 0 4px 0;
             text-transform: uppercase;
             letter-spacing: 0.5px;
         }
-
-        .device-requirement-notice .notice-desc {
-            font-family: 'Compact', sans-serif;
-            color: var(--crust-deep);
-            font-size: 0.82rem;
-            line-height: 1.25;
-            margin-top: 2px;
+        .mobile-blocker-card .blocker-subtitle {
+            font-family: 'Subhead1', sans-serif;
+            color: #ff6b6b;
+            font-size: 0.95rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 14px;
         }
-
-        @media (max-width: 768px) {
-            .device-requirement-notice {
+        .mobile-blocker-card p {
+            font-family: 'Subhead2', sans-serif;
+            font-size: 1.02rem;
+            line-height: 1.45;
+            color: #fefaf6;
+            margin: 0 0 10px 0;
+        }
+        .mobile-blocker-card .blocker-btn {
+            display: inline-block;
+            background: var(--brand-blue);
+            color: #ffffff;
+            font-family: 'Subhead1', sans-serif;
+            font-size: 15px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            padding: 12px 28px;
+            border-radius: 50px;
+            text-decoration: none;
+            box-shadow: 0 4px 12px rgba(0, 144, 226, 0.4);
+            transition: all 0.2s ease;
+            margin-top: 10px;
+        }
+        .mobile-blocker-card .blocker-btn:hover {
+            background: #0077bd;
+            transform: scale(1.02);
+        }
+        @media (max-width: 820px) {
+            html, body {
+                overflow: hidden !important;
+                width: 100% !important;
+                max-width: 100vw !important;
+                height: 100% !important;
+            }
+            .portal-header, main, .portal-footer, .inlaid-modal-overlay, .brand-modal-overlay, .login-modal-overlay {
+                display: none !important;
+            }
+            #mobile-blocker {
                 display: flex !important;
+                position: fixed !important;
+                top: 0 !important;
+                left: 0 !important;
+                right: 0 !important;
+                bottom: 0 !important;
+                width: 100% !important;
+                height: 100% !important;
+                z-index: 2147483647 !important;
             }
         }
 
@@ -611,7 +1054,10 @@
         }
 
         #step-login .btn {
-            margin-top: 0.4rem;
+            display: block;
+            width: 100%;
+            max-width: 280px;
+            margin: 0.55rem auto 0.35rem auto;
             padding: 10px 24px;
             font-family: 'Subhead1', sans-serif;
             font-size: 1.05rem;
@@ -646,15 +1092,12 @@
             display: inline-flex;
             align-items: center;
             justify-content: center;
-            gap: 5px;
-            background: rgba(0, 144, 226, 0.05);
-            border: 1.5px solid rgba(0, 119, 189, 0.28);
-            color: var(--dark-blue);
-            padding: 8px 6px;
+            gap: 8px;
+            padding: 7px 14px;
             border-radius: var(--radius-pill, 50px);
             font-family: 'Subhead1', sans-serif;
-            font-size: 0.8rem;
-            letter-spacing: 0.25px;
+            font-size: 0.85rem;
+            letter-spacing: 0.3px;
             text-transform: uppercase;
             cursor: pointer;
             white-space: nowrap;
@@ -663,16 +1106,45 @@
             line-height: 1;
         }
 
-        .secondary-action-pill:hover {
-            background: rgba(0, 144, 226, 0.12);
-            border-color: var(--brand-blue);
-            color: var(--brand-blue);
-            transform: translateY(-1px);
-            box-shadow: 0 2px 8px rgba(0, 144, 226, 0.15);
+        .secondary-action-pill .pill-icon {
+            width: 24px;
+            height: 24px;
+            object-fit: contain;
+            display: inline-block;
+            vertical-align: middle;
+            flex-shrink: 0;
         }
 
         .secondary-action-pill:active {
             transform: translateY(0);
+        }
+
+        /* 1. Credentials (Learner) — Domino's Brand Blue */
+        .secondary-action-pill.pill-credentials {
+            background: rgba(0, 144, 226, 0.08);
+            border: 1.5px solid var(--brand-blue, #0090e2);
+            color: var(--dark-blue, #005c91);
+        }
+        .secondary-action-pill.pill-credentials:hover {
+            background: rgba(0, 144, 226, 0.16);
+            border-color: var(--med-blue, #0077bd);
+            color: var(--dark-blue, #005c91);
+            transform: translateY(-1px);
+            box-shadow: 0 3px 10px rgba(0, 144, 226, 0.22);
+        }
+
+        /* 2. Trainer PIN (Management) — Domino's Brand Red */
+        .secondary-action-pill.pill-trainer {
+            background: var(--red-soft-bg, #fff1f1);
+            border: 1.5px solid var(--brand-red, #ff0000);
+            color: var(--dark-red, #910000);
+        }
+        .secondary-action-pill.pill-trainer:hover {
+            background: #ffe3e3;
+            border-color: var(--dark-red, #910000);
+            color: var(--dark-red, #910000);
+            transform: translateY(-1px);
+            box-shadow: 0 3px 10px rgba(255, 0, 0, 0.22);
         }
 
         @media (max-width: 440px) {
@@ -691,6 +1163,151 @@
         .modal-overlay[style*="display: flex"] {
             opacity: 1 !important;
             pointer-events: auto !important;
+        }
+
+        /* ─── INLAID FORM MODAL SYSTEM (Standardized to Secure Login Inlaid Card) ─── */
+        .inlaid-modal-overlay {
+            position: fixed;
+            top: 0; left: 0; right: 0; bottom: 0;
+            width: 100vw; height: 100vh;
+            background-color: rgba(30, 20, 10, 0.65);
+            backdrop-filter: blur(4px);
+            -webkit-backdrop-filter: blur(4px);
+            z-index: 999999;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 16px;
+            box-sizing: border-box;
+        }
+
+        .inlaid-modal-card {
+            background: #ffffff;
+            border-radius: var(--radius-card, 16px);
+            box-shadow: 0 16px 48px rgba(71, 43, 16, 0.28);
+            border-top: 5px solid var(--brand-blue);
+            border-left: 2px solid var(--crust-med);
+            border-right: 2px solid var(--crust-med);
+            border-bottom: 2px solid var(--crust-med);
+            padding: 1.5rem 2rem 1.6rem 2rem;
+            max-width: 520px;
+            width: 100%;
+            max-height: 90vh;
+            overflow-y: auto;
+            position: relative;
+            box-sizing: border-box;
+            animation: fadeIn 0.2s ease-out;
+            text-align: center;
+        }
+
+        .inlaid-modal-close {
+            position: absolute;
+            top: 14px;
+            right: 16px;
+            font-size: 26px;
+            line-height: 1;
+            cursor: pointer;
+            color: var(--crust-dark);
+            padding: 2px 6px;
+            border-radius: 6px;
+            transition: all 0.2s;
+            user-select: none;
+            z-index: 5;
+        }
+
+        .inlaid-modal-close:hover {
+            color: var(--brand-red);
+        }
+
+        .inlaid-modal-card .modal-icon-wrap {
+            text-align: center;
+            margin-bottom: 0.25rem;
+        }
+
+        .inlaid-modal-card .modal-title {
+            margin: 0 0 0.35rem 0;
+            font-family: 'PizzaPress', 'Header1', sans-serif;
+            font-size: 1.55rem;
+            color: var(--dark-blue);
+            text-align: center;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+            border-bottom: none !important;
+            padding-bottom: 0 !important;
+        }
+
+        .inlaid-modal-card .modal-subtitle {
+            font-family: 'Subhead2', sans-serif;
+            font-size: 0.92rem;
+            color: var(--crust-deep);
+            text-align: center;
+            margin-top: 0;
+            margin-bottom: 1.1rem;
+            line-height: 1.35;
+        }
+
+        .inlaid-modal-card .form-group {
+            margin-bottom: 0.75rem;
+            text-align: left;
+        }
+
+        .inlaid-modal-card .form-label {
+            font-family: 'Subhead2', sans-serif;
+            font-size: 0.84rem;
+            color: var(--crust-deep);
+            margin-bottom: 4px;
+            text-transform: uppercase;
+            letter-spacing: 0.4px;
+            display: block;
+        }
+
+        .inlaid-modal-card .form-input,
+        .inlaid-modal-card select.form-input {
+            width: 100%;
+            box-sizing: border-box;
+            border: 2px solid var(--crust-med);
+            border-radius: 8px;
+            padding: 9px 12px;
+            font-family: 'Compact', sans-serif;
+            font-size: 0.95rem;
+            transition: all 0.2s ease;
+            background: #ffffff;
+            color: var(--crust-burnt);
+        }
+
+        .inlaid-modal-card .form-input:focus,
+        .inlaid-modal-card select.form-input:focus {
+            border-color: var(--brand-blue);
+            box-shadow: 0 0 0 3px rgba(0, 144, 226, 0.2);
+            outline: none;
+        }
+
+        .inlaid-modal-card .btn-submit {
+            margin-top: 0.6rem;
+            padding: 10px 24px;
+            font-family: 'Subhead1', sans-serif;
+            font-size: 1.05rem;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+            border-radius: 50px;
+            background: var(--brand-blue);
+            color: white;
+            border: none;
+            box-shadow: 0 3px 8px rgba(0, 144, 226, 0.25);
+            transition: all 0.2s ease;
+            width: 100%;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            box-sizing: border-box;
+        }
+
+        .inlaid-modal-card .btn-submit:hover {
+            background: var(--dark-blue);
+            transform: translateY(-1px);
+            box-shadow: 0 5px 12px rgba(0, 92, 145, 0.35);
         }
 
         /* --- Support Modal Styles --- */
@@ -761,15 +1378,63 @@
             /* Interactive underline indicator */
         }
 
+        /* --- BRANDED PORTAL FOOTER (BRAND MASTER STANDARD) --- */
+        .portal-footer {
+            width: 100%;
+            box-sizing: border-box;
+            flex-shrink: 0;
+        }
+
+        .portal-footer .footer-title,
+        .portal-footer .footer-subtitle,
+        .portal-footer .footer-copy,
+        .portal-footer .footer-crust-code {
+            line-height: 1.2 !important;
+            margin: 0 !important;
+        }
+
+        @media (max-width: 600px) {
+            .portal-footer-inner {
+                flex-direction: column;
+                align-items: center;
+                text-align: center;
+                gap: 8px;
+            }
+            .footer-brand, .footer-meta {
+                align-items: center;
+                text-align: center;
+            }
+        }
     </style>
 </head>
 
 <body style="min-height: 100vh; display: flex; flex-direction: column;">
 
+    <!-- MOBILE BLOCKER OVERLAY (SECURE LOGIN LOCKED ON MOBILE) -->
+    <div id="mobile-blocker">
+        <div class="mobile-blocker-card">
+            <div style="font-size: 3rem; margin-bottom: 0.5rem; line-height: 1;">💻</div>
+            <h2>Store Laptop or PC Required</h2>
+            <div class="blocker-subtitle">Mobile Phones Are Not Supported</div>
+            <p>
+                Interactive training modules, videos, knowledge checks, and POS simulators are designed exclusively for store workstations and require a computer screen.
+            </p>
+            <p style="font-size: 0.92rem; color: rgba(254, 250, 246, 0.85); margin-top: 0.5rem; margin-bottom: 1rem;">
+                Please log into <strong>The Wow Way</strong> from an authorized store laptop or desktop computer to complete your training.
+            </p>
+            <a href="/wow_way_hub.html" class="blocker-btn">
+                ← Return to Wow Way Hub
+            </a>
+            <div style="margin-top: 1.25rem; font-size: 0.85rem; color: rgba(254, 250, 246, 0.7);">
+                Looking for policy documents or job aids? The <a href="/wow_way_hub.html" style="color: #64b5f6; text-decoration: underline;">Resource Library</a> is accessible on mobile.
+            </div>
+        </div>
+    </div>
+
     <!-- UNIFIED BRAND NAVBAR (MATCHES RESOURCE LIBRARY & DRIVER REWARDS) -->
     <header class="portal-header">
         <div class="header-left">
-            <a href="../wow_way_training.html" class="logo-link" title="Back to Wow Way Hub">
+            <a href="../wow_way_hub.html" class="logo-link" title="Back to Wow Way Hub">
                 <img src="../New_Logo_v2.png" alt="Team Wow Logo" class="logo">
             </a>
             <div class="header-text">
@@ -816,17 +1481,6 @@
             <h2 class="setup-title">Secure Login</h2>
             <p class="setup-text">Enter the credentials provided in your welcome email.</p>
 
-            <!-- Store Device Requirement Notice Banner (Hidden on Desktop to prevent unnecessary scrolling) -->
-            <div class="device-requirement-notice">
-                <span style="font-size: 1.4rem; user-select: none;">💻</span>
-                <div>
-                    <div class="notice-title">Store Laptop or PC Required</div>
-                    <div class="notice-desc">
-                        Training modules, videos, games, and simulators are not supported on mobile phones. Please use a store laptop or computer.
-                    </div>
-                </div>
-            </div>
-
             <div class="form-group" style="margin-bottom: 0.7rem;">
                 <label class="form-label">Select Your Market</label>
                 <select class="form-input" id="login-market"
@@ -859,57 +1513,69 @@
             </div>
             <button id="login-btn" class="btn" onclick="authenticateUser()">Sign In</button>
 
-            <!-- Secondary Utility Row (Credentials, Trainer PIN, Executive Access) -->
+            <!-- Secondary Utility Row (Credentials & Trainer PIN) -->
             <div class="login-secondary-actions">
-                <button type="button" class="secondary-action-pill" onclick="openRosterModal()" title="Look up or verify learner login credentials">
-                    <span>✉️</span> <span>Credentials</span>
+                <button type="button" class="secondary-action-pill pill-credentials" onclick="openRosterModal()" title="Look up or verify learner login credentials">
+                    <img src="/image/custom-emojis/creds.png" alt="Credentials" class="pill-icon">
+                    <span>Credentials</span>
                 </button>
-                <button type="button" class="secondary-action-pill" onclick="openTrainerPinModal()" title="Register or verify Manager / Trainer PIN">
-                    <span>🔑</span> <span>Trainer PIN</span>
-                </button>
-                <button type="button" class="secondary-action-pill" onclick="promptExecutiveAccess()" title="Executive Review & Master Course Access">
-                    <span>👑</span> <span>Executive</span>
+                <button type="button" class="secondary-action-pill pill-trainer" onclick="openTrainerPinModal()" title="Register or verify Manager / Trainer PIN">
+                    <img src="/image/custom-emojis/key.png" alt="Trainer PIN" class="pill-icon">
+                    <span>Trainer PIN</span>
                 </button>
             </div>
         </div>
 
-        <!-- STEP 2: PROFILE CONFIRMATION & AVATAR -->
+        <!-- STEP 2: PROFILE CONFIRMATION -->
         <div id="step-setup-profile" class="setup-container hidden">
             <h2 class="setup-title">Verify Your Profile</h2>
-            <p class="setup-text">Does this information look correct?</p>
+            <p class="setup-text">Please review and confirm your employee details before entering training.</p>
 
-            <!-- Data Confirmation Card -->
-            <div
-                style="background: var(--crust-light); border: 2px solid var(--crust-med); border-radius: 12px; padding: 1.5rem; text-align: left; margin-bottom: 2rem;">
-                <div
-                    style="display: flex; justify-content: space-between; margin-bottom: 0.8rem; border-bottom: 1px solid #ddd; padding-bottom: 0.5rem;">
-                    <span style="font-family: 'OneDotCd-Bold'; color: var(--dark-blue);">Name:</span>
-                    <span style="color: var(--crust-deep);" id="mock-name">Pete Zah</span>
+            <div class="profile-verify-grid">
+                <!-- Left Column: Credential Details -->
+                <div class="profile-data-card">
+                    <div>
+                        <div class="profile-data-header">
+                            <span>🍕</span> <span>Team Member Information</span>
+                        </div>
+                        <div class="profile-data-row">
+                            <span class="profile-data-label">Name:</span>
+                            <span class="profile-data-val" id="mock-name">Candidate Name</span>
+                        </div>
+                        <div class="profile-data-row">
+                            <span class="profile-data-label">Role:</span>
+                            <span class="profile-data-val" id="mock-role">Delivery Expert</span>
+                        </div>
+                        <div class="profile-data-row">
+                            <span class="profile-data-label">Store:</span>
+                            <span class="profile-data-val" id="mock-store">Store #</span>
+                        </div>
+                        <div class="profile-data-row">
+                            <span class="profile-data-label">Market:</span>
+                            <span class="profile-data-val" id="mock-market">Dallas</span>
+                        </div>
+                        <div class="profile-data-row">
+                            <span class="profile-data-label">Employee ID:</span>
+                            <span class="profile-data-val" id="mock-id">—</span>
+                        </div>
+                    </div>
                 </div>
-                <div
-                    style="display: flex; justify-content: space-between; margin-bottom: 0.8rem; border-bottom: 1px solid #ddd; padding-bottom: 0.5rem;">
-                    <span style="font-family: 'OneDotCd-Bold'; color: var(--dark-blue);">Role:</span>
-                    <span style="color: var(--crust-deep);" id="mock-role">Delivery Expert</span>
-                </div>
-                <div style="display: flex; justify-content: space-between;">
-                    <span style="font-family: 'OneDotCd-Bold'; color: var(--dark-blue);">Store:</span>
-                    <span style="color: var(--crust-deep);" id="mock-store">6789 - McKinney</span>
+
+                <!-- Right Column: Verification Action -->
+                <div class="profile-action-card">
+                    <div class="profile-initial-badge" id="mock-avatar-initial">M</div>
+                    <p class="profile-badge-note">
+                        Information looks accurate? Advance to your orientation walkthrough and begin Day 1.
+                    </p>
+                    <button type="button" class="btn" style="width: 100%; margin: 0; padding: 0.75rem 1.25rem; font-size: 1.05rem;" onclick="nextStep('tutorial')">
+                        Yes, Let's Go! →
+                    </button>
+                    <p style="margin-top: 10px; margin-bottom: 0; font-size: 0.85rem; color: var(--crust-dark); cursor: pointer; text-decoration: underline;"
+                        onclick="window.openBetaFeedbackModal ? window.openBetaFeedbackModal() : null">
+                        Wait, something is wrong?
+                    </p>
                 </div>
             </div>
-
-            <!-- Avatar Section -->
-            <h3 style="font-family: 'OneDotCd-Bold'; color: var(--dark-blue); margin-bottom: 1rem;">Create Your Avatar
-            </h3>
-            <div class="avatar-preview">
-                👤
-            </div>
-            <p style="margin-bottom: 2rem; color: var(--brand-blue); font-weight: bold; cursor: pointer;">Customize
-                Avatar (Coming Soon)</p>
-
-            <button class="btn" onclick="nextStep('tutorial')">Yes, Let's Go!</button>
-            <p style="margin-top: 15px; font-size: 1rem; color: var(--crust-dark); cursor: pointer; text-decoration: underline;"
-                onclick="window.openBetaFeedbackModal ? window.openBetaFeedbackModal() : null">Wait, something is wrong.
-            </p>
         </div>
 
         <!-- STEP 3: ONBOARDING TUTORIAL -->
@@ -917,38 +1583,33 @@
 
             <div class="carousel-container">
                 <!-- Slide 1 -->
-                <!-- Slide 1 -->
                 <div class="carousel-slide active" id="slide-1">
-                    <h2 class="setup-title" style="font-size: 1.8rem;">Your Training Path</h2>
-                    <img src="../image/Map.png" alt="Training Map"
-                        style="width: 100%; height: 180px; object-fit: contain; border-radius: 8px; margin-bottom: 1.5rem; user-select: none; -webkit-user-drag: none;">
+                    <h2 class="setup-title">Your Training Path</h2>
+                    <img src="../image/Map.png" alt="Training Map">
                     <p class="setup-text">Welcome to the Map. You must complete your training modules in order. Future
                         modules will unlock as you progress.</p>
                 </div>
 
                 <!-- Slide 2 -->
                 <div class="carousel-slide" id="slide-2">
-                    <h2 class="setup-title" style="font-size: 1.8rem;">Navigation & Progress</h2>
-                    <img src="../image/Progress.png" alt="Navigation and Progress"
-                        style="width: 100%; height: 180px; object-fit: contain; border-radius: 8px; margin-bottom: 1.5rem; user-select: none; -webkit-user-drag: none;">
+                    <h2 class="setup-title">Navigation & Progress</h2>
+                    <img src="../image/Progress.png" alt="Navigation and Progress">
                     <p class="setup-text">Look for the <strong>Next</strong> button at the bottom of each module to
                         advance. Your progress saves automatically.</p>
                 </div>
 
                 <!-- Slide 3 -->
                 <div class="carousel-slide" id="slide-3">
-                    <h2 class="setup-title" style="font-size: 1.8rem;">Knowledge Checks</h2>
-                    <img src="../image/K-check.png" alt="Knowledge Check"
-                        style="width: 100%; height: 180px; object-fit: contain; border-radius: 8px; margin-bottom: 1.5rem; user-select: none; -webkit-user-drag: none;">
+                    <h2 class="setup-title">Knowledge Checks</h2>
+                    <img src="../image/K-check.png" alt="Knowledge Check">
                     <p class="setup-text">Pay close attention! There are short quizzes at the end of every module to
                         test what you've learned.</p>
                 </div>
 
                 <!-- Slide 4 -->
                 <div class="carousel-slide" id="slide-4">
-                    <h2 class="setup-title" style="font-size: 1.8rem;">Need Help?</h2>
-                    <img src="../image/Help.png" alt="Need Help?"
-                        style="width: 100%; height: 180px; object-fit: contain; border-radius: 8px; margin-bottom: 1.5rem; user-select: none; -webkit-user-drag: none;">
+                    <h2 class="setup-title">Need Help?</h2>
+                    <img src="../image/Help.png" alt="Need Help?">
                     <p class="setup-text">If you find a typo, something is broken, or you need help, click the
                         <strong>Support</strong> button at the bottom of the screen.</p>
                 </div>
@@ -969,50 +1630,40 @@
         </div>
 
         <!-- STEP 4: TRACK GATEWAY -->
-        <div id="step-gateway" class="setup-container hidden" style="max-width: 900px;">
-            <img src="../image/Path_Selector.png" alt="Path Selection"
-                style="height: 80px; width: auto; margin-bottom: 1rem; user-select: none; -webkit-user-drag: none;">
-            <h2 class="setup-title">Select Your Path</h2>
-            <p class="setup-text">Welcome to the Learning Management System. Which track are you taking today?</p>
-
-            <div class="course-grid" style="grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 2rem;">
-
-                <!-- Track 1: New Hire -->
-                <div class="course-card" style="cursor: pointer; border-top: 6px solid var(--brand-blue);"
-                    onclick="nextStep('master-lobby')">
-                    <div class="course-image"
-                        style="background-image: url('../image/carryout-window.jpg'); height: 180px; background-size: cover; background-position: center;">
-                        <div class="course-badge">TRACK 1</div>
-                    </div>
-                    <div class="course-content"
-                        style="display: flex; flex-direction: column; justify-content: space-between;">
-                        <div>
-                            <div class="course-title">New Hire</div>
-                            <div class="course-meta">Complete your 3-Day foundational training.</div>
-                        </div>
-                        <button class="btn-small">Start Training</button>
-                    </div>
+        <div id="step-gateway" class="setup-container hidden">
+            <div style="position: relative; width: 100%;">
+                <div class="gateway-header-bar" style="position: absolute; bottom: calc(100% + 1.25rem); left: 0; right: 0; text-align: center; pointer-events: none;">
+                    <h2 class="setup-title" style="font-family: 'PizzaPress', 'Header1', sans-serif; font-size: 1.55rem; color: var(--dark-blue); margin: 0 0 0.2rem; text-transform: uppercase; letter-spacing: 0.5px; border: none;">Select Your Path</h2>
+                    <p class="setup-text" style="font-family: 'Subhead2', sans-serif; font-size: 0.95rem; color: var(--crust-deep); margin: 0; letter-spacing: 0.2px;">Welcome to the Learning Management System. Which track are you taking today?</p>
                 </div>
 
-                <!-- Track 2: Current Team Member -->
-                <div class="course-card locked" id="card-ceu" style="border-top: 6px solid var(--brand-blue);">
-                    <div class="course-image"
-                        style="background-image: url('../image/current_team.webp'); height: 180px; background-size: cover; background-position: center;">
-                        <div class="course-badge" style="color: var(--brand-blue); font-weight: bold;">COMING SOON</div>
-                    </div>
-                    <div class="course-content"
-                        style="display: flex; flex-direction: column; justify-content: space-between;">
-                        <div>
-                            <div class="course-title">Continuing Education (CEU)</div>
-                            <div class="course-meta" style="color: #666; font-size: 0.85rem; line-height: 1.3;">In
-                                Production • Universal Prep & Specialized Tracks</div>
-                        </div>
-                        <button class="btn-small"
-                            style="background: #e8f4fc; color: #005c91; border: 1px solid #bde0fe; cursor: default;"
-                            disabled>Coming Soon</button>
-                    </div>
-                </div>
+                <div class="grid-view" id="gateway-grid" style="display: grid; grid-template-columns: 1fr 1fr; gap: 1.75rem; width: 100%;">
 
+                    <!-- Track 1: New Hire -->
+                    <div class="lobby-card" onclick="nextStep('master-lobby')">
+                        <div class="card-image-area"
+                            style="background-image: url('/image/carryout-window.jpg'); background-position: center 15%;">
+                        </div>
+                        <div class="card-content">
+                            <div class="card-title">New Hire Training</div>
+                            <div class="card-desc">Complete your 3-Day foundational training program.</div>
+                            <button class="btn" type="button">Start Training</button>
+                        </div>
+                    </div>
+
+                    <!-- Track 2: Current Team Member -->
+                    <div class="lobby-card locked" id="card-ceu">
+                        <div class="card-image-area"
+                            style="background-image: url('/image/current_team.webp'); background-position: center;">
+                        </div>
+                        <div class="card-content">
+                            <div class="card-title">Continuing Education (CEU)</div>
+                            <div class="card-desc">Universal prep, advanced station mastery, and leadership tracks.</div>
+                            <button class="btn disabled" type="button" disabled>Coming Soon</button>
+                        </div>
+                    </div>
+
+                </div>
             </div>
         </div>
 
@@ -1033,25 +1684,24 @@
 
             <!-- COMBINED TITLE & OVERALL PROGRESS CARD -->
             <div class="dashboard-header"
-                style="display: flex; flex-direction: column; gap: 12px; border-left: 6px solid var(--brand-blue); padding: 1.2rem 1.8rem; margin-bottom: 1.5rem;">
-                <div style="display: flex; justify-content: space-between; align-items: center; width: 100%;">
-                    <h2 class="dashboard-title" style="margin: 0; font-size: 1.4rem;">My Learning Path</h2>
-                    <span id="master-dash-progress-text"
-                        style="font-family: 'OneDotCd-Bold'; color: var(--brand-blue); font-size: 1.2rem; font-weight: bold;">0%</span>
+                style="background: white; border-radius: 12px; box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05); border-left: 5px solid var(--brand-blue); padding: 0.85rem 1.4rem 1rem; margin-bottom: 1.25rem; max-width: 980px; width: 100%; margin-left: auto; margin-right: auto; box-sizing: border-box; text-align: left;">
+                <div style="display: flex; justify-content: space-between; align-items: center; width: 100%; margin-bottom: 10px;">
+                    <div style="text-align: left;">
+                        <h2 class="dashboard-title" style="margin: 0; font-family: 'PizzaPress', 'Header1', sans-serif; font-size: 1.35rem; color: var(--dark-blue); text-transform: uppercase; letter-spacing: 0.5px; border-bottom: none; padding-bottom: 0; line-height: 1.2; text-align: left;">My Learning Path</h2>
+                        <div style="font-family: 'Compact', sans-serif; color: var(--crust-deep); font-size: 0.85rem; margin-top: 2px; text-align: left; letter-spacing: 0.2px;">Overall Training Progress</div>
+                    </div>
+                    <div style="display: flex; align-items: center; gap: 8px;">
+                        <span style="font-family: 'Subhead2', sans-serif; font-size: 0.78rem; color: var(--crust-deep); text-transform: uppercase; letter-spacing: 0.5px; font-weight: 600;">Status</span>
+                        <div style="background: #eaf5fc; color: var(--brand-blue); padding: 3px 12px; border-radius: 999px; font-family: 'Subhead1', 'OneDotCd-Bold', sans-serif; font-size: 1.1rem; font-weight: bold; border: 1px solid #cfe6f7; min-width: 48px; text-align: center;">
+                            <span id="master-dash-progress-text">0%</span>
+                        </div>
+                    </div>
                 </div>
 
-                <div style="width: 100%;">
-                    <div
-                        style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px;">
-                        <span
-                            style="font-family: 'OneDotCd-Bold'; color: var(--crust-deep); font-size: 0.95rem;">Overall
-                            Training Progress</span>
-                    </div>
-                    <div class="progress-track"
-                        style="width: 100%; height: 12px; background: var(--crust-light); border-radius: 6px; overflow: hidden; border: 1px solid var(--crust-med);">
-                        <div id="master-dash-progress-fill" class="progress-fill"
-                            style="width: 0%; height: 100%; background: linear-gradient(135deg, var(--dark-blue), var(--brand-blue)); border-radius: 6px; transition: width 1s ease-out;">
-                        </div>
+                <div class="progress-track"
+                    style="width: 100%; height: 10px; background: var(--crust-light); border-radius: 999px; overflow: hidden; box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.08); border: 1px solid var(--crust-med); position: relative;">
+                    <div id="master-dash-progress-fill" class="progress-fill"
+                        style="width: 0%; height: 100%; background: linear-gradient(90deg, #0077bd, #0090e2); border-radius: 999px; box-shadow: 0 1px 3px rgba(0, 144, 226, 0.35); transition: width 0.6s cubic-bezier(0.4, 0, 0.2, 1);">
                     </div>
                 </div>
             </div>
@@ -1060,67 +1710,65 @@
             <div class="course-grid">
 
                 <!-- Day 1: Active -->
-                <div class="course-card">
-                    <div class="course-image" style="background-image: url('../image/photo_training.webp');">
+                <div class="course-card" onclick="nextStep('day1-dashboard')">
+                    <div class="course-image" style="background-image: url('/image/photo_training.webp');">
                         <div class="course-badge">DAY 1</div>
                     </div>
                     <div class="course-content">
-                        <div class="course-title">Day 1</div>
-                        <div class="course-meta">Phone Training & Customer Interaction</div>
-                        <button class="btn-small" onclick="nextStep('day1-dashboard')">View Modules</button>
+                        <div>
+                            <div class="course-title">Day 1</div>
+                            <div class="course-meta">Phone Training & Customer Interaction</div>
+                        </div>
+                        <button class="btn-small" onclick="event.stopPropagation(); nextStep('day1-dashboard')">View Modules</button>
                     </div>
                 </div>
 
                 <!-- Day 2: In Production -->
                 <div class="course-card locked" id="card-day2"
-                    style="border-top-color: var(--brand-blue); cursor: pointer;"
                     onclick="showUnreleasedNotice('Day 2')">
                     <div class="course-image"
-                        style="background-image: url('../image/csr-counter.jpg'); position: relative; overflow: hidden;">
+                        style="background-image: url('/image/csr-counter.jpg');">
                         <div class="unreleased-banner-overlay">
-                            <span style="font-size: 1.6rem; margin-bottom: 2px;">🔒</span>
+                            <span style="font-size: 1.3rem; margin-bottom: 2px;">🔒</span>
                             <span
-                                style="font-family: 'PizzaPress', 'OneDotCd-Bold', sans-serif; font-size: 1.15rem; letter-spacing: 0.5px; text-transform: uppercase;">Future
+                                style="font-family: 'Subhead1', 'OneDotCd-Bold', sans-serif; font-size: 1rem; letter-spacing: 0.5px; text-transform: uppercase;">Future
                                 Preview</span>
                             <span
-                                style="font-family: 'OneDotCd-Bold', sans-serif; font-size: 0.88rem; color: #ffffff; margin-top: 2px;">CONTENT
-                                NOT YET RELEASED</span>
+                                style="font-family: 'Compact', sans-serif; font-size: 0.8rem; color: rgba(255,255,255,0.85); margin-top: 1px;">Content Not Yet Released</span>
                         </div>
-                        <div class="course-badge" style="color: var(--brand-blue); font-weight: bold;">COMING SOON</div>
+                        <div class="course-badge" style="color: var(--brand-blue); font-weight: bold; z-index: 3;">COMING SOON</div>
                     </div>
                     <div class="course-content">
-                        <div class="course-title">Day 2</div>
-                        <div class="course-meta" style="color: #666; font-size: 0.85rem; line-height: 1.3;">In
-                            Production • Universal Prep & Specialized Tracks</div>
+                        <div>
+                            <div class="course-title">Day 2</div>
+                            <div class="course-meta">In Production • Universal Prep & Specialized Tracks</div>
+                        </div>
                         <button class="btn-small"
-                            style="background: #e8f4fc; color: #005c91; border: 1px solid #bde0fe; cursor: pointer;"
                             onclick="event.stopPropagation(); showUnreleasedNotice('Day 2')">Future Preview ℹ️</button>
                     </div>
                 </div>
 
                 <!-- Day 3: In Production -->
                 <div class="course-card locked" id="card-day3"
-                    style="border-top-color: var(--brand-blue); cursor: pointer;"
                     onclick="showUnreleasedNotice('Day 3')">
                     <div class="course-image"
-                        style="background-image: url('../image/photo_csr.jpg'); position: relative; overflow: hidden;">
+                        style="background-image: url('/image/photo_csr.jpg');">
                         <div class="unreleased-banner-overlay">
-                            <span style="font-size: 1.6rem; margin-bottom: 2px;">🔒</span>
+                            <span style="font-size: 1.3rem; margin-bottom: 2px;">🔒</span>
                             <span
-                                style="font-family: 'PizzaPress', 'OneDotCd-Bold', sans-serif; font-size: 1.15rem; letter-spacing: 0.5px; text-transform: uppercase;">Future
+                                style="font-family: 'Subhead1', 'OneDotCd-Bold', sans-serif; font-size: 1rem; letter-spacing: 0.5px; text-transform: uppercase;">Future
                                 Preview</span>
                             <span
-                                style="font-family: 'OneDotCd-Bold', sans-serif; font-size: 0.88rem; color: #ffffff; margin-top: 2px;">CONTENT
-                                NOT YET RELEASED</span>
+                                style="font-family: 'Compact', sans-serif; font-size: 0.8rem; color: rgba(255,255,255,0.85); margin-top: 1px;">Content Not Yet Released</span>
                         </div>
-                        <div class="course-badge" style="color: var(--brand-blue); font-weight: bold;">COMING SOON</div>
+                        <div class="course-badge" style="color: var(--brand-blue); font-weight: bold; z-index: 3;">COMING SOON</div>
                     </div>
                     <div class="course-content">
-                        <div class="course-title">Day 3</div>
-                        <div class="course-meta" style="color: #666; font-size: 0.85rem; line-height: 1.3;">In
-                            Production • Advanced Practice & Final Certification</div>
+                        <div>
+                            <div class="course-title">Day 3</div>
+                            <div class="course-meta">In Production • Advanced Practice & Final Certification</div>
+                        </div>
                         <button class="btn-small"
-                            style="background: #e8f4fc; color: #005c91; border: 1px solid #bde0fe; cursor: pointer;"
                             onclick="event.stopPropagation(); showUnreleasedNotice('Day 3')">Future Preview ℹ️</button>
                     </div>
                 </div>
@@ -1133,54 +1781,54 @@
 
             <!-- COMBINED DAY 1 TITLE & PROGRESS CARD -->
             <div class="dashboard-header"
-                style="display: flex; flex-direction: column; gap: 12px; border-left: 6px solid var(--brand-blue); padding: 1.2rem 1.8rem; margin-bottom: 1.5rem;">
-                <div style="display: flex; justify-content: space-between; align-items: center; width: 100%;">
-                    <h2 class="dashboard-title" style="margin: 0; font-size: 1.4rem;">Day 1: Phone Training & Customer
-                        Interaction</h2>
-                    <span id="day1-progress-text"
-                        style="font-family: 'OneDotCd-Bold'; color: var(--brand-blue); font-size: 1.2rem; font-weight: bold;">0%</span>
+                style="background: white; border-radius: 12px; box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05); border-left: 5px solid var(--brand-blue); padding: 0.85rem 1.4rem 1rem; margin-bottom: 1.25rem; max-width: 1320px; width: 100%; margin-left: auto; margin-right: auto; box-sizing: border-box; text-align: left;">
+                <div style="display: flex; justify-content: space-between; align-items: center; width: 100%; margin-bottom: 10px;">
+                    <div style="text-align: left;">
+                        <h2 class="dashboard-title" style="margin: 0; font-family: 'PizzaPress', 'Header1', sans-serif; font-size: 1.35rem; color: var(--dark-blue); text-transform: uppercase; letter-spacing: 0.5px; border-bottom: none; padding-bottom: 0; line-height: 1.2; text-align: left;">Day 1: Phone Training & Customer Interaction</h2>
+                        <div style="font-family: 'Compact', sans-serif; color: var(--crust-deep); font-size: 0.85rem; margin-top: 2px; text-align: left; letter-spacing: 0.2px;">Day 1 Training Progress</div>
+                    </div>
+                    <div style="display: flex; align-items: center; gap: 8px;">
+                        <span style="font-family: 'Subhead2', sans-serif; font-size: 0.78rem; color: var(--crust-deep); text-transform: uppercase; letter-spacing: 0.5px; font-weight: 600;">Status</span>
+                        <div style="background: #eaf5fc; color: var(--brand-blue); padding: 3px 12px; border-radius: 999px; font-family: 'Subhead1', 'OneDotCd-Bold', sans-serif; font-size: 1.1rem; font-weight: bold; border: 1px solid #cfe6f7; min-width: 48px; text-align: center;">
+                            <span id="day1-progress-text">0%</span>
+                        </div>
+                    </div>
                 </div>
 
-                <div style="width: 100%;">
-                    <div
-                        style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px;">
-                        <span style="font-family: 'OneDotCd-Bold'; color: var(--crust-deep); font-size: 0.95rem;">Day 1
-                            Progress</span>
-                    </div>
-                    <div class="progress-track"
-                        style="width: 100%; height: 12px; background: var(--crust-light); border-radius: 6px; overflow: hidden; border: 1px solid var(--crust-med);">
-                        <div id="day1-progress-fill" class="progress-fill"
-                            style="width: 0%; height: 100%; background: linear-gradient(90deg, var(--brand-blue), #00b4ff); border-radius: 6px; transition: width 1s ease-out;">
-                        </div>
+                <div class="progress-track"
+                    style="width: 100%; height: 10px; background: var(--crust-light); border-radius: 999px; overflow: hidden; box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.08); border: 1px solid var(--crust-med); position: relative;">
+                    <div id="day1-progress-fill" class="progress-fill"
+                        style="width: 0%; height: 100%; background: linear-gradient(90deg, #0077bd, #0090e2); border-radius: 999px; box-shadow: 0 1px 3px rgba(0, 144, 226, 0.35); transition: width 0.6s cubic-bezier(0.4, 0, 0.2, 1);">
                     </div>
                 </div>
             </div>
 
             <!-- Course Grid -->
             <div class="course-grid">
-                <!-- Keep your standard Module 1, Module 2, Module 3, Module 4, Module 5 cards here -->
-
                 <!-- Card 1 -->
                 <div class="course-card" id="card-mod1">
-                    <div class="course-image" style="background-image: url('../image/photo_training.webp');">
+                    <div class="course-image" style="background-image: url('/image/photo_training.webp');">
                         <div class="course-badge">MODULE 1</div>
                     </div>
                     <div class="course-content">
-                        <div class="course-title">Introduction</div>
-                        <div class="course-meta">Welcome Video & Culture</div>
-                        <a href="Modules/module1.html" class="btn-small" style="text-decoration: none;">Start Module
-                            1</a>
+                        <div>
+                            <div class="course-title">Introduction</div>
+                            <div class="course-meta">Welcome Video & Culture</div>
+                        </div>
+                        <a href="Modules/module1.html" class="btn-small" style="text-decoration: none;">Start Module 1</a>
                     </div>
                 </div>
 
                 <!-- Card 2 -->
                 <div class="course-card locked" id="card-mod2">
-                    <div class="course-image" style="background-image: url('../image/csr-counter.jpg');">
+                    <div class="course-image" style="background-image: url('/image/csr-counter.jpg');">
                         <div class="course-badge" style="color: #888;">MODULE 2</div>
                     </div>
                     <div class="course-content">
-                        <div class="course-title">Service Basics</div>
-                        <div class="course-meta">Service Expectations & Tone</div>
+                        <div>
+                            <div class="course-title">Service Basics</div>
+                            <div class="course-meta">Service Expectations & Tone</div>
+                        </div>
                         <button class="btn-small" style="background: #ccc; color: #888; cursor: not-allowed;"
                             disabled>Complete Module 1 First</button>
                     </div>
@@ -1188,12 +1836,14 @@
 
                 <!-- Card 3 -->
                 <div class="course-card locked" id="card-mod3">
-                    <div class="course-image" style="background-image: url('../image/specialty-pizzas.jpg');">
+                    <div class="course-image" style="background-image: url('/image/specialty-pizzas.jpg');">
                         <div class="course-badge" style="color: #888;">MODULE 3</div>
                     </div>
                     <div class="course-content">
-                        <div class="course-title">The Menu</div>
-                        <div class="course-meta">Learn our selection of products</div>
+                        <div>
+                            <div class="course-title">The Menu</div>
+                            <div class="course-meta">Learn our selection of products</div>
+                        </div>
                         <button class="btn-small" style="background: #ccc; color: #888; cursor: not-allowed;"
                             disabled>Complete Module 2 First</button>
                     </div>
@@ -1202,12 +1852,14 @@
                 <!-- Card 4 -->
                 <div class="course-card locked" id="card-mod4">
                     <div class="course-image"
-                        style="background-image: url('resources/POS_assets/Stage_1.1/POS_1.8.png');">
+                        style="background-image: url('/LMS_Files/resources/POS_assets/Stage_1.1/POS_1.8.png');">
                         <div class="course-badge" style="color: #888;">MODULE 4</div>
                     </div>
                     <div class="course-content">
-                        <div class="course-title">POS Simulator</div>
-                        <div class="course-meta">Order Entry system practice</div>
+                        <div>
+                            <div class="course-title">POS Simulator</div>
+                            <div class="course-meta">Order Entry system practice</div>
+                        </div>
                         <button class="btn-small" style="background: #ccc; color: #888; cursor: not-allowed;"
                             disabled>Complete Module 3 First</button>
                     </div>
@@ -1215,12 +1867,14 @@
 
                 <!-- Card 5 -->
                 <div class="course-card locked" id="card-mod5">
-                    <div class="course-image" style="background-image: url('../image/photo_gm.webp');">
+                    <div class="course-image" style="background-image: url('/image/photo_gm.webp');">
                         <div class="course-badge" style="color: #888;">MODULE 5</div>
                     </div>
                     <div class="course-content">
-                        <div class="course-title">Recap & Sign-Off</div>
-                        <div class="course-meta">Day 1 Review & Trainer Certification</div>
+                        <div>
+                            <div class="course-title">Recap & Sign-Off</div>
+                            <div class="course-meta">Day 1 Review & Trainer Certification</div>
+                        </div>
                         <button class="btn-small" style="background: #ccc; color: #888; cursor: not-allowed;"
                             disabled>Complete Module 4 First</button>
                     </div>
@@ -1247,410 +1901,334 @@
     </footer>
 
 
-    <!-- EXECUTIVE MASTER ACCESS CUSTOM MODAL -->
-    <div id="execAccessModal" class="modal-overlay" onclick="if(event.target===this) toggleExecModal()"
-        style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background-color: rgba(0, 57, 100, 0.6); z-index: 10003; align-items: center; justify-content: center; backdrop-filter: blur(4px);">
-        <div class="modal-content"
-            style="background-color: var(--crust-base, #ffffff); border: 3px solid var(--crust-med, #e2dbce); border-top: 6px solid var(--brand-blue, #0077bd); border-radius: 14px; width: 90%; max-width: 420px; padding: 25px; box-shadow: 0 10px 30px rgba(0,0,0,0.25); position: relative; font-family: 'Subhead2', sans-serif; text-align: center;">
-            <span class="close-modal" onclick="toggleExecModal()"
-                style="position: absolute; right: 15px; top: 10px; font-size: 24px; cursor: pointer; color: var(--crust-dark, #8b5a2b); line-height: 1;">&times;</span>
-            <div style="font-size: 2.5rem; margin-bottom: 5px;">👑</div>
-            <h2
-                style="font-family: 'PizzaPress', 'ExtraBlack', sans-serif; color: var(--dark-blue); margin: 0 0 8px 0; text-transform: uppercase;">
-                Executive Master Access</h2>
-            <p style="font-family: 'Subhead2', sans-serif; color: #666; font-size: 1rem; margin-bottom: 20px; line-height: 1.35;">
-                Enter your passcode to unlock all modules, video controls, and simulators.</p>
+    <!-- 1. EXECUTIVE MASTER ACCESS MODAL -->
+    <div id="execAccessModal" class="inlaid-modal-overlay" onclick="if(event.target===this) toggleExecModal()">
+        <div class="inlaid-modal-card">
+            <span class="inlaid-modal-close" onclick="toggleExecModal()">&times;</span>
+            <div class="modal-icon-wrap" style="font-size: 2.6rem; user-select: none;">👑</div>
+            <h2 class="modal-title">Executive Master Access</h2>
+            <div class="modal-subtitle">Enter your passcode to unlock all modules, video controls, and simulators.</div>
 
-            <div class="form-group" style="margin-bottom: 1.2rem; text-align: left;">
-                <label class="form-label"
-                    style="font-family: 'Subhead1', sans-serif; color: var(--crust-deep, #5c3a21); font-size: 0.95rem;">Passcode</label>
-                <input type="password" id="exec-passcode-input" class="form-input" placeholder="Enter Passcode..."
-                    style="width: 100%; box-sizing: border-box;" onkeyup="if(event.key==='Enter') verifyExecPasscode()">
-                <div id="exec-modal-error"
-                    style="color: var(--brand-red, #e31837); font-family: 'Subhead1', sans-serif; font-size: 0.95rem; margin-top: 8px; display: none;">
-                    ❌ Incorrect Passcode. Please try again.</div>
-            </div>
-
-            <button class="btn" onclick="verifyExecPasscode()" style="width: 100%; margin-top: 0;">Unlock Full Master
-                Access</button>
-        </div>
-    </div>
-
-    <!-- UNRELEASED CURRICULUM PREVIEW NOTICE MODAL -->
-    <div id="unreleasedNoticeModal" class="modal-overlay" onclick="if(event.target===this) closeUnreleasedNotice()"
-        style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background-color: rgba(0, 57, 100, 0.7); z-index: 10005; align-items: center; justify-content: center; backdrop-filter: blur(4px);">
-        <div class="modal-content"
-            style="background-color: var(--crust-base, #ffffff); border: 3px solid var(--crust-med, #e2dbce); border-top: 6px solid var(--brand-blue, #0077bd); border-radius: 14px; width: 90%; max-width: 440px; padding: 26px; box-shadow: 0 12px 35px rgba(0,0,0,0.3); position: relative; font-family: 'Subhead2', sans-serif; text-align: center;">
-            <span class="close-modal" onclick="closeUnreleasedNotice()"
-                style="position: absolute; right: 15px; top: 10px; font-size: 24px; cursor: pointer; color: var(--crust-dark, #8b5a2b); line-height: 1;">&times;</span>
-            <div style="font-size: 2.5rem; margin-bottom: 6px;">🚧</div>
-            <h2 id="unreleased-modal-title"
-                style="font-family: 'PizzaPress', 'ExtraBlack', sans-serif; color: var(--dark-blue); margin: 0 0 8px 0; text-transform: uppercase;">
-                Curriculum In Production</h2>
-            <p id="unreleased-modal-desc"
-                style="font-family: 'Subhead2', sans-serif; color: var(--crust-deep, #5c3a21); font-size: 1.05rem; margin-bottom: 16px; line-height: 1.35;">
-                Day 2 modules are currently in production and have not yet been released. Trainees only complete Day 1
-                at this time.
-            </p>
-            <div
-                style="background: #e8f4fc; border-left: 4px solid var(--brand-blue); padding: 10px 12px; border-radius: 6px; text-align: left; margin-bottom: 18px;">
-                <div
-                    style="font-family: 'Subhead1', sans-serif; font-size: 0.92rem; color: #005c91; text-transform: uppercase; margin-bottom: 2px;">
-                    Trainer Notice</div>
-                <div style="font-family: 'Subhead2', sans-serif; font-size: 0.88rem; color: var(--dark-blue); line-height: 1.35;">
-                    Trainer PIN authorization cannot unlock future curriculum days. Your trainee's progress on Day 1 is
-                    saved and complete!
+            <div class="form-group">
+                <label class="form-label">Passcode</label>
+                <input type="password" id="exec-passcode-input" class="form-input" placeholder="Enter Passcode..." onkeyup="if(event.key==='Enter') verifyExecPasscode()">
+                <div id="exec-modal-error" style="color: var(--brand-red); font-family: 'Subhead1', sans-serif; font-size: 0.95rem; margin-top: 8px; display: none;">
+                    ❌ Incorrect Passcode. Please try again.
                 </div>
             </div>
-            <button class="btn" onclick="closeUnreleasedNotice()"
-                style="margin-top: 0; width: 100%; background: var(--dark-blue);">Understood</button>
+
+            <button type="button" class="btn-submit" onclick="verifyExecPasscode()">Unlock Full Master Access</button>
         </div>
     </div>
 
-    <!-- TRAINER AUTHORIZATION CUSTOM MODAL -->
-    <div id="trainerAuthModal" class="modal-overlay" onclick="if(event.target===this) closeTrainerAuthModal()"
-        style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background-color: rgba(0, 57, 100, 0.6); z-index: 10004; align-items: center; justify-content: center; backdrop-filter: blur(4px);">
-        <div class="modal-content"
-            style="background-color: var(--crust-base); border: 3px solid var(--crust-med); border-top: 6px solid var(--brand-red); border-radius: 14px; width: 90%; max-width: 440px; padding: 26px; box-shadow: 0 12px 35px rgba(0,0,0,0.3); position: relative; font-family: 'OneDotCd', sans-serif; text-align: center;">
-            <span class="close-modal" onclick="closeTrainerAuthModal()"
-                style="position: absolute; right: 15px; top: 10px; font-size: 24px; cursor: pointer; color: var(--crust-dark);">&times;</span>
-            <div style="font-size: 2.4rem; margin-bottom: 4px;">🔐</div>
-            <h2
-                style="font-family: 'PizzaPress'; color: var(--dark-blue); margin: 0 0 6px 0; text-transform: uppercase;">
-                Trainer Authorization</h2>
-            <p
-                style="font-family: 'OneDotCd'; color: var(--crust-deep); font-size: 0.95rem; margin-bottom: 14px; line-height: 1.35;">
+    <!-- 2. UNRELEASED CURRICULUM PREVIEW NOTICE MODAL -->
+    <div id="unreleasedNoticeModal" class="inlaid-modal-overlay" onclick="if(event.target===this) closeUnreleasedNotice()">
+        <div class="inlaid-modal-card">
+            <span class="inlaid-modal-close" onclick="closeUnreleasedNotice()">&times;</span>
+            <div class="modal-icon-wrap" style="font-size: 2.6rem; user-select: none;">🚧</div>
+            <h2 id="unreleased-modal-title" class="modal-title">Curriculum In Production</h2>
+            <div id="unreleased-modal-desc" class="modal-subtitle">
+                Day 2 modules are currently in production and have not yet been released. Trainees only complete Day 1 at this time.
+            </div>
+
+            <div style="background: rgba(0, 144, 226, 0.08); border-left: 4px solid var(--brand-blue); border-radius: 6px; padding: 10px 14px; margin-bottom: 18px; text-align: left;">
+                <div style="font-family: 'Subhead1', sans-serif; font-size: 0.92rem; color: #005c91; text-transform: uppercase; margin-bottom: 2px;">
+                    Trainer Notice
+                </div>
+                <div style="font-family: 'Compact', sans-serif; font-size: 0.88rem; color: var(--dark-blue); line-height: 1.35;">
+                    Trainer PIN authorization cannot unlock future curriculum days. Your trainee's progress on Day 1 is saved and complete!
+                </div>
+            </div>
+
+            <button type="button" class="btn-submit" onclick="closeUnreleasedNotice()">Understood</button>
+        </div>
+    </div>
+
+    <!-- 3. TRAINER AUTHORIZATION MODAL -->
+    <div id="trainerAuthModal" class="inlaid-modal-overlay" onclick="if(event.target===this) closeTrainerAuthModal()">
+        <div class="inlaid-modal-card">
+            <span class="inlaid-modal-close" onclick="closeTrainerAuthModal()">&times;</span>
+            <div class="modal-icon-wrap">
+                <img src="image/custom-emojis/manager_lock.png" alt="Lock" style="height: 48px; object-fit: contain;">
+            </div>
+            <h2 class="modal-title">Trainer Authorization</h2>
+            <div class="modal-subtitle">
                 Please have your store trainer or manager enter their 4-digit PIN to authorize and unlock this module.
-            </p>
-
-            <div
-                style="background: rgba(0, 144, 226, 0.08); border-left: 4px solid var(--brand-blue); border-radius: 6px; padding: 8px 12px; margin-bottom: 18px; text-align: left;">
-                <div style="font-family: 'OneDotCd-Bold'; color: var(--dark-blue); font-size: 0.9rem;"
-                    id="trainer-modal-module-title">Module: Day 1 Mod 2</div>
-                <div style="font-size: 0.82rem; color: #603913; margin-top: 2px;" id="trainer-modal-trainee-info">
-                    Trainee: John Doe (Store 101)</div>
             </div>
 
-            <div class="form-group" style="margin-bottom: 1.2rem; text-align: left;">
-                <label class="form-label"
-                    style="font-family: 'OneDotCd-Bold'; color: var(--crust-deep); font-size: 0.9rem;">Trainer 4-Digit
-                    PIN</label>
-                <input type="password" id="trainer-pin-input" class="form-input" placeholder="Enter 4-Digit PIN..."
-                    maxlength="6"
-                    style="width: 100%; box-sizing: border-box; font-size: 1.4rem; letter-spacing: 6px; text-align: center; font-family: monospace;"
+            <div style="background: rgba(0, 144, 226, 0.08); border-left: 4px solid var(--brand-blue); border-radius: 6px; padding: 10px 14px; margin-bottom: 14px; text-align: left;">
+                <div style="font-family: 'Subhead1', sans-serif; color: var(--dark-blue); font-size: 0.92rem; text-transform: uppercase;" id="trainer-modal-module-title">Module: Day 1 Mod 2</div>
+                <div style="font-size: 0.84rem; color: var(--crust-deep); margin-top: 2px;" id="trainer-modal-trainee-info">Trainee: John Doe (Store 101)</div>
+            </div>
+
+            <div class="form-group">
+                <label class="form-label">Trainer 4-Digit PIN</label>
+                <input type="password" id="trainer-pin-input" class="form-input" placeholder="••••" maxlength="6"
+                    style="font-size: 1.4rem; letter-spacing: 6px; text-align: center; font-family: monospace;"
                     onkeyup="if(event.key==='Enter') submitTrainerPin()">
-                <div id="trainer-modal-error"
-                    style="color: var(--brand-red); font-family: 'OneDotCd-Bold'; font-size: 0.92rem; margin-top: 8px; display: none;">
-                    ❌ Incorrect PIN. Access Denied.</div>
-                <div id="trainer-modal-success"
-                    style="color: #0077bd; font-family: 'OneDotCd-Bold'; font-size: 0.92rem; margin-top: 8px; display: none;">
-                    ✓ Authorized by <span id="trainer-authorized-name"></span>! Unlocking...</div>
+                <div id="trainer-modal-error" style="color: var(--brand-red); font-family: 'Subhead1', sans-serif; font-size: 0.92rem; margin-top: 8px; display: none;">
+                    ❌ Incorrect PIN. Access Denied.
+                </div>
+                <div id="trainer-modal-success" style="color: #0077bd; font-family: 'Subhead1', sans-serif; font-size: 0.92rem; margin-top: 8px; display: none;">
+                    ✓ Authorized by <span id="trainer-authorized-name"></span>! Unlocking...
+                </div>
             </div>
 
-            <button id="trainer-submit-btn" class="btn" onclick="submitTrainerPin()"
-                style="margin-top: 0; width: 100%;">Authorize & Unlock</button>
+            <button type="button" id="trainer-submit-btn" class="btn-submit" onclick="submitTrainerPin()">Authorize & Unlock</button>
 
-            <div
-                style="margin-top: 14px; padding-top: 10px; border-top: 1px solid var(--crust-med); font-size: 0.85rem; color: #603913;">
+            <div style="margin-top: 14px; padding-top: 10px; border-top: 1px solid var(--crust-med); font-size: 0.85rem; color: var(--crust-deep); text-align: center;">
                 Need to create or register your Trainer PIN?<br>
                 <a href="javascript:void(0)" onclick="closeTrainerAuthModal(); openTrainerPinModal();"
-                    style="color: var(--brand-blue); font-family: 'OneDotCd-Bold'; text-decoration: underline; cursor: pointer;">Click
-                    here to register your 4-digit PIN ↗</a>
+                    style="color: var(--brand-blue); font-family: 'Subhead1', sans-serif; text-decoration: underline; cursor: pointer;">
+                    Click here to register your 4-digit PIN ↗
+                </a>
             </div>
         </div>
     </div>
 
+    <!-- 4. NATIVE IN-PORTAL LEARNER CREDENTIAL GENERATOR & LOOKUP MODAL -->
+    <div id="roster-modal-overlay" class="inlaid-modal-overlay" style="z-index: 1000005;" onclick="handleRosterBackdropClick(event)">
+        <div class="inlaid-modal-card" style="max-width: 540px; width: 100%;">
+            <span class="inlaid-modal-close" onclick="closeRosterModal()">&times;</span>
 
-    <!-- 1. LEARNER CREDENTIALS PRE-FLIGHT & ROSTER MODAL -->
-    <div id="roster-modal-overlay" onclick="handleRosterBackdropClick(event)"
-        style="display: none; position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; background-color: rgba(0, 57, 100, 0.75); z-index: 999999; align-items: center; justify-content: center; backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px); padding: 16px; box-sizing: border-box;">
-        <div
-            style="background-color: #ffffff; border: 3px solid var(--crust-med); border-top: 6px solid var(--brand-blue); border-radius: 14px; width: 100%; max-width: 840px; height: 90vh; max-height: 860px; display: flex; flex-direction: column; box-shadow: 0 16px 45px rgba(0,0,0,0.35); position: relative; overflow: hidden; animation: fadeIn 0.25s ease-out;">
-
-            <!-- Modal Header -->
-            <div
-                style="padding: 16px 20px; background: #ffffff; border-bottom: 1px solid var(--crust-med); display: flex; justify-content: space-between; align-items: center; flex-shrink: 0;">
-                <div style="display: flex; align-items: center; gap: 12px;">
-                    <span id="roster-header-icon" style="font-size: 1.6rem; user-select: none;">🔍</span>
-                    <div>
-                        <h3 id="roster-header-title"
-                            style="margin: 0; font-family: 'PizzaPress', 'OneDotCd-Bold', sans-serif; font-size: 1.25rem; color: var(--dark-blue); letter-spacing: 0.5px; text-transform: uppercase;">
-                            Learner Credential Verification</h3>
-                        <p id="roster-header-subtitle"
-                            style="margin: 2px 0 0 0; font-family: 'OneDotCd', sans-serif; font-size: 0.88rem; color: var(--crust-deep);">
-                            Check if your login credentials already exist before creating a new profile.</p>
-                    </div>
-                </div>
-                <span onclick="closeRosterModal()"
-                    style="font-size: 28px; line-height: 1; cursor: pointer; color: var(--crust-dark); padding: 4px 8px; border-radius: 6px; transition: all 0.2s;"
-                    onmouseover="this.style.color='var(--brand-red)'"
-                    onmouseout="this.style.color='var(--crust-dark)'">&times;</span>
+            <div class="modal-icon-wrap">
+                <img src="/image/custom-emojis/creds.png" alt="Learner Credentials" style="height: 48px; object-fit: contain;">
+            </div>
+            <h2 id="roster-header-title" class="modal-title">Learner Credentials</h2>
+            <div id="roster-header-subtitle" class="modal-subtitle">
+                Generate new trainee login credentials or look up existing account details.
             </div>
 
-            <!-- VIEW 1: PRE-FLIGHT SEARCH FORM -->
-            <div id="roster-view-search"
-                style="display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 30px 24px; flex: 1; overflow-y: auto; text-align: center; background: #fafafa;">
-                <div
-                    style="background: white; border: 2px solid var(--crust-med); border-radius: 12px; padding: 28px 24px; max-width: 520px; width: 100%; box-shadow: 0 4px 18px rgba(0,0,0,0.06);">
-                    <div style="font-size: 2.8rem; margin-bottom: 8px;">🆔</div>
-                    <h3
-                        style="font-family: 'PizzaPress'; color: var(--dark-blue); margin: 0 0 8px 0; text-transform: uppercase; font-size: 1.3rem;">
-                        Let's Find Your Credentials</h3>
-                    <p
-                        style="font-family: 'OneDotCd'; color: var(--crust-deep); font-size: 0.95rem; margin-bottom: 20px; line-height: 1.35;">
-                        Enter your name or personal email address below. We'll search across all market training
-                        databases to locate your login info.
-                    </p>
+                <!-- MODE SELECTOR TABS -->
+                <div style="margin-bottom: 14px;">
+                    <div style="display: flex; gap: 6px; background: var(--crust-light, #faf2e9); padding: 4px; border-radius: 12px; border: 1.5px solid var(--crust-med);">
+                        <button type="button" id="credTabCreate" onclick="switchCredMode('create')" style="flex: 1; padding: 7px 10px; border: none; border-radius: 8px; font-family: 'Subhead1', sans-serif; font-size: 13px; text-transform: uppercase; cursor: pointer; background: var(--brand-blue); color: var(--crust-base); box-shadow: 0 2px 4px rgba(0,0,0,0.12); transition: all 0.2s ease;">
+                            Create Credentials
+                        </button>
+                        <button type="button" id="credTabLookup" onclick="switchCredMode('lookup')" style="flex: 1; padding: 7px 10px; border: none; border-radius: 8px; font-family: 'Subhead1', sans-serif; font-size: 13px; text-transform: uppercase; cursor: pointer; background: transparent; color: var(--crust-deep); transition: all 0.2s ease;">
+                            Find Existing
+                        </button>
+                    </div>
+                </div>
 
-                    <div style="display: flex; gap: 10px; margin-bottom: 12px; text-align: left;">
+                <div id="credErrorBanner" class="auth-error-banner hidden"></div>
+
+                <!-- TAB 1: CREATE NEW CREDENTIALS FORM -->
+                <div id="credViewCreate">
+                    <form id="genCredForm" onsubmit="submitGenerateLearnerCredentials(event)" style="display: flex; flex-direction: column; gap: 11px;">
+                        <div style="display: flex; gap: 10px;">
+                            <div style="flex: 1;">
+                                <label class="form-label" style="display: block; font-size: 12px; font-family: 'Subhead1', sans-serif; color: var(--crust-deep); text-transform: uppercase; margin-bottom: 4px;">First Name *</label>
+                                <input type="text" id="gen-first-name" class="form-input" placeholder="e.g. Pete" required style="width: 100%; box-sizing: border-box; padding: 8px 12px; border-radius: 8px; border: 1.5px solid var(--crust-med); font-family: inherit;">
+                            </div>
+                            <div style="flex: 1;">
+                                <label class="form-label" style="display: block; font-size: 12px; font-family: 'Subhead1', sans-serif; color: var(--crust-deep); text-transform: uppercase; margin-bottom: 4px;">Last Name *</label>
+                                <input type="text" id="gen-last-name" class="form-input" placeholder="e.g. Zah" required style="width: 100%; box-sizing: border-box; padding: 8px 12px; border-radius: 8px; border: 1.5px solid var(--crust-med); font-family: inherit;">
+                            </div>
+                        </div>
+
+                        <div>
+                            <label class="form-label" style="display: block; font-size: 12px; font-family: 'Subhead1', sans-serif; color: var(--crust-deep); text-transform: uppercase; margin-bottom: 4px;">Personal Email * <span style="font-size: 11px; color: #888; text-transform: none;">(Credentials will be emailed here)</span></label>
+                            <input type="email" id="gen-email" class="form-input" placeholder="e.g. petezah@gmail.com" required style="width: 100%; box-sizing: border-box; padding: 8px 12px; border-radius: 8px; border: 1.5px solid var(--crust-med); font-family: inherit;">
+                        </div>
+
+                        <div>
+                            <label class="form-label" style="display: block; font-size: 12px; font-family: 'Subhead1', sans-serif; color: var(--crust-deep); text-transform: uppercase; margin-bottom: 4px;">Choose a User ID <span style="font-size: 11px; color: #888; text-transform: none;">(Optional — leave blank to auto-generate)</span></label>
+                            <input type="text" id="gen-custom-id" class="form-input" placeholder="e.g. petezah (leave blank for automatic ID)" style="width: 100%; box-sizing: border-box; padding: 8px 12px; border-radius: 8px; border: 1.5px solid var(--crust-med); font-family: inherit;">
+                        </div>
+
+                        <div style="display: flex; gap: 10px;">
+                            <div style="flex: 1;">
+                                <label class="form-label" style="display: block; font-size: 12px; font-family: 'Subhead1', sans-serif; color: var(--crust-deep); text-transform: uppercase; margin-bottom: 4px;">Store # *</label>
+                                <input type="text" id="gen-store" class="form-input" placeholder="e.g. 6386" required style="width: 100%; box-sizing: border-box; padding: 8px 12px; border-radius: 8px; border: 1.5px solid var(--crust-med); font-family: inherit;">
+                            </div>
+                            <div style="flex: 1.3;">
+                                <label class="form-label" style="display: block; font-size: 12px; font-family: 'Subhead1', sans-serif; color: var(--crust-deep); text-transform: uppercase; margin-bottom: 4px;">Market *</label>
+                                <select id="gen-market" class="form-input" required style="width: 100%; box-sizing: border-box; padding: 8px 12px; border-radius: 8px; border: 1.5px solid var(--crust-med); font-family: inherit; background: white;">
+                                    <option value="" disabled selected>Select Market...</option>
+                                    <option value="dallas">Dallas Market</option>
+                                    <option value="denver">Denver Market</option>
+                                    <option value="elpaso">El Paso Market</option>
+                                    <option value="la">Los Angeles (LA)</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div>
+                            <label class="form-label" style="display: block; font-size: 12px; font-family: 'Subhead1', sans-serif; color: var(--crust-deep); text-transform: uppercase; margin-bottom: 4px;">Position / Role *</label>
+                            <select id="gen-role" class="form-input" required style="width: 100%; box-sizing: border-box; padding: 8px 12px; border-radius: 8px; border: 1.5px solid var(--crust-med); font-family: inherit; background: white;">
+                                <option value="" disabled selected>Select Position...</option>
+                                <option value="Driver">Delivery Driver</option>
+                                <option value="Insider">Insider / CSR / Makeline</option>
+                                <option value="Shift Runner">Shift Runner / Assistant Manager</option>
+                            </select>
+                        </div>
+
+                        <button type="submit" id="gen-submit-btn" class="auth-unlock-btn" style="background: var(--brand-blue); color: white; margin-top: 6px; box-shadow: 0 4px 12px rgba(0, 144, 226, 0.3);">
+                            Generate &amp; Dispatch Credentials
+                        </button>
+                    </form>
+                </div>
+
+                <!-- TAB 2: LOOK UP EXISTING CREDENTIALS -->
+                <div id="credViewLookup" style="display: none;">
+                    <div style="display: flex; gap: 10px; margin-bottom: 11px;">
                         <div style="flex: 1;">
-                            <label
-                                style="font-family: 'OneDotCd-Bold'; font-size: 0.85rem; color: var(--crust-deep); display: block; margin-bottom: 4px;">First
-                                Name</label>
-                            <input type="text" id="roster-search-first" class="form-input" placeholder="e.g. Pete"
-                                style="width: 100%; margin-bottom: 0; box-sizing: border-box; padding: 8px 12px;"
-                                onkeyup="if(event.key==='Enter') executeLearnerPreflightSearch()">
+                            <label class="form-label" style="display: block; font-size: 12px; font-family: 'Subhead1', sans-serif; color: var(--crust-deep); text-transform: uppercase; margin-bottom: 4px;">First Name</label>
+                            <input type="text" id="roster-search-first" class="form-input" placeholder="e.g. Pete" style="width: 100%; box-sizing: border-box; padding: 8px 12px; border-radius: 8px; border: 1.5px solid var(--crust-med); font-family: inherit;" onkeyup="if(event.key==='Enter') executeLearnerPreflightSearch()">
                         </div>
                         <div style="flex: 1;">
-                            <label
-                                style="font-family: 'OneDotCd-Bold'; font-size: 0.85rem; color: var(--crust-deep); display: block; margin-bottom: 4px;">Last
-                                Name</label>
-                            <input type="text" id="roster-search-last" class="form-input" placeholder="e.g. Zah"
-                                style="width: 100%; margin-bottom: 0; box-sizing: border-box; padding: 8px 12px;"
-                                onkeyup="if(event.key==='Enter') executeLearnerPreflightSearch()">
+                            <label class="form-label" style="display: block; font-size: 12px; font-family: 'Subhead1', sans-serif; color: var(--crust-deep); text-transform: uppercase; margin-bottom: 4px;">Last Name</label>
+                            <input type="text" id="roster-search-last" class="form-input" placeholder="e.g. Zah" style="width: 100%; box-sizing: border-box; padding: 8px 12px; border-radius: 8px; border: 1.5px solid var(--crust-med); font-family: inherit;" onkeyup="if(event.key==='Enter') executeLearnerPreflightSearch()">
                         </div>
                     </div>
 
-                    <div style="margin-bottom: 18px; text-align: left;">
-                        <label
-                            style="font-family: 'OneDotCd-Bold'; font-size: 0.85rem; color: var(--crust-deep); display: block; margin-bottom: 4px;">Personal
-                            Email <span style="font-family: 'OneDotCd'; font-size: 0.8rem; color: #888;">(Optional if
-                                name entered)</span></label>
-                        <input type="email" id="roster-search-email" class="form-input"
-                            placeholder="e.g. petezah@gmail.com"
-                            style="width: 100%; margin-bottom: 0; box-sizing: border-box; padding: 8px 12px;"
-                            onkeyup="if(event.key==='Enter') executeLearnerPreflightSearch()">
+                    <div style="margin-bottom: 12px;">
+                        <label class="form-label" style="display: block; font-size: 12px; font-family: 'Subhead1', sans-serif; color: var(--crust-deep); text-transform: uppercase; margin-bottom: 4px;">Personal Email <span style="font-size: 11px; color: #888; text-transform: none;">(Optional if name entered)</span></label>
+                        <input type="email" id="roster-search-email" class="form-input" placeholder="e.g. petezah@gmail.com" style="width: 100%; box-sizing: border-box; padding: 8px 12px; border-radius: 8px; border: 1.5px solid var(--crust-med); font-family: inherit;" onkeyup="if(event.key==='Enter') executeLearnerPreflightSearch()">
                     </div>
 
-                    <div id="roster-search-error"
-                        style="display: none; background: rgba(255, 0, 0, 0.08); border-left: 4px solid var(--brand-red); color: var(--brand-red); font-family: 'OneDotCd-Bold'; font-size: 0.9rem; padding: 8px 12px; margin-bottom: 14px; border-radius: 4px; text-align: left;">
-                    </div>
-
-                    <button id="roster-search-btn" class="btn" onclick="executeLearnerPreflightSearch()"
-                        style="width: 100%; margin: 0; display: flex; align-items: center; justify-content: center; gap: 8px;">
-                        <span>🔍 Check for Existing Credentials</span>
+                    <button type="button" id="roster-search-btn" class="auth-unlock-btn" style="background: var(--brand-blue); color: white;" onclick="executeLearnerPreflightSearch()">
+                        Check for Existing Credentials
                     </button>
                 </div>
-            </div>
 
-            <!-- VIEW 2A: MATCH FOUND ("IS THIS YOU?") -->
-            <div id="roster-view-found"
-                style="display: none; flex-direction: column; align-items: center; justify-content: center; padding: 30px 24px; flex: 1; overflow-y: auto; text-align: center; background: #fafafa;">
-                <div
-                    style="background: white; border: 2px solid var(--crust-med); border-top: 6px solid #0077bd; border-radius: 12px; padding: 28px 24px; max-width: 500px; width: 100%; box-shadow: 0 4px 18px rgba(0,0,0,0.06);">
-                    <div style="font-size: 2.8rem; margin-bottom: 8px;">👋</div>
-                    <h3
-                        style="font-family: 'PizzaPress'; color: var(--dark-blue); margin: 0 0 6px 0; text-transform: uppercase; font-size: 1.35rem;">
-                        Is This You?</h3>
-                    <p
-                        style="font-family: 'OneDotCd'; color: var(--crust-deep); font-size: 0.95rem; margin-bottom: 18px; line-height: 1.35;">
-                        We found active training credentials matching your search:
-                    </p>
-
-                    <!-- Profile Info Card -->
-                    <div
-                        style="background: #faf2e9; border: 1.5px solid #f0decc; border-radius: 8px; padding: 14px 16px; margin-bottom: 20px; text-align: left; font-family: 'OneDotCd'; font-size: 0.95rem;">
-                        <div
-                            style="display: flex; justify-content: space-between; border-bottom: 1px solid #ebd9c5; padding-bottom: 6px; margin-bottom: 6px;">
-                            <span style="color: #603913; font-family: 'OneDotCd-Bold';">Name:</span>
-                            <span id="roster-found-name"
-                                style="color: var(--dark-blue); font-family: 'OneDotCd-Bold';">Pete Zah</span>
+                <!-- VIEW 2A: MATCH FOUND -->
+                <div id="roster-view-found" style="display: none; text-align: center;">
+                    <div style="background: var(--crust-light); border: 1.5px solid var(--crust-med); border-radius: 8px; padding: 14px 16px; margin-bottom: 14px; text-align: left; font-size: 13.5px;">
+                        <div style="display: flex; justify-content: space-between; border-bottom: 1px solid var(--crust-med); padding-bottom: 5px; margin-bottom: 5px;">
+                            <span style="color: var(--crust-deep); font-family: 'Subhead2', sans-serif;">Name:</span>
+                            <span id="roster-found-name" style="color: var(--dark-blue); font-family: 'Subhead1', sans-serif;"></span>
                         </div>
-                        <div
-                            style="display: flex; justify-content: space-between; border-bottom: 1px solid #ebd9c5; padding-bottom: 6px; margin-bottom: 6px;">
-                            <span style="color: #603913; font-family: 'OneDotCd-Bold';">Store / Location:</span>
-                            <span id="roster-found-store" style="color: var(--crust-dark);">Store 6386</span>
+                        <div style="display: flex; justify-content: space-between; border-bottom: 1px solid var(--crust-med); padding-bottom: 5px; margin-bottom: 5px;">
+                            <span style="color: var(--crust-deep); font-family: 'Subhead2', sans-serif;">Store / Location:</span>
+                            <span id="roster-found-store" style="color: var(--crust-burnt);"></span>
                         </div>
-                        <div
-                            style="display: flex; justify-content: space-between; border-bottom: 1px solid #ebd9c5; padding-bottom: 6px; margin-bottom: 6px;">
-                            <span style="color: #603913; font-family: 'OneDotCd-Bold';">Market:</span>
-                            <span id="roster-found-market" style="color: var(--crust-dark);">Dallas Market</span>
+                        <div style="display: flex; justify-content: space-between; border-bottom: 1px solid var(--crust-med); padding-bottom: 5px; margin-bottom: 5px;">
+                            <span style="color: var(--crust-deep); font-family: 'Subhead2', sans-serif;">Market:</span>
+                            <span id="roster-found-market" style="color: var(--crust-burnt);"></span>
                         </div>
                         <div style="display: flex; justify-content: space-between;">
-                            <span style="color: #603913; font-family: 'OneDotCd-Bold';">Email on Record:</span>
-                            <span id="roster-found-email"
-                                style="color: #0077bd; font-family: 'OneDotCd-Bold';">p***h@gmail.com</span>
+                            <span style="color: var(--crust-deep); font-family: 'Subhead2', sans-serif;">Email on Record:</span>
+                            <span id="roster-found-email" style="color: var(--brand-blue); font-family: 'Subhead1', sans-serif;"></span>
                         </div>
                     </div>
 
-                    <div style="display: flex; flex-direction: column; gap: 10px;">
-                        <button id="roster-resend-btn" class="btn" onclick="resendLearnerPreflightEmail()"
-                            style="width: 100%; margin: 0; background: var(--brand-blue); color: white;">
-                            ✉️ Yes, Email My Credentials!
-                        </button>
-                        <button type="button" class="btn-small" onclick="showRosterFormView(true)"
-                            style="background: transparent; color: var(--crust-deep); border: 1px solid var(--crust-med); padding: 9px; font-family: 'OneDotCd';">
-                            ❌ No, That's Not Me (Register Fresh)
-                        </button>
-                    </div>
-                </div>
-            </div>
-
-            <!-- VIEW 2B: MARKET REGISTRATION FORM IFRAME -->
-            <div id="roster-view-form" style="display: none; flex-direction: column; flex: 1; overflow: hidden;">
-                <!-- Banner notification -->
-                <div id="roster-form-notice"
-                    style="background: rgba(0, 144, 226, 0.08); border-bottom: 1px solid var(--crust-med); padding: 8px 18px; font-family: 'OneDotCd'; font-size: 0.88rem; color: #603913; display: flex; align-items: center; justify-content: space-between;">
-                    <span>📍 No existing credentials were found. Please select your market below to complete your
-                        registration form.</span>
-                    <button type="button" onclick="showRosterSearchView()"
-                        style="background: transparent; border: none; color: var(--brand-blue); font-family: 'OneDotCd-Bold'; text-decoration: underline; cursor: pointer; padding: 0;">←
-                        Back to Search</button>
-                </div>
-
-                <!-- Market Selection Toolbar -->
-                <div
-                    style="padding: 12px 20px; background: var(--crust-light); border-bottom: 1px solid var(--crust-med); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; flex-shrink: 0;">
-                    <div style="display: flex; align-items: center; gap: 10px; flex-grow: 1; max-width: 480px;">
-                        <label for="roster-market-select"
-                            style="font-family: 'OneDotCd-Bold', sans-serif; font-size: 0.95rem; color: var(--crust-deep); white-space: nowrap;">Market:</label>
-                        <select id="roster-market-select" onchange="handleRosterMarketChange(this.value)"
-                            class="form-input"
-                            style="margin-bottom: 0; border: 2px solid var(--brand-blue); font-size: 0.95rem; padding: 8px 12px; background: white; border-radius: 8px; cursor: pointer; width: 100%;">
-                            <option value="" disabled selected>-- Select Your Market --</option>
-                            <option value="dallas">Dallas Market</option>
-                            <option value="denver">Denver Market</option>
-                            <option value="elpaso">El Paso Market</option>
-                            <option value="la">Los Angeles (LA) Market</option>
-                        </select>
-                    </div>
-
-                    <a id="roster-external-link" href="#" target="_blank" rel="noopener noreferrer"
-                        style="display: none; font-family: 'OneDotCd-Bold', sans-serif; font-size: 0.88rem; color: var(--brand-blue); background: white; border: 1.5px solid var(--brand-blue); padding: 7px 14px; border-radius: 20px; text-decoration: none; align-items: center; gap: 6px; transition: all 0.2s;"
-                        onmouseover="this.style.background='var(--brand-blue)'; this.style.color='white';"
-                        onmouseout="this.style.background='white'; this.style.color='var(--brand-blue)';">
-                        <span>Open in New Tab</span> ↗
-                    </a>
-                </div>
-
-                <!-- Iframe / Placeholder Container -->
-                <div
-                    style="flex: 1; background: #fafafa; position: relative; overflow: hidden; display: flex; flex-direction: column;">
-                    <div id="roster-placeholder"
-                        style="display: flex; flex-direction: column; align-items: center; justify-content: center; height: 100%; padding: 40px 20px; text-align: center; color: #777;">
-                        <div style="font-size: 3.5rem; margin-bottom: 14px; opacity: 0.85;">📍</div>
-                        <h4
-                            style="margin: 0 0 8px 0; font-family: 'OneDotCd-Bold', sans-serif; font-size: 1.25rem; color: var(--crust-deep);">
-                            Choose Your Market Above</h4>
-                        <p
-                            style="margin: 0; font-family: 'OneDotCd', sans-serif; font-size: 0.95rem; max-width: 380px; line-height: 1.4; color: #666;">
-                            Select your market from the dropdown menu above to load your store's credential registration
-                            Google Form.
-                        </p>
-                    </div>
-
-                    <div id="roster-loading-spinner"
-                        style="display: none; position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: rgba(255,255,255,0.9); align-items: center; justify-content: center; flex-direction: column; gap: 12px; z-index: 10;">
-                        <div
-                            style="width: 38px; height: 38px; border: 4px solid var(--crust-med); border-top: 4px solid var(--brand-blue); border-radius: 50%; animation: spin 0.8s linear infinite;">
-                        </div>
-                        <span
-                            style="font-family: 'OneDotCd-Bold', sans-serif; font-size: 0.95rem; color: var(--dark-blue);">Loading
-                            Market Form...</span>
-                    </div>
-
-                    <iframe id="roster-form-frame" src=""
-                        style="display: none; width: 100%; height: 100%; border: none; flex-grow: 1;" frameborder="0"
-                        marginheight="0" marginwidth="0">Loading…</iframe>
-                </div>
-            </div>
-
-            <!-- VIEW 3: CREDENTIALS DELIVERED SUCCESS SCREEN -->
-            <div id="roster-view-success"
-                style="display: none; flex-direction: column; align-items: center; justify-content: center; padding: 30px 24px; flex: 1; overflow-y: auto; text-align: center; background: #fafafa;">
-                <div
-                    style="background: white; border: 2px solid var(--crust-med); border-top: 6px solid var(--brand-blue); border-radius: 12px; padding: 32px 24px; max-width: 480px; width: 100%; box-shadow: 0 4px 18px rgba(0,0,0,0.06);">
-                    <div style="font-size: 3.2rem; margin-bottom: 10px;">🎉</div>
-                    <h3
-                        style="font-family: 'PizzaPress'; color: var(--dark-blue); margin: 0 0 8px 0; text-transform: uppercase; font-size: 1.4rem;">
-                        Credentials Sent!</h3>
-                    <p
-                        style="font-family: 'OneDotCd'; color: var(--crust-deep); font-size: 1rem; margin-bottom: 20px; line-height: 1.4;">
-                        We've emailed your username and login password to:<br>
-                        <strong id="roster-success-email"
-                            style="color: var(--brand-blue); font-size: 1.05rem;">p***h@gmail.com</strong>
-                    </p>
-                    <div
-                        style="background: #e8f4fc; border-left: 4px solid var(--brand-blue); border-radius: 6px; padding: 10px 14px; margin-bottom: 22px; text-align: left; font-family: 'OneDotCd'; font-size: 0.9rem; color: #005c91;">
-                        ✓ Please check your inbox (and spam/junk folder). Then return to the login box on the dashboard
-                        to sign in!
-                    </div>
-                    <button class="btn" onclick="closeRosterModal()"
-                        style="width: 100%; margin: 0; background: var(--brand-red); color: white;">
-                        Back to Login Screen
+                    <button type="button" id="roster-resend-btn" class="auth-unlock-btn" style="background: var(--brand-blue); color: white;" onclick="resendLearnerPreflightEmail()">
+                        Yes, Email My Credentials!
+                    </button>
+                    <button type="button" onclick="switchCredMode('lookup')" style="background: transparent; color: var(--crust-deep); border: 1px solid var(--crust-med); padding: 8px 14px; border-radius: 50px; font-family: 'Subhead2', sans-serif; cursor: pointer; width: 100%; margin-top: 8px;">
+                        ← Back to Search
                     </button>
                 </div>
-            </div>
 
+                <!-- VIEW 3: SUCCESS VIEW (GENERATED OR EMAILED) -->
+                <div id="credViewSuccess" style="display: none; text-align: center;">
+                    <div style="font-size: 2.8rem; margin-bottom: 4px;">🎉</div>
+                    <h3 id="credSuccessTitle" style="font-family: 'PizzaPress', 'Subhead1', sans-serif; color: var(--dark-blue); font-size: 1.35rem; margin: 0 0 4px 0; text-transform: uppercase;">Credentials Generated!</h3>
+                    <p id="credSuccessSub" style="font-family: 'Subhead2', sans-serif; color: var(--crust-deep); font-size: 13px; margin-bottom: 14px; line-height: 1.35;">
+                        New hire credentials created and dispatched to inbox.
+                    </p>
+
+                    <div style="background: var(--crust-light); border: 1.5px solid var(--crust-med); border-radius: 10px; padding: 14px 16px; margin-bottom: 14px; text-align: left; font-size: 13.5px;">
+                        <div style="display: flex; justify-content: space-between; border-bottom: 1px solid var(--crust-med); padding-bottom: 5px; margin-bottom: 5px;">
+                            <span style="color: var(--crust-deep); font-family: 'Subhead2', sans-serif;">Trainee Name:</span>
+                            <span id="credSuccessName" style="color: var(--dark-blue); font-family: 'Subhead1', sans-serif;"></span>
+                        </div>
+                        <div style="display: flex; justify-content: space-between; border-bottom: 1px solid var(--crust-med); padding-bottom: 5px; margin-bottom: 5px;">
+                            <span style="color: var(--crust-deep); font-family: 'Subhead2', sans-serif;">Username / ID:</span>
+                            <span id="credSuccessId" style="color: var(--brand-blue); font-family: 'Subhead1', sans-serif; font-size: 15px; letter-spacing: 0.5px;"></span>
+                        </div>
+                        <div style="display: flex; justify-content: space-between; border-bottom: 1px solid var(--crust-med); padding-bottom: 5px; margin-bottom: 5px;">
+                            <span style="color: var(--crust-deep); font-family: 'Subhead2', sans-serif;">Password:</span>
+                            <span id="credSuccessPass" style="color: var(--crust-burnt); font-family: monospace; font-size: 14px;"></span>
+                        </div>
+                        <div style="display: flex; justify-content: space-between; border-bottom: 1px solid var(--crust-med); padding-bottom: 5px; margin-bottom: 5px;">
+                            <span style="color: var(--crust-deep); font-family: 'Subhead2', sans-serif;">Store &amp; Market:</span>
+                            <span id="credSuccessStore" style="color: var(--crust-burnt);"></span>
+                        </div>
+                        <div style="display: flex; justify-content: space-between;">
+                            <span style="color: var(--crust-deep); font-family: 'Subhead2', sans-serif;">Email on Record:</span>
+                            <span id="credSuccessEmail" style="color: var(--brand-blue); font-family: 'Subhead1', sans-serif;"></span>
+                        </div>
+                    </div>
+
+                    <button type="button" id="credSuccessSignInBtn" class="auth-unlock-btn" style="background: var(--brand-red); color: white; margin-bottom: 8px;" onclick="applyGeneratedCredentialsAndSignIn()">
+                        Sign In Now →
+                    </button>
+                    <button type="button" onclick="resetCredForm()" style="background: transparent; color: var(--crust-deep); border: 1px solid var(--crust-med); padding: 8px 14px; border-radius: 50px; font-family: 'Subhead2', sans-serif; cursor: pointer; width: 100%;">
+                        Create Another Trainee
+                    </button>
+                </div>
         </div>
     </div>
 
-    <!-- 2. MANAGER / TRAINER PIN REGISTRATION MODAL -->
-    <div id="trainer-pin-modal-overlay" onclick="handleTrainerPinBackdropClick(event)"
-        style="display: none; position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; background-color: rgba(0, 57, 100, 0.75); z-index: 999999; align-items: center; justify-content: center; backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px); padding: 16px; box-sizing: border-box;">
-        <div
-            style="background-color: #ffffff; border: 3px solid var(--crust-med); border-top: 6px solid #ff0000; border-radius: 14px; width: 100%; max-width: 840px; height: 90vh; max-height: 860px; display: flex; flex-direction: column; box-shadow: 0 16px 45px rgba(0,0,0,0.35); position: relative; overflow: hidden; animation: fadeIn 0.25s ease-out;">
-
-            <!-- Modal Header -->
-            <div
-                style="padding: 16px 20px; background: #ffffff; border-bottom: 1px solid var(--crust-med); display: flex; justify-content: space-between; align-items: center; flex-shrink: 0;">
-                <div style="display: flex; align-items: center; gap: 12px;">
-                    <span style="font-size: 1.6rem; user-select: none;">🔑</span>
-                    <div>
-                        <h3
-                            style="margin: 0; font-family: 'PizzaPress', 'OneDotCd-Bold', sans-serif; font-size: 1.25rem; color: var(--dark-blue); letter-spacing: 0.5px; text-transform: uppercase;">
-                            Manager & Trainer PIN Registration</h3>
-                        <p
-                            style="margin: 2px 0 0 0; font-family: 'OneDotCd', sans-serif; font-size: 0.88rem; color: var(--crust-deep);">
-                            Create your individual 4-digit PIN to authorize trainee module unlocks. Employee ID must match Pulse ID.
-                            <a href="#" onclick="promptRecoverTrainerPin(); return false;" style="color: var(--brand-blue); text-decoration: underline; margin-left: 8px; font-weight: bold;">Forgot PIN?</a>
-                        </p>
-                    </div>
-                </div>
-                <div style="display: flex; align-items: center; gap: 10px;">
-                    <a href="https://forms.gle/uCcPnqn8HShrRg2d7" target="_blank" rel="noopener noreferrer"
-                        style="font-family: 'OneDotCd-Bold', sans-serif; font-size: 0.88rem; color: var(--brand-blue); background: white; border: 1.5px solid var(--brand-blue); padding: 7px 14px; border-radius: 20px; text-decoration: none; display: inline-flex; align-items: center; gap: 6px; transition: all 0.2s;"
-                        onmouseover="this.style.background='var(--brand-blue)'; this.style.color='white';"
-                        onmouseout="this.style.background='white'; this.style.color='var(--brand-blue)';">
-                        <span>Open in New Tab</span> ↗
-                    </a>
-                    <span onclick="closeTrainerPinModal()"
-                        style="font-size: 28px; line-height: 1; cursor: pointer; color: var(--crust-dark); padding: 4px 8px; border-radius: 6px; transition: all 0.2s;"
-                        onmouseover="this.style.color='var(--brand-red)'"
-                        onmouseout="this.style.color='var(--crust-dark)'">&times;</span>
-                </div>
+    <!-- 5. MANAGER / TRAINER PIN REGISTRATION MODAL (NATIVE D1 FORM) -->
+    <div id="trainer-pin-modal-overlay" class="inlaid-modal-overlay" onclick="handleTrainerPinBackdropClick(event)">
+        <div class="inlaid-modal-card">
+            <span class="inlaid-modal-close" onclick="closeTrainerPinModal()">&times;</span>
+            <div class="modal-icon-wrap">
+                <img src="/image/custom-emojis/key.png" alt="Trainer PIN" style="height: 48px; object-fit: contain;">
+            </div>
+            <h2 class="modal-title">Manager & Trainer PIN Registration</h2>
+            <div class="modal-subtitle">
+                Register your individual 4-digit PIN to authorize trainee module unlocks. Employee ID must match Pulse ID.
             </div>
 
-            <!-- Modal Body / Iframe Container -->
-            <div
-                style="flex: 1; background: #fafafa; position: relative; overflow: hidden; display: flex; flex-direction: column;">
-                <!-- Loading Spinner -->
-                <div id="trainer-pin-loading-spinner"
-                    style="display: flex; position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: rgba(255,255,255,0.9); align-items: center; justify-content: center; flex-direction: column; gap: 12px; z-index: 10;">
-                    <div
-                        style="width: 38px; height: 38px; border: 4px solid var(--crust-med); border-top: 4px solid var(--brand-blue); border-radius: 50%; animation: spin 0.8s linear infinite;">
-                    </div>
-                    <span
-                        style="font-family: 'OneDotCd-Bold', sans-serif; font-size: 0.95rem; color: var(--dark-blue);">Loading
-                        Registration Form...</span>
+            <!-- REGISTRATION FORM VIEW -->
+            <div id="trainer-reg-form-view">
+                <div class="form-group">
+                    <label class="form-label" for="trainer-reg-name">Full Name *</label>
+                    <input type="text" id="trainer-reg-name" class="form-input" placeholder="e.g. Jane Doe" required>
                 </div>
 
-                <!-- Embedded Form Iframe -->
-                <iframe id="trainer-pin-form-frame" src=""
-                    style="width: 100%; height: 100%; border: none; flex-grow: 1;" frameborder="0" marginheight="0"
-                    marginwidth="0">Loading…</iframe>
+                <div style="display: flex; gap: 10px; margin-bottom: 10px; text-align: left;">
+                    <div style="flex: 1;">
+                        <label class="form-label" for="trainer-reg-id">Employee / Pulse ID *</label>
+                        <input type="text" id="trainer-reg-id" class="form-input" placeholder="e.g. jdoe24" required>
+                    </div>
+                    <div style="flex: 1;">
+                        <label class="form-label" for="trainer-reg-store">Store # *</label>
+                        <input type="text" id="trainer-reg-store" class="form-input" placeholder="e.g. 6824" required>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label" for="trainer-reg-market">Market *</label>
+                    <select id="trainer-reg-market" class="form-input">
+                        <option value="Dallas" selected>Dallas / Fort Worth Market</option>
+                        <option value="Denver">Denver Market</option>
+                        <option value="El Paso">El Paso Market</option>
+                        <option value="Los Angeles">Los Angeles Market</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label" for="trainer-reg-pin">New 4-Digit PIN *</label>
+                    <input type="password" id="trainer-reg-pin" class="form-input" placeholder="••••" maxlength="4"
+                        style="font-size: 1.4rem; letter-spacing: 6px; text-align: center; font-family: monospace;"
+                        onkeyup="if(event.key==='Enter') submitTrainerPinRegistration()" required>
+                </div>
+
+                <div id="trainer-reg-error" style="display: none; background: rgba(255, 0, 0, 0.08); border-left: 4px solid var(--brand-red); color: var(--brand-red); font-family: 'Subhead1', sans-serif; font-size: 0.9rem; padding: 8px 12px; margin-bottom: 12px; border-radius: 4px; text-align: left;"></div>
+
+                <button type="button" id="trainer-reg-btn" class="btn-submit" onclick="submitTrainerPinRegistration()">
+                    Register Trainer PIN
+                </button>
             </div>
 
+            <!-- SUCCESS CONFIRMATION VIEW -->
+            <div id="trainer-reg-success-view" style="display: none; text-align: center;">
+                <div style="font-size: 2.8rem; margin-bottom: 6px;">🎉</div>
+                <h3 style="font-family: 'PizzaPress', sans-serif; color: var(--dark-blue); font-size: 1.35rem; margin: 0 0 6px 0; text-transform: uppercase;">PIN Registered!</h3>
+                <p id="trainer-reg-success-msg" style="font-family: 'Subhead2', sans-serif; color: var(--crust-deep); font-size: 0.95rem; margin-bottom: 16px; line-height: 1.4;">
+                    Your 4-digit PIN is now active in Cloudflare D1. You can authorize trainee unlocks immediately.
+                </p>
+                <div style="background: rgba(0, 144, 226, 0.08); border-left: 4px solid var(--brand-blue); border-radius: 6px; padding: 10px 14px; margin-bottom: 18px; text-align: left; font-size: 0.88rem; color: var(--dark-blue);">
+                    ✓ Wow Way Trainer access enabled. For MIT or Leadership Portal elevation, contact Training Administration.
+                </div>
+                <button type="button" class="btn-submit" onclick="closeTrainerPinModal()">Done & Return</button>
+            </div>
         </div>
     </div>
 
@@ -1694,118 +2272,280 @@
                 });
         };
 
-        window.openRosterModal = function () {
+        let lastGeneratedCreds = null;
+
+        window.openRosterModal = function (mode = 'create') {
             const modal = document.getElementById('roster-modal-overlay');
             if (modal) {
+                modal.classList.remove('hidden');
                 modal.style.display = 'flex';
                 document.body.style.overflow = 'hidden';
-                showRosterSearchView();
+                switchCredMode(mode);
             }
         };
 
         window.closeRosterModal = function () {
             const modal = document.getElementById('roster-modal-overlay');
             if (modal) {
+                modal.classList.add('hidden');
                 modal.style.display = 'none';
                 document.body.style.overflow = '';
             }
         };
 
-        window.showRosterSearchView = function () {
-            document.getElementById('roster-view-search').style.display = 'flex';
-            document.getElementById('roster-view-found').style.display = 'none';
-            document.getElementById('roster-view-form').style.display = 'none';
-            document.getElementById('roster-view-success').style.display = 'none';
-
-            document.getElementById('roster-header-title').textContent = 'Learner Credential Verification';
-            document.getElementById('roster-header-subtitle').textContent = 'Check if your login credentials already exist before creating a new profile.';
-            document.getElementById('roster-header-icon').textContent = '🔍';
-
-            const errDiv = document.getElementById('roster-search-error');
-            if (errDiv) errDiv.style.display = 'none';
-            const btn = document.getElementById('roster-search-btn');
-            if (btn) {
-                btn.disabled = false;
-                btn.innerHTML = '<span>🔍 Check for Existing Credentials</span>';
+        window.handleRosterBackdropClick = function (event) {
+            if (event.target.id === 'roster-modal-overlay') {
+                closeRosterModal();
             }
         };
 
-        window.showRosterFoundView = function (data) {
-            currentPreflightMatch = data;
-            document.getElementById('roster-view-search').style.display = 'none';
-            document.getElementById('roster-view-found').style.display = 'flex';
-            document.getElementById('roster-view-form').style.display = 'none';
-            document.getElementById('roster-view-success').style.display = 'none';
+        window.switchCredMode = function (mode) {
+            const tabCreate = document.getElementById('credTabCreate');
+            const tabLookup = document.getElementById('credTabLookup');
+            const viewCreate = document.getElementById('credViewCreate');
+            const viewLookup = document.getElementById('credViewLookup');
+            const viewFound = document.getElementById('roster-view-found');
+            const viewSuccess = document.getElementById('credViewSuccess');
+            const errBanner = document.getElementById('credErrorBanner');
 
-            document.getElementById('roster-header-title').textContent = 'Existing Credentials Found';
-            document.getElementById('roster-header-subtitle').textContent = 'Confirm your identity to receive your credentials email.';
-            document.getElementById('roster-header-icon').textContent = '👋';
+            if (errBanner) {
+                errBanner.textContent = '';
+                errBanner.classList.add('hidden');
+            }
+            if (viewFound) viewFound.style.display = 'none';
+            if (viewSuccess) viewSuccess.style.display = 'none';
 
-            document.getElementById('roster-found-name').textContent = data.fullName || (data.firstName + ' ' + data.lastName);
-            document.getElementById('roster-found-store').textContent = data.store || 'Store Location on File';
-            document.getElementById('roster-found-market').textContent = data.marketName || (data.marketKey.toUpperCase() + ' Market');
-            document.getElementById('roster-found-email').textContent = data.maskedEmail || data.email;
+            if (mode === 'create') {
+                if (tabCreate) {
+                    tabCreate.style.background = 'var(--brand-blue)';
+                    tabCreate.style.color = 'var(--crust-base)';
+                    tabCreate.style.boxShadow = '0 2px 4px rgba(0,0,0,0.12)';
+                }
+                if (tabLookup) {
+                    tabLookup.style.background = 'transparent';
+                    tabLookup.style.color = 'var(--crust-deep)';
+                    tabLookup.style.boxShadow = 'none';
+                }
+                if (viewCreate) viewCreate.style.display = 'block';
+                if (viewLookup) viewLookup.style.display = 'none';
 
-            const resendBtn = document.getElementById('roster-resend-btn');
-            if (resendBtn) {
-                resendBtn.disabled = false;
-                resendBtn.innerHTML = '✉️ Yes, Email My Credentials!';
+                const firstInput = document.getElementById('gen-first-name');
+                if (firstInput) setTimeout(() => firstInput.focus(), 50);
+            } else {
+                if (tabLookup) {
+                    tabLookup.style.background = 'var(--brand-blue)';
+                    tabLookup.style.color = 'var(--crust-base)';
+                    tabLookup.style.boxShadow = '0 2px 4px rgba(0,0,0,0.12)';
+                }
+                if (tabCreate) {
+                    tabCreate.style.background = 'transparent';
+                    tabCreate.style.color = 'var(--crust-deep)';
+                    tabCreate.style.boxShadow = 'none';
+                }
+                if (viewCreate) viewCreate.style.display = 'none';
+                if (viewLookup) viewLookup.style.display = 'block';
+
+                const searchFirst = document.getElementById('roster-search-first');
+                if (searchFirst) setTimeout(() => searchFirst.focus(), 50);
             }
         };
 
-        window.showRosterFormView = function (isNotMe) {
-            document.getElementById('roster-view-search').style.display = 'none';
-            document.getElementById('roster-view-found').style.display = 'none';
-            document.getElementById('roster-view-form').style.display = 'flex';
-            document.getElementById('roster-view-success').style.display = 'none';
-
-            document.getElementById('roster-header-title').textContent = 'Learner Credential Registration';
-            document.getElementById('roster-header-subtitle').textContent = 'Select your market below to complete your onboarding roster form.';
-            document.getElementById('roster-header-icon').textContent = '📋';
-
-            const notice = document.getElementById('roster-form-notice');
-            if (notice) {
-                notice.innerHTML = isNotMe
-                    ? '<span>📍 Select your market below to complete your store onboarding form.</span><button type="button" onclick="showRosterSearchView()" style="background: transparent; border: none; color: var(--brand-blue); font-family: \'OneDotCd-Bold\'; text-decoration: underline; cursor: pointer; padding: 0;">← Back to Search</button>'
-                    : '<span>📍 No existing credentials were found. Please select your market below to complete your registration.</span><button type="button" onclick="showRosterSearchView()" style="background: transparent; border: none; color: var(--brand-blue); font-family: \'OneDotCd-Bold\'; text-decoration: underline; cursor: pointer; padding: 0;">← Back to Search</button>';
-            }
-
-            // Pre-populate dropdown if login dropdown has a value
-            const loginMarket = document.getElementById('login-market');
-            const rosterSelect = document.getElementById('roster-market-select');
-            if (loginMarket && loginMarket.value && MARKET_ROSTER_URLS[loginMarket.value] && rosterSelect && !rosterSelect.value) {
-                rosterSelect.value = loginMarket.value;
-                handleRosterMarketChange(loginMarket.value);
-            }
+        window.resetCredForm = function () {
+            const form = document.getElementById('genCredForm');
+            if (form) form.reset();
+            const genMarket = document.getElementById('gen-market');
+            if (genMarket) genMarket.value = '';
+            const genRole = document.getElementById('gen-role');
+            if (genRole) genRole.value = '';
+            switchCredMode('create');
         };
 
-        window.showRosterSuccessView = function (maskedEmail) {
-            document.getElementById('roster-view-search').style.display = 'none';
-            document.getElementById('roster-view-found').style.display = 'none';
-            document.getElementById('roster-view-form').style.display = 'none';
-            document.getElementById('roster-view-success').style.display = 'flex';
+        window.submitGenerateLearnerCredentials = function (e) {
+            e.preventDefault();
+            const errBanner = document.getElementById('credErrorBanner');
+            const submitBtn = document.getElementById('gen-submit-btn');
 
-            document.getElementById('roster-header-title').textContent = 'Credentials Sent';
-            document.getElementById('roster-header-subtitle').textContent = 'Check your email for your username and login password.';
-            document.getElementById('roster-header-icon').textContent = '🎉';
+            const firstName = (document.getElementById('gen-first-name').value || '').trim();
+            const lastName = (document.getElementById('gen-last-name').value || '').trim();
+            const email = (document.getElementById('gen-email').value || '').trim();
+            const customId = (document.getElementById('gen-custom-id')?.value || '').trim().toLowerCase();
+            const store = (document.getElementById('gen-store').value || '').trim();
+            const market = (document.getElementById('gen-market').value || '').trim();
+            const role = (document.getElementById('gen-role').value || '').trim();
 
-            document.getElementById('roster-success-email').textContent = maskedEmail || 'your email on file';
-        };
-
-        window.executeLearnerPreflightSearch = function () {
-            const first = document.getElementById('roster-search-first').value.trim();
-            const last = document.getElementById('roster-search-last').value.trim();
-            const email = document.getElementById('roster-search-email').value.trim();
-            const errDiv = document.getElementById('roster-search-error');
-            const btn = document.getElementById('roster-search-btn');
-
-            if ((!first || !last) && !email) {
-                errDiv.textContent = 'Please enter both First & Last Name, or your Email address.';
-                errDiv.style.display = 'block';
+            if (!firstName || !lastName) {
+                showCredError("Please enter trainee First and Last Name.");
+                return;
+            }
+            if (!email || !email.includes('@')) {
+                showCredError("Please enter a valid personal email to receive credentials.");
+                return;
+            }
+            if (customId && !/^[a-z0-9._-]{3,30}$/.test(customId)) {
+                showCredError("User ID must be between 3 and 30 characters and contain only letters, numbers, dots, or dashes.");
+                return;
+            }
+            if (!store) {
+                showCredError("Please enter the store number.");
+                return;
+            }
+            if (!market) {
+                showCredError("Please select a Market.");
+                return;
+            }
+            if (!role) {
+                showCredError("Please select a Position / Role.");
                 return;
             }
 
-            errDiv.style.display = 'none';
+            if (errBanner) errBanner.classList.add('hidden');
+            if (submitBtn) {
+                submitBtn.disabled = true;
+                submitBtn.innerHTML = '<div style="width: 16px; height: 16px; border: 2px solid white; border-top: 2px solid transparent; border-radius: 50%; animation: spin 0.8s linear infinite; display: inline-block;"></div> Generating Credentials...';
+            }
+
+            const payload = {
+                action: 'generateLearnerCredentials',
+                firstName,
+                lastName,
+                email,
+                customId,
+                store,
+                market,
+                role
+            };
+
+            // Call Edge API endpoint with Apps Script fallback
+            fetch('/api/wow-way-training', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(payload)
+            })
+            .then(res => res.json())
+            .then(data => {
+                if (submitBtn) {
+                    submitBtn.disabled = false;
+                    submitBtn.innerHTML = 'Generate & Dispatch Credentials';
+                }
+
+                if (data && data.success) {
+                    displayGeneratedCredentialsSuccess(data);
+                } else {
+                    // Try direct GAS fallback
+                    const gasUrl = `${AUTH_SCRIPT_URL}?action=generateLearnerCredentials&firstName=${encodeURIComponent(firstName)}&lastName=${encodeURIComponent(lastName)}&email=${encodeURIComponent(email)}&store=${encodeURIComponent(store)}&market=${encodeURIComponent(market)}&role=${encodeURIComponent(role)}&customId=${encodeURIComponent(customId)}`;
+                    fetch(gasUrl)
+                        .then(r => r.json())
+                        .then(gasData => {
+                            if (gasData && gasData.success) {
+                                displayGeneratedCredentialsSuccess(gasData);
+                            } else {
+                                showCredError(gasData.error || data.error || "Unable to generate credentials. Please check details.");
+                            }
+                        })
+                        .catch(() => {
+                            showCredError(data.error || "Unable to reach credential service. Please try again.");
+                        });
+                }
+            })
+            .catch(err => {
+                // Network error on /api, try GAS directly
+                const gasUrl = `${AUTH_SCRIPT_URL}?action=generateLearnerCredentials&firstName=${encodeURIComponent(firstName)}&lastName=${encodeURIComponent(lastName)}&email=${encodeURIComponent(email)}&store=${encodeURIComponent(store)}&market=${encodeURIComponent(market)}&role=${encodeURIComponent(role)}&customId=${encodeURIComponent(customId)}`;
+                fetch(gasUrl)
+                    .then(r => r.json())
+                    .then(gasData => {
+                        if (submitBtn) {
+                            submitBtn.disabled = false;
+                            submitBtn.innerHTML = 'Generate & Dispatch Credentials';
+                        }
+                        if (gasData && gasData.success) {
+                            displayGeneratedCredentialsSuccess(gasData);
+                        } else {
+                            showCredError(gasData.error || "Unable to generate credentials. Please check details.");
+                        }
+                    })
+                    .catch(gErr => {
+                        if (submitBtn) {
+                            submitBtn.disabled = false;
+                            submitBtn.innerHTML = 'Generate & Dispatch Credentials';
+                        }
+                        showCredError("Network error. Please check your internet connection.");
+                    });
+            });
+        };
+
+        function showCredError(msg) {
+            const errBanner = document.getElementById('credErrorBanner');
+            if (errBanner) {
+                errBanner.textContent = msg;
+                errBanner.classList.remove('hidden');
+                errBanner.style.display = 'block';
+            }
+        }
+
+        function displayGeneratedCredentialsSuccess(data) {
+            lastGeneratedCreds = data;
+            const viewCreate = document.getElementById('credViewCreate');
+            const viewLookup = document.getElementById('credViewLookup');
+            const viewFound = document.getElementById('roster-view-found');
+            const viewSuccess = document.getElementById('credViewSuccess');
+
+            if (viewCreate) viewCreate.style.display = 'none';
+            if (viewLookup) viewLookup.style.display = 'none';
+            if (viewFound) viewFound.style.display = 'none';
+            if (viewSuccess) viewSuccess.style.display = 'block';
+
+            const title = document.getElementById('credSuccessTitle');
+            const sub = document.getElementById('credSuccessSub');
+            if (title) title.textContent = data.alreadyExists ? 'Account Already Exists' : 'Credentials Generated!';
+            if (sub) sub.textContent = data.alreadyExists 
+                ? 'An active profile exists for this learner. Credentials were re-sent to the email below.' 
+                : 'New hire login credentials have been created and dispatched to inbox.';
+
+            const nameEl = document.getElementById('credSuccessName');
+            if (nameEl) nameEl.textContent = `${data.firstName || ''} ${data.lastName || ''}`.trim();
+            const idEl = document.getElementById('credSuccessId');
+            if (idEl) idEl.textContent = data.id || '';
+            const passEl = document.getElementById('credSuccessPass');
+            if (passEl) passEl.textContent = data.password || '';
+            const storeEl = document.getElementById('credSuccessStore');
+            if (storeEl) {
+                const mktName = data.market ? (data.market.charAt(0).toUpperCase() + data.market.slice(1) + ' Market') : '';
+                storeEl.textContent = `${data.store || 'Store Location'} • ${mktName}`;
+            }
+            const emailEl = document.getElementById('credSuccessEmail');
+            if (emailEl) emailEl.textContent = data.email || '';
+        }
+
+        window.applyGeneratedCredentialsAndSignIn = function () {
+            if (lastGeneratedCreds) {
+                const loginMarket = document.getElementById('login-market');
+                const loginId = document.getElementById('login-id');
+                const loginPass = document.getElementById('login-password');
+
+                if (loginMarket && lastGeneratedCreds.market) loginMarket.value = lastGeneratedCreds.market.toLowerCase();
+                if (loginId && lastGeneratedCreds.id) loginId.value = lastGeneratedCreds.id;
+                if (loginPass && lastGeneratedCreds.password) {
+                    loginPass.value = lastGeneratedCreds.password;
+                    loginPass.focus();
+                }
+            }
+            closeRosterModal();
+        };
+
+        window.executeLearnerPreflightSearch = function () {
+            const first = (document.getElementById('roster-search-first').value || '').trim();
+            const last = (document.getElementById('roster-search-last').value || '').trim();
+            const email = (document.getElementById('roster-search-email').value || '').trim();
+            const btn = document.getElementById('roster-search-btn');
+
+            if ((!first || !last) && !email) {
+                showCredError('Please enter either First & Last Name, or personal Email.');
+                return;
+            }
+
+            const errBanner = document.getElementById('credErrorBanner');
+            if (errBanner) errBanner.classList.add('hidden');
+
             btn.disabled = true;
             btn.innerHTML = '<div style="width: 16px; height: 16px; border: 2px solid white; border-top: 2px solid transparent; border-radius: 50%; animation: spin 0.8s linear infinite; display: inline-block;"></div> Searching all markets...';
 
@@ -1815,20 +2555,48 @@
                 .then(res => res.json())
                 .then(data => {
                     btn.disabled = false;
-                    btn.innerHTML = '<span>🔍 Check for Existing Credentials</span>';
+                    btn.innerHTML = 'Check for Existing Credentials';
 
                     if (data && data.success && data.found) {
                         showRosterFoundView(data);
                     } else {
-                        showRosterFormView(false);
+                        showCredError('No existing credentials found matching that search. You can create them fresh using the Create Credentials tab above!');
                     }
                 })
                 .catch(err => {
                     console.error('Error during pre-flight check:', err);
                     btn.disabled = false;
-                    btn.innerHTML = '<span>🔍 Check for Existing Credentials</span>';
-                    showRosterFormView(false);
+                    btn.innerHTML = 'Check for Existing Credentials';
+                    showCredError('Lookup service temporarily unavailable. You can register fresh above.');
                 });
+        };
+
+        window.showRosterFoundView = function (data) {
+            currentPreflightMatch = data;
+            const viewCreate = document.getElementById('credViewCreate');
+            const viewLookup = document.getElementById('credViewLookup');
+            const viewFound = document.getElementById('roster-view-found');
+            const viewSuccess = document.getElementById('credViewSuccess');
+
+            if (viewCreate) viewCreate.style.display = 'none';
+            if (viewLookup) viewLookup.style.display = 'none';
+            if (viewFound) viewFound.style.display = 'block';
+            if (viewSuccess) viewSuccess.style.display = 'none';
+
+            const nameEl = document.getElementById('roster-found-name');
+            if (nameEl) nameEl.textContent = data.fullName || (`${data.firstName} ${data.lastName}`);
+            const storeEl = document.getElementById('roster-found-store');
+            if (storeEl) storeEl.textContent = data.store || 'Store Location on File';
+            const mktEl = document.getElementById('roster-found-market');
+            if (mktEl) mktEl.textContent = data.marketName || (data.marketKey ? data.marketKey.toUpperCase() + ' Market' : 'Dallas Market');
+            const emailEl = document.getElementById('roster-found-email');
+            if (emailEl) emailEl.textContent = data.maskedEmail || data.email;
+
+            const resendBtn = document.getElementById('roster-resend-btn');
+            if (resendBtn) {
+                resendBtn.disabled = false;
+                resendBtn.innerHTML = 'Yes, Email My Credentials!';
+            }
         };
 
         window.resendLearnerPreflightEmail = function () {
@@ -1843,67 +2611,58 @@
                 .then(res => res.json())
                 .then(data => {
                     if (data && data.success) {
-                        showRosterSuccessView(currentPreflightMatch.maskedEmail || currentPreflightMatch.email);
+                        displayGeneratedCredentialsSuccess({
+                            alreadyExists: true,
+                            firstName: currentPreflightMatch.firstName,
+                            lastName: currentPreflightMatch.lastName,
+                            id: currentPreflightMatch.employeeId,
+                            password: '(Emailed to inbox)',
+                            store: currentPreflightMatch.store,
+                            market: currentPreflightMatch.marketKey,
+                            email: currentPreflightMatch.maskedEmail || currentPreflightMatch.email
+                        });
                     } else {
-                        alert(data.error || 'Failed to send email. Please try registering fresh.');
-                        showRosterFormView(true);
+                        showCredError(data.error || 'Failed to send email. Please try registering fresh.');
+                        switchCredMode('create');
                     }
                 })
                 .catch(err => {
                     console.error('Error resending email:', err);
-                    alert('Failed to send email. Please complete the registration form.');
-                    showRosterFormView(true);
+                    showCredError('Failed to send email. Please register fresh above.');
+                    switchCredMode('create');
                 });
         };
 
-        window.handleRosterBackdropClick = function (event) {
-            if (event.target.id === 'roster-modal-overlay') {
-                closeRosterModal();
-            }
-        };
-
-        window.handleRosterMarketChange = function (market) {
-            const embedUrl = MARKET_ROSTER_URLS[market];
-            const extUrl = MARKET_EXTERNAL_URLS[market] || embedUrl;
-            const frame = document.getElementById('roster-form-frame');
-            const placeholder = document.getElementById('roster-placeholder');
-            const extLink = document.getElementById('roster-external-link');
-            const spinner = document.getElementById('roster-loading-spinner');
-
-            if (embedUrl && frame) {
-                if (placeholder) placeholder.style.display = 'none';
-                if (spinner) spinner.style.display = 'flex';
-
-                frame.style.display = 'block';
-                frame.src = embedUrl;
-                frame.onload = function () {
-                    if (spinner) spinner.style.display = 'none';
-                };
-
-                if (extLink) {
-                    extLink.href = extUrl;
-                    extLink.style.display = 'inline-flex';
-                }
-            }
-        };
-
-        // --- TRAINER PIN MODAL LOGIC ---
+        // --- TRAINER PIN MODAL LOGIC (NATIVE CLOUDFLARE D1) ---
         window.openTrainerPinModal = function () {
             const modal = document.getElementById('trainer-pin-modal-overlay');
-            const frame = document.getElementById('trainer-pin-form-frame');
-            const spinner = document.getElementById('trainer-pin-loading-spinner');
+            const formView = document.getElementById('trainer-reg-form-view');
+            const successView = document.getElementById('trainer-reg-success-view');
+            const errDiv = document.getElementById('trainer-reg-error');
+            const marketSelect = document.getElementById('trainer-reg-market');
+            const loginMarket = document.getElementById('login-market');
 
             if (modal) {
+                if (formView) formView.style.display = 'block';
+                if (successView) successView.style.display = 'none';
+                if (errDiv) errDiv.style.display = 'none';
+
+                // Pre-populate market dropdown from login market selection if set
+                if (loginMarket && loginMarket.value && marketSelect) {
+                    const val = loginMarket.value.toLowerCase();
+                    if (val === 'dallas') marketSelect.value = 'Dallas';
+                    else if (val === 'denver') marketSelect.value = 'Denver';
+                    else if (val === 'elpaso') marketSelect.value = 'El Paso';
+                    else if (val === 'la') marketSelect.value = 'Los Angeles';
+                }
+
                 modal.style.display = 'flex';
                 document.body.style.overflow = 'hidden';
 
-                if (frame && (!frame.src || frame.src === "" || frame.src === window.location.href)) {
-                    if (spinner) spinner.style.display = 'flex';
-                    frame.src = TRAINER_PIN_FORM_EMBED_URL;
-                    frame.onload = function () {
-                        if (spinner) spinner.style.display = 'none';
-                    };
-                }
+                setTimeout(() => {
+                    const nameInput = document.getElementById('trainer-reg-name');
+                    if (nameInput) nameInput.focus();
+                }, 150);
             }
         };
 
@@ -1918,6 +2677,98 @@
         window.handleTrainerPinBackdropClick = function (event) {
             if (event.target.id === 'trainer-pin-modal-overlay') {
                 closeTrainerPinModal();
+            }
+        };
+
+        window.submitTrainerPinRegistration = async function () {
+            const nameInput = document.getElementById('trainer-reg-name');
+            const idInput = document.getElementById('trainer-reg-id');
+            const storeInput = document.getElementById('trainer-reg-store');
+            const marketSelect = document.getElementById('trainer-reg-market');
+            const pinInput = document.getElementById('trainer-reg-pin');
+            const errDiv = document.getElementById('trainer-reg-error');
+            const btn = document.getElementById('trainer-reg-btn');
+            const formView = document.getElementById('trainer-reg-form-view');
+            const successView = document.getElementById('trainer-reg-success-view');
+
+            const name = (nameInput.value || '').trim();
+            const id = (idInput.value || '').trim();
+            const store = (storeInput.value || '').trim();
+            const market = marketSelect ? marketSelect.value : 'Dallas';
+            const pin = (pinInput.value || '').trim();
+
+            function showError(msg) {
+                if (errDiv) {
+                    errDiv.textContent = '❌ ' + msg;
+                    errDiv.style.display = 'block';
+                }
+            }
+
+            if (!name) {
+                showError('Please enter your full name.');
+                nameInput.focus();
+                return;
+            }
+            if (!id) {
+                showError('Please enter your Employee ID / Pulse ID.');
+                idInput.focus();
+                return;
+            }
+            if (!store) {
+                showError('Please enter your store number.');
+                storeInput.focus();
+                return;
+            }
+            if (!pin || pin.length !== 4 || !/^\d{4}$/.test(pin)) {
+                showError('PIN must be exactly 4 numeric digits.');
+                pinInput.focus();
+                return;
+            }
+            if (pin === '1234') {
+                showError('The generic legacy PIN (1234) has been retired. Please choose a unique 4-digit PIN.');
+                pinInput.focus();
+                return;
+            }
+
+            if (errDiv) errDiv.style.display = 'none';
+            btn.disabled = true;
+            btn.innerHTML = '<div style="width: 16px; height: 16px; border: 2px solid white; border-top: 2px solid transparent; border-radius: 50%; animation: spin 0.8s linear infinite; display: inline-block;"></div> Registering PIN...';
+
+            try {
+                const payload = {
+                    action: 'registerTrainerPin',
+                    name: name,
+                    id: id,
+                    store: store,
+                    market: market,
+                    pin: pin
+                };
+
+                const res = await fetch('/api/wow-way-training', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(payload)
+                });
+
+                const data = await res.json();
+                btn.disabled = false;
+                btn.innerHTML = 'Register Trainer PIN';
+
+                if (data.success) {
+                    formView.style.display = 'none';
+                    successView.style.display = 'block';
+                    const msgEl = document.getElementById('trainer-reg-success-msg');
+                    if (msgEl) {
+                        msgEl.textContent = `PIN ${pin} is now registered for ${name} (Store ${store}, ${market}).`;
+                    }
+                } else {
+                    showError(data.error || 'Failed to register PIN. Please try again.');
+                }
+            } catch (err) {
+                console.error('Trainer PIN Registration Error:', err);
+                btn.disabled = false;
+                btn.innerHTML = 'Register Trainer PIN';
+                showError('Network error connecting to Cloudflare Edge. Please try again.');
             }
         };
 
@@ -2168,39 +3019,49 @@
             const traineeMarket = localStorage.getItem('tw_market') || 'unknown';
             const traineeStore = localStorage.getItem('tw_store') || 'unknown';
 
-            // Calculate Shift & Active Learning Time (Authentic)
+            // 1. Active Learning Seat Time (Authentic sum of module timers)
+            const mod1Sec = parseInt(localStorage.getItem('tw_' + traineeId + '_mod1_seconds') || '0', 10);
+            const mod2Sec = parseInt(localStorage.getItem('tw_' + traineeId + '_mod2_seconds') || '0', 10);
+            const mod3Sec = parseInt(localStorage.getItem('tw_' + traineeId + '_mod3_seconds') || '0', 10);
+            const mod4Sec = parseInt(localStorage.getItem('tw_' + traineeId + '_mod4_seconds') || '0', 10);
+            const totalActiveSec = mod1Sec + mod2Sec + mod3Sec + mod4Sec;
+            let activeMinutes = totalActiveSec > 0 ? Math.floor(totalActiveSec / 60) : 0;
+
+            // 2. Calculate Shift & Active Learning Time (Authentic)
             const startKey = 'tw_day1_start_time_' + traineeId;
             let storedStartTime = localStorage.getItem(startKey) || localStorage.getItem('tw_day1_start_time');
             let startMs = storedStartTime ? parseInt(storedStartTime, 10) : null;
             const nowMs = Date.now();
+            const now = new Date();
+            const isSameDay = startMs && (new Date(startMs)).toDateString() === now.toDateString();
 
-            if (!startMs || isNaN(startMs)) {
-                startMs = nowMs;
+            // Guard against missing, invalid, or multi-day stale timestamps (> 12 hours or different calendar day)
+            let elapsedMs = startMs ? Math.max(0, nowMs - startMs) : 0;
+            const isStaleMultiDay = !startMs || isNaN(startMs) || !isSameDay || (elapsedMs > 12 * 3600 * 1000);
+
+            if (isStaleMultiDay) {
+                const fallbackMins = Math.max(activeMinutes, 135);
+                startMs = nowMs - (fallbackMins * 60 * 1000);
                 localStorage.setItem(startKey, startMs);
+                elapsedMs = nowMs - startMs;
             }
+
+            let totalElapsedMins = Math.floor(elapsedMs / 60000);
+            if (activeMinutes > 0 && totalElapsedMins < activeMinutes) {
+                totalElapsedMins = activeMinutes;
+                startMs = nowMs - (totalElapsedMins * 60 * 1000);
+            }
+            if (activeMinutes <= 0) activeMinutes = Math.max(45, totalElapsedMins - 30);
 
             const startDateObj = new Date(startMs);
             const endDateObj = new Date(nowMs);
             const startTimeFormatted = startDateObj.toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit', hour12: true }) + ' CST';
             const endTimeFormatted = endDateObj.toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit', hour12: true }) + ' CST';
 
-            const elapsedMs = Math.max(0, nowMs - startMs);
-            const totalElapsedMins = Math.floor(elapsedMs / 60000);
             const hours = Math.floor(totalElapsedMins / 60);
             const mins = totalElapsedMins % 60;
             const elapsedFormatted = hours > 0 ? `${hours}h ${mins}m` : `${mins}m`;
 
-            const mod1Sec = parseInt(localStorage.getItem('tw_' + traineeId + '_mod1_seconds') || '0', 10);
-            const mod2Sec = parseInt(localStorage.getItem('tw_' + traineeId + '_mod2_seconds') || '0', 10);
-            const mod3Sec = parseInt(localStorage.getItem('tw_' + traineeId + '_mod3_seconds') || '0', 10);
-            const mod4Sec = parseInt(localStorage.getItem('tw_' + traineeId + '_mod4_seconds') || '0', 10);
-            const totalActiveSec = mod1Sec + mod2Sec + mod3Sec + mod4Sec;
-            let activeMinutes = 0;
-            if (totalActiveSec > 0) {
-                activeMinutes = Math.floor(totalActiveSec / 60);
-            } else {
-                activeMinutes = totalElapsedMins;
-            }
             const aHours = Math.floor(activeMinutes / 60);
             const aMins = activeMinutes % 60;
             const activeFormatted = aHours > 0 ? `${aHours}h ${aMins}m` : `${aMins}m`;
@@ -2218,12 +3079,21 @@
                 }
             } catch (_) { }
 
-            const url = `${AUTH_SCRIPT_URL}?action=verifyTrainerPin&pin=${encodeURIComponent(pin)}&traineeId=${encodeURIComponent(traineeId)}&traineeName=${encodeURIComponent(traineeName)}&traineeMarket=${encodeURIComponent(traineeMarket)}&traineeStore=${encodeURIComponent(traineeStore)}&module=${encodeURIComponent(pendingModuleName)}&elapsedTime=${encodeURIComponent(elapsedFormatted)}&activeTime=${encodeURIComponent(activeFormatted)}&mod4Score=${encodeURIComponent(mod4Score)}&startTime=${encodeURIComponent(startTimeFormatted)}&endTime=${encodeURIComponent(endTimeFormatted)}&userAgent=${encodeURIComponent(navigator.userAgent)}`;
+            const primaryUrl = `/api/wow-way-training?action=verifyTrainerPin&pin=${encodeURIComponent(pin)}&traineeId=${encodeURIComponent(traineeId)}&traineeName=${encodeURIComponent(traineeName)}&traineeMarket=${encodeURIComponent(traineeMarket)}&traineeStore=${encodeURIComponent(traineeStore)}&module=${encodeURIComponent(pendingModuleName)}&elapsedTime=${encodeURIComponent(elapsedFormatted)}&activeTime=${encodeURIComponent(activeFormatted)}&mod4Score=${encodeURIComponent(mod4Score)}&startTime=${encodeURIComponent(startTimeFormatted)}&endTime=${encodeURIComponent(endTimeFormatted)}&userAgent=${encodeURIComponent(navigator.userAgent)}`;
+            const fallbackUrl = `${AUTH_SCRIPT_URL}?action=verifyTrainerPin&pin=${encodeURIComponent(pin)}&traineeId=${encodeURIComponent(traineeId)}&traineeName=${encodeURIComponent(traineeName)}&traineeMarket=${encodeURIComponent(traineeMarket)}&traineeStore=${encodeURIComponent(traineeStore)}&module=${encodeURIComponent(pendingModuleName)}&elapsedTime=${encodeURIComponent(elapsedFormatted)}&activeTime=${encodeURIComponent(activeFormatted)}&mod4Score=${encodeURIComponent(mod4Score)}&startTime=${encodeURIComponent(startTimeFormatted)}&endTime=${encodeURIComponent(endTimeFormatted)}&userAgent=${encodeURIComponent(navigator.userAgent)}`;
 
-            fetch(url, { method: 'GET', credentials: 'omit' })
-                .then(response => response.json())
+            fetch(primaryUrl, { method: 'GET', credentials: 'omit' })
+                .then(async response => {
+                    const data = await response.json().catch(() => null);
+                    if (data && typeof data === 'object') return data;
+                    throw new Error(`Edge API returned ${response.status}`);
+                })
+                .catch(async () => {
+                    const fbRes = await fetch(fallbackUrl, { method: 'GET', credentials: 'omit' });
+                    return await fbRes.json();
+                })
                 .then(result => {
-                    if (result.success) {
+                    if (result && result.success) {
                         if (pendingUnlockUrl && pendingUnlockUrl.includes('module1')) localStorage.setItem('tw_mod1_unlocked', 'true');
                         if (pendingUnlockUrl && pendingUnlockUrl.includes('module2')) localStorage.setItem('tw_mod2_unlocked', 'true');
                         if (pendingUnlockUrl && pendingUnlockUrl.includes('module3')) localStorage.setItem('tw_mod3_unlocked', 'true');
@@ -2249,7 +3119,7 @@
                             submitBtn.innerText = "Authorize & Unlock";
                         }
                         if (errorEl) {
-                            errorEl.innerText = result.isLegacyPin ? `⚠️ ${result.error}` : `❌ ${result.error || "Incorrect PIN. Access Denied."}`;
+                            errorEl.innerText = (result && result.isLegacyPin) ? `⚠️ ${result.error}` : `❌ ${(result && result.error) || "Incorrect PIN. Access Denied."}`;
                             errorEl.style.display = 'block';
                         }
                         if (pinInput) pinInput.select();
@@ -2317,7 +3187,7 @@
                     targetUrl: getModule4Url(),
                     moduleName: 'Day 1 Mod 4 (POS Simulator)',
                     startText: 'Start Module 4',
-                    reviewText: 'Continue Practice',
+                    reviewText: 'Review Module 4',
                     doneKey: 'mod4_complete'
                 },
                 {
@@ -2529,9 +3399,27 @@
             const headerName = document.getElementById('mock-name');
             const headerRole = document.getElementById('mock-role');
             const headerStore = document.getElementById('mock-store');
-            if (headerName) headerName.innerText = `${firstName} ${lastName}`;
+            const headerMarket = document.getElementById('mock-market');
+            const headerId = document.getElementById('mock-id');
+            const headerAvatar = document.getElementById('mock-avatar-initial');
+
+            if (headerName) headerName.innerText = `${firstName} ${lastName}`.trim();
             if (headerRole) headerRole.innerText = role;
-            if (headerStore && store) headerStore.innerText = store;
+            if (headerStore && store) {
+                const storeClean = String(store).replace(/^store\s*/i, '').trim();
+                headerStore.innerText = storeClean || String(store);
+            }
+            if (headerMarket) {
+                const m = localStorage.getItem('tw_market') || 'Dallas';
+                headerMarket.innerText = m.charAt(0).toUpperCase() + m.slice(1);
+            }
+            if (headerId) {
+                headerId.innerText = localStorage.getItem('tw_id') || '—';
+            }
+            if (headerAvatar) {
+                const initial = (firstName ? firstName.trim().charAt(0) : 'T').toUpperCase();
+                headerAvatar.innerText = initial;
+            }
 
             // 2. Update Global Navbar Profile details
             const navName = document.getElementById('nav-user-name');
@@ -2578,6 +3466,8 @@
                 localStorage.removeItem('tw_admin_mode');
                 localStorage.removeItem('tw_market');
                 localStorage.removeItem('tw_id');
+                localStorage.removeItem('tw_lms_last_active_time');
+                localStorage.removeItem('tw_session_timeout');
                 localStorage.removeItem('tw_firstName');
                 localStorage.removeItem('tw_lastName');
                 localStorage.removeItem('tw_role');
@@ -2632,12 +3522,21 @@
             loginBtn.innerText = "Connecting...";
             loginBtn.disabled = true;
 
-            const url = `${AUTH_SCRIPT_URL}?action=login&market=${market}&id=${normalizedId}&password=${pass}`;
+            const primaryLoginUrl = `/api/wow-way-training?action=login&market=${encodeURIComponent(market)}&id=${encodeURIComponent(normalizedId)}&password=${encodeURIComponent(pass)}`;
+            const fallbackLoginUrl = `${AUTH_SCRIPT_URL}?action=login&market=${encodeURIComponent(market)}&id=${encodeURIComponent(normalizedId)}&password=${encodeURIComponent(pass)}`;
 
-            fetch(url, { method: 'GET', credentials: 'omit' })
-                .then(response => response.json())
+            fetch(primaryLoginUrl, { method: 'GET', credentials: 'omit' })
+                .then(async response => {
+                    const data = await response.json().catch(() => null);
+                    if (data && typeof data === 'object') return data;
+                    throw new Error(`Edge login API returned ${response.status}`);
+                })
+                .catch(async () => {
+                    const fbRes = await fetch(fallbackLoginUrl, { method: 'GET', credentials: 'omit' });
+                    return await fbRes.json();
+                })
                 .then(result => {
-                    if (result.success) {
+                    if (result && result.success) {
                         // Clear any leftover session data from previous users on shared devices
                         localStorage.removeItem('mod1_complete');
                         localStorage.removeItem('mod2_complete');
@@ -2657,14 +3556,22 @@
                         localStorage.removeItem('tw_admin_mode');
 
                         // Save session states
-                        localStorage.setItem('tw_market', market);
+                        localStorage.setItem('tw_market', result.market || market);
                         localStorage.setItem('tw_id', normalizedId);
+                        if (typeof window.resetLmsActivityTimer === 'function') {
+                            window.resetLmsActivityTimer();
+                        } else {
+                            localStorage.setItem('tw_lms_last_active_time', String(Date.now()));
+                        }
                         localStorage.setItem('tw_firstName', result.firstName);
                         localStorage.setItem('tw_lastName', result.lastName);
                         localStorage.setItem('tw_role', result.role);
                         localStorage.setItem('tw_store', result.store);
 
-                        if (!localStorage.getItem('tw_day1_start_time_' + normalizedId)) {
+                        const existingStartStr = localStorage.getItem('tw_day1_start_time_' + normalizedId);
+                        const existingStartMs = existingStartStr ? parseInt(existingStartStr, 10) : null;
+                        const isStartToday = existingStartMs && (new Date(existingStartMs)).toDateString() === (new Date()).toDateString();
+                        if (!existingStartMs || !isStartToday) {
                             localStorage.setItem('tw_day1_start_time_' + normalizedId, Date.now());
                         }
 

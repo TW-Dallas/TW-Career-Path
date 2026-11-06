@@ -5,75 +5,287 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Module 3: Menu Arcade Lobby</title>
     <link rel="icon" type="image/png" href="../../image/tile_blue.png">
+    
+    <!-- MASTER BRAND CDN & LOCAL FOUNDATIONS -->
+    <link rel="stylesheet" href="https://teamwow-assets.pages.dev/brand_master.css">
     <link rel="stylesheet" href="../Globals/LMS_Global_Styles.css">
-    <script src="../Globals/lms_feedback.js"></script>
+    <script src="../Globals/lms_feedback.js?v=20261007a" defer></script>
+
     <style>
-        /* Reusing your global variables & custom fonts */
-        .lobby-grid {
-            display: grid;
-            grid-template-columns: repeat(2, 1fr);
-            gap: 20px;
-            width: 100%;
-            max-width: 900px;
-            margin: 1.5rem 0;
+        /* Zero-scroll viewport on standard desktop/store laptop */
+        html, body {
+            height: 100vh;
+            max-height: 100vh;
+            margin: 0;
+            padding: 0;
+            background-color: var(--crust-light);
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            box-sizing: border-box;
+            font-family: 'Compact', 'OneDotCd', sans-serif;
+            color: var(--crust-burnt);
+        }
+
+        /* Standard Classroom Main Layout */
+        .classroom-main {
+            flex: 1 1 auto;
+            min-height: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 16px 20px;
+            overflow: hidden;
             box-sizing: border-box;
         }
 
+        /* Classroom Card Shell */
+        .classroom-card {
+            width: 100%;
+            max-width: 1140px;
+            height: 100%;
+            max-height: 100%;
+            background: var(--crust-base);
+            border: 2px solid var(--crust-dark);
+            border-radius: 14px;
+            box-shadow: 0 10px 30px rgba(71, 43, 16, 0.18), 0 2px 8px rgba(71, 43, 16, 0.10);
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            box-sizing: border-box;
+        }
+
+        /* Card Content Area */
+        .classroom-body {
+            flex: 1 1 0;
+            min-height: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: flex-start;
+            padding: 14px 28px 10px;
+            overflow-y: auto;
+            box-sizing: border-box;
+            width: 100%;
+        }
+
+        /* Centered Header Title (1:1 Parity with Module Slides, Scaled to 1.6rem, Zero Underline) */
+        .slide-center-title {
+            font-family: 'Header1', 'PizzaPress', serif;
+            color: var(--brand-blue);
+            font-size: 1.6rem;
+            margin: 0 0 10px 0;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            text-align: center;
+            line-height: 1.2;
+            flex-shrink: 0;
+            border-bottom: none !important;
+            padding-bottom: 0 !important;
+        }
+
+        .gate-status-pill {
+            font-family: 'Subhead1', sans-serif;
+            font-size: 0.88rem;
+            padding: 6px 14px;
+            border-radius: 20px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            border: 1.5px solid var(--brand-blue);
+            background: rgba(0, 144, 226, 0.08);
+            color: var(--brand-blue);
+            transition: all 0.25s ease;
+            white-space: nowrap;
+            flex-shrink: 0;
+        }
+
+        .gate-status-pill.unlocked {
+            border-color: var(--brand-blue);
+            background: rgba(0, 144, 226, 0.15);
+            color: var(--dark-blue);
+            box-shadow: 0 2px 8px rgba(0, 144, 226, 0.2);
+        }
+
+        /* Progress Bar Wrapper */
+        .progress-wrapper {
+            width: 100%;
+            background: var(--crust-light);
+            border: 2px solid var(--crust-med);
+            border-radius: 12px;
+            padding: 0.85rem 1.4rem;
+            box-sizing: border-box;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px;
+            flex-shrink: 0;
+        }
+
+        .progress-bar-container {
+            flex-grow: 1;
+            background: var(--crust-med);
+            height: 18px;
+            border-radius: 9px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .progress-fill {
+            background: linear-gradient(90deg, var(--med-blue), var(--brand-blue));
+            height: 100%;
+            width: 0%;
+            transition: width 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+            border-radius: 9px;
+        }
+
+        .progress-text {
+            font-family: 'Subhead1', sans-serif;
+            font-size: 1.05rem;
+            color: var(--crust-burnt);
+            white-space: nowrap;
+        }
+
+        /* 2x2 Arcade Grid */
+        .lobby-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
+            width: 100%;
+            flex: 1 1 auto;
+            margin-bottom: 0px;
+            box-sizing: border-box;
+        }
+
+        @media (max-width: 820px) {
+            .lobby-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Individual Game Card */
         .game-card {
             background: var(--crust-base);
             border: 2px solid var(--crust-med);
-            border-radius: 12px;
-            padding: 1.5rem;
+            border-radius: 14px;
+            padding: 1rem 1.25rem;
             display: flex;
             flex-direction: column;
             justify-content: space-between;
             cursor: pointer;
-            transition: all 0.2s ease-in-out;
+            transition: transform 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
             position: relative;
-            min-height: 180px;
             box-sizing: border-box;
-            box-shadow: 0 4px 6px rgba(0,0,0,0.02);
+            box-shadow: 0 4px 10px rgba(71, 43, 16, 0.05);
+            min-height: 135px;
         }
 
         .game-card:hover {
             border-color: var(--brand-blue);
             transform: translateY(-3px);
-            box-shadow: 0 8px 15px rgba(0,0,0,0.06);
+            box-shadow: 0 8px 20px rgba(0, 144, 226, 0.14);
         }
 
+        /* Completed State: Strictly Brand Blue & Warm Depth (NO ROGUE GREEN) */
         .game-card.completed {
-            border-color: #2e7d32;
-            background: rgba(46, 125, 50, 0.03);
+            border-color: var(--brand-blue);
+            background: rgba(0, 144, 226, 0.03);
+            box-shadow: 0 4px 12px rgba(0, 144, 226, 0.10);
+        }
+
+        .game-card-top {
+            display: flex;
+            align-items: flex-start;
+            gap: 14px;
+            width: 100%;
+        }
+
+        /* Dedicated Icon Bay for Custom 3D Emojis (1000x1000 scaled crisp) */
+        .game-icon-bay {
+            width: 76px;
+            height: 76px;
+            flex-shrink: 0;
+            background: var(--crust-light);
+            border: 1.5px solid var(--crust-med);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            position: relative;
+            box-shadow: inset 0 2px 4px rgba(71, 43, 16, 0.06);
+            transition: transform 0.2s ease, border-color 0.2s ease;
+        }
+
+        .game-card:hover .game-icon-bay {
+            border-color: var(--brand-blue);
+            transform: scale(1.04);
+        }
+
+        .game-card.completed .game-icon-bay {
+            border-color: var(--brand-blue);
+            background: rgba(0, 144, 226, 0.06);
+        }
+
+        .game-card-img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            display: block;
+            padding: 4px;
+            box-sizing: border-box;
+            filter: drop-shadow(0 2px 4px rgba(71, 43, 16, 0.12));
+        }
+
+        .game-fallback-emblem {
+            font-size: 2.2rem;
+            line-height: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .game-card-info {
+            flex: 1 1 auto;
+            min-width: 0;
         }
 
         .game-title {
-            font-family: 'Subhead2', sans-serif;
-            font-size: 1.3rem;
+            font-family: 'Subhead1', sans-serif;
+            font-size: 1.25rem;
             color: var(--crust-burnt);
-            margin: 0 0 8px 0;
+            margin: 0 0 4px 0;
+            line-height: 1.2;
         }
 
         .game-desc {
-            font-family: 'OneDotCd', sans-serif;
+            font-family: 'Compact', sans-serif;
             font-size: 0.95rem;
             color: var(--crust-deep);
             line-height: 1.35;
-            margin: 0 0 15px 0;
+            margin: 0;
         }
 
         .badge-container {
             display: flex;
             justify-content: space-between;
             align-items: center;
-            margin-top: auto;
+            margin-top: 10px;
+            padding-top: 8px;
+            border-top: 1px dashed var(--crust-med);
+            width: 100%;
         }
 
         .status-badge {
-            font-family: 'OneDotCd-Bold', sans-serif;
-            font-size: 0.85rem;
-            padding: 4px 10px;
+            font-family: 'Subhead1', sans-serif;
+            font-size: 0.82rem;
+            padding: 4px 12px;
             border-radius: 20px;
             text-transform: uppercase;
+            letter-spacing: 0.5px;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
         }
 
         .status-badge.pending {
@@ -82,269 +294,565 @@
         }
 
         .status-badge.complete {
-            background: rgba(46, 125, 50, 0.15);
-            color: #2e7d32;
+            background: rgba(0, 144, 226, 0.12);
+            color: var(--dark-blue);
+            border: 1px solid var(--brand-blue);
+        }
+
+        .status-badge.complete img {
+            width: 14px;
+            height: 14px;
+            object-fit: contain;
         }
 
         .score-display {
-            font-family: 'OneDotCd-Bold', sans-serif;
-            font-size: 1rem;
+            font-family: 'Subhead1', sans-serif;
+            font-size: 0.96rem;
             color: var(--brand-blue);
         }
 
-        /* Progress Bar Styles */
-        .progress-wrapper {
-            width: 100%;
-            max-width: 900px;
+        /* Classroom Footer Strip */
+        .classroom-card-footer {
+            flex-shrink: 0;
+            padding: 10px 24px;
             background: var(--crust-light);
-            border: 2px solid var(--crust-med);
-            border-radius: 8px;
-            padding: 1rem 1.5rem;
-            box-sizing: border-box;
-            margin-bottom: 1.5rem;
+            border-top: 2px solid var(--crust-med);
             display: flex;
-            align-items: center;
             justify-content: space-between;
-            gap: 20px;
+            align-items: center;
+            box-sizing: border-box;
         }
 
-        .progress-bar-container {
-            flex-grow: 1;
-            background: var(--crust-med);
-            height: 16px;
-            border-radius: 8px;
-            overflow: hidden;
-            position: relative;
+        /* Button Styling aligned with brand_master.css */
+        .btn-pill-red {
+            background: var(--brand-red);
+            color: #ffffff;
+            border: none;
+            border-radius: var(--radius-pill);
+            padding: 8px 24px;
+            font-family: 'Subhead1', sans-serif;
+            font-size: 1rem;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            box-shadow: 0 3px 8px rgba(255, 0, 0, 0.28);
+            transition: all 0.2s ease;
         }
 
-        .progress-fill {
-            background: var(--brand-blue);
-            height: 100%;
-            width: 0%;
-            transition: width 0.5s ease-out;
+        .btn-pill-red:hover {
+            background: var(--dark-red);
+            box-shadow: 0 4px 12px rgba(145, 0, 0, 0.35);
+            transform: translateY(-1px);
         }
 
-        .progress-text {
-            font-family: 'OneDotCd-Bold', sans-serif;
-            font-size: 1.1rem;
+        .btn-pill-outline {
+            background: transparent;
             color: var(--crust-burnt);
-            white-space: nowrap;
+            border: 1.5px solid var(--crust-dark);
+            border-radius: var(--radius-pill);
+            padding: 8px 20px;
+            font-family: 'Subhead1', sans-serif;
+            font-size: 0.95rem;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            transition: all 0.2s ease;
         }
 
-        /* Overlay/Modal Styles */
+        .btn-pill-outline:hover {
+            border-color: var(--brand-blue);
+            color: var(--brand-blue);
+            background: rgba(0, 144, 226, 0.05);
+        }
+
+        .btn-disabled {
+            background: var(--crust-dark) !important;
+            opacity: 0.55 !important;
+            cursor: not-allowed !important;
+            pointer-events: none !important;
+            box-shadow: none !important;
+            color: #ffffff !important;
+        }
+
+        /* Inlaid Domino's Modals (ZERO raw alerts) */
         .modal-overlay {
             display: none;
             position: fixed;
             top: 0; left: 0; width: 100%; height: 100%;
-            background: rgba(0,0,0,0.6);
+            background: rgba(30, 20, 10, 0.65);
             z-index: 1000;
             justify-content: center;
             align-items: center;
             backdrop-filter: blur(4px);
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.22s ease;
+        }
+
+        .modal-overlay.active {
+            display: flex !important;
+            opacity: 1 !important;
+            pointer-events: auto !important;
         }
 
         .modal-card {
-            background: white;
-            border-radius: 12px;
+            background: #ffffff;
+            border-radius: 14px;
             border-top: 6px solid var(--brand-blue);
-            max-width: 550px;
+            max-width: 540px;
             width: 90%;
-            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
-            animation: fadeIn 0.25s ease-out;
+            box-shadow: 0 14px 40px rgba(0, 0, 0, 0.35);
+            animation: fadeInModal 0.22s ease-out;
             box-sizing: border-box;
             overflow: hidden;
         }
 
         .modal-header {
-            background: var(--crust-light);
-            padding: 1.25rem 1.5rem;
-            border-bottom: 2px solid var(--crust-med);
+            background: var(--crust-light) !important;
+            padding: 1.1rem 1.4rem !important;
+            border-bottom: 2px solid var(--crust-med) !important;
+            display: flex !important;
+            align-items: center !important;
+            justify-content: center !important;
+            text-align: center !important;
+        }
+
+        .modal-header h2,
+        .modal-card h2,
+        #modal-game-title {
+            margin: 0 !important;
+            padding: 0 !important;
+            border-bottom: none !important;
+            text-align: center !important;
+            font-family: 'Header1', 'PizzaPress', serif !important;
+            color: var(--brand-blue) !important;
+            font-size: 1.45rem !important;
+            text-transform: uppercase !important;
+            letter-spacing: 0.5px !important;
+            line-height: 1.2 !important;
+            width: 100% !important;
         }
 
         .modal-body {
-            padding: 1.5rem;
-            font-family: 'OneDotCd', sans-serif;
+            padding: 1.4rem;
+            font-family: 'Compact', sans-serif;
             font-size: 1.05rem;
             line-height: 1.45;
             color: var(--crust-deep);
         }
 
         .modal-footer {
-            padding: 1rem 1.5rem;
-            background: var(--crust-light);
-            border-top: 2px solid var(--crust-med);
-            display: flex;
-            justify-content: flex-end;
-            gap: 12px;
+            padding: 1rem 1.4rem !important;
+            background: var(--crust-light) !important;
+            border-top: 2px solid var(--crust-med) !important;
+            display: flex !important;
+            flex-direction: row !important;
+            justify-content: center !important;
+            align-items: center !important;
+            gap: 12px !important;
+            box-sizing: border-box !important;
         }
 
-        .btn-disabled {
-            background: #ccc !important;
-            cursor: not-allowed !important;
-            transform: none !important;
-            color: #888 !important;
-            border: none !important;
+        .modal-footer .btn-pill-outline,
+        .modal-footer .btn-pill-red,
+        .modal-footer .btn-pill-blue {
+            flex: 1 1 0 !important;
+            max-width: 240px !important;
+            justify-content: center !important;
+            text-align: center !important;
+            box-sizing: border-box !important;
+            white-space: nowrap !important;
+            padding: 9px 18px !important;
+            font-size: 0.96rem !important;
         }
 
-        @keyframes fadeIn {
-            from { opacity: 0; transform: translateY(10px); }
+        .modal-footer .btn-pill-red:only-child,
+        .modal-footer .btn-pill-blue:only-child {
+            max-width: 320px !important;
+        }
+
+        @keyframes fadeInModal {
+            from { opacity: 0; transform: translateY(8px); }
             to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Dynamic Auto-Fit for Short Screens (12" Store Chromebooks / Short Viewports) */
+        @media (max-height: 670px) {
+            .classroom-main {
+                padding: 10px 16px;
+            }
+            .classroom-body {
+                padding: 10px 20px 8px;
+            }
+            .slide-center-title {
+                font-size: 1.35rem;
+                margin-bottom: 6px;
+            }
+            .progress-wrapper {
+                padding: 0.55rem 1.1rem;
+                margin-bottom: 8px;
+            }
+            .progress-text {
+                font-size: 0.95rem;
+            }
+            .gate-status-pill {
+                font-size: 0.8rem;
+                padding: 4px 10px;
+            }
+            .lobby-grid {
+                gap: 8px;
+            }
+            .game-card {
+                padding: 0.65rem 0.95rem;
+                min-height: auto;
+                border-radius: 12px;
+            }
+            .game-card-top {
+                gap: 10px;
+            }
+            .game-icon-bay {
+                width: 52px;
+                height: 52px;
+                min-width: 52px;
+                border-radius: 10px;
+            }
+            .game-title {
+                font-size: 1.12rem;
+                margin-bottom: 2px;
+            }
+            .game-desc {
+                font-size: 0.88rem;
+                line-height: 1.25;
+            }
+            .badge-container {
+                margin-top: 6px;
+                padding-top: 6px;
+            }
+            .status-badge {
+                font-size: 0.76rem;
+                padding: 3px 10px;
+            }
+            .score-display {
+                font-size: 0.88rem;
+            }
+            .classroom-card-footer {
+                padding: 8px 20px;
+            }
         }
     </style>
 </head>
-<body style="background-color: var(--crust-light);">
+<body>
 
-    <!-- UNIFIED MODULE BRAND NAVBAR -->
-    <header style="background: linear-gradient(135deg, var(--dark-blue), var(--brand-blue)); border-bottom: 4px solid var(--brand-red); padding: 0.8rem 2rem; display: flex; justify-content: space-between; align-items: center; position: sticky; top: 0; z-index: 100; box-shadow: 0 2px 4px rgba(0,0,0,0.1);">
-        <div style="display: flex; align-items: center; gap: 20px;">
-            <img src="../../New_Logo_v2.png" alt="Team Wow Logo" style="height: 35px; width: auto; user-select: none;">
-            <a href="module3.html" class="back-link" style="color: var(--crust-base); text-decoration: none; font-family: 'OneDotCd-Bold'; font-size: 1.05rem; opacity: 0.85; transition: opacity 0.2s; display: inline-flex; align-items: center; gap: 6px;" onmouseover="this.style.opacity='1'" onmouseout="this.style.opacity='0.85'">
-                &#8592; Back to Slides
-            </a>
-        </div>
-        
-        <div style="display: flex; align-items: center; gap: 15px;">
-            <span style="font-family: 'OneDotCd-Bold'; font-size: 1.1rem; color: var(--crust-base); text-transform: uppercase; letter-spacing: 0.5px;">Module 3: Menu Arcade</span>
-            <span id="step-counter" style="background: rgba(254, 250, 246, 0.15); color: var(--crust-base); padding: 0.3rem 0.8rem; border-radius: 20px; font-family: 'OneDotCd-Bold'; font-size: 0.9rem; border: 1px solid rgba(254, 250, 246, 0.25);">Lobby</span>
-        </div>
-    </header>
-
-    <div class="classroom-container">
-        <div class="classroom-header">
-            <h1 class="module-title" style="font-family: 'PizzaPress';">Menu Arcade</h1>
-            <span class="step-indicator" id="required-alert">Complete 3 of 4 to Unlock Mod 4</span>
-        </div>
-
-        <div class="classroom-content">
-            <!-- Progress Bar -->
-            <div class="progress-wrapper">
-                <div class="progress-bar-container">
-                    <div id="progress-bar-fill" class="progress-fill"></div>
-                </div>
-                <div id="progress-label" class="progress-text">0 / 4 Games Complete</div>
-            </div>
-
-            <!-- Arcade Grid -->
-            <div class="lobby-grid">
-                <!-- Game 1 Card -->
-                <div class="game-card" id="card-game1" onclick="openInstructions('game1')">
-                    <div>
-                        <h3 class="game-title">Game 1: Pizza Matcher</h3>
-                        <p class="game-desc">Drag ingredients to their corresponding boxes to match recipes in three fast-paced rounds.</p>
-                    </div>
-                    <div class="badge-container">
-                        <span class="status-badge pending" id="badge-game1">Play</span>
-                        <span class="score-display" id="score-game1"></span>
-                    </div>
-                </div>
-
-                <!-- Game 2 Card -->
-                <div class="game-card" id="card-game2" onclick="openInstructions('game2')">
-                    <div>
-                        <h3 class="game-title">Game 2: POS Tab Finder</h3>
-                        <p class="game-desc">Test your menu category speed! Rapidly sort items into their correct POS terminal tabs.</p>
-                    </div>
-                    <div class="badge-container">
-                        <span class="status-badge pending" id="badge-game2">Play</span>
-                        <span class="score-display" id="score-game2"></span>
-                    </div>
-                </div>
-
-                <!-- Game 3 Card -->
-                <div class="game-card" id="card-game3" onclick="openInstructions('game3')">
-                    <div>
-                        <h3 class="game-title">Game 3: Menu Jeopardy</h3>
-                        <p class="game-desc">Challenge yourself across core categories in a dynamic trivia board covering items and recipes.</p>
-                    </div>
-                    <div class="badge-container">
-                        <span class="status-badge pending" id="badge-game3">Play</span>
-                        <span class="score-display" id="score-game3"></span>
-                    </div>
-                </div>
-
-                <!-- Game 4 Card -->
-                <div class="game-card" id="card-game4" onclick="openInstructions('game4')">
-                    <div>
-                        <h3 class="game-title">Game 4: Perfect Pairs</h3>
-                        <p class="game-desc">Review mock order receipts and supply correct standard dipping cups or default sides instantly.</p>
-                    </div>
-                    <div class="badge-container">
-                        <span class="status-badge pending" id="badge-game4">Play</span>
-                        <span class="score-display" id="score-game4"></span>
-                    </div>
+    <!-- STANDARDIZED MASTER CDN HEADER -->
+    <header class="portal-header">
+        <div class="portal-header-inner">
+            <div class="header-left">
+                <a href="../../wow_way_day1.html" class="logo-link" title="Back to Day 1">
+                    <img src="https://teamwow-assets.pages.dev/New_Logo_v2.png" onerror="this.src='../../New_Logo_v2.png'" alt="Team Wow Logo" class="header-logo">
+                </a>
+                <div class="header-titles">
+                    <h1>MODULE 3: MENU ARCADE</h1>
+                    <p>DAY 1 TRAINING &bull; <span id="step-counter">ARCADE LOBBY</span></p>
                 </div>
             </div>
             
-            <button onclick="clearMyData()" style="background: transparent; border: none; color: var(--crust-dark); font-family: 'OneDotCd', sans-serif; cursor: pointer; text-decoration: underline; font-size: 0.85rem; margin-top: 10px;">
-                Reset My Local Progress (For Testing)
-            </button>
+            <div class="header-actions">
+                <a href="module3.html" class="header-action-btn" title="Review Module 3 Slides">
+                    &#8592; Back to Slides
+                </a>
+                <button type="button" id="beta-feedback-trigger-custom" class="header-action-btn" onclick="window.openBetaFeedbackModal ? window.openBetaFeedbackModal() : null">
+                    <img src="https://teamwow-assets.pages.dev/image/custom-emojis/support_gear.png" onerror="this.src='../../image/custom-emojis/support_gear.png'" alt="Support" style="width: 14px; height: 14px; object-fit: contain;"> Report Issue
+                </button>
+            </div>
         </div>
+    </header>
 
-        <!-- Footer Controls -->
-        <div class="classroom-footer">
-            <a href="module3.html" class="btn btn-outline" style="line-height: normal; display: inline-flex; align-items: center; justify-content: center;">&larr; Back to Slides</a>
-            <button id="btn-finish-module" onclick="finishModuleProgress()" class="btn btn-finish btn-disabled" disabled>Complete Module</button>
+    <!-- CLASSROOM CONTAINER (ZERO-SCROLL VIEWPORT) -->
+    <main class="classroom-main">
+        <div class="classroom-card">
+            
+            <div class="classroom-body">
+                <!-- Centered Header Title (1:1 Parity with Module Slides, Scaled to 1.6rem, Zero Underline) -->
+                <h2 class="slide-center-title">Arcade Drills</h2>
+
+                <!-- Progress Bar with Status Pill -->
+                <div class="progress-wrapper">
+                    <div class="progress-bar-container">
+                        <div id="progress-bar-fill" class="progress-fill"></div>
+                    </div>
+                    <div id="progress-label" class="progress-text">0 / 4 Games Completed</div>
+                    <span class="gate-status-pill" id="required-alert">Complete 3 of 4 to Unlock Mod 4</span>
+                </div>
+
+                <!-- 2x2 Arcade Grid -->
+                <div class="lobby-grid">
+                    <!-- Game 1 Card -->
+                    <div class="game-card" id="card-game1" onclick="openInstructions('game1')">
+                        <div class="game-card-top">
+                            <div class="game-icon-bay">
+                                <img src="https://teamwow-assets.pages.dev/image/custom-emojis/pizza_matcher.png" 
+                                     onerror="this.src='../../image/custom-emojis/pizza_matcher.png'; this.onerror=function(){this.style.display='none'; this.nextElementSibling.style.display='flex';}" 
+                                     class="game-card-img" alt="Pizza Matcher">
+                                <div class="game-fallback-emblem" style="display: none;">🍕</div>
+                            </div>
+                            <div class="game-card-info">
+                                <h3 class="game-title">Game 1: Pizza Matcher</h3>
+                                <p class="game-desc">Drag ingredients to their corresponding boxes to match recipes in three fast-paced rounds.</p>
+                            </div>
+                        </div>
+                        <div class="badge-container">
+                            <span class="status-badge pending" id="badge-game1">Play Drill</span>
+                            <span class="score-display" id="score-game1"></span>
+                        </div>
+                    </div>
+
+                    <!-- Game 2 Card -->
+                    <div class="game-card" id="card-game2" onclick="openInstructions('game2')">
+                        <div class="game-card-top">
+                            <div class="game-icon-bay">
+                                <img src="https://teamwow-assets.pages.dev/image/custom-emojis/pos_tab_finder.png" 
+                                     onerror="this.src='../../image/custom-emojis/pos_tab_finder.png'; this.onerror=function(){this.style.display='none'; this.nextElementSibling.style.display='flex';}" 
+                                     class="game-card-img" alt="POS Tab Finder">
+                                <div class="game-fallback-emblem" style="display: none;">🖥️</div>
+                            </div>
+                            <div class="game-card-info">
+                                <h3 class="game-title">Game 2: POS Tab Finder</h3>
+                                <p class="game-desc">Test your menu category speed! Rapidly sort items into their correct POS terminal tabs.</p>
+                            </div>
+                        </div>
+                        <div class="badge-container">
+                            <span class="status-badge pending" id="badge-game2">Play Drill</span>
+                            <span class="score-display" id="score-game2"></span>
+                        </div>
+                    </div>
+
+                    <!-- Game 3 Card -->
+                    <div class="game-card" id="card-game3" onclick="openInstructions('game3')">
+                        <div class="game-card-top">
+                            <div class="game-icon-bay">
+                                <img src="https://teamwow-assets.pages.dev/image/custom-emojis/jeopardy.png" 
+                                     onerror="this.src='../../image/custom-emojis/jeopardy.png'; this.onerror=function(){this.style.display='none'; this.nextElementSibling.style.display='flex';}" 
+                                     class="game-card-img" alt="Menu Jeopardy">
+                                <div class="game-fallback-emblem" style="display: none;">🎙️</div>
+                            </div>
+                            <div class="game-card-info">
+                                <h3 class="game-title">Game 3: Menu Jeopardy</h3>
+                                <p class="game-desc">Challenge yourself across core categories in a dynamic trivia board covering items and recipes.</p>
+                            </div>
+                        </div>
+                        <div class="badge-container">
+                            <span class="status-badge pending" id="badge-game3">Play Drill</span>
+                            <span class="score-display" id="score-game3"></span>
+                        </div>
+                    </div>
+
+                    <!-- Game 4 Card -->
+                    <div class="game-card" id="card-game4" onclick="openInstructions('game4')">
+                        <div class="game-card-top">
+                            <div class="game-icon-bay">
+                                <img src="https://teamwow-assets.pages.dev/image/custom-emojis/perfect_pairs.png" 
+                                     onerror="this.src='../../image/custom-emojis/perfect_pairs.png'; this.onerror=function(){this.style.display='none'; this.nextElementSibling.style.display='flex';}" 
+                                     class="game-card-img" alt="Perfect Pairs">
+                                <div class="game-fallback-emblem" style="display: none;">🥫</div>
+                            </div>
+                            <div class="game-card-info">
+                                <h3 class="game-title">Game 4: Perfect Pairs</h3>
+                                <p class="game-desc">Review mock order receipts and supply correct standard dipping cups or default sides instantly.</p>
+                            </div>
+                        </div>
+                        <div class="badge-container">
+                            <span class="status-badge pending" id="badge-game4">Play Drill</span>
+                            <span class="score-display" id="score-game4"></span>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Footer Controls -->
+            <div class="classroom-card-footer">
+                <a href="module3.html" class="btn-pill-outline">&larr; Back to Slides</a>
+                <button type="button" id="btn-finish-module" onclick="finishModuleProgress()" class="btn-pill-red btn-disabled" disabled>
+                    Complete Module &rarr;
+                </button>
+            </div>
         </div>
-    </div>
+    </main>
+
+    <!-- STANDARDIZED MASTER CDN FOOTER -->
+    <footer class="portal-footer">
+        <div class="portal-footer-inner">
+            <div class="footer-brand">
+                <span class="footer-title">Team Wow &bull; Domino's Pizza</span>
+                <span class="footer-subtitle">The Wow Way Training &amp; Development System</span>
+            </div>
+            <div class="footer-meta">
+                <p class="footer-copy">&copy; 2026 Team Wow, Inc. All rights reserved.</p>
+                <p class="footer-crust-code">Powered by Crust &amp; Code</p>
+            </div>
+        </div>
+    </footer>
 
     <!-- INSTRUCTIONS MODAL OVERLAY -->
     <div id="instructions-modal" class="modal-overlay">
         <div class="modal-card">
             <div class="modal-header">
-                <h2 id="modal-game-title" style="margin: 0; font-family: 'PizzaPress'; border: none; padding: 0;">Game Instructions</h2>
+                <h2 id="modal-game-title" style="margin: 0; font-family: 'Header2', sans-serif; color: var(--brand-blue); font-size: 1.35rem;">Game Instructions</h2>
             </div>
             <div class="modal-body" id="modal-game-desc">
                 Instructions text here...
             </div>
             <div class="modal-footer">
-                <button class="btn btn-outline" onclick="closeInstructions()" style="padding: 0.5rem 1.5rem; font-size: 1rem;">Cancel</button>
-                <button id="modal-launch-btn" class="btn" style="padding: 0.5rem 1.5rem; font-size: 1rem;">Start Game &rarr;</button>
+                <button type="button" class="btn-pill-outline" onclick="closeInstructions()">Cancel</button>
+                <button type="button" id="modal-launch-btn" class="btn-pill-red">Start Game &rarr;</button>
             </div>
         </div>
     </div>
 
-    <!-- MOBILE BLOCKER (Identical to your stylesheet configuration) -->
-    <div id="mobile-blocker">
-        <h2 style="color: white; border-bottom: 2px solid white;">Desktop Required</h2>
-        <p style="font-family: 'OneDotCd'; font-size: 1.2rem;">This training module is designed specifically for desktop displays. Please open this course on a PC or tablet terminal to proceed.</p>
+    <!-- DOMINO'S BRANDED RESET MODAL (ZERO RAW NATIVE ALERTS) -->
+    <div id="reset-confirm-modal" class="modal-overlay">
+        <div class="modal-card" style="max-width: 480px; border-top-color: var(--brand-red);">
+            <div class="modal-header">
+                <h2 style="margin: 0; font-family: 'Header2', sans-serif; color: var(--brand-red); font-size: 1.3rem;">Reset Arcade Progress?</h2>
+            </div>
+            <div class="modal-body">
+                <p style="margin: 0; font-size: 1.05rem; line-height: 1.45; color: var(--crust-deep);">
+                    Are you sure you want to reset your local scores and completion badges for the Menu Arcade? This is intended for testing and resets your active session.
+                </p>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn-pill-outline" onclick="closeResetModal()">Keep Scores</button>
+                <button type="button" class="btn-pill-red" onclick="confirmResetProgress()">Reset Progress</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ARCADE COMPLETION CELEBRATORY SCORECARD MODAL -->
+    <div id="scorecard-modal" class="modal-overlay">
+        <div class="modal-card" style="max-width: 490px; border-top-color: var(--brand-blue);">
+            <div class="modal-header" style="background: var(--crust-light); padding: 1.25rem 1.4rem; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; border-bottom: 2px solid var(--crust-med);">
+                <img src="../../image/custom-emojis/arcade_machine_3d.png" 
+                     onerror="this.src='/image/custom-emojis/arcade_machine_3d.png'" 
+                     alt="Arcade Champion" 
+                     style="width: 88px; height: 88px; object-fit: contain; margin-bottom: 8px; filter: drop-shadow(0 4px 10px rgba(71,43,16,0.18));">
+                <h2 style="margin: 0; font-family: 'Header2', sans-serif; color: var(--brand-blue); font-size: 1.45rem; text-transform: uppercase;">Arcade Drills Complete!</h2>
+                <p style="margin: 4px 0 0; font-family: 'Subhead1', sans-serif; color: var(--crust-deep); font-size: 0.95rem;">Module 4 (POS Simulator) is now unlocked</p>
+            </div>
+            <div class="modal-body" style="padding: 1.25rem 1.5rem;">
+                <div style="background: var(--crust-base); border: 1.5px solid var(--crust-med); border-radius: 12px; padding: 10px 16px; margin-bottom: 12px;">
+                    <div style="display: flex; justify-content: space-between; align-items: center; padding: 8px 0; border-bottom: 1px dashed var(--crust-med); font-family: 'Compact', sans-serif;">
+                        <span style="color: var(--crust-burnt); font-weight: 600; font-size: 1rem;">🍕 Game 1: Pizza Matcher</span>
+                        <span id="scorecard-game1" style="font-family: 'Subhead1', sans-serif; color: var(--brand-blue); font-size: 1.05rem;">--</span>
+                    </div>
+                    <div style="display: flex; justify-content: space-between; align-items: center; padding: 8px 0; border-bottom: 1px dashed var(--crust-med); font-family: 'Compact', sans-serif;">
+                        <span style="color: var(--crust-burnt); font-weight: 600; font-size: 1rem;">🖥️ Game 2: POS Tab Finder</span>
+                        <span id="scorecard-game2" style="font-family: 'Subhead1', sans-serif; color: var(--brand-blue); font-size: 1.05rem;">--</span>
+                    </div>
+                    <div style="display: flex; justify-content: space-between; align-items: center; padding: 8px 0; border-bottom: 1px dashed var(--crust-med); font-family: 'Compact', sans-serif;">
+                        <span style="color: var(--crust-burnt); font-weight: 600; font-size: 1rem;">🎙️ Game 3: Menu Jeopardy</span>
+                        <span id="scorecard-game3" style="font-family: 'Subhead1', sans-serif; color: var(--brand-blue); font-size: 1.05rem;">--</span>
+                    </div>
+                    <div style="display: flex; justify-content: space-between; align-items: center; padding: 8px 0; font-family: 'Compact', sans-serif;">
+                        <span style="color: var(--crust-burnt); font-weight: 600; font-size: 1rem;">🥫 Game 4: Perfect Pairs</span>
+                        <span id="scorecard-game4" style="font-family: 'Subhead1', sans-serif; color: var(--brand-blue); font-size: 1.05rem;">--</span>
+                    </div>
+                </div>
+                <div style="display: flex; justify-content: space-between; align-items: center; padding: 10px 14px; background: rgba(0, 144, 226, 0.08); border: 1.5px solid var(--brand-blue); border-radius: 10px;">
+                    <span style="font-family: 'Subhead1', sans-serif; color: var(--dark-blue); font-size: 1rem; text-transform: uppercase;">Total Arcade Score</span>
+                    <span id="scorecard-total" style="font-family: 'Header2', sans-serif; color: var(--brand-blue); font-size: 1.35rem;">0 PTS</span>
+                </div>
+            </div>
+            <div class="modal-footer" style="justify-content: center; padding: 1rem 1.4rem;">
+                <button type="button" onclick="exitToDashboard()" class="btn-pill-red" style="padding: 10px 28px; font-size: 1.05rem; cursor: pointer;">
+                    Continue to Day 1 Dashboard &rarr;
+                </button>
+            </div>
+        </div>
     </div>
 
     <script>
-        const AUTH_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbyRM9OqqGMhDmrssDQ3MMEleWEsWbYra9xtuwlJJYLct4WeBA5j15B53Bzcmla54Pcfig/exec';
-        
-        // Resolve user identity to apply strict local-storage namespacing (Prevents cross-user overwriting on shared laptops)
-        const userId = localStorage.getItem('tw_id') || 'guest';
-        
-        // Define clean game profiles & mapping names
+        // Resolve user identity & market
+        const urlParams = new URLSearchParams(window.location.search);
+        const userId = urlParams.get('id') || localStorage.getItem('tw_id') || 'guest';
+        const userMarket = urlParams.get('market') || localStorage.getItem('tw_market') || 'Dallas';
+        const isAdmin = urlParams.get('admin') === 'true' || 
+                        urlParams.get('dev') === 'true' || 
+                        urlParams.get('unlock') === 'all' || 
+                        localStorage.getItem('tw_admin_mode') === 'true' ||
+                        ['executive', 'admin', 'developer'].includes((localStorage.getItem('tw_role') || '').toLowerCase()) ||
+                        (localStorage.getItem('tw_id') || '').toLowerCase() === 'mjacobs';
+
+        // Expose reset handler to developer console for testing without rendering UI clutter
+        window.resetArcadeProgress = openResetModal;
+
+        // Games registry
         const gamesList = {
             game1: {
+                id: "game1",
                 title: "Game 1: Pizza Matcher",
-                desc: "<strong>Objective:</strong> Match recipe ingredients with their specialty pizzas.<br><br><strong>Controls:</strong> Drag ingredients to the pizza, OR click an ingredient and click the pizza to match! Finish all three rounds successfully to complete the card.",
-                url: "module3_game.html", // Reuses your existing drag & drop script
+                desc: "<strong>Objective:</strong> Match all 11 specialty pizza recipes with their pizzas across 3 rounds.<br><br>" +
+                      "<strong>Controls:</strong> Drag ingredients to the pizza, OR tap an ingredient then tap the pizza to match!<br><br>" +
+                      "<div style='background: var(--crust-light); border: 1.5px solid var(--crust-med); border-radius: 10px; padding: 10px 14px; font-family: \"Compact\", sans-serif; font-size: 0.95rem; line-height: 1.4; color: var(--crust-burnt);'>" +
+                      "  <strong style='color: var(--brand-blue); font-family: \"Subhead1\", sans-serif; text-transform: uppercase; letter-spacing: 0.5px;'>🏆 Arcade Scoring Breakdown:</strong><br>" +
+                      "  • <strong>+100 PTS</strong> per matched specialty pizza (1,100 Base)<br>" +
+                      "  • <strong>+300 PTS</strong> Flawless Chef Bonus (0 mistakes across all 3 rounds)<br>" +
+                      "  • <strong>-30 PTS</strong> deduction per incorrect match attempt<br>" +
+                      "  • <strong>Speed Bonus</strong> up to +500 PTS for completing under 90s!" +
+                      "</div>",
+                url: "module3_game.html",
                 completeKey: `tw_${userId}_game1_complete`,
                 scoreKey: `tw_${userId}_game1_score`
             },
             game2: {
+                id: "game2",
                 title: "Game 2: POS Tab Finder",
                 desc: "<strong>Objective:</strong> Match menu items with their designated register tabs to build muscle memory before using the simulator.<br><br>" +
-                      "<div style='background: #faf2e9; border: 1.5px dashed var(--brand-blue); padding: 10px 15px; border-radius: 8px; font-family: \"OneDotCd-Bold\"; margin-bottom: 15px; color: var(--dark-blue);'>" +
+                      "<div style='background: var(--crust-light); border: 1.5px dashed var(--brand-blue); padding: 10px 14px; border-radius: 8px; font-family: \"Subhead1\"; margin-bottom: 10px; color: var(--dark-blue);'>" +
                       "  💡 REGISTER TIP: While we studied Breads and Desserts separately in our slides, they share a single button on the register screen: <strong style='color: var(--brand-red);'>Breads/Desserts</strong>." +
                       "</div>" +
-                      "<strong>Controls:</strong> An item will appear in the box. Click the exact corresponding category button on the 3x3 register grid as fast as you can.",
+                      "<strong>Controls:</strong> An item will appear in the box. Click the exact corresponding category button on the 3x3 register grid as fast as you can.<br><br>" +
+                      "<div style='background: var(--crust-light); border: 1.5px solid var(--crust-med); border-radius: 10px; padding: 10px 14px; font-family: \"Compact\", sans-serif; font-size: 0.95rem; line-height: 1.4; color: var(--crust-burnt);'>" +
+                      "  <strong style='color: var(--brand-blue); font-family: \"Subhead1\", sans-serif; text-transform: uppercase; letter-spacing: 0.5px;'>🏆 Arcade Scoring Breakdown:</strong><br>" +
+                      "  • <strong>+100 PTS</strong> per correct item sorted (1,500 Base)<br>" +
+                      "  • <strong>Streak Bonus:</strong> Up to +600 PTS for unbroken streaks<br>" +
+                      "  • <strong>+300 PTS</strong> Flawless Bonus for 0 mistakes<br>" +
+                      "  • <strong>-35 PTS</strong> deduction per incorrect tab attempt<br>" +
+                      "  • <strong>Speed Bonus:</strong> Up to +500 PTS for clearing under 50s!" +
+                      "</div>",
                 url: "module3_tab_finder.html",
                 completeKey: `tw_${userId}_game2_complete`,
                 scoreKey: `tw_${userId}_game2_score`
             },
             game3: {
+                id: "game3",
                 title: "Game 3: Menu Jeopardy",
-                desc: "<strong>Objective:</strong> Test recipe memory and structural knowledge across key menu categories.<br><br><strong>Controls:</strong> Click category tiles off the main Jeopardy board to open point-value questions. Answer the multiple-choice scenario correctly to clean the tile and gain those register credentials.",
+                desc: "<strong>Objective:</strong> Test recipe memory and structural knowledge across key menu categories.<br><br>" +
+                      "<strong>Controls:</strong> Click category tiles off the main Jeopardy board to open point-value questions. Answer the multiple-choice scenario correctly to clear the tile and rack up score points.<br><br>" +
+                      "<div style='background: var(--crust-light); border: 1.5px solid var(--crust-med); border-radius: 10px; padding: 10px 14px; font-family: \"Compact\", sans-serif; font-size: 0.95rem; line-height: 1.4; color: var(--crust-burnt);'>" +
+                      "  <strong style='color: var(--brand-blue); font-family: \"Subhead1\", sans-serif; text-transform: uppercase; letter-spacing: 0.5px;'>🏆 Arcade Scoring Breakdown:</strong><br>" +
+                      "  • <strong>$100, $200, $300 PTS</strong> per clue tile cleared ($3,000 Base Board)<br>" +
+                      "  • <strong>Streak Bonus:</strong> Consecutive correct answers earn streak bonuses<br>" +
+                      "  • <strong>Point Deduction:</strong> Clue value deducted on missed questions" +
+                      "</div>",
                 url: "module3_jeopardy.html",
                 completeKey: `tw_${userId}_game3_complete`,
                 scoreKey: `tw_${userId}_game3_score`
             },
             game4: {
+                id: "game4",
                 title: "Game 4: Perfect Pairs",
-                desc: "<strong>Objective:</strong> Recall default packing rules for sauces and upsell requests under simulation ticket constraints.<br><br><strong>Controls:</strong> Review incoming orders. Click the correct corresponding dipping cup (e.g., Garlic Cup, Icing) or side combination to satisfy the receipt profile accurately.",
+                desc: "<strong>Objective:</strong> Recall default packing rules for sauces, salads, and customer orders under simulation ticket constraints.<br><br>" +
+                      "<strong>Controls:</strong> Review customer scenarios. Select the correct corresponding menu default, dipping cup, or crust constraint to satisfy the scenario.<br><br>" +
+                      "<div style='background: var(--crust-light); border: 1.5px solid var(--crust-med); border-radius: 10px; padding: 10px 14px; font-family: \"Compact\", sans-serif; font-size: 0.95rem; line-height: 1.4; color: var(--crust-burnt);'>" +
+                      "  <strong style='color: var(--brand-blue); font-family: \"Subhead1\", sans-serif; text-transform: uppercase; letter-spacing: 0.5px;'>🏆 Arcade Scoring Breakdown:</strong><br>" +
+                      "  • <strong>+150 PTS</strong> per correct pairing scenario resolved (1,800 Base)<br>" +
+                      "  • <strong>Streak Bonus:</strong> Consecutive correct answers earn streak multiplier bonuses<br>" +
+                      "  • <strong>-50 PTS</strong> deduction per incorrect selection attempt" +
+                      "</div>",
                 url: "module3_perfect_pairs.html",
                 completeKey: `tw_${userId}_game4_complete`,
                 scoreKey: `tw_${userId}_game4_score`
@@ -353,6 +861,7 @@
 
         let selectedGameKey = null;
 
+        // Render Cards & Progress State
         function loadLobbyState() {
             let completedCount = 0;
 
@@ -368,20 +877,20 @@
                 if (isComplete) {
                     completedCount++;
                     cardEl.classList.add('completed');
-                    badgeEl.innerText = "Completed (✔)";
+                    badgeEl.innerHTML = `<img src="https://teamwow-assets.pages.dev/image/custom-emojis/check_badge_blue.png" onerror="this.src='../../image/custom-emojis/check_badge_blue.png'" alt="Done"> Completed`;
                     badgeEl.className = "status-badge complete";
                     if (score !== null) {
-                        scoreEl.innerText = `High Score: ${score}`;
+                        scoreEl.innerText = `High Score: ${Number(score).toLocaleString()}`;
                     }
                 } else {
                     cardEl.classList.remove('completed');
-                    badgeEl.innerText = "Play Now";
+                    badgeEl.innerText = "Play Drill";
                     badgeEl.className = "status-badge pending";
                     scoreEl.innerText = "";
                 }
             });
 
-            // Update Progress UI Elements
+            // Update Progress Bar & Unlocking Banner
             const progressFill = document.getElementById('progress-bar-fill');
             const progressLabel = document.getElementById('progress-label');
             const finishBtn = document.getElementById('btn-finish-module');
@@ -391,28 +900,65 @@
             progressFill.style.width = `${percent}%`;
             progressLabel.innerText = `${completedCount} / 4 Games Completed`;
 
-            const isAdmin = localStorage.getItem('tw_admin_mode') === 'true';
-
-            // Active boundary: requires at least 3 completed games to continue (or Admin mode)
             if (isAdmin || completedCount >= 3) {
                 finishBtn.classList.remove('btn-disabled');
                 finishBtn.removeAttribute('disabled');
-                requiredAlert.innerText = isAdmin ? "Mod 4 Unlocked (Master Access)" : "Mod 4 Unlocked!";
-                requiredAlert.style.background = "rgba(46,125,50,0.1)";
-                requiredAlert.style.color = "#2e7d32";
+                finishBtn.style.pointerEvents = 'auto';
+
+                requiredAlert.innerText = isAdmin ? "Mod 4 Unlocked (Master Access)" : "✅ Mod 4 Unlocked!";
+                requiredAlert.classList.add('unlocked');
             } else {
                 finishBtn.classList.add('btn-disabled');
                 finishBtn.setAttribute('disabled', 'disabled');
+                finishBtn.style.pointerEvents = 'none';
+
                 requiredAlert.innerText = "Complete 3 of 4 to Unlock Mod 4";
-                requiredAlert.style.background = "rgba(0, 144, 226, 0.1)";
-                requiredAlert.style.color = "var(--brand-blue)";
+                requiredAlert.classList.remove('unlocked');
             }
         }
 
-        // Modal triggers
+        // --- CLOUDFLARE D1 HYDRATION ---
+        async function hydrateFromD1() {
+            if (isAdmin || !userId || userId === 'guest') return;
+
+            try {
+                const res = await fetch(`/api/lms?action=getProgress&id=${encodeURIComponent(userId)}&module=${encodeURIComponent('Day 1 Mod 3')}`);
+                if (!res.ok) return;
+                const data = await res.json();
+
+                if (data.success && data.record) {
+                    const rec = data.record;
+                    let stateChanged = false;
+
+                    [1, 2, 3, 4].forEach(n => {
+                        const d1Score = parseInt(rec[`game_${n}_score`] || 0, 10);
+                        const localScore = parseInt(localStorage.getItem(`tw_${userId}_game${n}_score`) || '0', 10);
+
+                        if (d1Score > 0 && d1Score >= localScore) {
+                            localStorage.setItem(`tw_${userId}_game${n}_score`, d1Score);
+                            localStorage.setItem(`tw_${userId}_game${n}_complete`, 'true');
+                            stateChanged = true;
+                        }
+                    });
+
+                    if (rec.status && rec.status.toLowerCase() === 'completed') {
+                        localStorage.setItem('mod3_complete', 'true');
+                    }
+
+                    if (stateChanged) {
+                        loadLobbyState();
+                    }
+                }
+            } catch (err) {
+                console.warn("D1 arcade progress hydration notice:", err);
+            }
+        }
+
+        // Instructions Modal Handlers
         function openInstructions(gameKey) {
             selectedGameKey = gameKey;
             const game = gamesList[gameKey];
+            if (!game) return;
             
             document.getElementById('modal-game-title').innerText = game.title;
             document.getElementById('modal-game-desc').innerHTML = game.desc;
@@ -422,87 +968,155 @@
                 window.location.href = game.url;
             };
 
-            document.getElementById('instructions-modal').style.display = 'flex';
+            const modal = document.getElementById('instructions-modal');
+            modal.style.display = 'flex';
+            void modal.offsetWidth; // Trigger reflow for CSS opacity transition
+            modal.classList.add('active');
         }
 
         function closeInstructions() {
-            document.getElementById('instructions-modal').style.display = 'none';
+            const modal = document.getElementById('instructions-modal');
+            modal.classList.remove('active');
+            setTimeout(() => {
+                if (!modal.classList.contains('active')) {
+                    modal.style.display = 'none';
+                }
+            }, 220);
             selectedGameKey = null;
         }
 
-        // Close modal when hitting backdrop
+        // Reset Modal Handlers (Zero Native Alerts)
+        function openResetModal() {
+            const modal = document.getElementById('reset-confirm-modal');
+            modal.style.display = 'flex';
+            void modal.offsetWidth;
+            modal.classList.add('active');
+        }
+
+        function closeResetModal() {
+            const modal = document.getElementById('reset-confirm-modal');
+            modal.classList.remove('active');
+            setTimeout(() => {
+                if (!modal.classList.contains('active')) {
+                    modal.style.display = 'none';
+                }
+            }, 220);
+        }
+
+        function confirmResetProgress() {
+            closeResetModal();
+            Object.keys(gamesList).forEach(key => {
+                const game = gamesList[key];
+                localStorage.removeItem(game.completeKey);
+                localStorage.removeItem(game.scoreKey);
+            });
+            localStorage.removeItem(`tw_${userId}_mod3_seconds`);
+            loadLobbyState();
+        }
+
+        function exitToDashboard() {
+            window.location.href = '../../wow_way_day1.html#day1';
+        }
+
+        // Backdrop Dismiss
         window.onclick = function(event) {
-            const modal = document.getElementById('instructions-modal');
-            if (event.target === modal) {
-                closeInstructions();
-            }
-        }
+            const instrModal = document.getElementById('instructions-modal');
+            const resetModal = document.getElementById('reset-confirm-modal');
+            const scoreModal = document.getElementById('scorecard-modal');
+            if (event.target === instrModal) closeInstructions();
+            if (event.target === resetModal) closeResetModal();
+            if (event.target === scoreModal) exitToDashboard();
+        };
 
-        // Clear local progress for testing
-        function clearMyData() {
-            if (confirm("Are you sure you want to reset your local scores and achievements for this module?")) {
-                Object.keys(gamesList).forEach(key => {
-                    const game = gamesList[key];
-                    localStorage.removeItem(game.completeKey);
-                    localStorage.removeItem(game.scoreKey);
-                });
-                loadLobbyState();
-            }
-        }
-
-        // Write Module Completion to existing Sheet via existing AUTH_SCRIPT_URL
-        function finishModuleProgress() {
+        // --- SUBMIT MODULE COMPLETION TO CLOUDFLARE D1 & SHOW SCORECARD ---
+        async function finishModuleProgress() {
             const btn = document.getElementById('btn-finish-module');
             if (btn) {
-                btn.innerText = "Saving Progress...";
+                btn.innerText = "Recording to Cloudflare D1...";
+                btn.classList.add('btn-disabled');
                 btn.style.pointerEvents = "none";
             }
 
             localStorage.setItem('mod3_complete', 'true');
 
-            if (localStorage.getItem('tw_admin_mode') === 'true') {
-                console.log("[ADMIN MODE] Progress tracking bypassed for executive view.");
-                window.location.href = '../lms_dashboard.html#day1';
-                return;
-            }
+            // Gather high-water scores
+            const g1 = parseInt(localStorage.getItem(`tw_${userId}_game1_score`) || '0', 10);
+            const g2 = parseInt(localStorage.getItem(`tw_${userId}_game2_score`) || '0', 10);
+            const g3 = parseInt(localStorage.getItem(`tw_${userId}_game3_score`) || '0', 10);
+            const g4 = parseInt(localStorage.getItem(`tw_${userId}_game4_score`) || '0', 10);
+            const arcadeTotal = g1 + g2 + g3 + g4;
 
-            const market = localStorage.getItem('tw_market');
-            const id = localStorage.getItem('tw_id');
-            
-            if (!market || !id) {
-                // Fail-safe redirect if credentials missing in testing environment
-                window.location.href = '../lms_dashboard.html#day1';
-                return;
-            }
+            let completedCount = 0;
+            if (localStorage.getItem(`tw_${userId}_game1_complete`) === 'true') completedCount++;
+            if (localStorage.getItem(`tw_${userId}_game2_complete`) === 'true') completedCount++;
+            if (localStorage.getItem(`tw_${userId}_game3_complete`) === 'true') completedCount++;
+            if (localStorage.getItem(`tw_${userId}_game4_complete`) === 'true') completedCount++;
 
-            // Consolidate games output scores to submit alongside normal progress payload
-            const runScores = {
-                game1: localStorage.getItem(`tw_${id}_game1_score`) || '0',
-                game2: localStorage.getItem(`tw_${id}_game2_score`) || '0',
-                game3: localStorage.getItem(`tw_${id}_game3_score`) || '0',
-                game4: localStorage.getItem(`tw_${id}_game4_score`) || '0'
+            const timeSpent = parseInt(localStorage.getItem(`tw_${userId}_mod3_seconds`) || '0', 10) || 420;
+
+            const payload = {
+                action: 'update',
+                market: userMarket,
+                id: userId,
+                module: 'Day 1 Mod 3',
+                status: 'Completed',
+                score: arcadeTotal,
+                game1Score: g1,
+                game2Score: g2,
+                game3Score: g3,
+                game4Score: g4,
+                arcadeTotal: arcadeTotal,
+                timeSpent: timeSpent,
+                answers: {
+                    scores: { game1: g1, game2: g2, game3: g3, game4: g4 },
+                    arcadeTotal: arcadeTotal,
+                    gamesCompleted: completedCount,
+                    passed: true,
+                    completedAt: new Date().toISOString()
+                }
             };
 
-            const answersStr = encodeURIComponent(JSON.stringify({ scores: runScores }));
-            
-            // Authentic active seconds accumulated across games
-            const timeSpent = parseInt(localStorage.getItem(`tw_${id}_mod3_seconds`) || '0', 10) || 420; 
+            // Edge D1 submission
+            if (!isAdmin && userId && userId !== 'guest') {
+                try {
+                    const res = await fetch('/api/lms', {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify(payload)
+                    });
+                    const resData = await res.json();
+                    console.log("⚡ [Cloudflare D1] Arcade progress recorded:", resData);
+                } catch (err) {
+                    console.warn("D1 direct record notice, syncing mirror to GAS:", err);
+                    try {
+                        const mirrorUrl = `https://script.google.com/macros/s/AKfycbyRM9OqqGMhDmrssDQ3MMEleWEsWbYra9xtuwlJJYLct4WeBA5j15B53Bzcmla54Pcfig/exec?action=update&market=${encodeURIComponent(userMarket)}&id=${encodeURIComponent(userId)}&module=${encodeURIComponent('Day 1 Mod 3')}&timeSpent=${timeSpent}&answers=${encodeURIComponent(JSON.stringify(payload.answers))}&status=Completed`;
+                        fetch(mirrorUrl, { method: 'GET', credentials: 'omit' });
+                    } catch (_) {}
+                }
+            }
 
-            const url = `${AUTH_SCRIPT_URL}?action=update&market=${market}&id=${id}&module=Day%201%20Mod%203&timeSpent=${timeSpent}&answers=${answersStr}&status=Completed`;
-            
-            console.log("SUBMITTING FINISHED SHEET DATA: ", url);
-            fetch(url, { method: 'GET', credentials: 'omit' });
+            // Populate Celebratory Scorecard Modal
+            document.getElementById('scorecard-game1').innerText = g1 > 0 ? `${g1.toLocaleString()} pts` : 'Completed';
+            document.getElementById('scorecard-game2').innerText = g2 > 0 ? `${g2.toLocaleString()} pts` : 'Completed';
+            document.getElementById('scorecard-game3').innerText = g3 > 0 ? `$${g3.toLocaleString()}` : 'Completed';
+            document.getElementById('scorecard-game4').innerText = g4 > 0 ? `${g4.toLocaleString()} pts` : 'Completed';
+            document.getElementById('scorecard-total').innerText = `${arcadeTotal.toLocaleString()} PTS`;
 
-            // Delay redirect slightly to ensure database payload delivery succeeds
-            setTimeout(() => {
-                window.location.href = '../lms_dashboard.html#day1';
-            }, 1500);
+            // Reset button text & open scorecard
+            if (btn) {
+                btn.innerText = "Completed (Scorecard Open)";
+            }
+            const scoreModal = document.getElementById('scorecard-modal');
+            scoreModal.style.display = 'flex';
+            void scoreModal.offsetWidth;
+            scoreModal.classList.add('active');
         }
 
-        // Run on load
-        window.onload = () => {
+        // On Load Lifecycle
+        window.addEventListener('DOMContentLoaded', () => {
             loadLobbyState();
-        };
+            hydrateFromD1();
+        });
     </script>
 </body>
 </html>

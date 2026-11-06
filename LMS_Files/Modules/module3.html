@@ -1,227 +1,607 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Day 1 - Module 3</title>
+    <title>Day 1 - Module 3: Menu Overview</title>
     <link rel="icon" type="image/png" href="../../image/tile_blue.png">
+    
+    <!-- MASTER BRAND CDN & LOCAL FOUNDATIONS -->
+    <link rel="stylesheet" href="https://teamwow-assets.pages.dev/brand_master.css">
     <link rel="stylesheet" href="../Globals/LMS_Global_Styles.css">
-    <script src="../Globals/lms_feedback.js"></script>
+    <script src="../Globals/lms_feedback.js?v=20261007a" defer></script>
+
     <style>
-        .classroom-container {
-            max-width: 1040px;
-            /* Expanded from 900px to optimize larger displays */
-            margin: 1rem auto;
-            background: white;
-            border-radius: var(--border-radius);
-            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
-            overflow: hidden;
-            border-top: 6px solid var(--brand-blue);
-        }
-
-        .classroom-header {
-            background: var(--crust-light);
-            padding: 1.5rem 2rem;
-            border-bottom: 2px solid var(--crust-med);
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-        }
-
-        .module-title {
-            font-family: 'OneDotCd-Bold';
-            font-size: 1.8rem;
-            color: var(--dark-blue);
+        /* --- DESKTOP ZERO-SCROLL LOCKED VIEWPORT --- */
+        html, body {
+            height: 100vh;
+            max-height: 100vh;
             margin: 0;
-            text-transform: uppercase;
+            padding: 0;
+            background-color: var(--crust-light);
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            box-sizing: border-box;
+            font-family: 'Compact', 'OneDotCd', sans-serif;
+            color: var(--crust-burnt);
         }
 
-        .step-indicator {
-            font-family: 'OneDotCd-Bold';
-            color: var(--brand-blue);
-            background: rgba(0, 144, 226, 0.1);
-            padding: 0.5rem 1rem;
-            border-radius: 20px;
+        /* Adaptive fallback for very small mobile screens */
+        @media (max-height: 520px), (max-width: 680px) {
+            html, body {
+                height: auto;
+                max-height: none;
+                overflow-y: auto;
+            }
         }
 
-        .classroom-content {
-            padding: 1.5rem 2rem;
-            min-height: 400px;
-            /* Keep height stable during transitions */
+        /* Main Classroom Card Wrapper */
+        .classroom-main {
+            flex: 1 1 auto;
+            min-height: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 16px 20px;
+            overflow: hidden;
+            box-sizing: border-box;
+        }
+
+        /* Standard Classroom Card: Rock-solid consistent presentation frame */
+        .classroom-card {
+            width: 100%;
+            max-width: 1140px;
+            height: 100%;
+            max-height: 100%;
+            background: var(--crust-base);
+            border: 2px solid var(--crust-dark);
+            border-radius: 14px;
+            box-shadow: 0 10px 30px rgba(71, 43, 16, 0.18), 0 2px 8px rgba(71, 43, 16, 0.10);
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            box-sizing: border-box;
+        }
+
+        /* Wide Mode maintains same unified max-width */
+        .classroom-card.wide-mode {
+            max-width: 1140px;
+        }
+
+        /* Classroom Body: Flex stage */
+        .classroom-body {
+            flex: 1 1 0;
+            min-height: 0;
             display: flex;
             flex-direction: column;
             align-items: center;
-            justify-content: center;
-        }
-
-        /* --- Step 1: Video --- */
-        .video-wrapper {
+            justify-content: flex-start;
+            padding: 10px 20px 6px;
+            overflow: hidden;
+            box-sizing: border-box;
             width: 100%;
-            background: #000;
-            aspect-ratio: 16/9;
-            border-radius: 8px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            color: white;
-            font-size: 1.2rem;
-            margin-bottom: 1.5rem;
-            position: relative;
-        }
-
-        .mock-play-btn {
-            font-size: 4rem;
-            cursor: pointer;
-            transition: transform 0.2s;
-        }
-
-        .mock-play-btn:hover {
-            transform: scale(1.1);
-        }
-
-        /* --- Step 2: Knowledge Check --- */
-        .quiz-container {
-            width: 100%;
-            max-width: 600px;
-            text-align: left;
-        }
-
-        .quiz-question {
-            font-family: 'OneDotCd-Bold';
-            font-size: 1.4rem;
-            color: var(--crust-deep);
-            margin-bottom: 1.5rem;
-        }
-
-        .quiz-option {
-            display: block;
-            width: 100%;
-            padding: 1rem;
-            margin-bottom: 1rem;
             background: var(--crust-base);
-            border: 2px solid var(--crust-med);
-            border-radius: 8px;
-            font-family: 'OneDotCd';
-            font-size: 1.1rem;
-            color: var(--crust-deep);
-            cursor: pointer;
-            transition: all 0.2s;
-            text-align: left;
         }
 
-        .quiz-option:hover {
-            border-color: var(--brand-blue);
-            background: rgba(0, 144, 226, 0.05);
-        }
-
-        .quiz-option.selected {
-            border-color: var(--brand-blue);
-            background: var(--brand-blue);
-            color: white;
-        }
-
-        /* --- Step 3: Prompt --- */
-        .prompt-container {
+        /* Centered Header Title (1:1 Parity across all Module 3 Slides & Arcade Lobby) */
+        .slide-center-title {
+            font-family: 'Header1', 'PizzaPress', serif;
+            color: var(--brand-blue);
+            font-size: 1.6rem;
+            margin: 0 0 6px 0;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
             text-align: center;
-            animation: fadeIn 0.5s ease-out;
+            line-height: 1.2;
+            flex-shrink: 0;
         }
 
-        .prompt-icon {
-            font-size: 5rem;
-            margin-bottom: 1rem;
-        }
-
-        .prompt-text {
-            font-size: 1.5rem;
-            color: var(--crust-deep);
-            margin-bottom: 2rem;
-            max-width: 600px;
-        }
-
-        /* --- Footer Controls --- */
-        .classroom-footer {
-            padding: 1.5rem 2rem;
-            background: var(--crust-light);
-            border-top: 2px solid var(--crust-med);
+        /* Full Image Slide Container: Dynamic Scaling without Scrollbars */
+        .full-image-container {
+            flex: 1 1 0;
+            min-height: 0;
+            width: 100%;
             display: flex;
-            justify-content: space-between;
             align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            padding: 14px 20px 16px;
+            box-sizing: border-box;
         }
 
-        .btn {
-            display: inline-block;
-            background: var(--brand-blue);
-            color: white;
-            padding: 0.8rem 2rem;
-            border-radius: 50px;
-            font-family: 'OneDotCd-Bold';
-            text-decoration: none;
-            transition: var(--transition);
-            border: none;
-            font-size: 1.1rem;
-            cursor: pointer;
+        .slide-fit-image {
+            max-width: 100%;
+            max-height: 100%;
             width: auto;
+            height: auto;
+            object-fit: contain;
+            border-radius: 8px;
+            box-shadow: 0 4px 14px rgba(71, 43, 16, 0.12);
         }
 
-        .btn:hover {
-            background: var(--dark-blue);
+        /* Internal Scrollable Wrapper for Dense Grid Slides: Dynamic Stage */
+        .slide-scroll-content {
+            flex: 1 1 0;
+            min-height: 0;
+            width: 100%;
+            overflow: hidden;
+            box-sizing: border-box;
+            padding: 2px 6px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .slide-scroll-content.scrollable {
+            overflow-y: auto;
+            justify-content: flex-start;
+            padding: 6px 10px 16px;
+        }
+
+        /* Beautiful Custom Scrollbar for Sides Cards */
+        .slide-scroll-content.scrollable::-webkit-scrollbar {
+            width: 8px;
+        }
+        .slide-scroll-content.scrollable::-webkit-scrollbar-track {
+            background: var(--crust-light);
+            border-radius: 4px;
+        }
+        .slide-scroll-content.scrollable::-webkit-scrollbar-thumb {
+            background: var(--crust-dark);
+            border-radius: 4px;
+        }
+        .slide-scroll-content.scrollable::-webkit-scrollbar-thumb:hover {
+            background: var(--brand-blue);
+        }
+
+        /* CRUST STAGE & BALANCED 2-ROW GRID */
+        .crust-tab-stage {
+            flex: 1 1 0;
+            min-height: 0;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            box-sizing: border-box;
+        }
+
+        .crust-overview-wrap {
+            flex: 1 1 0;
+            min-height: 0;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            gap: 10px;
+            width: 100%;
+            box-sizing: border-box;
+        }
+
+        .crust-row-top {
+            flex: 1 1 0;
+            min-height: 0;
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 10px;
+            width: 100%;
+            box-sizing: border-box;
+        }
+
+        .crust-row-bottom {
+            flex: 1 1 0;
+            min-height: 0;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+            width: 78%;
+            margin: 0 auto;
+            box-sizing: border-box;
+        }
+
+        .crust-sizes-grid {
+            flex: 1 1 0;
+            min-height: 0;
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 12px;
+            width: 100%;
+            box-sizing: border-box;
+        }
+
+        .crust-cuts-grid {
+            flex: 1 1 0;
+            min-height: 0;
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 14px;
+            width: 100%;
+            box-sizing: border-box;
+        }
+
+        /* High-Contrast Mini-Cards (Crust Overview) */
+        .product-mini-card {
+            background: var(--crust-base);
+            border: 1.5px solid var(--crust-med);
+            border-top: 4px solid var(--brand-blue);
+            border-radius: 12px;
+            padding: 8px 10px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            box-shadow: 0 2px 8px rgba(71, 43, 16, 0.07);
+            transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+            box-sizing: border-box;
+            height: 100%;
+            min-height: 110px;
+            justify-content: space-between;
+        }
+
+        .product-mini-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 14px rgba(0, 144, 226, 0.16);
+            border-color: var(--brand-blue);
+            border-top: 4px solid var(--brand-blue);
+        }
+
+        .product-mini-card h4 {
+            font-family: 'Subhead1', 'OneDotCd-Bold', sans-serif;
+            color: var(--crust-burnt);
+            font-size: 1.15rem;
+            margin: 0 0 2px 0;
+            line-height: 1.2;
+            flex-shrink: 0;
+        }
+
+        .product-mini-card .img-box {
+            flex: 1 1 0;
+            min-height: 45px;
+            width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 2px 0;
+            overflow: hidden;
+        }
+
+        .product-mini-card img {
+            max-width: 100%;
+            max-height: 100%;
+            width: auto;
+            height: auto;
+            object-fit: contain;
+            filter: drop-shadow(0 2px 5px rgba(71, 43, 16, 0.12));
+            transition: transform 0.2s ease;
+        }
+
+        .product-mini-card:hover img {
+            transform: scale(1.06);
+        }
+
+        .product-mini-card p {
+            font-family: 'Compact', sans-serif;
+            color: var(--crust-deep);
+            font-size: 0.92rem;
+            margin: 0;
+            line-height: 1.22;
+            flex-shrink: 0;
+        }
+
+        /* Domino's Official Specialty Pizza Cards (Slides 7 & 8) */
+        .specialties-grid {
+            flex: 1 1 0;
+            min-height: 0;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            grid-template-rows: 1fr 1fr;
+            gap: 8px 16px;
+            width: 100%;
+            max-width: 1080px;
+            margin: auto;
+            box-sizing: border-box;
+        }
+
+        .specialty-card {
+            background: var(--crust-base);
+            border: 1.5px solid var(--crust-med);
+            border-top: 4px solid var(--brand-blue);
+            border-radius: 12px;
+            padding: 6px 10px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            box-shadow: 0 2px 8px rgba(71, 43, 16, 0.07);
+            transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+            box-sizing: border-box;
+            height: 100%;
+            min-height: 0;
+            justify-content: space-between;
+        }
+
+        .specialty-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 14px rgba(0, 144, 226, 0.16);
+            border-color: var(--brand-blue);
+            border-top: 4px solid var(--brand-blue);
+        }
+
+        .specialty-card h4 {
+            font-family: 'Subhead1', 'OneDotCd-Bold', sans-serif;
+            color: var(--crust-burnt);
+            font-size: 1.12rem;
+            margin: 0 0 2px 0;
+            line-height: 1.2;
+            flex-shrink: 0;
+        }
+
+        .specialty-card .img-box {
+            flex: 1 1 0;
+            min-height: 0;
+            width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 2px 0;
+            overflow: hidden;
+        }
+
+        .specialty-card img {
+            max-width: 100%;
+            max-height: 100%;
+            width: auto;
+            height: auto;
+            object-fit: contain;
+            filter: drop-shadow(0 2px 6px rgba(71, 43, 16, 0.14));
+            transition: transform 0.2s ease;
+        }
+
+        .specialty-card:hover img {
             transform: scale(1.05);
         }
 
-        .btn-outline {
-            background: transparent;
+        .specialty-card p {
+            font-family: 'Compact', sans-serif;
+            color: var(--crust-deep);
+            font-size: 0.90rem;
+            margin: 0;
+            line-height: 1.22;
+            flex-shrink: 0;
+        }
+
+        /* Domino's Official Topping & Sauce Catalog Card Architecture */
+        .topping-catalog-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px 18px;
+            width: 100%;
+            max-width: 1020px;
+            margin: auto;
+            box-sizing: border-box;
+        }
+
+        .topping-catalog-card {
+            background: var(--crust-base);
+            border: 1.5px solid var(--crust-med);
+            border-radius: 14px;
+            display: flex;
+            align-items: center;
+            overflow: hidden;
+            height: 84px;
+            box-shadow: 0 2px 6px rgba(71, 43, 16, 0.06);
+            transition: transform 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+            box-sizing: border-box;
+        }
+
+        .topping-catalog-card:hover {
+            transform: translateY(-2px);
+            border-color: var(--brand-blue);
+            box-shadow: 0 6px 14px rgba(0, 144, 226, 0.14);
+        }
+
+        .topping-card-img-bay {
+            width: 155px;
+            height: 100%;
+            flex-shrink: 0;
+            display: flex;
+            align-items: center;
+            justify-content: flex-start;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .topping-card-img-bay img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: left center;
+            display: block;
+        }
+
+        /* Sauce card modification: bowl or cup centered cleanly */
+        .topping-catalog-card.sauce-card {
+            height: 88px;
+        }
+
+        .topping-catalog-card.sauce-card .topping-card-img-bay {
+            width: 140px;
+            justify-content: center;
+            padding: 6px;
+            box-sizing: border-box;
+        }
+
+        .topping-catalog-card.sauce-card .topping-card-img-bay img {
+            object-fit: contain;
+            max-width: 95%;
+            max-height: 78px;
+        }
+
+        .topping-card-label {
+            padding-left: 18px;
+            padding-right: 14px;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .topping-card-label h4 {
+            margin: 0;
+            color: var(--crust-burnt);
+            font-family: 'Subhead1', 'OneDotCd-Bold', sans-serif;
+            font-size: 1.45rem;
+            line-height: 1.15;
+            letter-spacing: 0.2px;
+        }
+
+        .topping-card-label p {
+            margin: 3px 0 0 0;
+            font-family: 'Compact', sans-serif;
+            color: var(--crust-deep);
+            font-size: 0.96rem;
+            line-height: 1.30;
+        }
+
+        /* Centered odd card (e.g. 5th sauce or 7th meat) */
+        .topping-catalog-card.card-span-center {
+            grid-column: span 2;
+            max-width: 500px;
+            width: 100%;
+            margin: 0 auto;
+        }
+
+        /* Classroom Card Footer (Option 2: Framed crust-med bottom strip matching Module 1) */
+        .classroom-card-footer {
+            padding: 12px 24px;
+            background: var(--crust-med); /* #f0decc - one shade darker than crust-light */
+            border-top: 2px solid var(--crust-dark); /* #c0a588 */
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            flex-shrink: 0;
+            box-sizing: border-box;
+        }
+
+        .slide-counter-badge {
+            font-family: 'Subhead2', 'OneDotCd-Bold', sans-serif;
+            color: var(--crust-burnt);
+            font-size: 0.95rem;
+            background: var(--crust-base);
+            border: 2px solid var(--crust-dark);
+            box-shadow: 0 1px 3px rgba(71, 43, 16, 0.08);
+            padding: 6px 14px;
+            border-radius: 50px;
+        }
+
+        .footer-action-group {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            margin-left: auto;
+        }
+
+        .classroom-card-footer .btn-pill-outline {
+            background-color: var(--crust-base);
+            color: var(--crust-burnt);
+            border: 2px solid var(--crust-dark);
+            box-shadow: 0 1px 3px rgba(71, 43, 16, 0.08);
+            font-weight: 600;
+            padding: 10px 22px;
+            font-size: 15px;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .classroom-card-footer .btn-pill-outline:hover {
+            background-color: #ffffff;
+            border-color: var(--brand-blue);
             color: var(--brand-blue);
-            border: 2px solid var(--brand-blue);
+            transform: translateY(-1px);
         }
 
-        .btn-outline:hover {
-            background: rgba(0, 144, 226, 0.1);
+        .btn-pill-red {
+            background-color: var(--brand-red);
+            color: #ffffff;
+            border: none;
+            border-radius: 50px;
+            font-family: 'Subhead1', 'OneDotCd-Bold', sans-serif;
+            font-size: 15px;
+            padding: 10px 24px;
+            cursor: pointer;
+            box-shadow: 0 2px 6px rgba(255, 0, 0, 0.25);
+            transition: all 0.2s ease;
+        }
+
+        .btn-pill-red:hover {
+            background-color: var(--dark-red);
+            transform: translateY(-1px);
+            box-shadow: 0 4px 10px rgba(145, 0, 0, 0.35);
+        }
+
+        /* Tabs Bar for Crusts */
+        .crust-tabs-bar {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 12px;
+            flex-shrink: 0;
+            justify-content: center;
+        }
+
+        .crust-tab-btn {
+            background: var(--crust-base);
             color: var(--dark-blue);
-            transform: scale(1.02);
+            border: 1.5px solid var(--crust-dark);
+            border-radius: 20px;
+            padding: 6px 18px;
+            font-family: 'Subhead2', 'OneDotCd-Bold', sans-serif;
+            font-size: 0.90rem;
+            cursor: pointer;
+            transition: all 0.2s ease;
         }
 
-        .btn-disabled {
-            background: #ccc !important;
-            cursor: not-allowed !important;
-            transform: none !important;
-            color: #888 !important;
-            border: none !important;
+        .crust-tab-btn:hover {
+            border-color: var(--brand-blue);
+            background: rgba(0, 144, 226, 0.08);
+            color: var(--brand-blue);
         }
 
-        .hidden {
-            display: none !important;
+        .crust-tab-btn.active {
+            background: var(--brand-blue);
+            color: #ffffff;
+            border-color: var(--brand-blue);
+            box-shadow: 0 2px 6px rgba(0, 144, 226, 0.25);
         }
 
-        @keyframes fadeIn {
-            from {
-                opacity: 0;
-                transform: translateY(10px);
-            }
-
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
-        }
-
-        /* ========================================================
-           SIDES & EXTRAS: CATEGORIES & FLIP CARDS CSS
-           ======================================================== */
+        /* Category Grid (Sides & Extras) */
         .category-grid {
             display: grid;
             grid-template-columns: repeat(4, 1fr);
-            gap: 15px;
+            grid-template-rows: 1fr 1fr;
+            gap: 16px;
             width: 100%;
-            padding: 0 2rem 2rem 2rem;
+            max-width: 1100px;
+            height: 100%;
+            flex: 1 1 0;
+            margin: auto;
             box-sizing: border-box;
+            padding: 6px 0;
+        }
+
+        @media (max-width: 900px) {
+            .category-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
         }
 
         .category-card {
             background: var(--crust-base);
-            border: 2px solid var(--crust-med);
-            border-radius: 8px;
-            padding: 1.5rem;
+            border: 1.5px solid var(--crust-med);
+            border-left: 5px solid var(--brand-red);
+            border-radius: 12px;
+            padding: 16px 14px;
             text-align: center;
             cursor: pointer;
             transition: all 0.2s ease-in-out;
@@ -230,36 +610,66 @@
             flex-direction: column;
             justify-content: center;
             align-items: center;
-            min-height: 120px;
+            min-height: 125px;
+            height: 100%;
             box-sizing: border-box;
+            box-shadow: 0 2px 8px rgba(71, 43, 16, 0.07);
         }
 
         .category-card:hover {
             border-color: var(--brand-blue);
-            transform: translateY(-3px);
-            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 16px rgba(0, 144, 226, 0.16);
         }
 
         .category-card.completed {
-            border-color: #2e7d32;
-            background: rgba(46, 125, 50, 0.05);
+            border-color: var(--brand-blue);
+            border-left: 5px solid var(--brand-blue);
+            background: rgba(0, 144, 226, 0.05);
         }
 
-        .category-badge {
+        .category-card-icon {
+            font-size: 2.2rem;
+            line-height: 1;
+            margin-bottom: 8px;
+            filter: drop-shadow(0 2px 4px rgba(71, 43, 16, 0.12));
+        }
+
+        .category-card-title {
+            font-family: 'Subhead1', 'OneDotCd-Bold', sans-serif;
+            color: var(--crust-burnt);
+            font-size: 1.45rem;
+            margin: 0 0 4px 0;
+            line-height: 1.15;
+            text-transform: uppercase;
+            letter-spacing: 0.3px;
+        }
+
+        .category-card-meta {
+            font-family: 'Compact', sans-serif;
+            color: var(--crust-deep);
+            font-size: 0.96rem;
+            line-height: 1.25;
+            margin: 0;
+        }
+
+        .category-badge-icon {
             position: absolute;
-            top: 10px;
-            right: 10px;
-            font-size: 1.2rem;
-            color: #2e7d32;
+            top: 6px;
+            right: 6px;
+            width: 18px;
+            height: 18px;
+            object-fit: contain;
         }
 
+        /* Flip Cards Detail Grid */
         .flip-grid {
             display: grid;
             grid-template-columns: repeat(3, 1fr);
-            gap: 20px;
+            gap: 12px;
             width: 100%;
-            padding: 0 2rem 2rem 2rem;
             box-sizing: border-box;
+            padding: 4px 0 10px;
         }
 
         .flip-grid.grid-2-cols {
@@ -270,8 +680,7 @@
 
         .flip-card {
             background-color: transparent;
-            height: 260px;
-            /* Slightly heightened to prevent tight vertical squeezes */
+            height: 200px;
             perspective: 1000px;
             cursor: pointer;
         }
@@ -281,9 +690,9 @@
             width: 100%;
             height: 100%;
             text-align: center;
-            transition: transform 0.6s;
+            transition: transform 0.5s;
             transform-style: preserve-3d;
-            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+            box-shadow: 0 3px 8px rgba(71, 43, 16, 0.08);
             border-radius: 8px;
         }
 
@@ -304,737 +713,938 @@
             flex-direction: column;
             justify-content: space-between;
             align-items: center;
-            padding: 12px;
-            /* Tightened padding for slightly more inner viewport space */
+            padding: 10px;
         }
 
         .flip-card-front {
             background-color: var(--crust-base);
-            border: 2px solid var(--crust-med);
+            border: 1.5px solid var(--crust-med);
+            border-top: 3.5px solid var(--brand-blue);
+            border-radius: 12px;
             color: var(--crust-deep);
         }
 
         .flip-card-back {
-            background-color: var(--brand-blue);
-            color: white;
+            background-color: var(--dark-blue);
+            color: #ffffff;
             transform: rotateY(180deg);
             justify-content: center;
             text-align: center;
+            padding: 12px;
+            border: 2px solid var(--brand-blue);
+            border-radius: 12px;
         }
 
         .flip-card-back p {
-            font-family: 'OneDotCd';
-            font-size: 0.92rem;
-            /* Reduced size slightly for optimal density */
+            font-family: 'Compact', sans-serif;
+            font-size: 0.96rem;
             line-height: 1.35;
             margin: 0;
             overflow-y: auto;
-            /* Fallback internal scroll preventing any absolute clipping */
-            max-height: 180px;
+            max-height: 140px;
+        }
+
+        /* HEADER ACTIONS */
+        .header-actions {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            margin-left: auto;
+            flex-shrink: 0;
+        }
+
+        .btn-disabled {
+            background: var(--crust-dark) !important;
+            opacity: 0.55 !important;
+            cursor: not-allowed !important;
+            pointer-events: none !important;
+            box-shadow: none !important;
+        }
+
+        /* --- STORE LAPTOP VIEWPORT ERGONOMICS (13"-15" laptops: ample width, compact 600-750px height) --- */
+        @media (min-width: 900px) and (max-height: 750px) {
+            .classroom-main {
+                padding: 16px 20px;
+            }
+
+            .classroom-body {
+                padding: 8px 18px 6px;
+            }
+
+            .slide-center-title {
+                font-size: 1.48rem;
+                margin-bottom: 6px;
+            }
+
+            .crust-tabs-bar {
+                margin-bottom: 6px;
+                gap: 6px;
+            }
+
+            .crust-tab-btn {
+                padding: 4px 12px;
+                font-size: 0.90rem;
+            }
+
+            .crust-overview-wrap {
+                gap: 8px;
+                padding-top: 2px;
+            }
+
+            .specialties-grid {
+                gap: 8px 16px;
+                padding-top: 2px;
+            }
+
+            .topping-catalog-grid {
+                gap: 8px 14px;
+            }
+
+            .classroom-card-footer {
+                padding: 8px 20px;
+            }
         }
     </style>
 </head>
+<body>
 
-<body style="background-color: var(--crust-light);">
-
-    <!-- UNIFIED MODULE BRAND NAVBAR -->
-    <header
-        style="background: linear-gradient(135deg, var(--dark-blue), var(--brand-blue)); border-bottom: 4px solid var(--brand-red); padding: 0.8rem 2rem; display: flex; justify-content: space-between; align-items: center; position: sticky; top: 0; z-index: 100; box-shadow: 0 2px 4px rgba(0,0,0,0.1);">
-        <div style="display: flex; align-items: center; gap: 20px;">
-            <img src="../../New_Logo_v2.png" alt="Team Wow Logo" style="height: 35px; width: auto; user-select: none;">
-            <a href="../lms_dashboard.html#day1" class="back-link"
-                style="color: var(--crust-base); text-decoration: none; font-family: 'OneDotCd-Bold'; font-size: 1.05rem; opacity: 0.85; transition: opacity 0.2s; display: inline-flex; align-items: center; gap: 6px;"
-                onmouseover="this.style.opacity='1'" onmouseout="this.style.opacity='0.85'">
-                &#8592; Back to Day 1
-            </a>
-        </div>
-
-        <div style="display: flex; align-items: center; gap: 15px;">
-            <span
-                style="font-family: 'OneDotCd-Bold'; font-size: 1.1rem; color: var(--crust-base); text-transform: uppercase; letter-spacing: 0.5px;">Module
-                3: Menu Overview</span>
-            <span id="step-counter"
-                style="background: rgba(254, 250, 246, 0.15); color: var(--crust-base); padding: 0.3rem 0.8rem; border-radius: 20px; font-family: 'OneDotCd-Bold'; font-size: 0.9rem; border: 1px solid rgba(254, 250, 246, 0.25);">Slides</span>
+    <!-- STANDARDIZED MASTER CDN HEADER -->
+    <header class="portal-header">
+        <div class="portal-header-inner">
+            <div class="header-left">
+                <a href="/wow_way_day1" onclick="if(window.parent&&window.parent!==window){window.parent.location.hash='';return false;}" class="logo-link" title="Back to Day 1">
+                    <img src="https://teamwow-assets.pages.dev/New_Logo_v2.png" onerror="this.src='../../New_Logo_v2.png'" alt="Team Wow Logo" class="header-logo">
+                </a>
+                <div class="header-titles">
+                    <h1>MODULE 3: MENU OVERVIEW</h1>
+                    <p>DAY 1 TRAINING &bull; <span id="header-step-counter">SLIDE 1 OF 9</span></p>
+                </div>
+            </div>
+            
+            <div class="header-actions">
+                <a href="module3_game_lobby.html" id="admin-arcade-shortcut" class="header-action-btn" style="display: none; border-color: var(--brand-blue); color: var(--brand-blue); font-weight: bold;" title="Executive Shortcut: Jump directly to Arcade Drills">
+                    &#127918; Jump to Arcade &rarr;
+                </a>
+                <a href="/wow_way_day1" onclick="if(window.parent&&window.parent!==window){window.parent.location.hash='';return false;}" class="header-action-btn">
+                    &#8592; Back to Day 1
+                </a>
+                <button type="button" id="beta-feedback-trigger-custom" class="header-action-btn" onclick="window.openBetaFeedbackModal ? window.openBetaFeedbackModal() : null">
+                    <img src="https://teamwow-assets.pages.dev/image/custom-emojis/support_gear.png" onerror="this.src='../image/custom-emojis/support_gear.png'" alt="Support" style="width: 14px; height: 14px; object-fit: contain;"> Report Issue
+                </button>
+            </div>
         </div>
     </header>
 
-    <div class="classroom-container">
-        <div class="classroom-content">
+    <!-- CLASSROOM CONTAINER (ZERO-SCROLL VIEWPORT) -->
+    <main class="classroom-main">
+        <div class="classroom-card" id="classroom-card-element">
+            
+            <!-- Slide Content Body -->
+            <div class="classroom-body" id="slide-content-container">
+                <!-- Dynamically populated via renderSlide() -->
+            </div>
 
-            <!-- MENU DECONSTRUCTED SLIDESHOW -->
-            <div id="menu-slideshow"
-                style="background: var(--crust-base); border-radius: 12px; box-shadow: 0 4px 15px rgba(0,0,0,0.1); max-width: 1040px; margin: 0.5rem auto 1rem auto; overflow: hidden; border: 2px solid var(--crust-med); width: 100%;">
+            <!-- Card Controls Footer (Framed crust-med bottom strip matching Module 1) -->
+            <div class="classroom-card-footer">
+                <span id="slide-counter" class="slide-counter-badge">Slide 1 of 9</span>
+                
+                <div class="footer-action-group">
+                    <button type="button" id="btn-slide-prev" onclick="changeSlide(-1)" class="btn-pill-outline" style="display: none;">
+                        &#8592; Previous
+                    </button>
 
-                <!-- THIS IS THE MAGIC CONTAINER THE JS IS LOOKING FOR -->
-                <div id="slide-content-container"></div>
+                    <button type="button" id="btn-slide-next" onclick="changeSlide(1)" class="btn-pill-red">
+                        Next Step &#8594;
+                    </button>
 
-                <!-- Controls Footer -->
-                <div
-                    style="background: var(--crust-light); padding: 1rem 2rem; display: flex; justify-content: space-between; align-items: center; border-top: 1px solid var(--crust-med);">
-                    <span id="slide-counter"
-                        style="font-family: 'OneDotCd-Bold'; color: var(--crust-dark); font-size: 1.1rem;">Slide 1 of
-                        4</span>
-                    <div>
-                        <button id="btn-slide-prev" onclick="changeSlide(-1)" class="btn"
-                            style="background: var(--crust-base); color: var(--dark-blue); border: 2px solid var(--dark-blue); margin-right: 10px; display: none;">&#8592;
-                            Previous</button>
-
-                        <button id="btn-slide-next" onclick="changeSlide(1)" class="btn"
-                            style="background: var(--brand-blue); color: var(--crust-base); border: none;">Next
-                            &#8594;</button>
-
-                        <button id="btn-start-game" onclick="startMatchingGame()" class="btn"
-                            style="background: var(--brand-red); color: var(--crust-base); border: none; display: none;">Test
-                            Your Knowledge</button>
-                    </div>
+                    <button type="button" id="btn-start-game" onclick="startMatchingGame()" class="btn-pill-red" style="display: none;">
+                        Enter Menu Arcade &#127918; &#8594;
+                    </button>
                 </div>
             </div>
+
         </div>
-        <script>
-            // --- SLIDESHOW DATA ---
-            const menuSlides = [
-                {
-                    title: "Welcome to the Menu",
-                    type: "full-image",
-                    image: "../resources/Menu/Menu-Intro.png"
-                },
-                {
-                    title: "The Foundations: Crusts",
-                    type: "interactive-crusts",
-                    items: [
-                        { name: "Hand Tossed", image: "../resources/Menu/Menu-HT.png", desc: "Garlic-oil seasoned rim. Our standard." },
-                        { name: "Parmesan Stuffed Crust", image: "../resources/Menu/Menu-PSC.png", desc: "Mozzarella cheese-stuffed rim." },
-                        { name: "Handmade Pan", image: "../resources/Menu/Menu-Pan.png", desc: "Thick, buttery, baked in a pan." },
-                        { name: "Crunchy Thin Crust", image: "../resources/Menu/Menu-TC.png", desc: "Thin and crispy." },
-                        { name: "New York Style", image: "../resources/Menu/Menu-NY.png", desc: "Thin and perfect for folding." },
-                        { name: "Gluten Free Crust", image: "../resources/Menu/Menu-GF.png", desc: "Certified free of gluten." },
-                        { name: "Domino™", image: "../resources/Menu/Menu-Domino.png", desc: "Crispy Detroit Style Parmesan crust. 3 toppings max." }
-                    ]
-                },
-                {
-                    title: "The Sauces",
-                    type: "list",
-                    items: [
-                        { name: "Robust Inspired Tomato Sauce", image: "../resources/Sauces/Tomato.png" },
-                        { name: "Honey BBQ Sauce", image: "../resources/Sauces/BBQ.png" },
-                        { name: "Garlic Parmesan Sauce", image: "../resources/Sauces/GP.png" },
-                        { name: "Alfredo Sauce", image: "../resources/Sauces/Alfredo.png" },
-                        { name: "Ranch", image: "../resources/Sauces/Ranch.png" },
-                    ]
-                },
-                {
-                    title: "Meats",
-                    type: "full-image",
-                    image: "../resources/Menu/Toppings-Meats.png"
-                },
-                {
-                    title: "Veggies & More (Part 1)",
-                    type: "full-image",
-                    image: "../resources/Menu/Toppings-Veggies1.png"
-                },
-                {
-                    title: "Veggies & More (Part 2)",
-                    type: "full-image",
-                    image: "../resources/Menu/Toppings-Veggies2.png"
-                },
-                {
-                    title: "The Specialties (Part 1)",
-                    type: "grid",
-                    items: [
-                        { name: "Spicy Chicken Bacon Ranch", image: "../resources/Specialty/SCBR.png", desc: "Grilled chicken breast, creamy ranch, smoked bacon, jalapeños, provolone, and cheese made with 100% real mozzarella and finished off with a drizzle of buffalo sauce." },
-                        { name: "The People's Pizza - Deluxe", image: "../resources/Specialty/Deluxe.png", desc: "Savory pepperoni and Italian sausage, fresh green peppers, fresh mushrooms, fresh onions, provolone and cheese made with 100% real mozzarella." },
-                        { name: "ExtravaganZZa", image: "../resources/Specialty/Extrav.png", desc: "Pepperoni, ham, Italian sausage, beef, fresh onions, fresh green peppers, fresh mushrooms and black olives, all sandwiched between two layers of provolone and cheese made with 100% real mozzarella." },
-                        { name: "MeatZZa", image: "../resources/Specialty/Meatzza.png", desc: "Pepperoni, ham, Italian sausage and beef, all sandwiched between two layers of provolone and cheese made with 100% real mozzarella." },
-                        { name: "Honolulu Hawaiian", image: "../resources/Specialty/Hawaiian.png", desc: "Sliced ham, smoked bacon, pineapple, fresh green peppers, provolone and cheese made with 100% real mozzarella." },
-                        { name: "Philly Cheese Steak", image: "../resources/Specialty/Philly.png", desc: "Tender slices of steak, fresh onions, fresh green peppers, fresh mushrooms, provolone and American cheese." }
-                    ]
-                },
-                {
-                    title: "The Specialties (Part 2)",
-                    type: "grid",
-                    items: [
-                        { name: "Pacific Veggie", image: "../resources/Specialty/Veggie.png", desc: "Fresh baby spinach, fresh onions, fresh mushrooms, tomatoes, black olives, feta, provolone, cheese made with 100% real mozzarella and sprinkled with a garlic herb seasoning." },
-                        { name: "Ultimate Pepperoni", image: "../resources/Specialty/Ultimate.png", desc: "Two layers of pepperoni sandwiched between provolone, Parmesan-Asiago and cheese made with 100% real mozzarella then sprinkled with oregano." },
-                        { name: "Memphis BBQ Chicken", image: "../resources/Specialty/BBQ.png", desc: "Grilled chicken breast, honey BBQ sauce, fresh onions, cheddar, provolone and cheese made with 100% real mozzarella." },
-                        { name: "Wisconsin 6-Cheese", image: "../resources/Specialty/6Cheese.png", desc: "Feta, provolone, cheddar, Parmesan-Asiago, cheese made with 100% real mozzarella and sprinkled with oregano." },
-                        { name: "Spinach & Feta", image: "../resources/Specialty/SpinFeta.png", desc: "Creamy Alfredo sauce, fresh spinach, fresh onions, feta, Parmesan-Asiago, provolone and cheese made with 100% real mozzarella." }
-                    ]
-                },
-                {
-                    title: "Sides & Extras",
-                    type: "interactive-categories"
-                }
-            ];
+    </main>
 
-            // --- SIDES & EXTRAS DATA FOR THE INTERACTIVE STEP ---
-            const sidesData = {
-                breads: {
-                    title: "Breads",
-                    items: [
-                        { name: "Parmesan Bread Bites", image: "../resources/Sides/ParmBites.png", desc: "Handmade from fresh buttery tasting pan dough, drizzled with garlic seasoning and sprinkled with Parmesan." },
-                        { name: "Garlic Bread Bites", image: "../resources/Sides/GarlicBites.png", desc: "Handmade from fresh buttery tasting pan dough, drizzled with garlic seasoning." },
-                        { name: "Stuffed Cheesy Bread", image: "../resources/Sides/StuffedCheesy.png", desc: "Oven-baked breadsticks, stuffed and covered in a blend of cheese made with 100% real mozzarella and cheddar. Seasoned with a touch of garlic and Parmesan." },
-                        { name: "Pepperoni Stuffed Cheesy Bread", image: "../resources/Sides/StuffedPep.png", desc: "Oven-baked breadsticks, stuffed with cheese and pepperoni - covered in a blend of cheese made with 100% real mozzarella and cheddar. Seasoned with a touch of garlic and Parmesan." },
-                        { name: "Spinach & Feta Stuffed Cheesy Bread", image: "../resources/Sides/StuffedSpin.png", desc: "Oven-baked breadsticks, stuffed with cheese, fresh spinach, and Feta cheese - covered in a blend of cheese made with 100% real mozzarella and cheddar. Seasoned with a touch of garlic and Parmesan." },
-                        { name: "Bacon & Jalapeno Stuffed Cheesy Bread", image: "../resources/Sides/StuffedBacon.png", desc: "Oven-baked breadsticks, stuffed with cheese, smoked bacon and jalapeno peppers - covered in a blend of cheese made with 100% real mozzarella and cheddar. Seasoned with a touch of garlic and Parmesan." }
-                    ]
-                },
-                desserts: {
-                    title: "Desserts",
-                    items: [
-                        { name: "S'mores Lava Cakes", image: "../resources/Sides/SmoresLava.png", desc: "Oven-baked Lava Cake with marshmallow-flavored filling inside graham cracker cakes." },
-                        { name: "Chocolate Lava Cakes", image: "../resources/Sides/ChocLava.png", desc: "Oven-baked Lava Cake with molten chocolate fudge inside chocolate cakes." },
-                        { name: "Cinnamon Bread Bites", image: "../resources/Sides/CinnaBites.png", desc: "Handmade from fresh buttery tasting pan dough, drizzled with cinnamon and sugar." },
-                        { name: "Marbled Cookie Brownie", image: "../resources/Sides/MCB.png", desc: "Gooey, oven-baked cookie with chocolatey chunks and delicious fudge brownie." }
-                    ]
-                },
-                wings: {
-                    title: "Wings",
-                    items: [
-                        { name: "Hot Buffalo Wings", image: "../resources/Sides/WingsBuff.png", desc: "Marinated and oven-baked, then smothered in hot buffalo sauce." },
-                        { name: "Honey BBQ Wings", image: "../resources/Sides/WingsBBQ.png", desc: "Marinated and oven-baked, then smothered in honey BBQ sauce." },
-                        { name: "Sweet Mango Habanero Wings", image: "../resources/Sides/WingsHab.png", desc: "Marinated and oven-baked, then smothered in sweet mango habanero sauce." },
-                        { name: "Garlic Parmesan Wings", image: "../resources/Sides/WingsGarParm.png", desc: "Marinated and oven-baked, then smothered in garlic Parmesan sauce. " },
-                        { name: "Plain Wings", image: "../resources/Sides/WingsPlain.png", desc: "Marinated and oven-baked." },
-                        { name: "Loaded Chicken – Crispy Bacon & Tomato", image: "../resources/Sides/LoadedCBT.png", desc: "Tender bites of breaded chicken made with 100% whole breast white meat topped with garlic Parmesan sauce, a blend of cheese made with mozzarella and cheddar, crispy bacon and tomato." },
-                        { name: "Loaded Chicken – Classic Hot Buffalo", image: "../resources/Sides/LoadedBuff.png", desc: "Tender bites of breaded chicken made with 100% whole breast white meat topped with hot buffalo sauce, ranch, a blend of cheese made with mozzarella and cheddar, and feta." },
-                        { name: "Loaded Chicken – Spicy Jalapeno Pineapple", image: "../resources/Sides/LoadedPJ.png", desc: "Tender bites of lightly breaded, 100% whole breast white meat chicken, topped with sweet and spicy mango-habanero sauce, a blend of cheese made with mozzarella and cheddar, jalapeno and pineapple." },
-                        { name: "Loaded Chicken – Sweet BBQ Bacon", image: "../resources/Sides/LoadedBBQ.png", desc: "Tender bites of lightly breaded, 100% whole breast white meat chicken, topped with sweet BBQ sauce, a blend of cheese made with mozzarella and cheddar, bacon." },
-                        { name: "Boneless Chicken", image: "../resources/Sides/WingsBoneless.png", desc: "Breaded chicken made with 100% whole white breast meat." }
-                    ]
-                },
-                pasta: {
-                    title: "Pasta",
-                    items: [
-                        { name: "5-Cheese Mac & Cheese", image: "../resources/Sides/Pasta5Cheese.png", desc: "Penne pasta and a blend of cheese made with 100% real mozzarella, cheddar, American, Parmesan, Asiago and Alfredo sauce, oven baked to creamy, bubbly perfection." },
-                        { name: "Spicy Buffalo 5-Cheese Mac & Cheese", image: "../resources/Sides/PastaSpicy.png", desc: "Our creamy, oven-baked 5 Cheese Mac & Cheese drizzled with buffalo sauce for a spicy kick." },
-                        { name: "Chicken Alfredo", image: "../resources/Sides/PastaChicken.png", desc: "Grilled chicken breast and creamy Alfredo sauce is mixed with penne pasta and baked to creamy perfection." }
-                    ]
-                },
-                sandwiches: {
-                    title: "Oven Baked Sandwiches",
-                    items: [
-                        { name: "Philly Cheese Steak", image: "../resources/Sides/SandwichPhilly.png", desc: "Tender slices of steak, American and provolone cheeses, fresh onions, fresh green peppers and fresh mushrooms." },
-                        { name: "Chicken Bacon Ranch", image: "../resources/Sides/SandwichCBR.png", desc: "Grilled chicken breast topped with smoked bacon, creamy ranch and provolone cheese." },
-                        { name: "Italian", image: "../resources/Sides/SandwichItalian.png", desc: "Pepperoni and ham topped with banana peppers, fresh green peppers, fresh onions, and provolone cheese." },
-                        { name: "Chicken Parm", image: "../resources/Sides/SandwichParm.png", desc: "Grilled chicken breast, robust-inspired tomato sauce, Parmesan-Asiago and provolone cheese, finished with melted cheese made with 100% mozzarella.​" },
-                        { name: "Buffalo Chicken", image: "../resources/Sides/SandwichBuffalo.png", desc: "Grilled chicken breast, ranch, fresh onions, hot buffalo sauce, cheddar, and cheese made with 100% real mozzarella." }
-                    ]
-                },
-                salads: {
-                    title: "Salads",
-                    items: [
-                        { name: "Classic Garden", image: "../resources/Sides/SaladGarden.png", desc: "A crisp and colorful combination of grape tomatoes, red onion, carrots, red cabbage, cheddar cheese and seasoned croutons, all atop a blend of romaine and iceberg lettuce." },
-                        { name: "Chicken Caesar", image: "../resources/Sides/SaladCaesar.png", desc: "Grilled white meat chicken, Parmesan cheese and seasoned croutons, all atop a blend of romaine and iceberg lettuce." }
-                    ]
-                },
-                drinks: {
-                    title: "Drinks",
-                    items: [
-                        { name: "Coca-Cola®", image: "../resources/Sides/DrinkCoke.png", desc: "The authentic cola sensation that is a refreshing part of sharing life's enjoyable moments." },
-                        { name: "Diet Coke®", image: "../resources/Sides/DrinkDiet.png", desc: "Beautifully balanced adult cola taste in a no calorie beverage." },
-                        { name: "Sprite®", image: "../resources/Sides/DrinkSprite.png", desc: "Unique Lymon (lemon-lime) flavor, clear, clean and crisp with no caffeine." },
-                        { name: "Dasani® Bottle Water", image: "../resources/Sides/DrinkDasani.png", desc: "Purified water, crisp and clean taste." },
-                        { name: "Fanta® Orange", image: "../resources/Sides/DrinkFanta.png", desc: "Exuberant tropical fun to release you from the everyday mundane." }
+    <!-- STANDARDIZED MASTER CDN FOOTER -->
+    <footer class="portal-footer">
+        <div class="portal-footer-inner">
+            <div class="footer-brand">
+                <span class="footer-title">Team Wow &bull; Domino's Pizza</span>
+                <span class="footer-subtitle">The Wow Way Training &amp; Development System</span>
+            </div>
+            <div class="footer-meta">
+                <p class="footer-copy">&copy; 2026 Team Wow, Inc. All rights reserved.</p>
+                <p class="footer-crust-code">Powered by Crust &amp; Code</p>
+            </div>
+        </div>
+    </footer>
 
-                    ]
-                },
-                extras: {
-                    title: "Extras (Dipping Cups)",
-                    items: [
-                        { name: "Slice Sauce Dipping Cup", image: "../resources/Sides/DipSliceSauce.png", desc: "Creamy and zesty with a hint of Parmesan." },
-                        { name: "Hot Buffalo Dipping Cup", image: "../resources/Sides/DipBuffalo.png", desc: "Domino's own spicy buffalo sauce." },
-                        { name: "Sweet Mango Habanero Dipping Cup", image: "../resources/Sides/DipHab.png", desc: "A perfect blend of sweet and spicy in one sauce." },
-                        { name: "Honey BBQ Dipping Cup", image: "../resources/Sides/DipBBQ.png", desc: "A sweet and smoky BBQ sauce with bold flavor." },
-                        { name: "Ranch Dipping Cup", image: "../resources/Sides/DipRanch.png", desc: "A creamy buttermilk ranch dressing with hints of garlic and onion." },
-                        { name: "Garlic Dipping Cup", image: "../resources/Sides/DipGarlic.png", desc: "A buttery garlic sauce." },
-                        { name: "Icing Dipping Cup", image: "../resources/Sides/DipIcing.png", desc: "A thick sweet icing with a hint of vanilla." },
-                        { name: "Marinara Dipping Cup", image: "../resources/Sides/DipMarinara.png", desc: "A sweet tomato sauce blended with garlic, basil and oregano." },
-                        { name: "Salad Dressings", image: "../resources/Sides/Dressings.png", desc: "Caesar Dressing, Ranch Dressing, and Balsamic." }
-                    ]
-                }
-            };
+    <script>
+        // --- MASTER SLIDES DATA ---
+        const menuSlides = [
+            {
+                title: "Welcome to the Menu",
+                type: "full-image",
+                image: "../resources/Menu/Menu-Intro.png"
+            },
+            {
+                title: "The Foundations: Crusts",
+                type: "interactive-crusts"
+            },
+            {
+                title: "The Sauces",
+                type: "toppings-grid",
+                isSauce: true,
+                items: [
+                    { name: "Robust Inspired Tomato Sauce", image: "../resources/Sauces/Tomato.webp", desc: "Savory tomato base with sweet garlic & oregano" },
+                    { name: "Honey BBQ Sauce", image: "../resources/Sauces/BBQ.avif", desc: "Sweet, smoky brown sugar & honey BBQ blend" },
+                    { name: "Garlic Parmesan Sauce", image: "../resources/Sauces/GarlicParm.avif", desc: "Creamy white garlic sauce with aged Parmesan" },
+                    { name: "Alfredo Sauce", image: "../resources/Sauces/Alfredo.avif", desc: "Rich and buttery gourmet white cream sauce" },
+                    { name: "Ranch", image: "../resources/Sauces/Ranch.avif", desc: "Creamy buttermilk dressing with cracked pepper & herbs" }
+                ]
+            },
+            {
+                title: "Meats",
+                type: "toppings-grid",
+                items: [
+                    { name: "Ham", image: "../resources/Toppings/Ham.avif" },
+                    { name: "Beef", image: "../resources/Toppings/Beef.avif" },
+                    { name: "Pepperoni", image: "../resources/Toppings/Pepperoni.avif" },
+                    { name: "Italian Sausage", image: "../resources/Toppings/Sausage.avif" },
+                    { name: "Premium Chicken", image: "../resources/Toppings/Chicken.avif" },
+                    { name: "Bacon", image: "../resources/Toppings/Bacon.avif" },
+                    { name: "Philly Steak", image: "../resources/Toppings/Philly.avif" }
+                ]
+            },
+            {
+                title: "Veggies & More (Part 1)",
+                type: "toppings-grid",
+                items: [
+                    { name: "Hot Buffalo Sauce", image: "../resources/Toppings/Buffalo.webp" },
+                    { name: "Jalapeno Peppers", image: "../resources/Toppings/Jalapeno.avif" },
+                    { name: "Onions", image: "../resources/Toppings/Onion.avif" },
+                    { name: "Banana Peppers", image: "../resources/Toppings/BananaPep.avif" },
+                    { name: "Diced Tomatoes", image: "../resources/Toppings/Tomato.webp" },
+                    { name: "Black Olives", image: "../resources/Toppings/Olives.avif" },
+                    { name: "Mushrooms", image: "../resources/Toppings/Mushroom.avif" },
+                    { name: "Pineapple", image: "../resources/Toppings/Pineapple.avif" }
+                ]
+            },
+            {
+                title: "Veggies & More (Part 2)",
+                type: "toppings-grid",
+                items: [
+                    { name: "Green Peppers", image: "../resources/Toppings/GreenPep.avif" },
+                    { name: "Spinach", image: "../resources/Toppings/Spinach.avif" },
+                    { name: "Shredded Provolone", image: "../resources/Toppings/Provalone.avif" },
+                    { name: "Cheddar Blend", image: "../resources/Toppings/Cheddar.avif" },
+                    { name: "Feta", image: "../resources/Toppings/Feta.avif" },
+                    { name: "Shredded Parmesan Asiago", image: "../resources/Toppings/ParmAsiago.avif" }
+                ]
+            },
+            {
+                title: "The Specialties (Part 1)",
+                type: "grid",
+                items: [
+                    { name: "Spicy Chicken Bacon Ranch", image: "../resources/Specialty/SCBR.png", desc: "Grilled chicken, creamy ranch, bacon, jalapeños, provolone & mozzarella with a buffalo drizzle." },
+                    { name: "The People's Pizza - Deluxe", image: "../resources/Specialty/Deluxe.png", desc: "Pepperoni, Italian sausage, green peppers, mushrooms, onions, provolone & mozzarella." },
+                    { name: "ExtravaganZZa", image: "../resources/Specialty/Extrav.png", desc: "Pepperoni, ham, Italian sausage, beef, onions, green peppers, mushrooms, black olives & provolone." },
+                    { name: "MeatZZa", image: "../resources/Specialty/Meatzza.png", desc: "Pepperoni, ham, Italian sausage, and beef between provolone and 100% real mozzarella." },
+                    { name: "Honolulu Hawaiian", image: "../resources/Specialty/Hawaiian.png", desc: "Sliced ham, bacon, pineapple, green peppers, provolone, and real mozzarella cheese." },
+                    { name: "Philly Cheese Steak", image: "../resources/Specialty/Philly.png", desc: "Tender steak, fresh onions, green peppers, mushrooms, provolone, and American cheese." }
+                ]
+            },
+            {
+                title: "The Specialties (Part 2)",
+                type: "grid",
+                items: [
+                    { name: "Pacific Veggie", image: "../resources/Specialty/Veggie.png", desc: "Fresh spinach, onions, mushrooms, tomatoes, black olives, feta, provolone & garlic seasoning." },
+                    { name: "Ultimate Pepperoni", image: "../resources/Specialty/Ultimate.png", desc: "Two layers of pepperoni between provolone, Parmesan-Asiago, mozzarella & oregano." },
+                    { name: "Memphis BBQ Chicken", image: "../resources/Specialty/BBQ.png", desc: "Grilled chicken, honey BBQ sauce, fresh onions, cheddar, provolone, and 100% real mozzarella." },
+                    { name: "Wisconsin 6-Cheese", image: "../resources/Specialty/6Cheese.png", desc: "Feta, provolone, cheddar, Parmesan-Asiago, 100% real mozzarella & oregano." },
+                    { name: "Spinach & Feta", image: "../resources/Specialty/SpinFeta.png", desc: "Creamy Alfredo sauce, fresh spinach, fresh onions, feta, Parmesan-Asiago & provolone." }
+                ]
+            },
+            {
+                title: "Sides & Extras",
+                type: "interactive-categories"
+            }
+        ];
 
-            let currentSlide = 0;
-            let currentSubView = 'list'; // 'list' or 'detail'
-            let activeCategory = null;
-            const visitedCategories = new Set();
-            const totalCategories = Object.keys(sidesData).length;
-            const visitedCrustTabs = new Set(['overview']); // Starts with 'overview' already visited (default tab)
-            const totalCrustTabs = 3;
+        // --- SIDES & EXTRAS DATA ---
+        const sidesData = {
+            breads: {
+                title: "Breads",
+                items: [
+                    { name: "Parmesan Bread Bites", image: "../resources/Sides/ParmBites.png", desc: "Handmade from buttery pan dough, drizzled with garlic seasoning and sprinkled with Parmesan." },
+                    { name: "Garlic Bread Bites", image: "../resources/Sides/GarlicBites.png", desc: "Handmade from fresh buttery pan dough, drizzled with garlic seasoning." },
+                    { name: "Stuffed Cheesy Bread", image: "../resources/Sides/StuffedCheesy.png", desc: "Oven-baked breadsticks stuffed and covered in 100% real mozzarella and cheddar with garlic and Parmesan." },
+                    { name: "Pepperoni Stuffed Cheesy", image: "../resources/Sides/StuffedPep.png", desc: "Stuffed with cheese and pepperoni, covered in real mozzarella and cheddar with garlic and Parmesan." },
+                    { name: "Spinach & Feta Stuffed Cheesy", image: "../resources/Sides/StuffedSpin.png", desc: "Stuffed with cheese, fresh spinach, and feta. Covered in real mozzarella and cheddar." },
+                    { name: "Bacon & Jalapeno Stuffed Cheesy", image: "../resources/Sides/StuffedBacon.png", desc: "Stuffed with cheese, smoked bacon, and jalapeno peppers. Covered in real mozzarella and cheddar." }
+                ]
+            },
+            desserts: {
+                title: "Desserts",
+                items: [
+                    { name: "S'mores Lava Cakes", image: "../resources/Sides/SmoresLava.png", desc: "Oven-baked Lava Cake with marshmallow-flavored filling inside graham cracker cakes." },
+                    { name: "Chocolate Lava Cakes", image: "../resources/Sides/ChocLava.png", desc: "Oven-baked Lava Cake with molten chocolate fudge inside rich chocolate cakes." },
+                    { name: "Cinnamon Bread Bites", image: "../resources/Sides/CinnaBites.png", desc: "Handmade from fresh buttery pan dough, drizzled with cinnamon and sugar." },
+                    { name: "Marbled Cookie Brownie", image: "../resources/Sides/MCB.png", desc: "Gooey, oven-baked cookie with chocolatey chunks and delicious fudge brownie." }
+                ]
+            },
+            wings: {
+                title: "Wings",
+                items: [
+                    { name: "Hot Buffalo Wings", image: "../resources/Sides/WingsBuff.png", desc: "Marinated and oven-baked, then smothered in hot buffalo sauce." },
+                    { name: "Honey BBQ Wings", image: "../resources/Sides/WingsBBQ.png", desc: "Marinated and oven-baked, then smothered in sweet honey BBQ sauce." },
+                    { name: "Sweet Mango Habanero Wings", image: "../resources/Sides/WingsHab.png", desc: "Marinated and oven-baked, then smothered in sweet mango habanero sauce." },
+                    { name: "Garlic Parmesan Wings", image: "../resources/Sides/WingsGarParm.png", desc: "Marinated and oven-baked, then smothered in garlic Parmesan sauce." },
+                    { name: "Plain Wings", image: "../resources/Sides/WingsPlain.png", desc: "Marinated and oven-baked crisp without sauce." },
+                    { name: "Loaded Chicken – Bacon & Tomato", image: "../resources/Sides/LoadedCBT.png", desc: "White breast meat chicken topped with garlic Parmesan sauce, mozzarella, cheddar, bacon, and tomato." },
+                    { name: "Loaded Chicken – Hot Buffalo", image: "../resources/Sides/LoadedBuff.png", desc: "Breaded chicken topped with hot buffalo sauce, ranch, mozzarella, cheddar, and feta cheese." },
+                    { name: "Loaded Chicken – Jalapeno Pineapple", image: "../resources/Sides/LoadedPJ.png", desc: "Breaded chicken topped with sweet mango-habanero, mozzarella, cheddar, jalapeno, and pineapple." },
+                    { name: "Loaded Chicken – Sweet BBQ Bacon", image: "../resources/Sides/LoadedBBQ.png", desc: "Breaded chicken topped with sweet BBQ sauce, mozzarella, cheddar, and smoked bacon." },
+                    { name: "Boneless Chicken", image: "../resources/Sides/WingsBoneless.png", desc: "Lightly breaded chicken bites made with 100% whole white breast meat." }
+                ]
+            },
+            pasta: {
+                title: "Pasta",
+                items: [
+                    { name: "5-Cheese Mac & Cheese", image: "../resources/Sides/Pasta5Cheese.png", desc: "Penne pasta with mozzarella, cheddar, American, Parmesan, Asiago, and Alfredo sauce, baked to bubbly perfection." },
+                    { name: "Spicy Buffalo 5-Cheese Mac", image: "../resources/Sides/PastaSpicy.png", desc: "Our creamy 5-Cheese Mac & Cheese drizzled with buffalo sauce for a spicy kick." },
+                    { name: "Chicken Alfredo", image: "../resources/Sides/PastaChicken.png", desc: "Grilled chicken breast and creamy Alfredo sauce mixed with penne pasta and oven-baked." }
+                ]
+            },
+            sandwiches: {
+                title: "Oven Baked Sandwiches",
+                items: [
+                    { name: "Philly Cheese Steak", image: "../resources/Sides/SandwichPhilly.png", desc: "Tender steak, American and provolone cheeses, fresh onions, green peppers, and mushrooms." },
+                    { name: "Chicken Bacon Ranch", image: "../resources/Sides/SandwichCBR.png", desc: "Grilled chicken breast topped with smoked bacon, creamy ranch, and melted provolone." },
+                    { name: "Italian", image: "../resources/Sides/SandwichItalian.png", desc: "Pepperoni and ham topped with banana peppers, green peppers, onions, and provolone." },
+                    { name: "Chicken Parm", image: "../resources/Sides/SandwichParm.png", desc: "Grilled chicken, robust tomato sauce, Parmesan-Asiago, provolone, and 100% mozzarella." },
+                    { name: "Buffalo Chicken", image: "../resources/Sides/SandwichBuffalo.png", desc: "Grilled chicken breast, ranch, fresh onions, hot buffalo sauce, cheddar, and mozzarella." }
+                ]
+            },
+            salads: {
+                title: "Salads",
+                items: [
+                    { name: "Classic Garden", image: "../resources/Sides/SaladGarden.png", desc: "Grape tomatoes, red onion, carrots, red cabbage, cheddar cheese, and croutons over romaine and iceberg lettuce." },
+                    { name: "Chicken Caesar", image: "../resources/Sides/SaladCaesar.png", desc: "Grilled white meat chicken, Parmesan cheese, and seasoned croutons atop romaine and iceberg lettuce." }
+                ]
+            },
+            drinks: {
+                title: "Drinks",
+                items: [
+                    { name: "Coca-Cola®", image: "../resources/Sides/DrinkCoke.png", desc: "The authentic, refreshing cola sensation." },
+                    { name: "Diet Coke®", image: "../resources/Sides/DrinkDiet.png", desc: "Beautifully balanced cola taste in a zero-calorie beverage." },
+                    { name: "Sprite®", image: "../resources/Sides/DrinkSprite.png", desc: "Crisp, clean lemon-lime flavor with zero caffeine." },
+                    { name: "Dasani® Water", image: "../resources/Sides/DrinkDasani.png", desc: "Purified water with a crisp, clean taste." },
+                    { name: "Fanta® Orange", image: "../resources/Sides/DrinkFanta.png", desc: "Bright, bubbly orange refreshment." }
+                ]
+            },
+            extras: {
+                title: "Extras (Dipping Cups)",
+                items: [
+                    { name: "Slice Sauce Dipping Cup", image: "../resources/Sides/DipSliceSauce.png", desc: "Creamy and zesty with a touch of Parmesan." },
+                    { name: "Hot Buffalo Dipping Cup", image: "../resources/Sides/DipBuffalo.png", desc: "Domino's signature spicy buffalo dipping sauce." },
+                    { name: "Sweet Mango Habanero Cup", image: "../resources/Sides/DipHab.png", desc: "A sweet and spicy blend in one dipping cup." },
+                    { name: "Honey BBQ Dipping Cup", image: "../resources/Sides/DipBBQ.png", desc: "A sweet, smoky BBQ sauce with bold flavor." },
+                    { name: "Ranch Dipping Cup", image: "../resources/Sides/DipRanch.png", desc: "Creamy buttermilk ranch with garlic and onion notes." },
+                    { name: "Garlic Dipping Cup", image: "../resources/Sides/DipGarlic.png", desc: "A savory, buttery garlic dipping sauce." },
+                    { name: "Icing Dipping Cup", image: "../resources/Sides/DipIcing.png", desc: "A sweet, thick vanilla icing for dipping breads & desserts." },
+                    { name: "Marinara Dipping Cup", image: "../resources/Sides/DipMarinara.png", desc: "Sweet tomato sauce blended with garlic, basil, and oregano." },
+                    { name: "Salad Dressings", image: "../resources/Sides/Dressings.png", desc: "Caesar, Ranch, and Balsamic dipping dressings." }
+                ]
+            }
+        };
 
-            // --- RELATIONAL TRACKING STATE ---
-            const overviewStartTime = Date.now(); // Start timer immediately on slide load
-            const AUTH_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbyRM9OqqGMhDmrssDQ3MMEleWEsWbYra9xtuwlJJYLct4WeBA5j15B53Bzcmla54Pcfig/exec';
+        // --- RUNTIME STATE ---
+        const urlParams = new URLSearchParams(window.location.search);
+        const isAdmin = urlParams.get('admin') === 'true' || 
+                        urlParams.get('dev') === 'true' || 
+                        urlParams.get('unlock') === 'all' || 
+                        localStorage.getItem('tw_admin_mode') === 'true' ||
+                        ['executive', 'admin', 'developer'].includes((localStorage.getItem('tw_role') || '').toLowerCase()) ||
+                        (localStorage.getItem('tw_id') || '').toLowerCase() === 'mjacobs';
+        let currentSlide = Math.min(Math.max(parseInt(urlParams.get('slide') || '0', 10), 0), 8);
+        let currentSubView = 'list';
+        let activeCategory = null;
+        let activeCrustTab = urlParams.get('crustTab') || 'overview';
+        const visitedCategories = new Set();
+        const totalCategories = Object.keys(sidesData).length;
+        const visitedCrustTabs = new Set(['overview', activeCrustTab]);
+        const totalCrustTabs = 3;
 
-            // --- SLIDESHOW LOGIC ---
-            function renderSlide(index) {
-                const slide = menuSlides[index];
-                const contentContainer = document.getElementById('slide-content-container');
+        const overviewStartTime = Date.now();
+        const currentUserId = (localStorage.getItem('tw_id') || 'guest').trim().toLowerCase();
+        const currentMarket = localStorage.getItem('tw_market') || 'Dallas';
 
-                if (slide.type === 'grid') {
-                    let gridHTML = `
-                    <div style="padding: 1rem 2rem 0.5rem 2rem; text-align: left;">
-                        <h2 style="font-family: 'PizzaPress'; color: var(--med-blue); font-size: 2rem; margin: 0 0 0.5rem 0; text-transform: uppercase;">${slide.title}</h2>
-                    </div>
-                    <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 15px; padding: 0 2rem 1.5rem 2rem;">`;
+        // --- RENDER SLIDES ---
+        function renderSlide(index) {
+            const slide = menuSlides[index];
+            const contentContainer = document.getElementById('slide-content-container');
+            const cardEl = document.getElementById('classroom-card-element');
+            if (!contentContainer) return;
 
-                    slide.items.forEach(item => {
-                        gridHTML += `
-                        <div style="display: flex; flex-direction: column; align-items: center; text-align: center;">
-                            <h3 style="font-family: 'Subhead2', sans-serif; color: var(--crust-burnt); font-size: 1.15rem; margin: 0 0 4px 0;">${item.name}</h3>
-                            <img src="${item.image}" alt="${item.name}" style="width: 100%; max-width: 150px; height: auto; object-fit: contain; margin-bottom: 6px;">
-                            <p style="font-family: 'OneDotCd'; color: var(--crust-deep); font-size: 0.95rem; margin: 0; line-height: 1.3;">${item.desc}</p>
-                        </div>
-                    `;
-                    });
-
-                    gridHTML += `</div>`;
-                    contentContainer.innerHTML = gridHTML;
-
-                } else if (slide.type === 'list') {
-                    let listHTML = `
-                    <div style="padding: 1rem 2rem 0.5rem 2rem;">
-                        <h2 style="font-family: 'PizzaPress'; color: var(--med-blue); font-size: 2rem; margin: 0 0 0.5rem 0; text-transform: uppercase;">${slide.title}</h2>
-                    </div>
-                    <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 15px; padding: 0 2rem 1.5rem 2rem;">`;
-
-                    slide.items.forEach(item => {
-                        listHTML += `
-                        <div style="border: 1px solid var(--crust-med); border-radius: 8px; background: var(--crust-base); display: flex; align-items: center; overflow: hidden; height: 90px;">
-                            <div style="width: 90px; height: 100%; flex-shrink: 0; background: white; display: flex; align-items: center; justify-content: center;">
-                                <img src="${item.image}" alt="${item.name}" style="max-width: 100%; max-height: 100%; object-fit: cover;">
-                            </div>
-                            <div style="padding: 0 15px; flex-grow: 1;">
-                                <h4 style="margin: 0; color: var(--crust-deep); font-family: 'Subhead2'; font-size: 1.25rem;">${item.name}</h4>
-                            </div>
-                        </div>
-                    `;
-                    });
-
-                    listHTML += `</div>`;
-                    contentContainer.innerHTML = listHTML;
-
-                } else if (slide.type === 'full-image') {
-                    contentContainer.innerHTML = `
-                    <div style="padding: 1rem 2rem 0.5rem 2rem; text-align: left;">
-                        <h2 style="font-family: 'PizzaPress'; color: var(--med-blue); font-size: 2rem; margin: 0 0 0.5rem 0; text-transform: uppercase;">${slide.title}</h2>
-                    </div>
-                    <div style="padding: 0 2rem 1.5rem 2rem; display: flex; justify-content: center;">
-                        <!-- Added max-height constraint to keep slides perfectly inside the browser height -->
-                        <img src="${slide.image}" alt="${slide.title}" style="max-width: 100%; max-height: 420px; height: auto; object-fit: contain; border-radius: 8px; box-shadow: 0 4px 15px rgba(0,0,0,0.1);">
-                    </div>
-                `;
-                } else if (slide.type === 'interactive-categories') {
-                    renderInteractiveCategories();
-                } else if (slide.type === 'interactive-crusts') {
-                    renderInteractiveCrusts();
-                } else {
-                    contentContainer.innerHTML = `
-                    <div style="display: flex; flex-wrap: wrap;">
-                        <div style="flex: 1 1 350px; background: var(--crust-light); display: flex; align-items: center; justify-content: center; padding: 1.5rem;">
-                            <img src="${slide.image}" alt="${slide.title}" style="max-width: 100%; border-radius: 8px; box-shadow: 0 2px 8px rgba(0,0,0,0.1);">
-                        </div>
-                        <div style="flex: 1 1 350px; padding: 2rem; display: flex; flex-direction: column; justify-content: center;">
-                            <h2 style="font-family: 'PizzaPress'; color: var(--dark-blue); font-size: 2rem; margin-top: 0; margin-bottom: 0.75rem;">${slide.title}</h2>
-                            <div style="font-family: 'OneDotCd'; color: #333; font-size: 1.1rem; line-height: 1.5;">${slide.desc}</div>
-                        </div>
-                    </div>
-                `;
-                }
-
-                document.getElementById('slide-counter').innerText = `Slide ${index + 1} of ${menuSlides.length}`;
-
-                // Standard footer nav logic
-                if (slide.type === 'interactive-categories') {
-                    document.getElementById('btn-slide-prev').style.display = 'inline-block';
-                    document.getElementById('btn-slide-next').style.display = 'none';
-                    const gameBtn = document.getElementById('btn-start-game');
-                    gameBtn.style.display = 'inline-block';
-                    updateGameButtonState();
-                } else {
-                    document.getElementById('btn-slide-prev').style.display = index === 0 ? 'none' : 'inline-block';
-                    document.getElementById('btn-slide-next').style.display = 'inline-block';
-                    document.getElementById('btn-start-game').style.display = 'none';
-                }
-
-                // Checks and applies lock rules on slide load
-                updateCrustNextButtonState();
+            // Wide mode toggle for multi-column grids
+            if (slide.type === 'interactive-crusts' || slide.type === 'grid' || slide.type === 'interactive-categories' || slide.type === 'toppings-grid') {
+                if (cardEl) cardEl.classList.add('wide-mode');
+            } else {
+                if (cardEl) cardEl.classList.remove('wide-mode');
             }
 
-            function changeSlide(direction) {
-                // Special handling: if we are inside a category's detail view, the footer "Previous" button brings us back to the categories selector
-                if (currentSlide === menuSlides.length - 1 && currentSubView === 'detail' && direction === -1) {
-                    backToCategories();
-                    return;
-                }
-
-                // Strict boundaries to prevent indexing errors
-                const targetSlide = currentSlide + direction;
-                if (targetSlide >= 0 && targetSlide < menuSlides.length) {
-                    currentSlide = targetSlide;
-                    currentSubView = 'list'; // Reset selection state when navigating away
-                    renderSlide(currentSlide);
-                }
-            }
-
-            let activeCrustTab = 'overview';
-
-            function updateCrustNextButtonState() {
-                const nextBtn = document.getElementById('btn-slide-next');
-                if (!nextBtn) return;
-
-                if (currentSlide === 1) {
-                    if (visitedCrustTabs.size === totalCrustTabs) {
-                        nextBtn.classList.remove('btn-disabled');
-                        nextBtn.style.pointerEvents = 'auto';
-                    } else {
-                        nextBtn.classList.add('btn-disabled');
-                        nextBtn.style.pointerEvents = 'none';
-                    }
-                } else {
-                    nextBtn.classList.remove('btn-disabled');
-                    nextBtn.style.pointerEvents = 'auto';
-                }
-            }
-
-            function renderInteractiveCrusts() {
-                const contentContainer = document.getElementById('slide-content-container');
-
-                let hubHTML = `
-                <div style="padding: 1rem 2rem 0.5rem 2rem; text-align: left; width: 100%; box-sizing: border-box;">
-                    <h2 style="font-family: 'PizzaPress'; color: var(--med-blue); font-size: 2rem; margin: 0 0 10px 0; text-transform: uppercase;">The Foundations: Crusts</h2>
-                    
-                    <!-- Tabs Navigation Bar -->
-                    <div style="display: flex; gap: 10px; border-bottom: 2px solid var(--crust-med); padding-bottom: 10px; margin-bottom: 20px;">
-                        <button onclick="switchCrustTab('overview')" class="btn ${activeCrustTab === 'overview' ? '' : 'btn-outline'}" style="padding: 0.5rem 1.5rem; font-size: 1rem; border-radius: 4px;">1. Crust Overview</button>
-                        <button onclick="switchCrustTab('sizes')" class="btn ${activeCrustTab === 'sizes' ? '' : 'btn-outline'}" style="padding: 0.5rem 1.5rem; font-size: 1rem; border-radius: 4px;">2. Size Constraints</button>
-                        <button onclick="switchCrustTab('cuts')" class="btn ${activeCrustTab === 'cuts' ? '' : 'btn-outline'}" style="padding: 0.5rem 1.5rem; font-size: 1rem; border-radius: 4px;">3. Default Cuts</button>
-                    </div>
-                </div>
-                <div id="crust-tab-content" style="width: 100%; padding: 0 2rem 1.5rem 2rem; box-sizing: border-box;"></div>
+            let html = `
+                <h3 class="slide-center-title">${slide.title}</h3>
             `;
 
-                contentContainer.innerHTML = hubHTML;
-                renderCrustTabContent();
-            }
-
-            function switchCrustTab(tabKey) {
-                visitedCrustTabs.add(tabKey); // Record visited tab
-                activeCrustTab = tabKey;
-                renderInteractiveCrusts();
-                updateCrustNextButtonState(); // Check if button should unlock
-            }
-
-            function renderCrustTabContent() {
-                const container = document.getElementById('crust-tab-content');
-                if (!container) return;
-
-                if (activeCrustTab === 'overview') {
-                    const items = [
-                        { name: "Hand Tossed", image: "../resources/Menu/Menu-HT.png", desc: "Garlic-oil seasoned rim. Our standard." },
-                        { name: "Parmesan Stuffed Crust", image: "../resources/Menu/Menu-PSC.png", desc: "Mozzarella cheese-stuffed rim." },
-                        { name: "Handmade Pan", image: "../resources/Menu/Menu-Pan.png", desc: "Thick, buttery, baked in a pan." },
-                        { name: "Crunchy Thin Crust", image: "../resources/Menu/Menu-TC.png", desc: "Thin and crispy." },
-                        { name: "New York Style", image: "../resources/Menu/Menu-NY.png", desc: "Thin and perfect for folding." },
-                        { name: "Gluten Free Crust", image: "../resources/Menu/Menu-GF.png", desc: "Certified free of gluten." },
-                        { name: "Domino™", image: "../resources/Menu/Menu-Domino.png", desc: "Crispy Detroit Style Parmesan crust. 3 toppings max." }
-                    ];
-
-                    let html = `<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 15px;">`;
-                    items.forEach(item => {
-                        html += `
-                        <div style="display: flex; flex-direction: column; align-items: center; text-align: center; background: white; padding: 10px; border-radius: 8px; border: 1px solid var(--crust-med);">
-                            <h3 style="font-family: 'Subhead2', sans-serif; color: var(--crust-burnt); font-size: 1.15rem; margin: 0 0 4px 0;">${item.name}</h3>
-                            <img src="${item.image}" alt="${item.name}" style="width: 100%; max-width: 130px; height: auto; object-fit: contain; margin-bottom: 6px;">
-                            <p style="font-family: 'OneDotCd'; color: var(--crust-deep); font-size: 0.95rem; margin: 0; line-height: 1.3;">${item.desc}</p>
+            if (slide.type === 'full-image') {
+                html += `
+                    <div class="full-image-container">
+                        <img src="${slide.image}" alt="${slide.title}" class="slide-fit-image">
+                    </div>
+                `;
+            } else if (slide.type === 'toppings-grid') {
+                html += `
+                    <div class="slide-scroll-content" style="display: flex; flex-direction: column; justify-content: center; align-items: center; width: 100%;">
+                        <div class="topping-catalog-grid">
+                `;
+                slide.items.forEach((item, idx) => {
+                    const isSauce = slide.isSauce ? 'sauce-card' : '';
+                    const isOddLast = (slide.items.length % 2 !== 0 && idx === slide.items.length - 1) ? 'card-span-center' : '';
+                    const descHtml = item.desc ? `<p>${item.desc}</p>` : '';
+                    html += `
+                        <div class="topping-catalog-card ${isSauce} ${isOddLast}">
+                            <div class="topping-card-img-bay">
+                                <img src="${item.image}" alt="${item.name}">
+                            </div>
+                            <div class="topping-card-label">
+                                <h4>${item.name}</h4>
+                                ${descHtml}
+                            </div>
                         </div>
                     `;
-                    });
-                    html += `</div>`;
-                    container.innerHTML = html;
-
-                } else if (activeCrustTab === 'sizes') {
-                    // Render 5 Columns showing Sizes with relative scales
-                    const sizes = [
-                        { name: "Small (10\")", width: "65px", height: "65px", shape: "circle", label: "Small", items: ["Hand Tossed", "Gluten Free Crust"] },
-                        { name: "Medium (12\")", width: "80px", height: "80px", shape: "circle", label: "Medium", items: ["Hand Tossed", "Handmade Pan", "Parmesan Stuffed Crust", "Crunchy Thin Crust"] },
-                        { name: "Large (14\")", width: "95px", height: "95px", shape: "circle", label: "Large", items: ["Hand Tossed", "Crunchy Thin Crust", "New York Style"] },
-                        { name: "XL (16\")", width: "110px", height: "110px", shape: "circle", label: "XL", items: ["New York Style"] },
-                        { name: "Domino™", width: "90px", height: "42px", shape: "rect", label: "Domino™", items: ["Domino™ Crust (One size only)"] }
-                    ];
-
-                    let html = `
-                    <p style="font-family: 'OneDotCd', sans-serif; font-size: 1.1rem; color: var(--crust-deep); margin: 0 0 20px 0;">
-                        Important register rule: Crusts are constrained to specific sizes. Note that <strong>Pan only comes in Medium</strong>, <strong>Gluten Free only comes in Small</strong>, and <strong>Domino™ only comes in one size</strong>!
-                    </p>
-                    <div style="display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px;">
+                });
+                html += `</div></div>`;
+            } else if (slide.type === 'list') {
+                html += `
+                    <div class="slide-scroll-content">
+                        <p style="font-family: 'Compact', sans-serif; font-size: 1rem; color: var(--crust-deep); text-align: center; margin: 0 0 14px 0;">
+                            Our core sauces form the foundation of every legendary pizza build. Memorize these distinct profiles:
+                        </p>
+                        <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; width: 100%;">
                 `;
-                    sizes.forEach(sz => {
-                        let listItems = sz.items.map(i => `<li style="margin-bottom: 6px;">${i}</li>`).join('');
-                        let shapeStyle = sz.shape === 'rect'
-                            ? `width: ${sz.width}; height: ${sz.height}; border-radius: 6px; background: #faf2e9; border: 3px dashed var(--brand-blue); display: flex; align-items: center; justify-content: center; box-shadow: 0 2px 4px rgba(0,0,0,0.05);`
-                            : `width: ${sz.width}; height: ${sz.height}; border-radius: 50%; background: #faf2e9; border: 3px dashed var(--brand-blue); display: flex; align-items: center; justify-content: center; box-shadow: 0 2px 4px rgba(0,0,0,0.05);`;
+                slide.items.forEach(item => {
+                    html += `
+                        <div style="border: 1.5px solid var(--crust-med); border-left: 4.5px solid var(--brand-blue); border-radius: 10px; background: var(--crust-base); display: flex; align-items: center; overflow: hidden; height: 80px; padding-right: 14px; box-shadow: 0 2px 6px rgba(71,43,16,0.06);">
+                            <div style="width: 85px; height: 100%; flex-shrink: 0; background: var(--crust-base); display: flex; align-items: center; justify-content: center; border-right: 1px solid var(--crust-med);">
+                                <img src="${item.image}" alt="${item.name}" style="max-width: 85%; max-height: 85%; object-fit: contain;">
+                            </div>
+                            <div style="padding-left: 16px; flex-grow: 1;">
+                                <h4 style="margin: 0; color: var(--crust-burnt); font-family: 'Subhead1', sans-serif; font-size: 1.12rem; line-height: 1.2;">${item.name}</h4>
+                            </div>
+                        </div>
+                    `;
+                });
+                html += `</div></div>`;
+            } else if (slide.type === 'grid') {
+                html += `
+                    <div class="slide-scroll-content">
+                        <div class="specialties-grid">
+                `;
+                slide.items.forEach(item => {
+                    html += `
+                        <div class="specialty-card">
+                            <h4>${item.name}</h4>
+                            <div class="img-box">
+                                <img src="${item.image}" alt="${item.name}">
+                            </div>
+                            <p>${item.desc}</p>
+                        </div>
+                    `;
+                });
+                html += `</div></div>`;
+            } else if (slide.type === 'interactive-crusts') {
+                contentContainer.innerHTML = html;
+                renderInteractiveCrusts();
+                updateFooterNav(index);
+                return;
+            } else if (slide.type === 'interactive-categories') {
+                contentContainer.innerHTML = html;
+                renderInteractiveCategories();
+                updateFooterNav(index);
+                return;
+            }
 
-                        html += `
-                        <div style="background: white; border: 1px solid var(--crust-med); border-radius: 8px; padding: 12px 10px; display: flex; flex-direction: column; align-items: center; min-height: 230px; box-sizing: border-box;">
-                            <h3 style="font-family: 'Subhead2'; color: var(--dark-blue); font-size: 1.15rem; margin: 0 0 10px 0; text-align: center;">${sz.name}</h3>
-                            
-                            <!-- Custom scaled CSS Shape Container -->
-                            <div style="height: 110px; display: flex; align-items: center; justify-content: center; margin-bottom: 10px;">
+            contentContainer.innerHTML = html;
+            updateFooterNav(index);
+        }
+
+        // --- FOOTER NAV CONTROLS ---
+        function updateFooterNav(index) {
+            const counter = document.getElementById('slide-counter');
+            const headerCounter = document.getElementById('header-step-counter');
+            const prevBtn = document.getElementById('btn-slide-prev');
+            const nextBtn = document.getElementById('btn-slide-next');
+            const gameBtn = document.getElementById('btn-start-game');
+
+            const text = `Slide ${index + 1} of ${menuSlides.length}`;
+            if (counter) counter.innerText = text;
+            if (headerCounter) headerCounter.innerText = text.toUpperCase();
+
+            if (index === 0) {
+                if (prevBtn) prevBtn.style.display = 'none';
+                if (nextBtn) nextBtn.style.display = 'inline-block';
+                if (gameBtn) gameBtn.style.display = 'none';
+            } else if (index === menuSlides.length - 1) {
+                if (prevBtn) prevBtn.style.display = 'inline-block';
+                if (nextBtn) nextBtn.style.display = 'none';
+                if (gameBtn) {
+                    gameBtn.style.display = 'inline-block';
+                    updateGameButtonState();
+                }
+            } else {
+                if (prevBtn) prevBtn.style.display = 'inline-block';
+                if (nextBtn) nextBtn.style.display = 'inline-block';
+                if (gameBtn) gameBtn.style.display = 'none';
+            }
+
+            updateCrustNextButtonState();
+        }
+
+        function changeSlide(direction) {
+            if (currentSlide === menuSlides.length - 1 && currentSubView === 'detail' && direction === -1) {
+                backToCategories();
+                return;
+            }
+
+            const targetSlide = currentSlide + direction;
+            if (targetSlide >= 0 && targetSlide < menuSlides.length) {
+                currentSlide = targetSlide;
+                currentSubView = 'list';
+                renderSlide(currentSlide);
+            }
+        }
+
+        // --- INTERACTIVE CRUSTS SLIDE ---
+        function renderInteractiveCrusts() {
+            const contentContainer = document.getElementById('slide-content-container');
+            if (!contentContainer) return;
+
+            let hubHTML = `
+                <h3 class="slide-center-title">The Foundations: Crusts</h3>
+                <div class="crust-tabs-bar">
+                    <button type="button" onclick="switchCrustTab('overview')" class="crust-tab-btn ${activeCrustTab === 'overview' ? 'active' : ''}">
+                        1. Crust Overview
+                    </button>
+                    <button type="button" onclick="switchCrustTab('sizes')" class="crust-tab-btn ${activeCrustTab === 'sizes' ? 'active' : ''}">
+                        2. Size Constraints
+                    </button>
+                    <button type="button" onclick="switchCrustTab('cuts')" class="crust-tab-btn ${activeCrustTab === 'cuts' ? 'active' : ''}">
+                        3. Default Cuts
+                    </button>
+                </div>
+                <div class="slide-scroll-content">
+                    <div id="crust-tab-content" class="crust-tab-stage"></div>
+                </div>
+            `;
+
+            contentContainer.innerHTML = hubHTML;
+            renderCrustTabContent();
+        }
+
+        function switchCrustTab(tabKey) {
+            visitedCrustTabs.add(tabKey);
+            activeCrustTab = tabKey;
+            renderInteractiveCrusts();
+            updateCrustNextButtonState();
+        }
+
+        function updateCrustNextButtonState() {
+            const nextBtn = document.getElementById('btn-slide-next');
+            if (!nextBtn) return;
+
+            if (currentSlide === 1 && !isAdmin) {
+                if (visitedCrustTabs.size >= totalCrustTabs) {
+                    nextBtn.classList.remove('btn-disabled');
+                    nextBtn.removeAttribute('disabled');
+                } else {
+                    nextBtn.classList.add('btn-disabled');
+                    nextBtn.setAttribute('disabled', 'true');
+                }
+            } else {
+                nextBtn.classList.remove('btn-disabled');
+                nextBtn.removeAttribute('disabled');
+            }
+        }
+
+        function renderCrustTabContent() {
+            const container = document.getElementById('crust-tab-content');
+            if (!container) return;
+
+            if (activeCrustTab === 'overview') {
+                const topItems = [
+                    { name: "Hand Tossed", image: "../resources/Menu/Menu-HT.png", desc: "Garlic-oil seasoned rim. Our primary standard." },
+                    { name: "Parmesan Stuffed Crust", image: "../resources/Menu/Menu-PSC.png", desc: "Mozzarella cheese-stuffed rim." },
+                    { name: "Handmade Pan", image: "../resources/Menu/Menu-Pan.png", desc: "Thick, buttery, golden baked in a pan." },
+                    { name: "Crunchy Thin Crust", image: "../resources/Menu/Menu-TC.png", desc: "Thin, crispy square-cut crunch." }
+                ];
+                const bottomItems = [
+                    { name: "New York Style", image: "../resources/Menu/Menu-NY.png", desc: "Thin, foldable big slices." },
+                    { name: "Gluten Free Crust", image: "../resources/Menu/Menu-GF.png", desc: "Certified gluten-free (Small 10\" only)." },
+                    { name: "Domino™", image: "../resources/Menu/Menu-Domino.png", desc: "Crispy Detroit Style Parmesan crust." }
+                ];
+
+                let html = `
+                    <div class="crust-overview-wrap">
+                        <div class="crust-row-top">
+                `;
+                topItems.forEach(item => {
+                    html += `
+                        <div class="product-mini-card">
+                            <h4>${item.name}</h4>
+                            <div class="img-box">
+                                <img src="${item.image}" alt="${item.name}">
+                            </div>
+                            <p>${item.desc}</p>
+                        </div>
+                    `;
+                });
+                html += `
+                        </div>
+                        <div class="crust-row-bottom">
+                `;
+                bottomItems.forEach(item => {
+                    html += `
+                        <div class="product-mini-card">
+                            <h4>${item.name}</h4>
+                            <div class="img-box">
+                                <img src="${item.image}" alt="${item.name}">
+                            </div>
+                            <p>${item.desc}</p>
+                        </div>
+                    `;
+                });
+                html += `
+                        </div>
+                    </div>
+                `;
+                container.innerHTML = html;
+
+            } else if (activeCrustTab === 'sizes') {
+                const sizes = [
+                    { name: "Small (10\")", width: "80px", height: "80px", shape: "circle", label: "Small", items: ["Hand Tossed", "Gluten Free Crust"] },
+                    { name: "Medium (12\")", width: "100px", height: "100px", shape: "circle", label: "Medium", items: ["Hand Tossed", "Handmade Pan", "Parmesan Stuffed", "Crunchy Thin"] },
+                    { name: "Large (14\")", width: "120px", height: "120px", shape: "circle", label: "Large", items: ["Hand Tossed", "Crunchy Thin Crust", "New York Style"] },
+                    { name: "XL (16\")", width: "140px", height: "140px", shape: "circle", label: "XL", items: ["New York Style"] },
+                    { name: "Domino™", width: "125px", height: "65px", shape: "rect", label: "Domino™", items: ["Domino™ Crust (One size only - 3 toppings max)"] }
+                ];
+
+                let html = `
+                    <p style="font-family: 'Compact', sans-serif; font-size: 1.02rem; color: var(--crust-deep); text-align: center; margin: 0 0 10px 0; flex-shrink: 0;">
+                        Critical register constraints: <strong>Pan only comes in Medium</strong>, <strong>Gluten Free only comes in Small</strong>, and <strong>Domino™ only comes in one size (3 toppings max)</strong>!
+                    </p>
+                    <div class="crust-sizes-grid">
+                `;
+                sizes.forEach(sz => {
+                    let itemsHtml;
+                    if (sz.name === "Domino™") {
+                        itemsHtml = `<div style="font-family: 'Compact', sans-serif; font-weight: 600; color: var(--crust-burnt); font-size: 1rem; line-height: 1.25; text-align: center;">Domino™ Crust</div><div style="font-family: 'Compact', sans-serif; font-size: 0.88rem; color: var(--crust-deep); text-align: center; margin-top: 2px;">One size only • 3 toppings max</div>`;
+                    } else {
+                        itemsHtml = sz.items.map(i => `<div style="font-family: 'Compact', sans-serif; font-weight: 600; color: var(--crust-burnt); font-size: 1rem; line-height: 1.25; text-align: center;">${i}</div>`).join('');
+                    }
+
+                    let shapeStyle = sz.shape === 'rect'
+                        ? `width: ${sz.width}; height: ${sz.height}; border-radius: 8px; background: var(--crust-light); border: 2.5px dashed var(--brand-blue); display: flex; align-items: center; justify-content: center;`
+                        : `width: ${sz.width}; height: ${sz.height}; border-radius: 50%; background: var(--crust-light); border: 2.5px dashed var(--brand-blue); display: flex; align-items: center; justify-content: center;`;
+
+                    html += `
+                        <div class="product-mini-card" style="padding: 12px 8px; display: flex; flex-direction: column; justify-content: space-between; align-items: center; text-align: center; height: 100%; box-sizing: border-box;">
+                            <h4 style="color: var(--dark-blue); font-family: 'Subhead1', 'OneDotCd-Bold', sans-serif; font-size: 1.25rem; margin: 0 0 4px 0; text-transform: uppercase; height: 28px; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">${sz.name}</h4>
+                            <div style="flex: 1 1 0; min-height: 140px; display: flex; align-items: center; justify-content: center; width: 100%; margin: 2px 0;">
                                 <div style="${shapeStyle}">
-                                    <span style="font-family: 'OneDotCd-Bold'; color: var(--brand-blue); font-size: 0.85rem;">${sz.label}</span>
+                                    <span style="font-family: 'OneDotCd-Bold', sans-serif; color: var(--brand-blue); font-size: 0.95rem;">${sz.label}</span>
                                 </div>
                             </div>
-                            
-                            <ul style="font-family: 'OneDotCd'; color: var(--crust-deep); font-size: 0.9rem; text-align: left; padding-left: 16px; margin: 0; width: 100%;">
-                                ${listItems}
-                            </ul>
+                            <div style="flex: 0 0 88px; height: 88px; display: flex; flex-direction: column; gap: 3px; align-items: center; justify-content: flex-start; width: 100%; flex-shrink: 0;">
+                                ${itemsHtml}
+                            </div>
                         </div>
                     `;
-                    });
-                    html += `</div>`;
-                    container.innerHTML = html;
+                });
+                html += `</div>`;
+                container.innerHTML = html;
 
-                } else if (activeCrustTab === 'cuts') {
-                    // Renders standard cuts comparison using 4 columns matching your graphic layouts
-                    let html = `
-                    <p style="font-family: 'OneDotCd', sans-serif; font-size: 1.1rem; color: var(--crust-deep); margin: 0 0 25px 0;">
-                        Cuts default according to the crust type. Crucial table rule: <strong>Crunchy Thin is cut in squares</strong>, <strong>Small Pizzas</strong> and <strong>all New Yorks are cut into 6 slices</strong>, <strong>Domino™ is cut in half</strong>, and all others default to 8 standard pie slices.
+            } else if (activeCrustTab === 'cuts') {
+                let html = `
+                    <p style="font-family: 'Compact', sans-serif; font-size: 1.02rem; color: var(--crust-deep); text-align: center; margin: 0 0 10px 0; flex-shrink: 0;">
+                        Default table cutting rules: <strong>Crunchy Thin is square cut</strong>, <strong>Small Pizzas &amp; New York are 6 slices</strong>, <strong>Domino™ is cut in half</strong>, and all others default to standard 8 pie slices.
                     </p>
-                    <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 15px; box-sizing: border-box; width: 100%;">
-                        
-                        <!-- 1. Pie Cut (Standard 8 Slices) -->
-                        <div style="background: white; border: 1px solid var(--crust-med); border-radius: 8px; padding: 15px; display: flex; flex-direction: column; align-items: center; text-align: center; box-sizing: border-box; min-height: 230px;">
-                            <svg width="100" height="100" viewBox="0 0 100 100" style="margin-bottom: 12px; flex-shrink: 0;">
-                                <circle cx="50" cy="50" r="42" fill="none" stroke="#603913" stroke-width="2.5" />
-                                <circle cx="50" cy="50" r="45" fill="none" stroke="#603913" stroke-width="3" />
-                                <line x1="50" y1="5" x2="50" y2="95" stroke="#603913" stroke-width="2.5" />
-                                <line x1="5" y1="50" x2="95" y2="50" stroke="#603913" stroke-width="2.5" />
-                                <line x1="18.2" y1="18.2" x2="81.8" y2="81.8" stroke="#603913" stroke-width="2.5" />
-                                <line x1="18.2" y1="81.8" x2="81.8" y2="18.2" stroke="#603913" stroke-width="2.5" />
-                            </svg>
-                            <h3 style="font-family: 'Subhead2'; color: var(--dark-blue); font-size: 1.15rem; margin: 0 0 4px 0;">Pie Cut (Standard 8 Slices)</h3>
-                            <p style="font-family: 'OneDotCd'; color: var(--crust-deep); font-size: 0.9rem; margin: 0; line-height: 1.3;">
-                                Hand Tossed, Pan, Gluten Free, Parmesan Stuffed Crust.
-                            </p>
+                    <div class="crust-cuts-grid">
+                        <!-- 1. Pie Cut -->
+                        <div class="product-mini-card" style="padding: 12px 10px; display: flex; flex-direction: column; justify-content: space-between; align-items: center; text-align: center; height: 100%; box-sizing: border-box;">
+                            <h4 style="color: var(--dark-blue); font-family: 'Subhead1', 'OneDotCd-Bold', sans-serif; font-size: 1.25rem; margin: 0 0 4px 0; text-transform: uppercase; height: 28px; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">Pie Cut (8 Slices)</h4>
+                            <div style="flex: 1 1 0; min-height: 110px; display: flex; align-items: center; justify-content: center; width: 100%; margin: 2px 0;">
+                                <svg width="105" height="105" viewBox="0 0 100 100">
+                                    <circle cx="50" cy="50" r="42" fill="none" stroke="#603913" stroke-width="2.5" />
+                                    <circle cx="50" cy="50" r="45" fill="none" stroke="#603913" stroke-width="3" />
+                                    <line x1="50" y1="5" x2="50" y2="95" stroke="#603913" stroke-width="2.5" />
+                                    <line x1="5" y1="50" x2="95" y2="50" stroke="#603913" stroke-width="2.5" />
+                                    <line x1="18.2" y1="18.2" x2="81.8" y2="81.8" stroke="#603913" stroke-width="2.5" />
+                                    <line x1="18.2" y1="81.8" x2="81.8" y2="18.2" stroke="#603913" stroke-width="2.5" />
+                                </svg>
+                            </div>
+                            <div style="flex: 0 0 48px; height: 48px; display: flex; align-items: center; justify-content: center; font-family: 'Compact', sans-serif; font-weight: 600; color: var(--crust-burnt); font-size: 1.02rem; line-height: 1.3; text-align: center; width: 100%; flex-shrink: 0;">Hand Tossed, Pan, GF, Parmesan Stuffed Crust</div>
                         </div>
-
                         <!-- 2. Square Cut -->
-                        <div style="background: white; border: 1px solid var(--crust-med); border-radius: 8px; padding: 15px; display: flex; flex-direction: column; align-items: center; text-align: center; box-sizing: border-box; min-height: 230px;">
-                            <svg width="100" height="100" viewBox="0 0 100 100" style="margin-bottom: 12px; flex-shrink: 0;">
-                                <circle cx="50" cy="50" r="42" fill="none" stroke="#603913" stroke-width="2.5" />
-                                <circle cx="50" cy="50" r="45" fill="none" stroke="#603913" stroke-width="3" />
-                                <line x1="32" y1="9" x2="32" y2="91" stroke="#603913" stroke-width="2.5" />
-                                <line x1="50" y1="5" x2="50" y2="95" stroke="#603913" stroke-width="2.5" />
-                                <line x1="68" y1="9" x2="68" y2="91" stroke="#603913" stroke-width="2.5" />
-                                <line x1="9" y1="32" x2="91" y2="32" stroke="#603913" stroke-width="2.5" />
-                                <line x1="5" y1="50" x2="95" y2="50" stroke="#603913" stroke-width="2.5" />
-                                <line x1="9" y1="68" x2="91" y2="68" stroke="#603913" stroke-width="2.5" />
-                            </svg>
-                            <h3 style="font-family: 'Subhead2'; color: var(--dark-blue); font-size: 1.15rem; margin: 0 0 4px 0;">Square Cut</h3>
-                            <p style="font-family: 'OneDotCd'; color: var(--crust-deep); font-size: 0.9rem; margin: 0; line-height: 1.3;">
-                                Crunchy Thin Crust.
-                            </p>
+                        <div class="product-mini-card" style="padding: 12px 10px; display: flex; flex-direction: column; justify-content: space-between; align-items: center; text-align: center; height: 100%; box-sizing: border-box;">
+                            <h4 style="color: var(--dark-blue); font-family: 'Subhead1', 'OneDotCd-Bold', sans-serif; font-size: 1.25rem; margin: 0 0 4px 0; text-transform: uppercase; height: 28px; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">Square Cut</h4>
+                            <div style="flex: 1 1 0; min-height: 110px; display: flex; align-items: center; justify-content: center; width: 100%; margin: 2px 0;">
+                                <svg width="105" height="105" viewBox="0 0 100 100">
+                                    <circle cx="50" cy="50" r="42" fill="none" stroke="#603913" stroke-width="2.5" />
+                                    <circle cx="50" cy="50" r="45" fill="none" stroke="#603913" stroke-width="3" />
+                                    <line x1="32" y1="9" x2="32" y2="91" stroke="#603913" stroke-width="2.5" />
+                                    <line x1="50" y1="5" x2="50" y2="95" stroke="#603913" stroke-width="2.5" />
+                                    <line x1="68" y1="9" x2="68" y2="91" stroke="#603913" stroke-width="2.5" />
+                                    <line x1="9" y1="32" x2="91" y2="32" stroke="#603913" stroke-width="2.5" />
+                                    <line x1="5" y1="50" x2="95" y2="50" stroke="#603913" stroke-width="2.5" />
+                                    <line x1="9" y1="68" x2="91" y2="68" stroke="#603913" stroke-width="2.5" />
+                                </svg>
+                            </div>
+                            <div style="flex: 0 0 48px; height: 48px; display: flex; align-items: center; justify-content: center; font-family: 'Compact', sans-serif; font-weight: 600; color: var(--crust-burnt); font-size: 1.02rem; line-height: 1.3; text-align: center; width: 100%; flex-shrink: 0;">Crunchy Thin Crust standard cut</div>
                         </div>
-
-                        <!-- 3. Small Hand Tossed & New York Cut (6 Slices) -->
-                        <div style="background: white; border: 1px solid var(--crust-med); border-radius: 8px; padding: 15px; display: flex; flex-direction: column; align-items: center; text-align: center; box-sizing: border-box; min-height: 230px;">
-                            <svg width="100" height="100" viewBox="0 0 100 100" style="margin-bottom: 12px; flex-shrink: 0;">
-                                <circle cx="50" cy="50" r="42" fill="none" stroke="#603913" stroke-width="2.5" />
-                                <circle cx="50" cy="50" r="45" fill="none" stroke="#603913" stroke-width="3" />
-                                <line x1="50" y1="5" x2="50" y2="95" stroke="#603913" stroke-width="2.5" />
-                                <line x1="11" y1="27.5" x2="89" y2="72.5" stroke="#603913" stroke-width="2.5" />
-                                <line x1="11" y1="72.5" x2="89" y2="27.5" stroke="#603913" stroke-width="2.5" />
-                            </svg>
-                            <h3 style="font-family: 'Subhead2'; color: var(--dark-blue); font-size: 1.15rem; margin: 0 0 4px 0;">New York Cut (6 Slices)</h3>
-                            <p style="font-family: 'OneDotCd'; color: var(--crust-deep); font-size: 0.9rem; margin: 0; line-height: 1.3;">
-                                Small Hand Tossed, Gluten Free, and New York Style Crusts.
-                            </p>
+                        <!-- 3. New York Cut -->
+                        <div class="product-mini-card" style="padding: 12px 10px; display: flex; flex-direction: column; justify-content: space-between; align-items: center; text-align: center; height: 100%; box-sizing: border-box;">
+                            <h4 style="color: var(--dark-blue); font-family: 'Subhead1', 'OneDotCd-Bold', sans-serif; font-size: 1.25rem; margin: 0 0 4px 0; text-transform: uppercase; height: 28px; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">New York Cut (6 Slices)</h4>
+                            <div style="flex: 1 1 0; min-height: 110px; display: flex; align-items: center; justify-content: center; width: 100%; margin: 2px 0;">
+                                <svg width="105" height="105" viewBox="0 0 100 100">
+                                    <circle cx="50" cy="50" r="42" fill="none" stroke="#603913" stroke-width="2.5" />
+                                    <circle cx="50" cy="50" r="45" fill="none" stroke="#603913" stroke-width="3" />
+                                    <line x1="50" y1="5" x2="50" y2="95" stroke="#603913" stroke-width="2.5" />
+                                    <line x1="11" y1="27.5" x2="89" y2="72.5" stroke="#603913" stroke-width="2.5" />
+                                    <line x1="11" y1="72.5" x2="89" y2="27.5" stroke="#603913" stroke-width="2.5" />
+                                </svg>
+                            </div>
+                            <div style="flex: 0 0 48px; height: 48px; display: flex; align-items: center; justify-content: center; font-family: 'Compact', sans-serif; font-weight: 600; color: var(--crust-burnt); font-size: 1.02rem; line-height: 1.3; text-align: center; width: 100%; flex-shrink: 0;">Small Hand Tossed, Gluten Free, &amp; NY Style</div>
                         </div>
-
-                        <!-- 4. Domino™ Cut (2 Halves) -->
-                        <div style="background: white; border: 1px solid var(--crust-med); border-radius: 8px; padding: 15px; display: flex; flex-direction: column; align-items: center; text-align: center; box-sizing: border-box; min-height: 230px;">
-                            <svg width="100" height="100" viewBox="0 0 100 100" style="margin-bottom: 12px; flex-shrink: 0;">
-                                <rect x="6" y="29" width="88" height="42" rx="6" ry="6" fill="none" stroke="#603913" stroke-width="3" />
-                                <rect x="10" y="33" width="80" height="34" rx="4" ry="4" fill="none" stroke="#603913" stroke-width="2.5" />
-                                <line x1="50" y1="29" x2="50" y2="71" stroke="#603913" stroke-width="2.5" />
-                            </svg>
-                            <h3 style="font-family: 'Subhead2'; color: var(--dark-blue); font-size: 1.15rem; margin: 0 0 4px 0;">Domino™ Cut (2 Halves)</h3>
-                            <p style="font-family: 'OneDotCd'; color: var(--crust-deep); font-size: 0.9rem; margin: 0; line-height: 1.3;">
-                                Domino™ Crust.
-                            </p>
+                        <!-- 4. Domino Cut -->
+                        <div class="product-mini-card" style="padding: 12px 10px; display: flex; flex-direction: column; justify-content: space-between; align-items: center; text-align: center; height: 100%; box-sizing: border-box;">
+                            <h4 style="color: var(--dark-blue); font-family: 'Subhead1', 'OneDotCd-Bold', sans-serif; font-size: 1.25rem; margin: 0 0 4px 0; text-transform: uppercase; height: 28px; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">Domino™ Cut (2 Halves)</h4>
+                            <div style="flex: 1 1 0; min-height: 110px; display: flex; align-items: center; justify-content: center; width: 100%; margin: 2px 0;">
+                                <svg width="105" height="105" viewBox="0 0 100 100">
+                                    <rect x="6" y="24" width="88" height="52" rx="6" ry="6" fill="none" stroke="#603913" stroke-width="3" />
+                                    <line x1="50" y1="24" x2="50" y2="76" stroke="#603913" stroke-width="2.5" />
+                                </svg>
+                            </div>
+                            <div style="flex: 0 0 48px; height: 48px; display: flex; align-items: center; justify-content: center; font-family: 'Compact', sans-serif; font-weight: 600; color: var(--crust-burnt); font-size: 1.02rem; line-height: 1.3; text-align: center; width: 100%; flex-shrink: 0;">Domino™ Detroit Style Parmesan Crust</div>
                         </div>
-
                     </div>
                 `;
-                    container.innerHTML = html;
-                }
+                container.innerHTML = html;
             }
+        }
 
-            // --- SIDES INTERACTIVE RENDERING ---
-            function renderInteractiveCategories() {
-                const contentContainer = document.getElementById('slide-content-container');
-                const prevBtn = document.getElementById('btn-slide-prev'); // Get the global footer button
+        // --- SIDES & EXTRAS INTERACTIVE CATEGORIES ---
+        function renderInteractiveCategories() {
+            const contentContainer = document.getElementById('slide-content-container');
+            const prevBtn = document.getElementById('btn-slide-prev');
 
-                if (currentSubView === 'list') {
-                    // RE-ENABLE standard slide prev button when viewing the grid
-                    if (prevBtn) prevBtn.style.display = 'inline-block';
+            if (currentSubView === 'list') {
+                if (prevBtn) prevBtn.style.display = 'inline-block';
 
-                    let catHTML = `
-                    <div style="padding: 1rem 2rem 0.5rem 2rem; text-align: left; width: 100%; box-sizing: border-box;">
-                        <h2 style="font-family: 'PizzaPress'; color: var(--med-blue); font-size: 2rem; margin: 0 0 0.5rem 0; text-transform: uppercase;">Sides & Extras</h2>
-                        <p id="sides-instructions" style="font-family: 'OneDotCd'; color: var(--crust-deep); font-size: 1.1rem; margin: 0 0 1rem 0;">Select each category to review our side items, desserts, drinks, and dipping cups. You must view all categories to unlock the knowledge challenge.</p>
+                const categoryMeta = {
+                    breads: { icon: "🥖", sub: "Bites, Twists & Stuffed Cheesy" },
+                    desserts: { icon: "🍪", sub: "Lava Cakes & Cookie Brownies" },
+                    wings: { icon: "🍗", sub: "Wings, Boneless & Loaded Chicken" },
+                    pasta: { icon: "🍝", sub: "Mac & Cheese & Baked Penne" },
+                    sandwiches: { icon: "🥪", sub: "Philly, Buffalo & Chicken Parm" },
+                    salads: { icon: "🥗", sub: "Classic Garden & Chicken Caesar" },
+                    drinks: { icon: "🥤", sub: "Coca-Cola® & Refreshments" },
+                    extras: { icon: "🥫", sub: "Marinara, Garlic, Ranch & Sweet Dips" }
+                };
+
+                let catHTML = `
+                    <h3 class="slide-center-title">Sides &amp; Extras Explorer</h3>
+                    <div style="display: flex; justify-content: center; margin-bottom: 8px;">
+                        <span id="sides-progress-badge" style="background: var(--brand-blue); color: white; padding: 3px 14px; border-radius: 12px; font-family: 'Subhead2', sans-serif; font-size: 0.82rem;">
+                            ${visitedCategories.size} of ${totalCategories} Explored
+                        </span>
                     </div>
-                    <div class="category-grid">
+                    <p id="sides-instructions" style="font-family: 'Compact', sans-serif; color: var(--crust-deep); font-size: 0.95rem; text-align: center; margin: 0 0 12px 0;">
+                        Tap each category to review our side items, desserts, drinks, and dipping cups. Review all categories to unlock the Arcade.
+                    </p>
+                    <div class="slide-scroll-content">
+                        <div class="category-grid">
                 `;
 
-                    Object.keys(sidesData).forEach(key => {
-                        const isCompleted = visitedCategories.has(key);
-                        const completedClass = isCompleted ? 'completed' : '';
-                        const badge = isCompleted ? `<span class="category-badge">&#10003;</span>` : '';
+                Object.keys(sidesData).forEach(key => {
+                    const isDone = visitedCategories.has(key);
+                    const doneClass = isDone ? 'completed' : '';
+                    const badgeImg = isDone ? `<img src="https://teamwow-assets.pages.dev/image/custom-emojis/check_badge_blue.png" alt="Done" class="category-badge-icon">` : '';
+                    const meta = categoryMeta[key] || { icon: "🍽️", sub: "Domino's Favorites" };
 
-                        catHTML += `
-                        <div class="category-card ${completedClass}" onclick="selectCategory('${key}')">
-                            ${badge}
-                            <h3 style="font-family: 'Subhead2'; color: var(--crust-burnt); font-size: 1.25rem; margin: 0;">${sidesData[key].title}</h3>
+                    catHTML += `
+                        <div class="category-card ${doneClass}" onclick="selectCategory('${key}')">
+                            ${badgeImg}
+                            <div class="category-card-icon">${meta.icon}</div>
+                            <h4 class="category-card-title">${sidesData[key].title}</h4>
+                            <p class="category-card-meta">${meta.sub}</p>
                         </div>
                     `;
-                    });
+                });
 
-                    catHTML += `</div>`;
-                    contentContainer.innerHTML = catHTML;
-                    updateInteractiveInstructionText();
+                catHTML += `</div></div>`;
+                contentContainer.innerHTML = catHTML;
+                updateInteractiveInstructionText();
 
-                } else if (currentSubView === 'detail' && activeCategory) {
-                    // HIDE the global slide prev button when inside the card details
-                    if (prevBtn) prevBtn.style.display = 'none';
+            } else if (currentSubView === 'detail' && activeCategory) {
+                if (prevBtn) prevBtn.style.display = 'none';
 
-                    const category = sidesData[activeCategory];
+                const category = sidesData[activeCategory];
 
-                    let detailHTML = `
-                    <div style="padding: 1rem 2rem 0.75rem 2rem; display: flex; align-items: center; justify-content: space-between; gap: 15px; width: 100%; box-sizing: border-box; border-bottom: 2px solid var(--crust-med); margin-bottom: 1.5rem;">
-                        <div style="display: flex; align-items: center; gap: 15px;">
-                            <button onclick="backToCategories()" class="btn btn-outline" style="padding: 0.4rem 1rem; font-size: 0.95rem; border-radius: 4px; display: inline-flex; align-items: center; gap: 6px; margin: 0;">
+                let detailHTML = `
+                    <div style="display: flex; align-items: center; justify-content: space-between; width: 100%; border-bottom: 2px solid var(--crust-med); padding-bottom: 6px; margin-bottom: 10px;">
+                        <div style="display: flex; align-items: center; gap: 10px;">
+                            <button type="button" onclick="backToCategories()" class="classroom-card-footer" style="padding: 4px 12px; font-size: 0.85rem; border-radius: 20px; background: var(--crust-base); border: 1.5px solid var(--crust-dark); cursor: pointer; color: var(--crust-burnt);">
                                 &larr; Back
                             </button>
-                            <h2 style="font-family: 'PizzaPress'; color: var(--med-blue); font-size: 1.8rem; margin: 0; text-transform: uppercase;">${category.title}</h2>
+                            <h3 class="slide-center-title" style="margin: 0;">${category.title}</h3>
                         </div>
-                        <div style="font-family: 'OneDotCd-Bold'; color: var(--brand-blue); font-size: 0.95rem; border: 2px dashed var(--brand-blue); padding: 4px 12px; border-radius: 5px; white-space: nowrap;">
-                            Click any card to reveal details!
-                        </div>
+                        <span style="font-family: 'Subhead2', sans-serif; color: var(--brand-blue); font-size: 0.82rem; border: 1.5px dashed var(--brand-blue); padding: 3px 10px; border-radius: 12px;">
+                            Tap any card to flip!
+                        </span>
                     </div>
-                    <div class="flip-grid ${activeCategory === 'desserts' ? 'grid-2-cols' : ''}" style="${category.items.length > 6 ? 'max-height: 480px; overflow-y: auto;' : ''}">
+                    <div class="slide-scroll-content scrollable">
+                        <div class="flip-grid ${activeCategory === 'desserts' ? 'grid-2-cols' : ''}">
                 `;
 
-                    category.items.forEach(item => {
-                        detailHTML += `
+                category.items.forEach(item => {
+                    detailHTML += `
                         <div class="flip-card" onclick="toggleCardFlip(this)">
                             <div class="flip-card-inner">
                                 <div class="flip-card-front">
-                                    <h4 style="margin: 0 0 8px 0; color: var(--crust-burnt); font-family: 'Subhead2'; font-size: 1.15rem; line-height: 1.2;">${item.name}</h4>
-                                    <img src="${item.image}" alt="${item.name}" style="max-height: 140px; max-width: 100%; object-fit: contain; margin-bottom: 8px;">
-                                    <span style="font-size: 0.85rem; color: #888; font-family: 'OneDotCd';">Tap to Flip</span>
+                                    <h4 style="margin: 0 0 4px 0; color: var(--crust-burnt); font-family: 'Subhead1', 'OneDotCd-Bold', sans-serif; font-size: 1.12rem; line-height: 1.2;">${item.name}</h4>
+                                    <div style="height: 120px; width: 100%; display: flex; align-items: center; justify-content: center; margin-bottom: 4px;">
+                                        <img src="${item.image}" alt="${item.name}" style="max-height: 116px; max-width: 96%; object-fit: contain; filter: drop-shadow(0 2px 4px rgba(71,43,16,0.12));">
+                                    </div>
+                                    <span style="font-size: 0.75rem; color: var(--crust-dark); font-family: 'Compact', sans-serif;">Tap to Flip &rarr;</span>
                                 </div>
                                 <div class="flip-card-back">
-                                    <h4 style="margin: 0 0 6px 0; font-family: 'Subhead2'; font-size: 1.15rem; line-height: 1.2;">${item.name}</h4>
-                                    <p style="font-family: 'OneDotCd'; font-size: 0.92rem; line-height: 1.35; margin: 0; overflow-y: auto; max-height: 180px;">${item.desc}</p>
+                                    <h4 style="margin: 0 0 6px 0; font-family: 'Subhead1', 'OneDotCd-Bold', sans-serif; font-size: 1.15rem; line-height: 1.2; color: #ffffff;">${item.name}</h4>
+                                    <p>${item.desc}</p>
                                 </div>
                             </div>
                         </div>
                     `;
-                    });
+                });
 
-                    detailHTML += `</div>`;
-                    contentContainer.innerHTML = detailHTML;
+                detailHTML += `</div></div>`;
+                contentContainer.innerHTML = detailHTML;
+            }
+        }
+
+        function selectCategory(key) {
+            visitedCategories.add(key);
+            activeCategory = key;
+            currentSubView = 'detail';
+            renderInteractiveCategories();
+            updateGameButtonState();
+        }
+
+        function backToCategories() {
+            currentSubView = 'list';
+            activeCategory = null;
+            renderInteractiveCategories();
+            updateGameButtonState();
+        }
+
+        function toggleCardFlip(cardElement) {
+            cardElement.classList.toggle('flipped');
+        }
+
+        function updateInteractiveInstructionText() {
+            const instr = document.getElementById('sides-instructions');
+            const badge = document.getElementById('sides-progress-badge');
+            if (badge) {
+                badge.innerText = `${visitedCategories.size} of ${totalCategories} Explored`;
+            }
+            if (!instr) return;
+
+            if (visitedCategories.size === totalCategories) {
+                instr.innerHTML = `<span style="color: var(--brand-blue); font-weight: bold;">🎉 All Categories Explored!</span> Click <strong>"Enter Menu Arcade"</strong> below to test your skills across all 4 drills.`;
+            } else {
+                instr.innerHTML = `Tap each category to review our side items, desserts, drinks, and dipping cups. Review all categories to unlock the Arcade. <strong style="color: var(--brand-blue);">(${visitedCategories.size} of ${totalCategories} explored)</strong>`;
+            }
+        }
+
+        function updateGameButtonState() {
+            const gameBtn = document.getElementById('btn-start-game');
+            if (!gameBtn) return;
+
+            if (isAdmin || visitedCategories.size === totalCategories) {
+                gameBtn.classList.remove('btn-disabled');
+                gameBtn.style.pointerEvents = 'auto';
+                gameBtn.removeAttribute('disabled');
+            } else {
+                gameBtn.classList.add('btn-disabled');
+                gameBtn.style.pointerEvents = 'none';
+                gameBtn.setAttribute('disabled', 'disabled');
+            }
+        }
+
+        // --- CLOUDFLARE D1 OVERVIEW SYNC ---
+        async function sendOverviewProgressToD1() {
+            if (isAdmin || !currentUserId || currentUserId === 'guest') return;
+
+            const timeSpent = Math.floor((Date.now() - overviewStartTime) / 1000);
+
+            try {
+                await fetch('/api/lms', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        action: 'update',
+                        market: currentMarket,
+                        id: currentUserId,
+                        module: 'Day 1 Mod 3',
+                        status: 'In Progress',
+                        timeSpent: timeSpent
+                    })
+                });
+                console.log("⚡ [Cloudflare D1] Module 3 overview reading time recorded:", timeSpent, "s");
+            } catch (err) {
+                console.warn("D1 overview sync warning:", err);
+            }
+        }
+
+        function startMatchingGame() {
+            sendOverviewProgressToD1();
+
+            const btn = document.getElementById('btn-start-game');
+            if (btn) {
+                btn.innerText = "Entering Arcade...";
+                btn.style.pointerEvents = "none";
+            }
+
+            setTimeout(() => {
+                window.location.href = "module3_game_lobby.html";
+            }, 400);
+        }
+
+        // Initialize Slide on load
+        document.addEventListener("DOMContentLoaded", function () {
+            if (isAdmin) {
+                const shortcut = document.getElementById('admin-arcade-shortcut');
+                if (shortcut) {
+                    shortcut.style.display = 'inline-flex';
+                    if (window.location.search) {
+                        shortcut.href = 'module3_game_lobby.html' + window.location.search;
+                    }
                 }
             }
-
-            function selectCategory(key) {
-                visitedCategories.add(key);
-                activeCategory = key;
-                currentSubView = 'detail';
-                renderInteractiveCategories();
-                updateGameButtonState();
-            }
-
-            function backToCategories() {
-                currentSubView = 'list';
-                activeCategory = null;
-                renderInteractiveCategories();
-                updateGameButtonState();
-            }
-
-            function toggleCardFlip(cardElement) {
-                cardElement.classList.toggle('flipped');
-            }
-
-            function updateInteractiveInstructionText() {
-                const instr = document.getElementById('sides-instructions');
-                if (!instr) return;
-                if (visitedCategories.size === totalCategories) {
-                    instr.innerHTML = '<strong style="color: #2e7d32;">&#10003; Complete!</strong> You have reviewed all categories. Click <strong>"Test Your Knowledge"</strong> below to begin the challenge.';
-                } else {
-                    instr.innerHTML = `Select each category to review our side items, desserts, drinks, and dipping cups. You must view all categories to unlock the knowledge challenge. <strong style="color: var(--brand-blue);">(Completed: ${visitedCategories.size} of ${totalCategories})</strong>`;
-                }
-            }
-
-            function updateGameButtonState() {
-                const gameBtn = document.getElementById('btn-start-game');
-                if (!gameBtn) return;
-
-                if (localStorage.getItem('tw_admin_mode') === 'true' || visitedCategories.size === totalCategories) {
-                    gameBtn.classList.remove('btn-disabled');
-                    gameBtn.style.pointerEvents = 'auto';
-                    gameBtn.removeAttribute('disabled');
-                } else {
-                    gameBtn.classList.add('btn-disabled');
-                    gameBtn.style.pointerEvents = 'none';
-                    gameBtn.setAttribute('disabled', 'disabled');
-                }
-            }
-
-            // --- RELATIONAL OVERVIEW LOGGING ---
-            function sendOverviewProgress() {
-                if (localStorage.getItem('tw_admin_mode') === 'true') {
-                    console.log("[ADMIN MODE] Progress tracking bypassed for executive view.");
-                    return;
-                }
-                const market = localStorage.getItem('tw_market');
-                const id = localStorage.getItem('tw_id');
-                if (!market || !id) return;
-
-                // Calculate slide overview reading duration in seconds
-                const timeSpent = Math.floor((Date.now() - overviewStartTime) / 1000);
-
-                // Marks progress as In Progress while sending initial time
-                const url = `${AUTH_SCRIPT_URL}?action=update&market=${market}&id=${id}&module=Day%201%20Mod%203&timeSpent=${timeSpent}&answers=%7B%7D&status=In%20Progress`;
-
-                console.log("SENDING OVERVIEW TIME: ", url);
-                fetch(url, { method: 'GET', credentials: 'omit' });
-            }
-
-            function startMatchingGame() {
-                // First, trigger background write of time spent reading slides
-                sendOverviewProgress();
-
-                const btn = document.getElementById('btn-start-game');
-                if (btn) {
-                    btn.innerText = "Loading Game Lobby...";
-                    btn.style.pointerEvents = "none";
-                }
-
-                // Short buffer to guarantee delivery before redirecting to the game board
-                setTimeout(() => {
-                    window.location.href = "module3_game_lobby.html";
-                }, 1000);
-            }
-
-            // Initialize the first slide
-            document.addEventListener("DOMContentLoaded", function () {
-                renderSlide(0);
-            });
-        </script>
+            renderSlide(currentSlide);
+        });
+    </script>
 </body>
-
 </html>

@@ -556,9 +556,9 @@
 
     /* --- Footer Controls --- */
     .classroom-footer {
-        padding: 1.5rem 2rem;
-        background: var(--crust-light);
-        border-top: 2px solid var(--crust-med);
+        padding: 1.25rem 2rem;
+        background: var(--crust-med);
+        border-top: 2px solid var(--crust-dark);
         display: flex;
         justify-content: space-between;
         align-items: center;
@@ -603,17 +603,14 @@
         transform: scale(1.02);
     }
     /* ==========================================
-    /* ==========================================
        CALL AUDIO CONTROLLER CARD & MULTI-TRACK ENGINE
        ========================================== */
     #audio-control-panel {
-        background: #fdfbf7;
-        border: 1px solid var(--crust-dark);
-        border-left: 4px solid var(--brand-blue);
-        border-radius: 12px;
-        padding: 8px 12px;
-        margin-bottom: 10px;
-        box-shadow: 0 2px 4px rgba(0, 0, 0, 0.03);
+        background: transparent;
+        border: none;
+        padding: 0;
+        margin-bottom: 6px;
+        box-shadow: none;
     }
 
     .audio-header {
@@ -739,24 +736,26 @@
         background: rgba(0, 144, 226, 0.08) !important;
     }
 
-/* POS Input Box Solid White Override */
+/* POS Input Box Transparent Overlay (Lets Native POS Field Borders Show Through) */
     .hitbox-text-input {
         width: 100% !important;
         height: 100% !important;
         border: none !important;                    /* Strips the HTML border */
-        background: #ffffff !important;
-        font-size: clamp(0.72rem, 1.1vw, 1rem) !important;
-        line-height: 1 !important;
+        background: transparent !important;
+        font-size: clamp(0.95rem, 1.4vw, 1.25rem) !important;
+        line-height: normal !important;
         font-family: Arial, Helvetica, sans-serif !important;
         font-weight: bold !important;
         text-transform: uppercase !important;
-        color: #1a1a1a !important;
+        color: #000000 !important;
         padding: 0 6px !important;
         margin: 0 !important;
         box-sizing: border-box !important;
         outline: none !important;
         box-shadow: none !important;
-        border-radius: 2px !important;
+        border-radius: 1px !important;
+        display: flex !important;
+        align-items: center !important;
 
         /* --- ADDED FOR DELAYED APPEARANCE --- */
         opacity: 0;                                 /* Start invisible */
@@ -775,17 +774,20 @@
         outline: none !important;
         outline: 0 !important;
         box-shadow: none !important;
-        border-radius: 2px !important;
+        border-radius: 1px !important;
     }
 
-    /* Strips browser default clear 'X' button on search inputs */
+    /* Strips browser default clear 'X' button on search and text inputs */
     .hitbox-text-input::-webkit-search-cancel-button,
     .hitbox-text-input::-webkit-search-decoration,
     .hitbox-text-input::-webkit-search-results-button,
-    .hitbox-text-input::-webkit-search-results-decoration {
+    .hitbox-text-input::-webkit-search-results-decoration,
+    .hitbox-text-input::-ms-clear {
         -webkit-appearance: none !important;
         appearance: none !important;
         display: none !important;
+        width: 0 !important;
+        height: 0 !important;
     }
 
     #hb-delivery-instructions .hitbox-text-input {
@@ -943,7 +945,7 @@
 
     /* Completed Card State */
     .v-card.completed {
-        border-top-color: #28a745;
+        border-top-color: var(--brand-blue);
     }
 
     .v-card-thumb {
@@ -970,7 +972,7 @@
     }
 
     .v-card.completed .v-card-badge {
-        background: #28a745;
+        background: var(--brand-blue);
     }
 
     .v-card-body {
@@ -1112,32 +1114,36 @@
         pointer-events: none !important;
     }
 
-    /* Clicked/Cleared State: Sleek Floating Green Checkmark Badge */
+    /* Clicked/Cleared State: Sleek Floating Brand Checkmark Badge */
     .trash-hotspot.resolved {
         pointer-events: none;
         display: flex;
         align-items: center;
         justify-content: center;
+        animation: trashBadgePop 0.22s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    }
+
+    @keyframes trashBadgePop {
+        0% { transform: scale(0.3); opacity: 0; }
+        100% { transform: scale(1); opacity: 1; }
     }
 
     .trash-hotspot.resolved .hotspot-pulse {
-        width: 34px !important;
-        height: 34px !important;
-        background: #10b981 !important;
-        border: 2px solid #ffffff !important;
-        border-radius: 50% !important;
+        width: 36px !important;
+        height: 36px !important;
+        background: url('../../image/custom-emojis/check_badge_blue.png') center / contain no-repeat !important;
+        border: none !important;
+        border-radius: 0 !important;
         display: flex;
         align-items: center;
         justify-content: center;
-        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+        box-shadow: none !important;
+        filter: drop-shadow(0 3px 6px rgba(0, 0, 0, 0.45));
         margin: auto;
     }
 
     .trash-hotspot.resolved .hotspot-pulse::after {
-        content: '✓';
-        color: white;
-        font-size: 1rem;
-        font-weight: 900;
+        content: '' !important;
     }
 
     /* ==========================================

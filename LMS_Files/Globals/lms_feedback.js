@@ -2,7 +2,8 @@
     // Only run if we are in a browser environment
     if (typeof document === 'undefined') return;
 
-    const AUTH_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbyRM9OqqGMhDmrssDQ3MMEleWEsWbYra9xtuwlJJYLct4WeBA5j15B53Bzcmla54Pcfig/exec';
+    const D1_FEEDBACK_API_URL = '/api/lms?action=feedback';
+    const FALLBACK_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbyRM9OqqGMhDmrssDQ3MMEleWEsWbYra9xtuwlJJYLct4WeBA5j15B53Bzcmla54Pcfig/exec';
 
     // Rolling buffer of recent Dev Console errors & uncaught exceptions
     const devConsoleErrors = [];
@@ -66,17 +67,17 @@
             font-display: swap;
         }
         @font-face {
-            font-family: 'PizzaPress';
+            font-family: 'Header1';
             src: url('${fontsBaseUrl}Dominos%20Sans%20Header%201.ttf') format('truetype'),
                  url('${fontsBaseUrl}Dominos Sans Header 1.ttf') format('truetype');
-            font-weight: bold;
+            font-weight: normal;
             font-style: normal;
             font-display: swap;
         }
         @font-face {
-            font-family: 'Header1';
-            src: url('${fontsBaseUrl}Dominos%20Sans%20Header%201.ttf') format('truetype'),
-                 url('${fontsBaseUrl}Dominos Sans Header 1.ttf') format('truetype');
+            font-family: 'Header2';
+            src: url('${fontsBaseUrl}Dominos%20Sans%20Header%202.ttf') format('truetype'),
+                 url('${fontsBaseUrl}Dominos Sans Header 2.ttf') format('truetype');
             font-weight: normal;
             font-style: normal;
             font-display: swap;
@@ -90,9 +91,9 @@
             font-display: swap;
         }
         @font-face {
-            font-family: 'Compact';
-            src: url('${fontsBaseUrl}Dominos%20Sans%20Body%20Compact.ttf') format('truetype'),
-                 url('${fontsBaseUrl}Dominos Sans Body Compact.ttf') format('truetype');
+            font-family: 'Subhead2';
+            src: url('${fontsBaseUrl}Dominos%20Sans%20Subhead%202.ttf') format('truetype'),
+                 url('${fontsBaseUrl}Dominos Sans Subhead 2.ttf') format('truetype');
             font-weight: normal;
             font-style: normal;
             font-display: swap;
@@ -100,36 +101,32 @@
         @font-face {
             font-family: 'OneDotCd-Bold';
             src: url('${fontsBaseUrl}Dominos%20Sans%20Subhead%201.ttf') format('truetype'),
-                 url('${fontsBaseUrl}Dominos Sans Subhead 1.ttf') format('truetype'),
-                 url('${fontsBaseUrl}Dominos%20Sans%20Bold.ttf') format('truetype'),
-                 url('${fontsBaseUrl}Dominos Sans Bold.ttf') format('truetype');
+                 url('${fontsBaseUrl}Dominos Sans Subhead 1.ttf') format('truetype');
             font-weight: normal;
             font-style: normal;
             font-display: swap;
         }
         @font-face {
-            font-family: 'OneDotCd-Bold';
-            src: url('${fontsBaseUrl}Dominos%20Sans%20Bold.ttf') format('truetype'),
-                 url('${fontsBaseUrl}Dominos Sans Bold.ttf') format('truetype');
-            font-weight: bold;
+            font-family: 'Condensed';
+            src: url('${fontsBaseUrl}Dominos%20Sans%20Body%20Condensed.ttf') format('truetype'),
+                 url('${fontsBaseUrl}Dominos Sans Body Condensed.ttf') format('truetype');
+            font-weight: normal;
             font-style: normal;
             font-display: swap;
         }
         @font-face {
-            font-family: 'OneDotCd';
-            src: url('${fontsBaseUrl}Dominos%20Sans%20Body%20Compact.ttf') format('truetype'),
-                 url('${fontsBaseUrl}Dominos Sans Body Compact.ttf') format('truetype'),
-                 url('${fontsBaseUrl}Dominos%20Sans%20Body.ttf') format('truetype'),
-                 url('${fontsBaseUrl}Dominos Sans Body.ttf') format('truetype');
+            font-family: 'Compact';
+            src: url('${fontsBaseUrl}Dominos%20Sans%20Body%20Condensed.ttf') format('truetype'),
+                 url('${fontsBaseUrl}Dominos Sans Body Condensed.ttf') format('truetype');
             font-weight: normal;
             font-style: normal;
             font-display: swap;
         }
         @font-face {
             font-family: 'OneDotCd';
-            src: url('${fontsBaseUrl}Dominos%20Sans%20Body%20Compact.ttf') format('truetype'),
-                 url('${fontsBaseUrl}Dominos Sans Body Compact.ttf') format('truetype');
-            font-weight: bold;
+            src: url('${fontsBaseUrl}Dominos%20Sans%20Body%20Condensed.ttf') format('truetype'),
+                 url('${fontsBaseUrl}Dominos Sans Body Condensed.ttf') format('truetype');
+            font-weight: normal;
             font-style: normal;
             font-display: swap;
         }
@@ -499,15 +496,15 @@
         // 2. Strictly enforce mobile blocker ONLY on structured LMS student dashboard, training modules, and POS simulators
         const isModule = path.includes('/modules/') || path.includes('/modules2/') || /module\d+/i.test(path);
         const isPosSim = path.includes('pos_simulator');
-        const isLmsDash = path.includes('lms_dashboard');
+        const isLmsDash = path.includes('lms_dashboard') || path.includes('wow_way_training');
 
-        return isModule || isPosSim || isLmsDash || document.body.hasAttribute('data-require-laptop');
+        return isModule || isPosSim || isLmsDash || Boolean(document.body && document.body.hasAttribute('data-require-laptop'));
     }
 
     const mobileBlockerHTML = isLmsTrainingPage() ? `
         <!-- Global Universal Mobile Blocker -->
         <div id="global-mobile-blocker">
-            <a href="/wow_way_training.html" class="mobile-blocker-back-link" title="Return to Wow Way Hub" onclick="if(window.history.length > 1) { window.history.back(); return false; }">
+            <a href="/wow_way_hub.html" class="mobile-blocker-back-link" title="Return to Wow Way Hub" onclick="if(window.history.length > 1) { window.history.back(); return false; }">
                 <img src="/New_Logo_v2.png" alt="Team Wow Logo" class="mobile-blocker-logo" onerror="this.src='https://teamwow-assets.pages.dev/image/logos/New_Logo_v2.png'">
             </a>
             <div class="global-mobile-card">
@@ -789,30 +786,309 @@
                 feedback: finalComments
             };
 
-            // Use POST with text/plain & no-cors so Chrome never drops on redirect or CORS preflight
-            fetch(AUTH_SCRIPT_URL, {
+            // Primary: Dispatch directly to Cloudflare D1 Edge API (/api/lms?action=feedback)
+            // wow-way-training.js records in lms_support_tickets and triggers async GAS email notifications
+            fetch(D1_FEEDBACK_API_URL, {
                 method: 'POST',
-                mode: 'no-cors',
-                headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+                headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify(payload)
+            })
+            .then(res => {
+                if (!res.ok) throw new Error(`D1 API returned status ${res.status}`);
+                return res.json();
             })
             .then(() => {
                 showSuccess();
             })
             .catch(err => {
-                console.error('Feedback Submission Failed:', err);
-                // Fallback attempt with GET query params if POST failed
-                const fallbackUrl = `${AUTH_SCRIPT_URL}?action=feedback&id=${encodeURIComponent(id)}&userId=${encodeURIComponent(id)}&name=${encodeURIComponent(nameVal)}&store=${encodeURIComponent(storeVal)}&email=${encodeURIComponent(emailVal)}&market=${encodeURIComponent(market)}&pageUrl=${encodeURIComponent(pageLocation)}&page=${encodeURIComponent(pageLocation)}&category=${encodeURIComponent('Support & Bug Report')}&comments=${encodeURIComponent(finalComments.substring(0, 500))}`;
-                const pingImg = new Image();
-                pingImg.src = fallbackUrl;
-                showSuccess();
+                console.warn('D1 Edge Ticket Submission Failed, falling back to Apps Script:', err);
+                // Fallback attempt to Apps Script directly with text/plain & no-cors
+                fetch(FALLBACK_SCRIPT_URL, {
+                    method: 'POST',
+                    mode: 'no-cors',
+                    headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+                    body: JSON.stringify(payload)
+                })
+                .then(() => {
+                    showSuccess();
+                })
+                .catch(gasErr => {
+                    console.error('Apps Script Fallback Failed:', gasErr);
+                    // Final failsafe attempt with GET query params ping
+                    const fallbackUrl = `${FALLBACK_SCRIPT_URL}?action=feedback&id=${encodeURIComponent(id)}&userId=${encodeURIComponent(id)}&name=${encodeURIComponent(nameVal)}&store=${encodeURIComponent(storeVal)}&email=${encodeURIComponent(emailVal)}&market=${encodeURIComponent(market)}&pageUrl=${encodeURIComponent(pageLocation)}&page=${encodeURIComponent(pageLocation)}&category=${encodeURIComponent('Support & Bug Report')}&comments=${encodeURIComponent(finalComments.substring(0, 500))}`;
+                    const pingImg = new Image();
+                    pingImg.src = fallbackUrl;
+                    showSuccess();
+                });
             });
         });
     }
 
+    // =========================================================================
+    // GLOBAL LMS INACTIVITY WATCHDOG (30-MINUTE SESSION IDLE TIMEOUT)
+    // =========================================================================
+    function initInactivityWatchdog() {
+        const IDLE_LIMIT_MS = 30 * 60 * 1000; // 30 minutes
+        const STORAGE_KEY_LAST_ACTIVE = 'tw_lms_last_active_time';
+        const STORAGE_KEY_TIMEOUT_FLAG = 'tw_session_timeout';
+
+        // 1. Check if user is currently logged in as an active learner (exclude admin/exec review)
+        function getActiveLearnerId() {
+            try {
+                const isAdmin = localStorage.getItem('tw_admin_mode') === 'true';
+                if (isAdmin) return null; // Never auto-disconnect admin / executive reviewers
+                const id = localStorage.getItem('tw_id');
+                if (!id || id === 'guest' || id === 'exec_review') return null;
+                return id;
+            } catch (_) {
+                return null;
+            }
+        }
+
+        let lastKnownLearnerId = getActiveLearnerId();
+
+        // Expose global helper so login/portal flows can explicitly reset watchdog
+        window.resetLmsActivityTimer = function() {
+            try {
+                lastKnownLearnerId = getActiveLearnerId();
+                if (lastKnownLearnerId) {
+                    localStorage.setItem(STORAGE_KEY_LAST_ACTIVE, String(Date.now()));
+                } else {
+                    localStorage.removeItem(STORAGE_KEY_LAST_ACTIVE);
+                }
+            } catch (_) {}
+        };
+
+        // 2. Touch / refresh activity timestamp (throttled to at most once per 15s)
+        let lastLocalTouch = 0; // Starts at 0 so first interaction immediately stamps active time
+        function recordActivity() {
+            const now = Date.now();
+            if (now - lastLocalTouch < 15000) return;
+            lastLocalTouch = now;
+            try {
+                const learnerId = getActiveLearnerId();
+                if (learnerId) {
+                    lastKnownLearnerId = learnerId;
+                    localStorage.setItem(STORAGE_KEY_LAST_ACTIVE, String(now));
+                }
+            } catch (_) {}
+        }
+
+        // Initialize timestamp on load if logged in, or purge stale timer if logged out
+        if (getActiveLearnerId()) {
+            try {
+                const existing = parseInt(localStorage.getItem(STORAGE_KEY_LAST_ACTIVE) || '0', 10);
+                if (!existing || (Date.now() - existing > IDLE_LIMIT_MS)) {
+                    localStorage.setItem(STORAGE_KEY_LAST_ACTIVE, String(Date.now()));
+                }
+            } catch (_) {}
+        } else {
+            // Not logged in: remove any leftover stale timestamp from prior sessions
+            try {
+                localStorage.removeItem(STORAGE_KEY_LAST_ACTIVE);
+            } catch (_) {}
+        }
+
+        // Attach user activity listeners
+        ['mousedown', 'mousemove', 'keydown', 'touchstart', 'pointerdown', 'scroll'].forEach(evt => {
+            window.addEventListener(evt, recordActivity, { passive: true, capture: true });
+        });
+
+        // Listen for login/logout across tabs
+        window.addEventListener('storage', (e) => {
+            if (e.key === 'tw_id') {
+                const currentId = getActiveLearnerId();
+                if (currentId && currentId !== lastKnownLearnerId) {
+                    lastKnownLearnerId = currentId;
+                    localStorage.setItem(STORAGE_KEY_LAST_ACTIVE, String(Date.now()));
+                } else if (!currentId) {
+                    lastKnownLearnerId = null;
+                    localStorage.removeItem(STORAGE_KEY_LAST_ACTIVE);
+                }
+            }
+        });
+
+        // 3. Graceful Logout & Progress Flush
+        function triggerInactivityDisconnect() {
+            const learnerId = getActiveLearnerId();
+            if (!learnerId) return;
+
+            console.warn(`[LMS Inactivity Watchdog] 30 minutes of inactivity detected for learner ${learnerId}. Disconnecting session...`);
+
+            // Flush progress if module checkpoint function is available
+            try {
+                if (typeof window.sendD1Checkpoint === 'function') {
+                    window.sendD1Checkpoint('In Progress');
+                } else if (window.parent && typeof window.parent.sendD1Checkpoint === 'function') {
+                    window.parent.sendD1Checkpoint('In Progress');
+                }
+            } catch (_) {}
+
+            // Set timeout flag so login screen can display friendly notice
+            try {
+                localStorage.setItem(STORAGE_KEY_TIMEOUT_FLAG, 'true');
+                localStorage.removeItem(STORAGE_KEY_LAST_ACTIVE);
+
+                localStorage.removeItem('tw_admin_mode');
+                localStorage.removeItem('tw_market');
+                localStorage.removeItem('tw_id');
+                localStorage.removeItem('tw_firstName');
+                localStorage.removeItem('tw_lastName');
+                localStorage.removeItem('tw_role');
+                localStorage.removeItem('tw_store');
+                localStorage.removeItem('tw_mod1_unlocked');
+                localStorage.removeItem('tw_mod2_unlocked');
+                localStorage.removeItem('tw_mod3_unlocked');
+                localStorage.removeItem('tw_mod4_unlocked');
+                localStorage.removeItem('tw_mod5_unlocked');
+            } catch (_) {}
+
+            // Redirect top window to login
+            try {
+                if (window.top && window.top.location) {
+                    window.top.location.href = '/wow_way_lobby';
+                } else {
+                    window.location.href = '/wow_way_lobby';
+                }
+            } catch (_) {
+                window.location.href = '/wow_way_lobby';
+            }
+        }
+
+        // 4. Periodic Watchdog Heartbeat Check (runs every 30 seconds)
+        setInterval(() => {
+            const learnerId = getActiveLearnerId();
+            if (!learnerId) {
+                lastKnownLearnerId = null;
+                return;
+            }
+
+            // Fresh login transition detected within the same page session
+            if (learnerId !== lastKnownLearnerId) {
+                lastKnownLearnerId = learnerId;
+                localStorage.setItem(STORAGE_KEY_LAST_ACTIVE, String(Date.now()));
+                return;
+            }
+
+            try {
+                const lastActiveStr = localStorage.getItem(STORAGE_KEY_LAST_ACTIVE);
+                if (!lastActiveStr) {
+                    localStorage.setItem(STORAGE_KEY_LAST_ACTIVE, String(Date.now()));
+                    return;
+                }
+                const lastActiveMs = parseInt(lastActiveStr, 10);
+                if (!isNaN(lastActiveMs) && (Date.now() - lastActiveMs >= IDLE_LIMIT_MS)) {
+                    triggerInactivityDisconnect();
+                }
+            } catch (_) {}
+        }, 30000);
+
+        // 5. Friendly Inactivity Modal on Login Page
+        function showInactivityNotice() {
+            if (window.top !== window) return; // Only display in top-level window
+            if (document.getElementById('lms-inactivity-modal')) return;
+
+            const modal = document.createElement('div');
+            modal.id = 'lms-inactivity-modal';
+            modal.style.cssText = `
+                position: fixed;
+                inset: 0;
+                background: rgba(0, 0, 0, 0.65);
+                backdrop-filter: blur(4px);
+                z-index: 99999999;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                padding: 16px;
+                box-sizing: border-box;
+                animation: fadeIn 0.25s ease-out;
+            `;
+
+            modal.innerHTML = `
+                <div style="
+                    background: var(--crust-light, #faf2e9);
+                    border: 2px solid var(--crust-med, #f0decc);
+                    border-radius: 14px;
+                    max-width: 440px;
+                    width: 100%;
+                    padding: 24px 20px;
+                    text-align: center;
+                    box-shadow: 0 12px 32px rgba(0,0,0,0.3);
+                    font-family: 'Compact', 'OneDotCd', sans-serif;
+                    box-sizing: border-box;
+                ">
+                    <div style="font-size: 38px; margin-bottom: 8px;">⏱️</div>
+                    <h3 style="
+                        font-family: 'PizzaPress', 'ExtraBlack', sans-serif;
+                        color: var(--brand-blue, #0090e2);
+                        font-size: 1.5rem;
+                        margin: 0 0 10px 0;
+                        text-transform: uppercase;
+                        letter-spacing: 0.5px;
+                    ">Session Disconnected</h3>
+                    <p style="
+                        font-size: 1.05rem;
+                        color: var(--crust-burnt, #472b10);
+                        line-height: 1.45;
+                        margin: 0 0 14px 0;
+                    ">
+                        Your session was automatically disconnected after <strong>30 minutes of inactivity</strong> to protect your training record.
+                    </p>
+                    <div style="
+                        background: #eef7fc;
+                        border: 1px solid #c2e2f6;
+                        border-radius: 8px;
+                        padding: 10px 12px;
+                        font-size: 0.95rem;
+                        color: #005c91;
+                        margin-bottom: 20px;
+                        line-height: 1.4;
+                    ">
+                        🛡️ <strong>Your progress is safely saved.</strong> Simply enter your Employee ID and PIN to jump back in where you left off.
+                    </div>
+                    <button id="btn-close-inactivity-modal" style="
+                        background: var(--brand-blue, #0090e2);
+                        color: #ffffff;
+                        border: none;
+                        border-radius: 50px;
+                        padding: 12px 28px;
+                        font-size: 1.05rem;
+                        font-weight: bold;
+                        cursor: pointer;
+                        box-shadow: 0 3px 8px rgba(0,144,226,0.35);
+                        transition: transform 0.15s ease, background 0.15s ease;
+                        font-family: 'PizzaPress', 'Header2', sans-serif;
+                        letter-spacing: 0.5px;
+                    ">Got It, Sign In</button>
+                </div>
+            `;
+
+            document.body.appendChild(modal);
+
+            const closeBtn = document.getElementById('btn-close-inactivity-modal');
+            if (closeBtn) {
+                closeBtn.addEventListener('click', () => {
+                    modal.remove();
+                });
+            }
+        }
+
+        // Check on page load if user was timed out
+        try {
+            if (localStorage.getItem(STORAGE_KEY_TIMEOUT_FLAG) === 'true') {
+                localStorage.removeItem(STORAGE_KEY_TIMEOUT_FLAG);
+                setTimeout(showInactivityNotice, 350);
+            }
+        } catch (_) {}
+    }
+
     if (document.readyState === 'loading') {
-        document.addEventListener('DOMContentLoaded', initFeedbackUI);
+        document.addEventListener('DOMContentLoaded', () => {
+            initFeedbackUI();
+            initInactivityWatchdog();
+        });
     } else {
         initFeedbackUI();
+        initInactivityWatchdog();
     }
 })();

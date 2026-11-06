@@ -6,17 +6,15 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Module 4: Order Entry Practice (Stage 4)</title>
 
-    <!-- LINK TO YOUR GLOBALS -->
+    <!-- MASTER BRAND CDN & LOCAL FOUNDATIONS -->
     <link rel="icon" type="image/png" href="../image/tile_blue.png">
-    <link rel="stylesheet" href="Globals/LMS_Global_Styles.css">
+    <link rel="stylesheet" href="https://teamwow-assets.pages.dev/brand_master.css">
     <link rel="stylesheet" href="Globals/LMS_Master_hitboxes.css">
+    <link rel="stylesheet" href="Globals/pos_simulator.css?v=1.1">
     <script src="Globals/lms_feedback.js"></script>
-    <style>
-        /* Disables red arrows on Stage 4 page only */
-        .hitbox::before {
-            display: none !important;
-        }
-    </style>
+    <script src="Globals/pos_stage_switcher.js" defer></script>
+
+    <!-- Unified POS Workstation CSS loaded via Globals/pos_simulator.css -->
 </head>
 
 <body>
@@ -26,139 +24,187 @@
         <p>This POS simulator requires a larger screen. You must use a Laptop or Desktop to complete this module.</p>
     </div>
 
-    <!-- UNIFIED MODULE BRAND NAVBAR (POS SIMULATOR) -->
-    <header
-        style="background: linear-gradient(135deg, var(--dark-blue), var(--brand-blue)); border-bottom: 4px solid var(--brand-red); padding: 0.8rem 2rem; display: flex; justify-content: space-between; align-items: center; position: sticky; top: 0; z-index: 100; box-shadow: 0 2px 4px rgba(0,0,0,0.1); width: 100%; box-sizing: border-box;">
-        <div style="display: flex; align-items: center; gap: 20px;">
-            <img src="../New_Logo_v2.png" alt="Team Wow Logo" style="height: 35px; width: auto; user-select: none;">
-            <a href="lms_dashboard.html#day1" class="back-link">
-                &#8592; Back to Day 1
-            </a>
-        </div>
+    <!-- STANDARDIZED MASTER CDN HEADER -->
+    <header class="portal-header">
+        <div class="portal-header-inner">
+            <div class="header-left">
+                <a href="/wow_way_day1"
+                    onclick="if(window.parent&&window.parent!==window){window.parent.location.hash='';return false;}"
+                    class="logo-link" title="Back to Day 1">
+                    <img src="https://teamwow-assets.pages.dev/New_Logo_v2.png"
+                        onerror="this.src='../New_Logo_v2.png'" alt="Team Wow Logo" class="header-logo">
+                </a>
+                <div class="header-titles">
+                    <h1>MODULE 4: ORDER ENTRY PRACTICE</h1>
+                    <p>DAY 1 TRAINING &bull; <span id="header-stage-counter">STAGE 4: EVALUATION</span></p>
+                </div>
+            </div>
 
-        <div style="display: flex; align-items: center; gap: 15px;">
-            <span
-                style="font-family: 'Subhead1', sans-serif; font-size: 1.1rem; color: var(--crust-base); text-transform: uppercase; letter-spacing: 0.5px;">Module
-                4: Order Entry Practice (Stage 4)</span>
-            <span id="step-counter"
-                style="background: rgba(254, 250, 246, 0.15); color: var(--crust-base); padding: 0.3rem 0.8rem; border-radius: 20px; font-family: 'Subhead2', sans-serif; font-size: 0.9rem; border: 1px solid rgba(254, 250, 246, 0.25);">Practice
-                Simulator</span>
+            <div class="header-actions">
+                <a href="/wow_way_day1"
+                    onclick="if(window.parent&&window.parent!==window){window.parent.location.hash='';return false;}"
+                    class="header-action-btn">
+                    &#8592; Back to Day 1
+                </a>
+                <button type="button" id="beta-feedback-trigger-custom" class="header-action-btn"
+                    onclick="window.openBetaFeedbackModal ? window.openBetaFeedbackModal() : null">
+                    <img src="https://teamwow-assets.pages.dev/image/custom-emojis/support_gear.png"
+                        onerror="this.src='../image/custom-emojis/support_gear.png'" alt="Support"
+                        style="width: 14px; height: 14px; object-fit: contain;"> Report Issue
+                </button>
+            </div>
         </div>
     </header>
 
-    <!-- Main Wrapper -->
-    <div id="simulator-wrapper">
+    <!-- Main Classroom Workstation Wrapper -->
+    <main class="pos-workstation-main">
+        <div id="simulator-wrapper" class="pos-workstation-card">
 
-        <!-- LEFT: Instructions Panel -->
-        <div id="instruction-panel">
+            <!-- LEFT: Instructions Panel -->
+            <div id="instruction-panel">
+                <div class="pos-step-header">
+                    <div class="pos-step-topline">
+                        <span class="pos-step-badge badge-tutorial" id="pos-step-badge">PRACTICE</span>
+                        <span class="pos-step-counter" id="pos-step-counter">STEP 1 OF 83</span>
+                    </div>
+                    <div class="pos-progress-track">
+                        <div class="pos-progress-fill" id="pos-progress-fill" style="width: 1%;"></div>
+                    </div>
+                </div>
 
-            <!-- Hidden Audio Elements -->
-            <audio id="global-audio-player"></audio>
+                <h1 class="pos-step-title" id="pos-step-title">Order Entry Evaluation</h1>
+                <p class="pos-step-desc" id="pos-step-desc"></p>
 
-            <!-- CALL CONTROL CARD (Active on audio steps) -->
-            <div id="sim-control-card" style="margin-bottom: 10px; display: none;">
-                <div id="audio-control-panel" style="display: none;">
-                    <div class="audio-header" id="audio-main-header">
-                        <div id="audio-header-left">
-                            <span id="audio-status-dot" class="audio-pulse-indicator"></span>
-                            <span id="audio-status-text">CALL IN PROGRESS</span>
+                <!-- Hidden Audio Elements -->
+                <audio id="global-audio-player"></audio>
+
+                <!-- CALL CONTROL CARD (Active on audio steps - Compact Single Row) -->
+                <div id="sim-control-card" style="margin-bottom: 6px; display: none;">
+                    <div id="audio-control-panel" style="display: none;">
+                        <div class="audio-header" id="audio-main-header">
+                            <div id="audio-header-left">
+                                <img src="https://teamwow-assets.pages.dev/image/custom-emojis/phone.png" onerror="this.src='../image/custom-emojis/phone.png'" style="width: 16px; height: 16px; object-fit: contain; flex-shrink: 0;" alt="Phone">
+                                <span id="audio-status-dot" class="audio-pulse-indicator"></span>
+                                <span id="audio-status-text">CALL IN PROGRESS</span>
+                            </div>
+                            <div id="audio-header-right">
+                                <span id="audio-time-display">0:00 / 0:00</span>
+                                <div class="audio-btn-row-extra" id="audio-extra-row" style="display: none;">
+                                    <button id="audio-hold-btn" class="call-ctrl-btn call-hold-btn" onclick="toggleHold()" title="Put call on hold">
+                                        <svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor">
+                                            <rect x="6" y="4" width="4" height="16" rx="1.5" />
+                                            <rect x="14" y="4" width="4" height="16" rx="1.5" />
+                                        </svg><span>Hold</span>
+                                    </button>
+                                    <button id="audio-rewind-btn" class="call-ctrl-btn call-rewind-btn" onclick="rewindAudio5s()" title="Rewind call 5 seconds">
+                                        <svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor">
+                                            <path d="M11 18V6l-8.5 6 8.5 6zm.5-6l8.5 6V6l-8.5 6z" />
+                                        </svg><span>5s</span>
+                                    </button>
+                                </div>
+                            </div>
                         </div>
-                        <span id="audio-time-display">0:00 / 0:00</span>
-                    </div>
 
-                    <!-- Dynamic Track Stack dynamically generated in JS -->
-                    <div id="audio-track-container"></div>
-
-                    <!-- PRIMARY CALL CONTROLS (HOLD / REWIND) -->
-                    <div class="audio-btn-row-extra" id="audio-extra-row" style="display: none;">
-                        <button id="audio-hold-btn" class="call-ctrl-btn call-hold-btn" onclick="toggleHold()">
-                            <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor">
-                                <rect x="6" y="4" width="4" height="16" rx="1.5" />
-                                <rect x="14" y="4" width="4" height="16" rx="1.5" />
-                            </svg><span>Put on Hold</span>
-                        </button>
-                        <button id="audio-rewind-btn" class="call-ctrl-btn call-rewind-btn" onclick="rewindAudio5s()">
-                            <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor">
-                                <path d="M11 18V6l-8.5 6 8.5 6zm.5-6l8.5 6V6l-8.5 6z" />
-                            </svg><span>Rewind 5s</span>
-                        </button>
+                        <!-- Dynamic Track Stack dynamically generated in JS -->
+                        <div id="audio-track-container"></div>
                     </div>
                 </div>
-            </div>
 
-            <!-- TACTICAL ASSIST BANNER (Revealed when hint or answer is triggered) -->
-            <div id="assist-display-box" style="display: none;"></div>
-
-            <div id="instruction-text">
-                <!-- JavaScript will inject the text/tickets here -->
-            </div>
-            <div id="error-message" class="error-msg">❌ Incorrect Action. Try again.</div>
-
-            <!-- FOOTER NAV STRIP -->
-            <div class="nav-strip"
-                style="margin-top: auto; display: flex; align-items: center; justify-content: space-between; gap: 8px;">
-                <button class="btn" onclick="goBack()">
-                    <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor">
-                        <path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z" />
-                    </svg><span>Back</span>
-                </button>
-
-                <div style="display: flex; gap: 8px; align-items: center;">
-                    <button id="btn-request-hint" class="btn btn-hint" onclick="triggerHint()">
-                        <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor">
-                            <path
-                                d="M9 21c0 .55.45 1 1 1h4c.55 0 1-.45 1-1v-1H9v1zm3-19C8.14 2 5 5.14 5 9c0 2.38 1.19 4.47 3 5.74V17c0 .55.45 1 1 1h6c.55 0 1-.45 1-1v-2.26c1.81-1.27 3-3.36 3-5.74 0-3.86-3.14-7-7-7z" />
-                        </svg><span>Hint (1 Free)</span>
-                    </button>
-                    <button id="btn-request-answer" class="btn btn-answer" onclick="triggerDirectAnswer()">
-                        <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor">
-                            <circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" stroke-width="2.2" />
-                            <circle cx="12" cy="12" r="6" fill="none" stroke="currentColor" stroke-width="2.2" />
-                            <circle cx="12" cy="12" r="2.5" fill="currentColor" />
-                        </svg><span>Answer (-5%)</span>
-                    </button>
+                <!-- MIDDLE SCROLLABLE CONTENT (Tickets / Guidance) -->
+                <div class="pos-step-content" id="pos-step-content">
+                    <div id="assist-display-box" style="display: none;"></div>
+                    <div id="instruction-text">
+                        <!-- Dynamic tickets, tips, or guidance will be injected here -->
+                    </div>
                 </div>
 
-                <button class="btn btn-finish" id="finish-sim-btn" style="display: none;"
-                    onclick="endSimulation()">Finish</button>
+                <div id="error-message" class="error-msg" style="display: none; position: absolute; bottom: 78px; left: 16px; right: 16px; z-index: 90; margin: 0; box-shadow: 0 4px 18px rgba(145, 0, 0, 0.28); align-items: center; gap: 8px; border-radius: 8px; background-color: #fff1f1; border: 1px solid rgba(255, 0, 0, 0.25); border-left: 5px solid var(--brand-red);">
+                    <img src="https://teamwow-assets.pages.dev/image/custom-emojis/no.png" onerror="this.src='../image/custom-emojis/no.png'" alt="Incorrect" style="width: 22px; height: 22px; object-fit: contain; flex-shrink: 0;">
+                    <span id="error-message-text">Incorrect Action. Try again.</span>
+                </div>
+
+                <!-- UNIFIED ZERO-SCROLL BOTTOM DOCK -->
+                <div class="pos-dock-strip">
+                    <button class="pos-btn-back" onclick="goBack()">
+                        <svg width="15" height="15" viewBox="0 0 24 24" aria-hidden="true">
+                            <path d="M19 12H5M11 6l-6 6 6 6" stroke="currentColor" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                        <span>Back</span>
+                    </button>
+
+                    <div class="pos-action-strip" id="pos-action-strip">
+                        <span class="pos-action-icon-pill">
+                            <img src="https://teamwow-assets.pages.dev/image/custom-emojis/your_move.png" onerror="this.src='../image/custom-emojis/your_move.png'" alt="Action">
+                        </span>
+                        <div class="pos-action-text-col">
+                            <span class="pos-action-eyebrow">YOUR MOVE</span>
+                            <span class="pos-action-instruction" id="pos-action-instruction">Follow the on-screen instructions to proceed.</span>
+                        </div>
+                    </div>
+
+                    <div class="pos-dock-actions" id="pos-dock-actions">
+                        <button id="btn-request-hint" class="btn btn-hint" onclick="triggerHint()">
+                            <img src="https://teamwow-assets.pages.dev/image/custom-emojis/Lightbulb.png" onerror="this.src=\'../image/custom-emojis/Lightbulb.png\'" alt="Hint" class="dominos-emoji" style="width: 14px; height: 14px; object-fit: contain;"><span>Hint</span>
+                        </button>
+                        <button id="btn-request-answer" class="btn btn-answer" onclick="triggerDirectAnswer()">
+                            <img src="https://teamwow-assets.pages.dev/image/custom-emojis/answer.png" onerror="this.src='../image/custom-emojis/answer.png'" alt="Answer" class="dominos-emoji" style="width: 14px; height: 14px; object-fit: contain;"><span>Answer</span>
+                        </button>
+                    </div>
+
+                    <button class="btn btn-finish" id="finish-sim-btn" style="display: none; background-color: var(--brand-red); color: #fff; border: none; padding: 6px 14px; border-radius: 20px; font-family: 'Subhead1', sans-serif; cursor: pointer;" onclick="endSimulation()">Finish</button>
+                </div>
+            </div>
+
+            <!-- RIGHT: POS Screen & Hitboxes -->
+            <div id="pos-container">
+                <div id="hitbox-wrapper">
+                    <img id="pos-image" src="resources/POS_assets/Stage_4/POS_4.0.A.png" alt="POS Screen">
+                    <!-- HITBOXES WILL BE INJECTED HERE BY JAVASCRIPT -->
+
+                    <!-- STORE WI-FI RELOAD SCREEN OVERLAY -->
+                    <div id="reload-screen-overlay"
+                        style="display: none; position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: rgba(10, 25, 47, 0.94); z-index: 999; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 24px; box-sizing: border-box;">
+                        <div style="font-size: 2.8rem; margin-bottom: 10px;">📶</div>
+                        <div
+                            style="font-family: 'OneDotCd-Bold', sans-serif; font-size: 1.35rem; color: #fefaf6; margin-bottom: 6px; text-transform: uppercase; letter-spacing: 0.5px;">
+                            Store Connection Hiccup</div>
+                        <p
+                            style="font-family: 'OneDotCd', sans-serif; font-size: 1.05rem; color: #ccd6f6; margin: 0 0 20px 0; max-width: 420px; line-height: 1.4;">
+                            The POS screen image paused while downloading over store Wi-Fi. Hitboxes are safely locked.
+                        </p>
+                        <button id="reload-screen-btn" class="btn"
+                            style="background-color: #0090e2; color: #fff; border: 2px solid #fff; padding: 10px 24px; border-radius: 50px; font-family: 'OneDotCd-Bold', sans-serif; font-size: 1.05rem; cursor: pointer; box-shadow: 0 4px 15px rgba(0,144,226,0.4);"
+                            onclick="retryLoadPosImage()">
+                            🔄 Tap to Reload Screen
+                        </button>
+                    </div>
+
+                    <!-- STEP 3 INTERACTIVE PHONE GUIDE ARROWS -->
+                    <div id="arrow-phone-park" class="phone-guide-arrow" onclick="showPhoneDefinition('park')">
+                        <img src="../image/point_left.png" alt="" class="phone-guide-arrow-icon"> PARK
+                    </div>
+                    <div id="arrow-phone-mute" class="phone-guide-arrow" onclick="showPhoneDefinition('mute')">
+                        <img src="../image/point_left.png" alt="" class="phone-guide-arrow-icon"> MUTE
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <!-- STANDARDIZED MASTER CDN FOOTER -->
+    <footer class="portal-footer">
+        <div class="portal-footer-inner">
+            <div class="footer-brand">
+                <span class="footer-title">Team Wow &bull; Domino's Pizza</span>
+                <span class="footer-subtitle">The Wow Way Training &amp; Development System</span>
+            </div>
+            <div class="footer-meta">
+                <p class="footer-copy">&copy; 2026 Team Wow, Inc. All rights reserved.</p>
+                <p class="footer-crust-code">Powered by Crust &amp; Code</p>
             </div>
         </div>
-
-        <!-- RIGHT: POS Screen & Hitboxes -->
-        <div id="pos-container">
-            <div id="hitbox-wrapper">
-                <img id="pos-image" src="resources/POS_assets/Stage_4/POS_4.0.A.png" alt="POS Screen">
-                <!-- HITBOXES WILL BE INJECTED HERE BY JAVASCRIPT -->
-
-                <!-- STORE WI-FI RELOAD SCREEN OVERLAY -->
-                <div id="reload-screen-overlay"
-                    style="display: none; position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: rgba(10, 25, 47, 0.94); z-index: 999; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 24px; box-sizing: border-box;">
-                    <div style="font-size: 2.8rem; margin-bottom: 10px;">📶</div>
-                    <div
-                        style="font-family: 'OneDotCd-Bold', sans-serif; font-size: 1.35rem; color: #fefaf6; margin-bottom: 6px; text-transform: uppercase; letter-spacing: 0.5px;">
-                        Store Connection Hiccup</div>
-                    <p
-                        style="font-family: 'OneDotCd', sans-serif; font-size: 1.05rem; color: #ccd6f6; margin: 0 0 20px 0; max-width: 420px; line-height: 1.4;">
-                        The POS screen image paused while downloading over store Wi-Fi. Hitboxes are safely locked.
-                    </p>
-                    <button id="reload-screen-btn" class="btn"
-                        style="background-color: #0090e2; color: #fff; border: 2px solid #fff; padding: 10px 24px; border-radius: 50px; font-family: 'OneDotCd-Bold', sans-serif; font-size: 1.05rem; cursor: pointer; box-shadow: 0 4px 15px rgba(0,144,226,0.4);"
-                        onclick="retryLoadPosImage()">
-                        🔄 Tap to Reload Screen
-                    </button>
-                </div>
-
-                <!-- STEP 3 INTERACTIVE PHONE GUIDE ARROWS -->
-                <div id="arrow-phone-park" class="phone-guide-arrow" onclick="showPhoneDefinition('park')">
-                    <img src="../image/point_left.png" alt="" class="phone-guide-arrow-icon"> PARK
-                </div>
-                <div id="arrow-phone-mute" class="phone-guide-arrow" onclick="showPhoneDefinition('mute')">
-                    <img src="../image/point_left.png" alt="" class="phone-guide-arrow-icon"> MUTE
-                </div>
-            </div>
-        </div>
-
-    </div>
+    </footer>
 
     <!-- JAVASCRIPT FOR STAGE 4 -->
     <script>
@@ -211,7 +257,8 @@
                 "step": 0,
                 "image": "resources/POS_assets/Stage_4/POS_4.0.A.png",
                 "activeHitbox": "hb-ringing-phone",
-                "instruction": "<p style='font-size: 0.85rem; color: #8085a6; margin-bottom: 4px; text-transform: uppercase; letter-spacing: 0.05em;'>Phone Etiquette & Standards</p><p style='margin-bottom: 12px;'><strong>First Impressions & Answering the Call</strong><br><br>When the phone rings, your voice is the customer's very first impression of Team WOW. How you answer sets the tone for their entire experience!</p><p style='margin-bottom: 12px;'><strong>Store Phone Standards:</strong><br><span style='color: var(--med-blue); margin-right: 4px; font-weight: bold;'>•</span> <strong>Greet with Energy:</strong> Deliver our standard warm greeting with a smile (customers can hear your smile!).<br><span style='color: var(--med-blue); margin-right: 4px; font-weight: bold;'>•</span> <strong>Clear Communication:</strong> Speak clearly, listen actively, and guide the call with confidence.</p><div style='background: rgba(30, 96, 145, 0.08); border-left: 4px solid var(--med-blue); padding: 10px 12px; border-radius: 6px; margin-bottom: 14px;'><p style='font-size: 0.95rem; font-weight: 700; color: var(--dark-blue); margin-bottom: 4px;'>⏱️ Key Metric: AOT (Answered On Time)</p><p style='font-size: 0.85rem; color: var(--crust-burnt); margin: 0 0 6px 0;'><strong>The Domino's Benchmark:</strong> Answer the phone in <strong>2 rings or less</strong>.</p><p style='font-size: 0.82rem; color: #555; margin: 0; line-height: 1.4;'><strong>Why It Matters:</strong> Hungry customers want fast, attentive service. Answering on time prevents abandoned calls, builds trust, and keeps our store running smoothly!</p></div><p style='font-size: 1rem; margin-top: 18px;'>👉 <strong>Action:</strong> Click on the ringing phone to begin!</p>"
+                "action": "Click on the ringing phone to begin!",
+                "instruction": "<p style='font-size: 0.85rem; color: #8085a6; margin-bottom: 4px; text-transform: uppercase; letter-spacing: 0.05em;'>Phone Etiquette & Standards</p><p style='margin-bottom: 12px;'><strong>First Impressions & Answering the Call</strong><br><br>When the phone rings, your voice is the customer's very first impression of Team WOW. How you answer sets the tone for their entire experience!</p><p style='margin-bottom: 12px;'><strong>Store Phone Standards:</strong><br><span style='color: var(--med-blue); margin-right: 4px; font-weight: bold;'>•</span> <strong>Greet with Energy:</strong> Deliver our standard warm greeting with a smile (customers can hear your smile!).<br><span style='color: var(--med-blue); margin-right: 4px; font-weight: bold;'>•</span> <strong>Clear Communication:</strong> Speak clearly, listen actively, and guide the call with confidence.</p><div style='background: rgba(30, 96, 145, 0.08); border-left: 4px solid var(--med-blue); padding: 10px 12px; border-radius: 6px; margin-bottom: 14px;'><p style='font-size: 0.95rem; font-weight: 700; color: var(--dark-blue); margin-bottom: 4px;'>⏱️ Key Metric: AOT (Answered On Time)</p><p style='font-size: 0.85rem; color: var(--crust-burnt); margin: 0 0 6px 0;'><strong>The Domino's Benchmark:</strong> Answer the phone in <strong>2 rings or less</strong>.</p><p style='font-size: 0.82rem; color: #555; margin: 0; line-height: 1.4;'><strong>Why It Matters:</strong> Hungry customers want fast, attentive service. Answering on time prevents abandoned calls, builds trust, and keeps our store running smoothly!</p></div>"
             },
 
             // STEP 1: Using Hold While You Learn (Confused/Scratching Head)
@@ -219,7 +266,8 @@
                 "step": 1,
                 "image": "resources/POS_assets/Stage_4/POS_4.0.B.png",
                 "activeHitbox": "hb-anywhere",
-                "instruction": "<p style='font-size: 0.85rem; color: #8085a6; margin-bottom: 4px; text-transform: uppercase; letter-spacing: 0.05em;'>Phone Etiquette</p><p style='margin-bottom: 12px;'><strong>Using Hold While You Learn</strong><br><br>While you are learning, you won't know every answer right away—and that's completely okay!</p><p style='margin-bottom: 12px;'><strong>Never guess or say \"I don't know.\"</strong><br>Politely ask to place the caller on a brief hold, ask a teammate or manager directly, and return promptly with the answer.</p><p style='margin-bottom: 12px;'><strong>The Golden Rules of Holding:</strong><br><span style='color: var(--med-blue); margin-right: 4px; font-weight: bold;'>•</span> <strong>Always ask permission:</strong> Say <em>\"May I place you on a brief hold?\"</em><br><span style='color: var(--med-blue); margin-right: 4px; font-weight: bold;'>•</span> <strong>Check back quickly:</strong> Return within 30–45 seconds.</p><p style='font-size: 1rem; margin-top: 18px;'>👉 <strong>Action:</strong> Click anywhere on the POS screen to continue.</p>"
+                "action": "Click anywhere on the POS screen to continue.",
+                "instruction": "<p style='font-size: 0.85rem; color: #8085a6; margin-bottom: 4px; text-transform: uppercase; letter-spacing: 0.05em;'>Phone Etiquette</p><p style='margin-bottom: 12px;'><strong>Using Hold While You Learn</strong><br><br>While you are learning, you won't know every answer right away—and that's completely okay!</p><p style='margin-bottom: 12px;'><strong>Never guess or say \"I don't know.\"</strong><br>Politely ask to place the caller on a brief hold, ask a teammate or manager directly, and return promptly with the answer.</p><p style='margin-bottom: 12px;'><strong>The Golden Rules of Holding:</strong><br><span style='color: var(--med-blue); margin-right: 4px; font-weight: bold;'>•</span> <strong>Always ask permission:</strong> Say <em>\"May I place you on a brief hold?\"</em><br><span style='color: var(--med-blue); margin-right: 4px; font-weight: bold;'>•</span> <strong>Check back quickly:</strong> Return within 30–45 seconds.</p>"
             },
 
             // STEP 2: Coach Victor Hold Example Call (Audio Step)
@@ -227,7 +275,8 @@
                 "step": 2,
                 "image": "resources/POS_assets/Stage_4/POS_4.0.C.png",
                 "activeHitbox": "hb-anywhere",
-                "instruction": "<p style='font-size: 0.85rem; color: #8085a6; margin-bottom: 4px; text-transform: uppercase; letter-spacing: 0.05em;'>Phone Etiquette</p><p style='margin-bottom: 16px;'><strong>Hold Call Example</strong><br><br>Listen closely to this example recording to hear how a team member professionally places a customer on hold.</p><p style='margin-bottom: 24px;'>Press 'Play' above to listen to the recording, or click anywhere to continue.</p><p style='font-size: 1rem; margin-top: 24px;'>👉 <strong>Action:</strong> Click anywhere on the POS screen to continue.</p>",
+                "action": "Listen to the example, then click anywhere on screen to continue.",
+                "instruction": "<p style='font-size: 0.85rem; color: #8085a6; margin-bottom: 4px; text-transform: uppercase; letter-spacing: 0.05em;'>Phone Etiquette</p><p style='margin-bottom: 16px;'><strong>Hold Call Example</strong><br><br>Listen closely to how a team member professionally asks permission before placing a customer on hold.</p>",
                 "audio": {
                     "file": "resources/POS_assets/Stage_4_audio/Victor_Example_Phone.m4a",
                     "allowHold": false
@@ -239,7 +288,8 @@
                 "step": 3,
                 "image": "resources/POS_assets/Stage_4/POS_4.0.D.png",
                 "activeHitbox": ["hb-phone-park", "hb-phone-mute"],
-                "instruction": "<p style='font-size: 0.85rem; color: #8085a6; margin-bottom: 4px; text-transform: uppercase; letter-spacing: 0.05em;'>Phone Hardware</p><p style='margin-bottom: 16px;'><strong>Managing Calls Like a Pro</strong><br><br>On a busy shift, you will often need to pause a conversation to look up an order or ask a teammate a question. Using the right phone feature keeps store noise out of the customer's ear and prevents dropped calls.</p><p style='margin-bottom: 24px;'>Click both <strong>PARK</strong> and <strong>MUTE</strong> on the phone hardware screen to learn when and why to use each feature on shift.</p><p style='font-size: 1rem; margin-top: 24px;'>👉 <strong>Action:</strong> Review both phone features to unlock the order simulator.</p>"
+                "action": "Review both phone features to unlock the order simulator.",
+                "instruction": "<p style='font-size: 0.85rem; color: #8085a6; margin-bottom: 4px; text-transform: uppercase; letter-spacing: 0.05em;'>Phone Hardware</p><p style='margin-bottom: 16px;'><strong>Managing Calls Like a Pro</strong><br><br>On a busy shift, you will often need to pause a conversation to look up an order or ask a teammate a question. Using the right phone feature keeps store noise out of the customer's ear and prevents dropped calls.</p><p style='margin-bottom: 24px;'>Click both <strong>PARK</strong> and <strong>MUTE</strong> on the phone hardware screen to learn when and why to use each feature on shift.</p>"
             },
 
             // STEP 4: Live Practice Simulator Controls & Order 1 Begins (Active Carryout Button)
@@ -247,7 +297,8 @@
                 "step": 4,
                 "image": "resources/POS_assets/Stage_4/POS_4.0.F.png",
                 "activeHitbox": "hb-carryout",
-                "instruction": "<p style='font-size: 0.85rem; color: #8085a6; margin-bottom: 4px; text-transform: uppercase; letter-spacing: 0.05em;'>Order 1 Practice</p><p style='margin-bottom: 12px;'><strong>Full Call Practice Game Plan</strong><br><br>Now you are ready to take live customer orders from start to finish! Enter the details on the POS screen as you listen to the live call.</p><div style='background: rgba(0, 144, 226, 0.08); border-left: 4px solid var(--brand-blue); padding: 8px 12px; border-radius: 6px; margin-bottom: 12px; font-size: 0.88rem; line-height: 1.35;'><div style='font-family: \"OneDotCd-Bold\", sans-serif; color: var(--dark-blue); font-size: 0.92rem; text-transform: uppercase; letter-spacing: 0.3px; margin-bottom: 3px;'>💡 Tactical Assists & Scoring</div><span style='color: var(--crust-deep);'>Need guidance? Use <strong>💡 Hint</strong> (1 Free, then -2%) or <strong>🎯 Answer</strong> (-5%). Additional assists require on-duty <strong>Trainer PIN</strong> authorization (-5%).</span></div><p style='margin-bottom: 12px;'>If you fall behind or need extra time, use the <strong>⏸️ Put on Hold</strong> button or <strong>⏪ Rewind 5s</strong> to control the pace of the call.</p><p style='margin-bottom: 14px;'>🎧 <strong>Live Call Notice:</strong> When you click <strong>Carry Out</strong>, the live customer call will immediately begin!</p><p style='font-size: 1rem; margin-top: 18px;'>👉 <strong>Action:</strong> Click <strong>'Carry Out'</strong> to start the call and begin the order.</p>"
+                "action": "Click <strong>'Carry Out'</strong> to start the call and begin the order.",
+                "instruction": "<p style='font-size: 0.85rem; color: #8085a6; margin-bottom: 4px; text-transform: uppercase; letter-spacing: 0.05em;'>Order 1 Practice</p><p style='margin-bottom: 12px;'><strong>Full Call Practice Game Plan</strong><br><br>Now you are ready to take live customer orders from start to finish! Enter the details on the POS screen as you listen to the live call.</p><div style='background: rgba(0, 144, 226, 0.08); border-left: 4px solid var(--brand-blue); padding: 8px 12px; border-radius: 6px; margin-bottom: 12px; font-size: 0.88rem; line-height: 1.35;'><div style='font-family: \"OneDotCd-Bold\", sans-serif; color: var(--dark-blue); font-size: 0.92rem; text-transform: uppercase; letter-spacing: 0.3px; margin-bottom: 3px;'>💡 Tactical Assists & Scoring</div><span style='color: var(--crust-deep);'>Need guidance? Use <strong><img src=\\'https://teamwow-assets.pages.dev/image/custom-emojis/Lightbulb.png\\' alt=\\'Hint\\' class=\\'dominos-emoji\\' style=\\'width: 15px; height: 15px; object-fit: contain; vertical-align: -2px;\\'> Hint</strong> (1 Free, then -2%) or <strong><img src=\\'https://teamwow-assets.pages.dev/image/custom-emojis/answer.png\\' alt=\\'Answer\\' class=\\'dominos-emoji\\' style=\\'width: 15px; height: 15px; object-fit: contain; vertical-align: -2px;\\'> Answer</strong> (-5%). Additional assists require on-duty <strong>Trainer PIN</strong> authorization (-5%).</span></div><p style='margin-bottom: 12px;'>If you fall behind or need extra time, use the <strong>⏸️ Put on Hold</strong> button or <strong>⏪ Rewind 5s</strong> to control the pace of the call.</p><p style='margin-bottom: 14px;'>🎧 <strong>Live Call Notice:</strong> When you click <strong>Carry Out</strong>, the live customer call will immediately begin!</p>"
             },
             {
                 "step": 5,
@@ -279,7 +330,22 @@
             {
                 "step": 8,
                 "image": "resources/POS_assets/Stage_4/POS_4.4.png",
-                "activeHitbox": "hb-phone-entry",
+                "activeHitbox": [
+                    "hb-phone-entry",
+                    "hb-qty-1",
+                    "hb-qty-2",
+                    "hb-qty-3",
+                    "hb-qty-4",
+                    "hb-qty-5",
+                    "hb-qty-6",
+                    "hb-qty-7",
+                    "hb-qty-8",
+                    "hb-qty-9",
+                    "hb-phone-0",
+                    "hb-qty-back",
+                    "hb-qty-clear",
+                    "hb-phone-OK"
+                ],
                 "instruction": "<p style='font-size: 0.85rem; color: #8085a6; margin-bottom: 4px; text-transform: uppercase; letter-spacing: 0.05em;'>Order 1</p><div class='pos-ticket' style='margin-bottom: 16px;'><div class='pos-ticket-header'>📋 SERVICE METHOD</div><strong>Method:</strong> Carryout</div>",
                 "audio": { "file": "resources/POS_assets/Stage_4_audio/Example_3_Full.mp3" },
                 "input": {
@@ -347,10 +413,10 @@
                 "step": 15,
                 "image": "resources/POS_assets/Stage_4/POS_4.10.png",
                 "activeHitbox": "hb-new-pizza",
-                "instruction": "<p style='font-size: 0.85rem; color: #8085a6; margin-bottom: 4px; text-transform: uppercase; letter-spacing: 0.05em;'>Order 1</p><div class='pos-ticket' style='margin-bottom: 16px;'><div class='pos-ticket-header'>📋 SERVICE METHOD</div><strong>Method:</strong> Carryout<div class='pos-ticket-header' style='margin-top: 12px;'>📋 CUSTOMER DETAILS</div><strong>Phone:</strong> (214) 555-0186<br><strong>Name:</strong> Kimberly<div class='pos-ticket-header' style='margin-top: 12px;'>🍴 ORDER ITEMS</div><span style='color: var(--med-blue); margin-right: 4px; font-weight: bold;'>•</span> 14\" Hand-Tossed Pepperoni</div>",
+                "instruction": "<p style='font-size: 0.85rem; color: #8085a6; margin-bottom: 4px; text-transform: uppercase; letter-spacing: 0.05em;'>Order 1</p><div class='pos-ticket' style='margin-bottom: 16px;'><div class='pos-ticket-header'>📋 SERVICE METHOD</div><strong>Method:</strong> Carryout<div class='pos-ticket-header' style='margin-top: 12px;'>📋 CUSTOMER DETAILS</div><strong>Phone:</strong> (214) 555-0186<br><strong>Name:</strong> Kimberly<div class='pos-ticket-header' style='margin-top: 12px;'>🍴 ORDER ITEMS</div><span style='color: var(--med-blue); margin-right: 4px; font-weight: bold;'>•</span> 14\" Hand-Tossed &ndash; Pepperoni</div>",
                 "audio": { "file": "resources/POS_assets/Stage_4_audio/Example_3_Full.mp3" }
             },
-            // --- PIZZA 2: 12" Pan Sausage & Mushrooms ---
+            // --- PIZZA 2: 12\" Pan &ndash; Sausage & Mushrooms ---
             // 10. Select 12" Size or Pan Crust Directly
             {
                 "step": 16,
@@ -360,7 +426,7 @@
                     "hb-size-12": 17,
                     "hb-crust-pan-6386": 18
                 },
-                "instruction": "<p style='font-size: 0.85rem; color: #8085a6; margin-bottom: 4px; text-transform: uppercase; letter-spacing: 0.05em;'>Order 1</p><div class='pos-ticket' style='margin-bottom: 16px;'><div class='pos-ticket-header'>📋 SERVICE METHOD</div><strong>Method:</strong> Carryout<div class='pos-ticket-header' style='margin-top: 12px;'>📋 CUSTOMER DETAILS</div><strong>Phone:</strong> (214) 555-0186<br><strong>Name:</strong> Kimberly<div class='pos-ticket-header' style='margin-top: 12px;'>🍴 ORDER ITEMS</div><span style='color: var(--med-blue); margin-right: 4px; font-weight: bold;'>•</span> 14\" Hand-Tossed Pepperoni</div>",
+                "instruction": "<p style='font-size: 0.85rem; color: #8085a6; margin-bottom: 4px; text-transform: uppercase; letter-spacing: 0.05em;'>Order 1</p><div class='pos-ticket' style='margin-bottom: 16px;'><div class='pos-ticket-header'>📋 SERVICE METHOD</div><strong>Method:</strong> Carryout<div class='pos-ticket-header' style='margin-top: 12px;'>📋 CUSTOMER DETAILS</div><strong>Phone:</strong> (214) 555-0186<br><strong>Name:</strong> Kimberly<div class='pos-ticket-header' style='margin-top: 12px;'>🍴 ORDER ITEMS</div><span style='color: var(--med-blue); margin-right: 4px; font-weight: bold;'>•</span> 14\" Hand-Tossed &ndash; Pepperoni</div>",
                 "audio": { "file": "resources/POS_assets/Stage_4_audio/Example_3_Full.mp3" }
             },
             // 11. Select Pan Crust
@@ -368,7 +434,7 @@
                 "step": 17,
                 "image": "resources/POS_assets/Stage_4/POS_4.12.png",
                 "activeHitbox": "hb-crust-pan-6386",
-                "instruction": "<p style='font-size: 0.85rem; color: #8085a6; margin-bottom: 4px; text-transform: uppercase; letter-spacing: 0.05em;'>Order 1</p><div class='pos-ticket' style='margin-bottom: 16px;'><div class='pos-ticket-header'>📋 SERVICE METHOD</div><strong>Method:</strong> Carryout<div class='pos-ticket-header' style='margin-top: 12px;'>📋 CUSTOMER DETAILS</div><strong>Phone:</strong> (214) 555-0186<br><strong>Name:</strong> Kimberly<div class='pos-ticket-header' style='margin-top: 12px;'>🍴 ORDER ITEMS</div><span style='color: var(--med-blue); margin-right: 4px; font-weight: bold;'>•</span> 14\" Hand-Tossed Pepperoni<br><span style='color: var(--med-blue); margin-right: 4px; font-weight: bold;'>•</span> 12\"</div>",
+                "instruction": "<p style='font-size: 0.85rem; color: #8085a6; margin-bottom: 4px; text-transform: uppercase; letter-spacing: 0.05em;'>Order 1</p><div class='pos-ticket' style='margin-bottom: 16px;'><div class='pos-ticket-header'>📋 SERVICE METHOD</div><strong>Method:</strong> Carryout<div class='pos-ticket-header' style='margin-top: 12px;'>📋 CUSTOMER DETAILS</div><strong>Phone:</strong> (214) 555-0186<br><strong>Name:</strong> Kimberly<div class='pos-ticket-header' style='margin-top: 12px;'>🍴 ORDER ITEMS</div><span style='color: var(--med-blue); margin-right: 4px; font-weight: bold;'>•</span> 14\" Hand-Tossed &ndash; Pepperoni<br><span style='color: var(--med-blue); margin-right: 4px; font-weight: bold;'>•</span> 12\"</div>",
                 "audio": { "file": "resources/POS_assets/Stage_4_audio/Example_3_Full.mp3" }
             },
             // 12. Select Sausage
@@ -376,7 +442,7 @@
                 "step": 18,
                 "image": "resources/POS_assets/Stage_4/POS_4.13.png",
                 "activeHitbox": "hb-sausage-6386",
-                "instruction": "<p style='font-size: 0.85rem; color: #8085a6; margin-bottom: 4px; text-transform: uppercase; letter-spacing: 0.05em;'>Order 1</p><div class='pos-ticket' style='margin-bottom: 16px;'><div class='pos-ticket-header'>📋 SERVICE METHOD</div><strong>Method:</strong> Carryout<div class='pos-ticket-header' style='margin-top: 12px;'>📋 CUSTOMER DETAILS</div><strong>Phone:</strong> (214) 555-0186<br><strong>Name:</strong> Kimberly<div class='pos-ticket-header' style='margin-top: 12px;'>🍴 ORDER ITEMS</div><span style='color: var(--med-blue); margin-right: 4px; font-weight: bold;'>•</span> 14\" Hand-Tossed Pepperoni<br><span style='color: var(--med-blue); margin-right: 4px; font-weight: bold;'>•</span> 12\" Pan</div>",
+                "instruction": "<p style='font-size: 0.85rem; color: #8085a6; margin-bottom: 4px; text-transform: uppercase; letter-spacing: 0.05em;'>Order 1</p><div class='pos-ticket' style='margin-bottom: 16px;'><div class='pos-ticket-header'>📋 SERVICE METHOD</div><strong>Method:</strong> Carryout<div class='pos-ticket-header' style='margin-top: 12px;'>📋 CUSTOMER DETAILS</div><strong>Phone:</strong> (214) 555-0186<br><strong>Name:</strong> Kimberly<div class='pos-ticket-header' style='margin-top: 12px;'>🍴 ORDER ITEMS</div><span style='color: var(--med-blue); margin-right: 4px; font-weight: bold;'>•</span> 14\" Hand-Tossed &ndash; Pepperoni<br><span style='color: var(--med-blue); margin-right: 4px; font-weight: bold;'>•</span> 12\" Pan</div>",
                 "audio": { "file": "resources/POS_assets/Stage_4_audio/Example_3_Full.mp3" }
             },
             // 13. Select Mushroom
@@ -384,7 +450,7 @@
                 "step": 19,
                 "image": "resources/POS_assets/Stage_4/POS_4.14.png",
                 "activeHitbox": "hb-mushroom-6386",
-                "instruction": "<p style='font-size: 0.85rem; color: #8085a6; margin-bottom: 4px; text-transform: uppercase; letter-spacing: 0.05em;'>Order 1</p><div class='pos-ticket' style='margin-bottom: 16px;'><div class='pos-ticket-header'>📋 SERVICE METHOD</div><strong>Method:</strong> Carryout<div class='pos-ticket-header' style='margin-top: 12px;'>📋 CUSTOMER DETAILS</div><strong>Phone:</strong> (214) 555-0186<br><strong>Name:</strong> Kimberly<div class='pos-ticket-header' style='margin-top: 12px;'>🍴 ORDER ITEMS</div><span style='color: var(--med-blue); margin-right: 4px; font-weight: bold;'>•</span> 14\" Hand-Tossed Pepperoni<br><span style='color: var(--med-blue); margin-right: 4px; font-weight: bold;'>•</span> 12\" Pan Sausage</div>",
+                "instruction": "<p style='font-size: 0.85rem; color: #8085a6; margin-bottom: 4px; text-transform: uppercase; letter-spacing: 0.05em;'>Order 1</p><div class='pos-ticket' style='margin-bottom: 16px;'><div class='pos-ticket-header'>📋 SERVICE METHOD</div><strong>Method:</strong> Carryout<div class='pos-ticket-header' style='margin-top: 12px;'>📋 CUSTOMER DETAILS</div><strong>Phone:</strong> (214) 555-0186<br><strong>Name:</strong> Kimberly<div class='pos-ticket-header' style='margin-top: 12px;'>🍴 ORDER ITEMS</div><span style='color: var(--med-blue); margin-right: 4px; font-weight: bold;'>•</span> 14\" Hand-Tossed &ndash; Pepperoni<br><span style='color: var(--med-blue); margin-right: 4px; font-weight: bold;'>•</span> 12\" Pan &ndash; Sausage</div>",
                 "audio": { "file": "resources/POS_assets/Stage_4_audio/Example_3_Full.mp3" }
             },
             // 14. Select Everything Else Tab
@@ -392,7 +458,7 @@
                 "step": 20,
                 "image": "resources/POS_assets/Stage_4/POS_4.15.png",
                 "activeHitbox": "hb-everything-else-tab",
-                "instruction": "<p style='font-size: 0.85rem; color: #8085a6; margin-bottom: 4px; text-transform: uppercase; letter-spacing: 0.05em;'>Order 1</p><div class='pos-ticket' style='margin-bottom: 16px;'><div class='pos-ticket-header'>📋 SERVICE METHOD</div><strong>Method:</strong> Carryout<div class='pos-ticket-header' style='margin-top: 12px;'>📋 CUSTOMER DETAILS</div><strong>Phone:</strong> (214) 555-0186<br><strong>Name:</strong> Kimberly<div class='pos-ticket-header' style='margin-top: 12px;'>🍴 ORDER ITEMS</div><span style='color: var(--med-blue); margin-right: 4px; font-weight: bold;'>•</span> 14\" Hand-Tossed Pepperoni<br><span style='color: var(--med-blue); margin-right: 4px; font-weight: bold;'>•</span> 12\" Pan Sausage, Mushrooms</div>",
+                "instruction": "<p style='font-size: 0.85rem; color: #8085a6; margin-bottom: 4px; text-transform: uppercase; letter-spacing: 0.05em;'>Order 1</p><div class='pos-ticket' style='margin-bottom: 16px;'><div class='pos-ticket-header'>📋 SERVICE METHOD</div><strong>Method:</strong> Carryout<div class='pos-ticket-header' style='margin-top: 12px;'>📋 CUSTOMER DETAILS</div><strong>Phone:</strong> (214) 555-0186<br><strong>Name:</strong> Kimberly<div class='pos-ticket-header' style='margin-top: 12px;'>🍴 ORDER ITEMS</div><span style='color: var(--med-blue); margin-right: 4px; font-weight: bold;'>•</span> 14\" Hand-Tossed &ndash; Pepperoni<br><span style='color: var(--med-blue); margin-right: 4px; font-weight: bold;'>•</span> 12\" Pan &ndash; Sausage, Mushrooms</div>",
                 "audio": { "file": "resources/POS_assets/Stage_4_audio/Example_3_Full.mp3" }
             },
             // --- SIDES: Breads/Desserts (16pc Parm Bites) ---
@@ -401,7 +467,7 @@
                 "step": 21,
                 "image": "resources/POS_assets/Stage_4/POS_4.16.png",
                 "activeHitbox": "hb-bread-tab-6386",
-                "instruction": "<p style='font-size: 0.85rem; color: #8085a6; margin-bottom: 4px; text-transform: uppercase; letter-spacing: 0.05em;'>Order 1</p><div class='pos-ticket' style='margin-bottom: 16px;'><div class='pos-ticket-header'>📋 SERVICE METHOD</div><strong>Method:</strong> Carryout<div class='pos-ticket-header' style='margin-top: 12px;'>📋 CUSTOMER DETAILS</div><strong>Phone:</strong> (214) 555-0186<br><strong>Name:</strong> Kimberly<div class='pos-ticket-header' style='margin-top: 12px;'>🍴 ORDER ITEMS</div><span style='color: var(--med-blue); margin-right: 4px; font-weight: bold;'>•</span> 14\" Hand-Tossed Pepperoni<br><span style='color: var(--med-blue); margin-right: 4px; font-weight: bold;'>•</span> 12\" Pan Sausage, Mushrooms</div>",
+                "instruction": "<p style='font-size: 0.85rem; color: #8085a6; margin-bottom: 4px; text-transform: uppercase; letter-spacing: 0.05em;'>Order 1</p><div class='pos-ticket' style='margin-bottom: 16px;'><div class='pos-ticket-header'>📋 SERVICE METHOD</div><strong>Method:</strong> Carryout<div class='pos-ticket-header' style='margin-top: 12px;'>📋 CUSTOMER DETAILS</div><strong>Phone:</strong> (214) 555-0186<br><strong>Name:</strong> Kimberly<div class='pos-ticket-header' style='margin-top: 12px;'>🍴 ORDER ITEMS</div><span style='color: var(--med-blue); margin-right: 4px; font-weight: bold;'>•</span> 14\" Hand-Tossed &ndash; Pepperoni<br><span style='color: var(--med-blue); margin-right: 4px; font-weight: bold;'>•</span> 12\" Pan &ndash; Sausage, Mushrooms</div>",
                 "audio": { "file": "resources/POS_assets/Stage_4_audio/Example_3_Full.mp3" }
             },
             // 16. Select 16-Piece Size
@@ -409,7 +475,7 @@
                 "step": 22,
                 "image": "resources/POS_assets/Stage_4/POS_4.17.A.png",
                 "activeHitbox": "hb-bread-size-16",
-                "instruction": "<p style='font-size: 0.85rem; color: #8085a6; margin-bottom: 4px; text-transform: uppercase; letter-spacing: 0.05em;'>Order 1</p><div class='pos-ticket' style='margin-bottom: 16px;'><div class='pos-ticket-header'>📋 SERVICE METHOD</div><strong>Method:</strong> Carryout<div class='pos-ticket-header' style='margin-top: 12px;'>📋 CUSTOMER DETAILS</div><strong>Phone:</strong> (214) 555-0186<br><strong>Name:</strong> Kimberly<div class='pos-ticket-header' style='margin-top: 12px;'>🍴 ORDER ITEMS</div><span style='color: var(--med-blue); margin-right: 4px; font-weight: bold;'>•</span> 14\" Hand-Tossed Pepperoni<br><span style='color: var(--med-blue); margin-right: 4px; font-weight: bold;'>•</span> 12\" Pan Sausage, Mushrooms</div>",
+                "instruction": "<p style='font-size: 0.85rem; color: #8085a6; margin-bottom: 4px; text-transform: uppercase; letter-spacing: 0.05em;'>Order 1</p><div class='pos-ticket' style='margin-bottom: 16px;'><div class='pos-ticket-header'>📋 SERVICE METHOD</div><strong>Method:</strong> Carryout<div class='pos-ticket-header' style='margin-top: 12px;'>📋 CUSTOMER DETAILS</div><strong>Phone:</strong> (214) 555-0186<br><strong>Name:</strong> Kimberly<div class='pos-ticket-header' style='margin-top: 12px;'>🍴 ORDER ITEMS</div><span style='color: var(--med-blue); margin-right: 4px; font-weight: bold;'>•</span> 14\" Hand-Tossed &ndash; Pepperoni<br><span style='color: var(--med-blue); margin-right: 4px; font-weight: bold;'>•</span> 12\" Pan &ndash; Sausage, Mushrooms</div>",
                 "audio": { "file": "resources/POS_assets/Stage_4_audio/Example_3_Full.mp3" }
             },
             // 17. Select Parmesan Bread Bites Flavor
@@ -417,7 +483,7 @@
                 "step": 23,
                 "image": "resources/POS_assets/Stage_4/POS_4.17.png",
                 "activeHitbox": "hb-bread-parm-bites",
-                "instruction": "<p style='font-size: 0.85rem; color: #8085a6; margin-bottom: 4px; text-transform: uppercase; letter-spacing: 0.05em;'>Order 1</p><div class='pos-ticket' style='margin-bottom: 16px;'><div class='pos-ticket-header'>📋 SERVICE METHOD</div><strong>Method:</strong> Carryout<div class='pos-ticket-header' style='margin-top: 12px;'>📋 CUSTOMER DETAILS</div><strong>Phone:</strong> (214) 555-0186<br><strong>Name:</strong> Kimberly<div class='pos-ticket-header' style='margin-top: 12px;'>🍴 ORDER ITEMS</div><span style='color: var(--med-blue); margin-right: 4px; font-weight: bold;'>•</span> 14\" Hand-Tossed Pepperoni<br><span style='color: var(--med-blue); margin-right: 4px; font-weight: bold;'>•</span> 12\" Pan Sausage, Mushrooms</div>",
+                "instruction": "<p style='font-size: 0.85rem; color: #8085a6; margin-bottom: 4px; text-transform: uppercase; letter-spacing: 0.05em;'>Order 1</p><div class='pos-ticket' style='margin-bottom: 16px;'><div class='pos-ticket-header'>📋 SERVICE METHOD</div><strong>Method:</strong> Carryout<div class='pos-ticket-header' style='margin-top: 12px;'>📋 CUSTOMER DETAILS</div><strong>Phone:</strong> (214) 555-0186<br><strong>Name:</strong> Kimberly<div class='pos-ticket-header' style='margin-top: 12px;'>🍴 ORDER ITEMS</div><span style='color: var(--med-blue); margin-right: 4px; font-weight: bold;'>•</span> 14\" Hand-Tossed &ndash; Pepperoni<br><span style='color: var(--med-blue); margin-right: 4px; font-weight: bold;'>•</span> 12\" Pan &ndash; Sausage, Mushrooms</div>",
                 "audio": { "file": "resources/POS_assets/Stage_4_audio/Example_3_Full.mp3" }
             },
             // 18. Return to Everything Else Menu
@@ -425,7 +491,7 @@
                 "step": 24,
                 "image": "resources/POS_assets/Stage_4/POS_4.18.png",
                 "activeHitbox": ["hb-everything-else-bottom", "hb-everything-else-tab"],
-                "instruction": "<p style='font-size: 0.85rem; color: #8085a6; margin-bottom: 4px; text-transform: uppercase; letter-spacing: 0.05em;'>Order 1</p><div class='pos-ticket' style='margin-bottom: 16px;'><div class='pos-ticket-header'>📋 SERVICE METHOD</div><strong>Method:</strong> Carryout<div class='pos-ticket-header' style='margin-top: 12px;'>📋 CUSTOMER DETAILS</div><strong>Phone:</strong> (214) 555-0186<br><strong>Name:</strong> Kimberly<div class='pos-ticket-header' style='margin-top: 12px;'>🍴 ORDER ITEMS</div><span style='color: var(--med-blue); margin-right: 4px; font-weight: bold;'>•</span> 14\" Hand-Tossed Pepperoni<br><span style='color: var(--med-blue); margin-right: 4px; font-weight: bold;'>•</span> 12\" Pan Sausage, Mushrooms<br><span style='color: var(--med-blue); margin-right: 4px; font-weight: bold;'>•</span> 16pc Parm Bites</div>",
+                "instruction": "<p style='font-size: 0.85rem; color: #8085a6; margin-bottom: 4px; text-transform: uppercase; letter-spacing: 0.05em;'>Order 1</p><div class='pos-ticket' style='margin-bottom: 16px;'><div class='pos-ticket-header'>📋 SERVICE METHOD</div><strong>Method:</strong> Carryout<div class='pos-ticket-header' style='margin-top: 12px;'>📋 CUSTOMER DETAILS</div><strong>Phone:</strong> (214) 555-0186<br><strong>Name:</strong> Kimberly<div class='pos-ticket-header' style='margin-top: 12px;'>🍴 ORDER ITEMS</div><span style='color: var(--med-blue); margin-right: 4px; font-weight: bold;'>•</span> 14\" Hand-Tossed &ndash; Pepperoni<br><span style='color: var(--med-blue); margin-right: 4px; font-weight: bold;'>•</span> 12\" Pan &ndash; Sausage, Mushrooms<br><span style='color: var(--med-blue); margin-right: 4px; font-weight: bold;'>•</span> 16pc Parm Bites</div>",
                 "audio": { "file": "resources/POS_assets/Stage_4_audio/Example_3_Full.mp3" }
             },
             // --- SIDES: Wings (8pc Hot Buffalo + Ranch Dip) ---
@@ -434,7 +500,7 @@
                 "step": 25,
                 "image": "resources/POS_assets/Stage_4/POS_4.19.png",
                 "activeHitbox": "hb-wings-tab-6386",
-                "instruction": "<p style='font-size: 0.85rem; color: #8085a6; margin-bottom: 4px; text-transform: uppercase; letter-spacing: 0.05em;'>Order 1</p><div class='pos-ticket' style='margin-bottom: 16px;'><div class='pos-ticket-header'>📋 SERVICE METHOD</div><strong>Method:</strong> Carryout<div class='pos-ticket-header' style='margin-top: 12px;'>📋 CUSTOMER DETAILS</div><strong>Phone:</strong> (214) 555-0186<br><strong>Name:</strong> Kimberly<div class='pos-ticket-header' style='margin-top: 12px;'>🍴 ORDER ITEMS</div><span style='color: var(--med-blue); margin-right: 4px; font-weight: bold;'>•</span> 14\" Hand-Tossed Pepperoni<br><span style='color: var(--med-blue); margin-right: 4px; font-weight: bold;'>•</span> 12\" Pan Sausage, Mushrooms<br><span style='color: var(--med-blue); margin-right: 4px; font-weight: bold;'>•</span> 16pc Parm Bites</div>",
+                "instruction": "<p style='font-size: 0.85rem; color: #8085a6; margin-bottom: 4px; text-transform: uppercase; letter-spacing: 0.05em;'>Order 1</p><div class='pos-ticket' style='margin-bottom: 16px;'><div class='pos-ticket-header'>📋 SERVICE METHOD</div><strong>Method:</strong> Carryout<div class='pos-ticket-header' style='margin-top: 12px;'>📋 CUSTOMER DETAILS</div><strong>Phone:</strong> (214) 555-0186<br><strong>Name:</strong> Kimberly<div class='pos-ticket-header' style='margin-top: 12px;'>🍴 ORDER ITEMS</div><span style='color: var(--med-blue); margin-right: 4px; font-weight: bold;'>•</span> 14\" Hand-Tossed &ndash; Pepperoni<br><span style='color: var(--med-blue); margin-right: 4px; font-weight: bold;'>•</span> 12\" Pan &ndash; Sausage, Mushrooms<br><span style='color: var(--med-blue); margin-right: 4px; font-weight: bold;'>•</span> 16pc Parm Bites</div>",
                 "audio": { "file": "resources/POS_assets/Stage_4_audio/Example_3_Full.mp3" }
             },
             // 20. Select 8-Piece Wings Size
@@ -442,7 +508,7 @@
                 "step": 26,
                 "image": "resources/POS_assets/Stage_4/POS_4.20.png",
                 "activeHitbox": "hb-wings-size-8",
-                "instruction": "<p style='font-size: 0.85rem; color: #8085a6; margin-bottom: 4px; text-transform: uppercase; letter-spacing: 0.05em;'>Order 1</p><div class='pos-ticket' style='margin-bottom: 16px;'><div class='pos-ticket-header'>📋 SERVICE METHOD</div><strong>Method:</strong> Carryout<div class='pos-ticket-header' style='margin-top: 12px;'>📋 CUSTOMER DETAILS</div><strong>Phone:</strong> (214) 555-0186<br><strong>Name:</strong> Kimberly<div class='pos-ticket-header' style='margin-top: 12px;'>🍴 ORDER ITEMS</div><span style='color: var(--med-blue); margin-right: 4px; font-weight: bold;'>•</span> 14\" Hand-Tossed Pepperoni<br><span style='color: var(--med-blue); margin-right: 4px; font-weight: bold;'>•</span> 12\" Pan Sausage, Mushrooms<br><span style='color: var(--med-blue); margin-right: 4px; font-weight: bold;'>•</span> 16pc Parm Bites</div>",
+                "instruction": "<p style='font-size: 0.85rem; color: #8085a6; margin-bottom: 4px; text-transform: uppercase; letter-spacing: 0.05em;'>Order 1</p><div class='pos-ticket' style='margin-bottom: 16px;'><div class='pos-ticket-header'>📋 SERVICE METHOD</div><strong>Method:</strong> Carryout<div class='pos-ticket-header' style='margin-top: 12px;'>📋 CUSTOMER DETAILS</div><strong>Phone:</strong> (214) 555-0186<br><strong>Name:</strong> Kimberly<div class='pos-ticket-header' style='margin-top: 12px;'>🍴 ORDER ITEMS</div><span style='color: var(--med-blue); margin-right: 4px; font-weight: bold;'>•</span> 14\" Hand-Tossed &ndash; Pepperoni<br><span style='color: var(--med-blue); margin-right: 4px; font-weight: bold;'>•</span> 12\" Pan &ndash; Sausage, Mushrooms<br><span style='color: var(--med-blue); margin-right: 4px; font-weight: bold;'>•</span> 16pc Parm Bites</div>",
                 "audio": { "file": "resources/POS_assets/Stage_4_audio/Example_3_Full.mp3" }
             },
             // 21. Select Hot Buffalo Wings Flavor
@@ -450,7 +516,7 @@
                 "step": 27,
                 "image": "resources/POS_assets/Stage_4/POS_4.21.png",
                 "activeHitbox": "hb-wings-hot-buffalo",
-                "instruction": "<p style='font-size: 0.85rem; color: #8085a6; margin-bottom: 4px; text-transform: uppercase; letter-spacing: 0.05em;'>Order 1</p><div class='pos-ticket' style='margin-bottom: 16px;'><div class='pos-ticket-header'>📋 SERVICE METHOD</div><strong>Method:</strong> Carryout<div class='pos-ticket-header' style='margin-top: 12px;'>📋 CUSTOMER DETAILS</div><strong>Phone:</strong> (214) 555-0186<br><strong>Name:</strong> Kimberly<div class='pos-ticket-header' style='margin-top: 12px;'>🍴 ORDER ITEMS</div><span style='color: var(--med-blue); margin-right: 4px; font-weight: bold;'>•</span> 14\" Hand-Tossed Pepperoni<br><span style='color: var(--med-blue); margin-right: 4px; font-weight: bold;'>•</span> 12\" Pan Sausage, Mushrooms<br><span style='color: var(--med-blue); margin-right: 4px; font-weight: bold;'>•</span> 16pc Parm Bites</div>",
+                "instruction": "<p style='font-size: 0.85rem; color: #8085a6; margin-bottom: 4px; text-transform: uppercase; letter-spacing: 0.05em;'>Order 1</p><div class='pos-ticket' style='margin-bottom: 16px;'><div class='pos-ticket-header'>📋 SERVICE METHOD</div><strong>Method:</strong> Carryout<div class='pos-ticket-header' style='margin-top: 12px;'>📋 CUSTOMER DETAILS</div><strong>Phone:</strong> (214) 555-0186<br><strong>Name:</strong> Kimberly<div class='pos-ticket-header' style='margin-top: 12px;'>🍴 ORDER ITEMS</div><span style='color: var(--med-blue); margin-right: 4px; font-weight: bold;'>•</span> 14\" Hand-Tossed &ndash; Pepperoni<br><span style='color: var(--med-blue); margin-right: 4px; font-weight: bold;'>•</span> 12\" Pan &ndash; Sausage, Mushrooms<br><span style='color: var(--med-blue); margin-right: 4px; font-weight: bold;'>•</span> 16pc Parm Bites</div>",
                 "audio": { "file": "resources/POS_assets/Stage_4_audio/Example_3_Full.mp3" }
             },
             // 22. Select Ranch Dip Cup
@@ -458,7 +524,7 @@
                 "step": 28,
                 "image": "resources/POS_assets/Stage_4/POS_4.22.png",
                 "activeHitbox": "hb-wings-dip-ranch",
-                "instruction": "<p style='font-size: 0.85rem; color: #8085a6; margin-bottom: 4px; text-transform: uppercase; letter-spacing: 0.05em;'>Order 1</p><div class='pos-ticket' style='margin-bottom: 16px;'><div class='pos-ticket-header'>📋 SERVICE METHOD</div><strong>Method:</strong> Carryout<div class='pos-ticket-header' style='margin-top: 12px;'>📋 CUSTOMER DETAILS</div><strong>Phone:</strong> (214) 555-0186<br><strong>Name:</strong> Kimberly<div class='pos-ticket-header' style='margin-top: 12px;'>🍴 ORDER ITEMS</div><span style='color: var(--med-blue); margin-right: 4px; font-weight: bold;'>•</span> 14\" Hand-Tossed Pepperoni<br><span style='color: var(--med-blue); margin-right: 4px; font-weight: bold;'>•</span> 12\" Pan Sausage, Mushrooms<br><span style='color: var(--med-blue); margin-right: 4px; font-weight: bold;'>•</span> 16pc Parm Bites<br><span style='color: var(--med-blue); margin-right: 4px; font-weight: bold;'>•</span> 8-Piece Hot Buffalo Wings</div>",
+                "instruction": "<p style='font-size: 0.85rem; color: #8085a6; margin-bottom: 4px; text-transform: uppercase; letter-spacing: 0.05em;'>Order 1</p><div class='pos-ticket' style='margin-bottom: 16px;'><div class='pos-ticket-header'>📋 SERVICE METHOD</div><strong>Method:</strong> Carryout<div class='pos-ticket-header' style='margin-top: 12px;'>📋 CUSTOMER DETAILS</div><strong>Phone:</strong> (214) 555-0186<br><strong>Name:</strong> Kimberly<div class='pos-ticket-header' style='margin-top: 12px;'>🍴 ORDER ITEMS</div><span style='color: var(--med-blue); margin-right: 4px; font-weight: bold;'>•</span> 14\" Hand-Tossed &ndash; Pepperoni<br><span style='color: var(--med-blue); margin-right: 4px; font-weight: bold;'>•</span> 12\" Pan &ndash; Sausage, Mushrooms<br><span style='color: var(--med-blue); margin-right: 4px; font-weight: bold;'>•</span> 16pc Parm Bites<br><span style='color: var(--med-blue); margin-right: 4px; font-weight: bold;'>•</span> 8-Piece Hot Buffalo Wings</div>",
                 "audio": { "file": "resources/POS_assets/Stage_4_audio/Example_3_Full.mp3" }
             },
             // --- ORDER 1 CHECKOUT & PAYMENT FLOW ---
@@ -467,7 +533,7 @@
                 "step": 29,
                 "image": "resources/POS_assets/Stage_4/POS_4.23.png",
                 "activeHitbox": "hb-payments-tab",
-                "instruction": "<p style='font-size: 0.85rem; color: #8085a6; margin-bottom: 4px; text-transform: uppercase; letter-spacing: 0.05em;'>Order 1</p><div class='pos-ticket' style='margin-bottom: 16px;'><div class='pos-ticket-header'>📋 SERVICE METHOD</div><strong>Method:</strong> Carryout<div class='pos-ticket-header' style='margin-top: 12px;'>📋 CUSTOMER DETAILS</div><strong>Phone:</strong> (214) 555-0186<br><strong>Name:</strong> Kimberly<div class='pos-ticket-header' style='margin-top: 12px;'>🍴 ORDER ITEMS</div><span style='color: var(--med-blue); margin-right: 4px; font-weight: bold;'>•</span> 14\" Hand-Tossed Pepperoni<br><span style='color: var(--med-blue); margin-right: 4px; font-weight: bold;'>•</span> 12\" Pan Sausage, Mushrooms<br><span style='color: var(--med-blue); margin-right: 4px; font-weight: bold;'>•</span> 16pc Parm Bites<br><span style='color: var(--med-blue); margin-right: 4px; font-weight: bold;'>•</span> 8-Piece Hot Buffalo Wings (1 Ranch)<div class='pos-ticket-header' style='margin-top: 12px;'>💳 PAYMENT METHOD</div><strong>Method:</strong> Cash (Later)</div>",
+                "instruction": "<p style='font-size: 0.85rem; color: #8085a6; margin-bottom: 4px; text-transform: uppercase; letter-spacing: 0.05em;'>Order 1</p><div class='pos-ticket' style='margin-bottom: 16px;'><div class='pos-ticket-header'>📋 SERVICE METHOD</div><strong>Method:</strong> Carryout<div class='pos-ticket-header' style='margin-top: 12px;'>📋 CUSTOMER DETAILS</div><strong>Phone:</strong> (214) 555-0186<br><strong>Name:</strong> Kimberly<div class='pos-ticket-header' style='margin-top: 12px;'>🍴 ORDER ITEMS</div><span style='color: var(--med-blue); margin-right: 4px; font-weight: bold;'>•</span> 14\" Hand-Tossed &ndash; Pepperoni<br><span style='color: var(--med-blue); margin-right: 4px; font-weight: bold;'>•</span> 12\" Pan &ndash; Sausage, Mushrooms<br><span style='color: var(--med-blue); margin-right: 4px; font-weight: bold;'>•</span> 16pc Parm Bites<br><span style='color: var(--med-blue); margin-right: 4px; font-weight: bold;'>•</span> 8-Piece Hot Buffalo Wings (1 Ranch)<div class='pos-ticket-header' style='margin-top: 12px;'>💳 PAYMENT METHOD</div><strong>Method:</strong> Cash (Later)</div>",
                 "audio": { "file": "resources/POS_assets/Stage_4_audio/Example_3_Full.mp3" }
             },
             // 24. Dismiss Rewards Status Popup (OK)
@@ -475,7 +541,7 @@
                 "step": 30,
                 "image": "resources/POS_assets/Stage_4/POS_4.24.png",
                 "activeHitbox": "hb-rewards-ok",
-                "instruction": "<p style='font-size: 0.85rem; color: #8085a6; margin-bottom: 4px; text-transform: uppercase; letter-spacing: 0.05em;'>Order 1</p><div class='pos-ticket' style='margin-bottom: 16px;'><div class='pos-ticket-header'>📋 SERVICE METHOD</div><strong>Method:</strong> Carryout<div class='pos-ticket-header' style='margin-top: 12px;'>📋 CUSTOMER DETAILS</div><strong>Phone:</strong> (214) 555-0186<br><strong>Name:</strong> Kimberly<div class='pos-ticket-header' style='margin-top: 12px;'>🍴 ORDER ITEMS</div><span style='color: var(--med-blue); margin-right: 4px; font-weight: bold;'>•</span> 14\" Hand-Tossed Pepperoni<br><span style='color: var(--med-blue); margin-right: 4px; font-weight: bold;'>•</span> 12\" Pan Sausage, Mushrooms<br><span style='color: var(--med-blue); margin-right: 4px; font-weight: bold;'>•</span> 16pc Parm Bites<br><span style='color: var(--med-blue); margin-right: 4px; font-weight: bold;'>•</span> 8-Piece Hot Buffalo Wings (1 Ranch)<div class='pos-ticket-header' style='margin-top: 12px;'>💳 PAYMENT METHOD</div><strong>Method:</strong> Cash (Later)</div>",
+                "instruction": "<p style='font-size: 0.85rem; color: #8085a6; margin-bottom: 4px; text-transform: uppercase; letter-spacing: 0.05em;'>Order 1</p><div class='pos-ticket' style='margin-bottom: 16px;'><div class='pos-ticket-header'>📋 SERVICE METHOD</div><strong>Method:</strong> Carryout<div class='pos-ticket-header' style='margin-top: 12px;'>📋 CUSTOMER DETAILS</div><strong>Phone:</strong> (214) 555-0186<br><strong>Name:</strong> Kimberly<div class='pos-ticket-header' style='margin-top: 12px;'>🍴 ORDER ITEMS</div><span style='color: var(--med-blue); margin-right: 4px; font-weight: bold;'>•</span> 14\" Hand-Tossed &ndash; Pepperoni<br><span style='color: var(--med-blue); margin-right: 4px; font-weight: bold;'>•</span> 12\" Pan &ndash; Sausage, Mushrooms<br><span style='color: var(--med-blue); margin-right: 4px; font-weight: bold;'>•</span> 16pc Parm Bites<br><span style='color: var(--med-blue); margin-right: 4px; font-weight: bold;'>•</span> 8-Piece Hot Buffalo Wings (1 Ranch)<div class='pos-ticket-header' style='margin-top: 12px;'>💳 PAYMENT METHOD</div><strong>Method:</strong> Cash (Later)</div>",
                 "audio": { "file": "resources/POS_assets/Stage_4_audio/Example_3_Full.mp3" }
             },
             // 25. Select Cash Payment
@@ -483,7 +549,7 @@
                 "step": 31,
                 "image": "resources/POS_assets/Stage_4/POS_4.25.png",
                 "activeHitbox": "hb-cash",
-                "instruction": "<p style='font-size: 0.85rem; color: #8085a6; margin-bottom: 4px; text-transform: uppercase; letter-spacing: 0.05em;'>Order 1</p><div class='pos-ticket' style='margin-bottom: 16px;'><div class='pos-ticket-header'>📋 SERVICE METHOD</div><strong>Method:</strong> Carryout<div class='pos-ticket-header' style='margin-top: 12px;'>📋 CUSTOMER DETAILS</div><strong>Phone:</strong> (214) 555-0186<br><strong>Name:</strong> Kimberly<div class='pos-ticket-header' style='margin-top: 12px;'>🍴 ORDER ITEMS</div><span style='color: var(--med-blue); margin-right: 4px; font-weight: bold;'>•</span> 14\" Hand-Tossed Pepperoni<br><span style='color: var(--med-blue); margin-right: 4px; font-weight: bold;'>•</span> 12\" Pan Sausage, Mushrooms<br><span style='color: var(--med-blue); margin-right: 4px; font-weight: bold;'>•</span> 16pc Parm Bites<br><span style='color: var(--med-blue); margin-right: 4px; font-weight: bold;'>•</span> 8-Piece Hot Buffalo Wings (1 Ranch)<div class='pos-ticket-header' style='margin-top: 12px;'>💳 PAYMENT METHOD</div><strong>Method:</strong> Cash (Later)</div>",
+                "instruction": "<p style='font-size: 0.85rem; color: #8085a6; margin-bottom: 4px; text-transform: uppercase; letter-spacing: 0.05em;'>Order 1</p><div class='pos-ticket' style='margin-bottom: 16px;'><div class='pos-ticket-header'>📋 SERVICE METHOD</div><strong>Method:</strong> Carryout<div class='pos-ticket-header' style='margin-top: 12px;'>📋 CUSTOMER DETAILS</div><strong>Phone:</strong> (214) 555-0186<br><strong>Name:</strong> Kimberly<div class='pos-ticket-header' style='margin-top: 12px;'>🍴 ORDER ITEMS</div><span style='color: var(--med-blue); margin-right: 4px; font-weight: bold;'>•</span> 14\" Hand-Tossed &ndash; Pepperoni<br><span style='color: var(--med-blue); margin-right: 4px; font-weight: bold;'>•</span> 12\" Pan &ndash; Sausage, Mushrooms<br><span style='color: var(--med-blue); margin-right: 4px; font-weight: bold;'>•</span> 16pc Parm Bites<br><span style='color: var(--med-blue); margin-right: 4px; font-weight: bold;'>•</span> 8-Piece Hot Buffalo Wings (1 Ranch)<div class='pos-ticket-header' style='margin-top: 12px;'>💳 PAYMENT METHOD</div><strong>Method:</strong> Cash (Later)</div>",
                 "audio": { "file": "resources/POS_assets/Stage_4_audio/Example_3_Full.mp3" }
             },
             // 26. Select Pay Later
@@ -491,7 +557,7 @@
                 "step": 32,
                 "image": "resources/POS_assets/Stage_4/POS_4.26.png",
                 "activeHitbox": "hb-pay-later",
-                "instruction": "<p style='font-size: 0.85rem; color: #8085a6; margin-bottom: 4px; text-transform: uppercase; letter-spacing: 0.05em;'>Order 1</p><div class='pos-ticket' style='margin-bottom: 16px;'><div class='pos-ticket-header'>📋 SERVICE METHOD</div><strong>Method:</strong> Carryout<div class='pos-ticket-header' style='margin-top: 12px;'>📋 CUSTOMER DETAILS</div><strong>Phone:</strong> (214) 555-0186<br><strong>Name:</strong> Kimberly<div class='pos-ticket-header' style='margin-top: 12px;'>🍴 ORDER ITEMS</div><span style='color: var(--med-blue); margin-right: 4px; font-weight: bold;'>•</span> 14\" Hand-Tossed Pepperoni<br><span style='color: var(--med-blue); margin-right: 4px; font-weight: bold;'>•</span> 12\" Pan Sausage, Mushrooms<br><span style='color: var(--med-blue); margin-right: 4px; font-weight: bold;'>•</span> 16pc Parm Bites<br><span style='color: var(--med-blue); margin-right: 4px; font-weight: bold;'>•</span> 8-Piece Hot Buffalo Wings (1 Ranch)<div class='pos-ticket-header' style='margin-top: 12px;'>💳 PAYMENT METHOD</div><strong>Method:</strong> Cash (Later)</div>",
+                "instruction": "<p style='font-size: 0.85rem; color: #8085a6; margin-bottom: 4px; text-transform: uppercase; letter-spacing: 0.05em;'>Order 1</p><div class='pos-ticket' style='margin-bottom: 16px;'><div class='pos-ticket-header'>📋 SERVICE METHOD</div><strong>Method:</strong> Carryout<div class='pos-ticket-header' style='margin-top: 12px;'>📋 CUSTOMER DETAILS</div><strong>Phone:</strong> (214) 555-0186<br><strong>Name:</strong> Kimberly<div class='pos-ticket-header' style='margin-top: 12px;'>🍴 ORDER ITEMS</div><span style='color: var(--med-blue); margin-right: 4px; font-weight: bold;'>•</span> 14\" Hand-Tossed &ndash; Pepperoni<br><span style='color: var(--med-blue); margin-right: 4px; font-weight: bold;'>•</span> 12\" Pan &ndash; Sausage, Mushrooms<br><span style='color: var(--med-blue); margin-right: 4px; font-weight: bold;'>•</span> 16pc Parm Bites<br><span style='color: var(--med-blue); margin-right: 4px; font-weight: bold;'>•</span> 8-Piece Hot Buffalo Wings (1 Ranch)<div class='pos-ticket-header' style='margin-top: 12px;'>💳 PAYMENT METHOD</div><strong>Method:</strong> Cash (Later)</div>",
                 "audio": { "file": "resources/POS_assets/Stage_4_audio/Example_3_Full.mp3" }
             },
             // 27. Click Finish Tab
@@ -499,7 +565,7 @@
                 "step": 33,
                 "image": "resources/POS_assets/Stage_4/POS_4.27.png",
                 "activeHitbox": "hb-finish-tab",
-                "instruction": "<p style='font-size: 0.85rem; color: #8085a6; margin-bottom: 4px; text-transform: uppercase; letter-spacing: 0.05em;'>Order 1</p><div class='pos-ticket' style='margin-bottom: 16px;'><div class='pos-ticket-header'>📋 SERVICE METHOD</div><strong>Method:</strong> Carryout<div class='pos-ticket-header' style='margin-top: 12px;'>📋 CUSTOMER DETAILS</div><strong>Phone:</strong> (214) 555-0186<br><strong>Name:</strong> Kimberly<div class='pos-ticket-header' style='margin-top: 12px;'>🍴 ORDER ITEMS</div><span style='color: var(--med-blue); margin-right: 4px; font-weight: bold;'>•</span> 14\" Hand-Tossed Pepperoni<br><span style='color: var(--med-blue); margin-right: 4px; font-weight: bold;'>•</span> 12\" Pan Sausage, Mushrooms<br><span style='color: var(--med-blue); margin-right: 4px; font-weight: bold;'>•</span> 16pc Parm Bites<br><span style='color: var(--med-blue); margin-right: 4px; font-weight: bold;'>•</span> 8-Piece Hot Buffalo Wings (1 Ranch)<div class='pos-ticket-header' style='margin-top: 12px;'>💳 PAYMENT METHOD</div><strong>Method:</strong> Cash (Later)</div>",
+                "instruction": "<p style='font-size: 0.85rem; color: #8085a6; margin-bottom: 4px; text-transform: uppercase; letter-spacing: 0.05em;'>Order 1</p><div class='pos-ticket' style='margin-bottom: 16px;'><div class='pos-ticket-header'>📋 SERVICE METHOD</div><strong>Method:</strong> Carryout<div class='pos-ticket-header' style='margin-top: 12px;'>📋 CUSTOMER DETAILS</div><strong>Phone:</strong> (214) 555-0186<br><strong>Name:</strong> Kimberly<div class='pos-ticket-header' style='margin-top: 12px;'>🍴 ORDER ITEMS</div><span style='color: var(--med-blue); margin-right: 4px; font-weight: bold;'>•</span> 14\" Hand-Tossed &ndash; Pepperoni<br><span style='color: var(--med-blue); margin-right: 4px; font-weight: bold;'>•</span> 12\" Pan &ndash; Sausage, Mushrooms<br><span style='color: var(--med-blue); margin-right: 4px; font-weight: bold;'>•</span> 16pc Parm Bites<br><span style='color: var(--med-blue); margin-right: 4px; font-weight: bold;'>•</span> 8-Piece Hot Buffalo Wings (1 Ranch)<div class='pos-ticket-header' style='margin-top: 12px;'>💳 PAYMENT METHOD</div><strong>Method:</strong> Cash (Later)</div>",
                 "audio": { "file": "resources/POS_assets/Stage_4_audio/Example_3_Full.mp3" }
             },
             // 28. Click Accept (Finish Order)
@@ -507,7 +573,7 @@
                 "step": 34,
                 "image": "resources/POS_assets/Stage_4/POS_4.28.png",
                 "activeHitbox": "hb-finish-checkout",
-                "instruction": "<p style='font-size: 0.85rem; color: #8085a6; margin-bottom: 4px; text-transform: uppercase; letter-spacing: 0.05em;'>Order 1</p><div class='pos-ticket' style='margin-bottom: 16px;'><div class='pos-ticket-header'>📋 SERVICE METHOD</div><strong>Method:</strong> Carryout<div class='pos-ticket-header' style='margin-top: 12px;'>📋 CUSTOMER DETAILS</div><strong>Phone:</strong> (214) 555-0186<br><strong>Name:</strong> Kimberly<div class='pos-ticket-header' style='margin-top: 12px;'>🍴 ORDER ITEMS</div><span style='color: var(--med-blue); margin-right: 4px; font-weight: bold;'>•</span> 14\" Hand-Tossed Pepperoni<br><span style='color: var(--med-blue); margin-right: 4px; font-weight: bold;'>•</span> 12\" Pan Sausage, Mushrooms<br><span style='color: var(--med-blue); margin-right: 4px; font-weight: bold;'>•</span> 16pc Parm Bites<br><span style='color: var(--med-blue); margin-right: 4px; font-weight: bold;'>•</span> 8-Piece Hot Buffalo Wings (1 Ranch)<div class='pos-ticket-header' style='margin-top: 12px;'>💳 PAYMENT METHOD</div><strong>Method:</strong> Cash (Later)</div>",
+                "instruction": "<p style='font-size: 0.85rem; color: #8085a6; margin-bottom: 4px; text-transform: uppercase; letter-spacing: 0.05em;'>Order 1</p><div class='pos-ticket' style='margin-bottom: 16px;'><div class='pos-ticket-header'>📋 SERVICE METHOD</div><strong>Method:</strong> Carryout<div class='pos-ticket-header' style='margin-top: 12px;'>📋 CUSTOMER DETAILS</div><strong>Phone:</strong> (214) 555-0186<br><strong>Name:</strong> Kimberly<div class='pos-ticket-header' style='margin-top: 12px;'>🍴 ORDER ITEMS</div><span style='color: var(--med-blue); margin-right: 4px; font-weight: bold;'>•</span> 14\" Hand-Tossed &ndash; Pepperoni<br><span style='color: var(--med-blue); margin-right: 4px; font-weight: bold;'>•</span> 12\" Pan &ndash; Sausage, Mushrooms<br><span style='color: var(--med-blue); margin-right: 4px; font-weight: bold;'>•</span> 16pc Parm Bites<br><span style='color: var(--med-blue); margin-right: 4px; font-weight: bold;'>•</span> 8-Piece Hot Buffalo Wings (1 Ranch)<div class='pos-ticket-header' style='margin-top: 12px;'>💳 PAYMENT METHOD</div><strong>Method:</strong> Cash (Later)</div>",
                 "audio": { "file": "resources/POS_assets/Stage_4_audio/Example_3_Full.mp3" }
             },
             // 29. Confirm Order Finished (Yes)
@@ -515,7 +581,7 @@
                 "step": 35,
                 "image": "resources/POS_assets/Stage_4/POS_4.29.png",
                 "activeHitbox": "hb-send-order",
-                "instruction": "<p style='font-size: 0.85rem; color: #8085a6; margin-bottom: 4px; text-transform: uppercase; letter-spacing: 0.05em;'>Order 1</p><div class='pos-ticket' style='margin-bottom: 16px;'><div class='pos-ticket-header'>📋 SERVICE METHOD</div><strong>Method:</strong> Carryout<div class='pos-ticket-header' style='margin-top: 12px;'>📋 CUSTOMER DETAILS</div><strong>Phone:</strong> (214) 555-0186<br><strong>Name:</strong> Kimberly<div class='pos-ticket-header' style='margin-top: 12px;'>🍴 ORDER ITEMS</div><span style='color: var(--med-blue); margin-right: 4px; font-weight: bold;'>•</span> 14\" Hand-Tossed Pepperoni<br><span style='color: var(--med-blue); margin-right: 4px; font-weight: bold;'>•</span> 12\" Pan Sausage, Mushrooms<br><span style='color: var(--med-blue); margin-right: 4px; font-weight: bold;'>•</span> 16pc Parm Bites<br><span style='color: var(--med-blue); margin-right: 4px; font-weight: bold;'>•</span> 8-Piece Hot Buffalo Wings (1 Ranch)<div class='pos-ticket-header' style='margin-top: 12px;'>💳 PAYMENT METHOD</div><strong>Method:</strong> Cash (Later)</div>",
+                "instruction": "<p style='font-size: 0.85rem; color: #8085a6; margin-bottom: 4px; text-transform: uppercase; letter-spacing: 0.05em;'>Order 1</p><div class='pos-ticket' style='margin-bottom: 16px;'><div class='pos-ticket-header'>📋 SERVICE METHOD</div><strong>Method:</strong> Carryout<div class='pos-ticket-header' style='margin-top: 12px;'>📋 CUSTOMER DETAILS</div><strong>Phone:</strong> (214) 555-0186<br><strong>Name:</strong> Kimberly<div class='pos-ticket-header' style='margin-top: 12px;'>🍴 ORDER ITEMS</div><span style='color: var(--med-blue); margin-right: 4px; font-weight: bold;'>•</span> 14\" Hand-Tossed &ndash; Pepperoni<br><span style='color: var(--med-blue); margin-right: 4px; font-weight: bold;'>•</span> 12\" Pan &ndash; Sausage, Mushrooms<br><span style='color: var(--med-blue); margin-right: 4px; font-weight: bold;'>•</span> 16pc Parm Bites<br><span style='color: var(--med-blue); margin-right: 4px; font-weight: bold;'>•</span> 8-Piece Hot Buffalo Wings (1 Ranch)<div class='pos-ticket-header' style='margin-top: 12px;'>💳 PAYMENT METHOD</div><strong>Method:</strong> Cash (Later)</div>",
                 "audio": { "file": "resources/POS_assets/Stage_4_audio/Example_3_Full.mp3", "requireAudioFinished": true }
             },
             // --- ORDER 2 START (BOSS MODE: DANIEL DELIVERY ORDER) ---
@@ -524,7 +590,8 @@
                 "step": 36,
                 "image": "resources/POS_assets/Stage_4/POS_4.30.png",
                 "activeHitbox": "hb-carryout",
-                "instruction": "<p style='font-size: 0.85rem; color: #8085a6; margin-bottom: 7px; text-transform: uppercase; letter-spacing: 0.05em;'>Final Evaluation — Order 2</p><p style='font-size: 1.15rem; font-family: \"OneDotCd-Bold\", sans-serif; color: var(--dark-blue); margin-bottom: 8px;'>🏆 Live Practice & Shift Evaluation</p><p style='margin-bottom: 12px;'><strong>This is your final scored order entry evaluation.</strong> Listen closely to the caller and enter their complete delivery order accurately without prompts.</p><div style='background: rgba(0, 144, 226, 0.08); border-left: 4px solid var(--brand-blue); padding: 8px 12px; border-radius: 6px; margin-bottom: 12px; font-size: 0.88rem; line-height: 1.35;'><div style='font-family: \"OneDotCd-Bold\", sans-serif; color: var(--dark-blue); font-size: 0.92rem; text-transform: uppercase; letter-spacing: 0.3px; margin-bottom: 3px;'>📊 Evaluation Standards</div><span style='color: var(--crust-deep);'><span style='color: var(--med-blue); font-weight: bold;'>•</span> Fast & accurate entry earns top marks.<br><span style='color: var(--med-blue); font-weight: bold;'>•</span> Hints (-2%) & Direct Answers (-5%) deduct from your final score.<br><span style='color: var(--med-blue); font-weight: bold;'>•</span> Use <strong>Put on Hold</strong> (30–45s) or <strong>Rewind 5s</strong> if you need extra time!</span></div><p style='margin-bottom: 14px;'>🎧 <strong>Live Call Notice:</strong> The live customer call begins as soon as you click <strong>CARRY OUT</strong>!</p><p style='font-size: 1rem;'>👉 <strong>Action:</strong> Click <strong>CARRY OUT</strong> to start your evaluation.</p>"
+                "action": "Click <strong>CARRY OUT</strong> to start your evaluation.",
+                "instruction": "<p style='font-size: 0.85rem; color: #8085a6; margin-bottom: 7px; text-transform: uppercase; letter-spacing: 0.05em;'>Final Evaluation — Order 2</p><p style='font-size: 1.15rem; font-family: \"OneDotCd-Bold\", sans-serif; color: var(--dark-blue); margin-bottom: 8px;'>🏆 Live Practice & Shift Evaluation</p><p style='margin-bottom: 12px;'><strong>This is your final scored order entry evaluation.</strong> Listen closely to the caller and enter their complete delivery order accurately without prompts.</p><div style='background: rgba(0, 144, 226, 0.08); border-left: 4px solid var(--brand-blue); padding: 8px 12px; border-radius: 6px; margin-bottom: 12px; font-size: 0.88rem; line-height: 1.35;'><div style='font-family: \"OneDotCd-Bold\", sans-serif; color: var(--dark-blue); font-size: 0.92rem; text-transform: uppercase; letter-spacing: 0.3px; margin-bottom: 3px;'>📊 Evaluation Standards</div><span style='color: var(--crust-deep);'><span style='color: var(--med-blue); font-weight: bold;'>•</span> Fast & accurate entry earns top marks.<br><span style='color: var(--med-blue); font-weight: bold;'>•</span> Hints (-2%) & Direct Answers (-5%) deduct from your final score.<br><span style='color: var(--med-blue); font-weight: bold;'>•</span> Use <strong>Put on Hold</strong> (30–45s) or <strong>Rewind 5s</strong> if you need extra time!</span></div><p style='margin-bottom: 14px;'>🎧 <strong>Live Call Notice:</strong> The live customer call begins as soon as you click <strong>CARRY OUT</strong>!</p>"
             },
             // 31. Select Delivery Service Method
             {
@@ -554,7 +621,22 @@
             {
                 "step": 40,
                 "image": "resources/POS_assets/Stage_4/POS_4.34.png",
-                "activeHitbox": "hb-phone-entry",
+                "activeHitbox": [
+                    "hb-phone-entry",
+                    "hb-qty-1",
+                    "hb-qty-2",
+                    "hb-qty-3",
+                    "hb-qty-4",
+                    "hb-qty-5",
+                    "hb-qty-6",
+                    "hb-qty-7",
+                    "hb-qty-8",
+                    "hb-qty-9",
+                    "hb-phone-0",
+                    "hb-qty-back",
+                    "hb-qty-clear",
+                    "hb-phone-OK"
+                ],
                 "instruction": "<p style='font-size: 0.85rem; color: #8085a6; margin-bottom: 4px; text-transform: uppercase; letter-spacing: 0.05em;'>Order 2 — Boss Mode</p><div style='background: rgba(30, 96, 145, 0.08); border-left: 4px solid var(--med-blue); padding: 10px 12px; border-radius: 6px;'><p style='font-size: 0.95rem; font-weight: 700; color: var(--dark-blue); margin-bottom: 3px;'>🎧 Live Customer Call</p><p style='font-size: 0.85rem; color: var(--crust-burnt); margin: 0;'>Listen carefully to the caller and enter their order. Use <strong>Rewind 5s</strong> or <strong>Put on Hold</strong> if needed!</p></div>",
                 "audio": { "file": "resources/POS_assets/Stage_4_audio/Example_4_Full.mp3" },
                 "input": {
@@ -994,7 +1076,7 @@
                 "step": 82,
                 "image": "resources/POS_assets/Stage_4/POS_4.70.png",
                 "activeHitbox": ["hb-anywhere"],
-                "instruction": "<h3 style='color: #27ae60; margin-top: 0;'>🎉 Order Entry Simulator Mastered!</h3><p>Click anywhere to finish and view your final performance scorecard.</p>"
+                "instruction": "<h3 style='color: var(--brand-blue); margin-top: 0;'>🎉 Order Entry Simulator Mastered!</h3><p>Click anywhere to finish and view your final performance scorecard.</p>"
             }
         ];
 
@@ -1248,10 +1330,10 @@
             arrow.id = 'active-direct-arrow';
             arrow.className = 'direct-answer-arrow';
 
-            const arrowSize = 40;
+            const arrowSize = 44;
             arrow.style.left = `${centerX - (arrowSize / 2)}px`;
 
-            if (topY < 50) {
+            if (topY < 80) {
                 // If target is near top of POS screen, point up from beneath
                 const bottomY = (hbRect.bottom - wrapRect.top) + 6;
                 arrow.style.top = `${bottomY}px`;
@@ -1265,8 +1347,9 @@
         }
 
         const ICONS = {
-            hint: '<svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M9 21c0 .55.45 1 1 1h4c.55 0 1-.45 1-1v-1H9v1zm3-19C8.14 2 5 5.14 5 9c0 2.38 1.19 4.47 3 5.74V17c0 .55.45 1 1 1h6c.55 0 1-.45 1-1v-2.26c1.81-1.27 3-3.36 3-5.74 0-3.86-3.14-7-7-7z"/></svg>',
-            answer: '<svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" stroke-width="2.2"/><circle cx="12" cy="12" r="6" fill="none" stroke="currentColor" stroke-width="2.2"/><circle cx="12" cy="12" r="2.5" fill="currentColor"/></svg>',
+            hint: '<img src="https://teamwow-assets.pages.dev/image/custom-emojis/Lightbulb.png" onerror="this.src=\'../image/custom-emojis/Lightbulb.png\'" alt="Hint" class="dominos-emoji" style="width: 14px; height: 14px; object-fit: contain;">',
+            answer: '<img src="https://teamwow-assets.pages.dev/image/custom-emojis/answer.png" onerror="this.src=\'../image/custom-emojis/answer.png\'" alt="Answer" class="dominos-emoji" style="width: 14px; height: 14px; object-fit: contain;">',
+            caution: '<img src="https://teamwow-assets.pages.dev/image/custom-emojis/caution_red.png" onerror="this.src=\'../image/custom-emojis/caution_red.png\'" alt="Caution" class="dominos-emoji" style="width: 14px; height: 14px; object-fit: contain; vertical-align: -2px;">',
             lock: '<svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M18 8h-1V6c0-2.76-2.24-5-5-5S7 3.24 7 6v2H6c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V10c0-1.1-.9-2-2-2zm-6 9c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2zm3.1-9H8.9V6c0-1.71 1.39-3.1 3.1-3.1 1.71 0 3.1 1.39 3.1 3.1v2z"/></svg>',
             pause: '<svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="4" width="4" height="16" rx="1.5"/><rect x="14" y="4" width="4" height="16" rx="1.5"/></svg>',
             play: '<svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>',
@@ -1383,7 +1466,7 @@
                 displayBox.style.background = 'rgba(227, 24, 55, 0.06)';
                 displayBox.style.borderLeft = '3px solid var(--brand-red)';
                 displayBox.style.color = 'var(--crust-burnt)';
-                displayBox.innerHTML = `<span style="font-weight: 700; color: var(--brand-red);">🎯 Direct Answer (-5%):</span> ${assist.answer}`;
+                displayBox.innerHTML = `<span style="font-weight: 700; color: var(--brand-red);"><img src="https://teamwow-assets.pages.dev/image/custom-emojis/answer.png" alt="Answer" class="dominos-emoji" style="width: 15px; height: 15px; object-fit: contain; vertical-align: -2px;"> Direct Answer (-5%):</span> ${assist.answer}`;
             }
 
             showSpotlight(stepData);
@@ -1521,7 +1604,7 @@
                 holdCount++;
                 audioPlayer.pause();
 
-                holdBtn.innerHTML = `${ICONS.play}<span>Resume Call</span>`;
+                holdBtn.innerHTML = `<svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg><span>Resume</span>`;
                 holdBtn.style.backgroundColor = "var(--brand-red)";
                 updateAudioHeaderState('hold');
 
@@ -1540,7 +1623,7 @@
                 isOnHold = false;
                 clearInterval(holdTimerInterval);
 
-                holdBtn.innerHTML = `${ICONS.pause}<span>Put on Hold</span>`;
+                holdBtn.innerHTML = `<svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="4" width="4" height="16" rx="1.5" /><rect x="14" y="4" width="4" height="16" rx="1.5" /></svg><span>Hold</span>`;
                 holdBtn.style.backgroundColor = "var(--brand-blue)";
                 updateAudioHeaderState('playing');
 
@@ -1597,9 +1680,9 @@
 
             // Enable or disable Hold/Rewind row based on step config (hidden for demo audio, enabled for live order)
             const allowHold = stepData.audio && stepData.audio.allowHold !== false && !stepData.audio.tracks;
-            if (audioExtraRow) audioExtraRow.style.display = allowHold ? "flex" : "none";
-            if (holdBtn) holdBtn.style.display = allowHold ? "inline-block" : "none";
-            if (rewindBtn) rewindBtn.style.display = allowHold ? "inline-block" : "none";
+            if (audioExtraRow) audioExtraRow.style.display = allowHold ? "inline-flex" : "none";
+            if (holdBtn) holdBtn.style.display = allowHold ? "inline-flex" : "none";
+            if (rewindBtn) rewindBtn.style.display = allowHold ? "inline-flex" : "none";
 
             const timeDisplay = document.getElementById('audio-time-display');
             if (timeDisplay) {
@@ -1635,7 +1718,10 @@
             if (simControlCard) simControlCard.style.display = 'block';
             audioPanel.style.display = 'block';
 
+            const audioMainHeader = document.getElementById('audio-main-header');
+
             if (allowHold) {
+                if (audioMainHeader) audioMainHeader.style.display = 'flex';
                 updateAudioHeaderState(isOnHold ? 'hold' : 'playing');
                 // Live Customer Call: Hide generic play/pause track stack, start live call directly
                 if (trackContainer) {
@@ -1646,8 +1732,8 @@
                 audioPlayer.src = stepData.audio.file;
                 audioPlayer.play().catch(e => console.log("Live call audio autoplay note:", e));
             } else {
-                updateAudioHeaderState('demo');
-                // Demo / Hardware Tutorial Clips: Show sequential play/pause track list
+                // Demo / Hardware Tutorial Clips: Hide main call header so we don't have double phones / double breathing dots!
+                if (audioMainHeader) audioMainHeader.style.display = 'none';
                 if (trackContainer) {
                     trackContainer.style.display = 'block';
                 }
@@ -1658,23 +1744,36 @@
 
                 const isSequential = stepData.audio.sequential !== false && tracks.length > 1;
                 const isAdmin = localStorage.getItem('tw_admin_mode') === 'true' || new URLSearchParams(window.location.search).get('test') === 'true';
-                const requireAll = !isAdmin && (stepData.audio.requireAllPlayed === true || tracks.length > 1);
+                const requireAll = !isAdmin && (stepData.audio.requireAllPlayed === true || tracks.length > 1 || !allowHold);
 
-                let html = `<div class="audio-track-stack">`;
+                // For non-admin trainees, hide active hitboxes until the demo audio track is played
+                if (!isAdmin && requireAll && completedTracks.size < tracks.length) {
+                    getActiveHitboxIds(stepData).forEach(id => {
+                        const activeHb = document.getElementById(id);
+                        if (activeHb) activeHb.style.display = 'none';
+                    });
+                }
+
+                let html = `<div class="pos-card-audio-compact">`;
 
                 tracks.forEach((track, index) => {
                     const isLocked = !isAdmin && isSequential && index > 0;
                     const lockClass = isLocked ? 'locked' : '';
                     const lockIcon = isLocked ? '🔒 ' : '';
+                    const label = track.label || "Audio Track";
 
                     html += `
-                        <div id="track-row-${index}" class="audio-track-row ${lockClass}">
-                            <div class="track-label">${lockIcon}${track.label}</div>
-                            <div style="display: flex; gap: 6px; align-items: center;">
-                                <span id="badge-track-${index}" class="track-badge pending">Unheard</span>
-                                <button id="btn-track-${index}" class="audio-btn" style="padding: 4px 10px; font-size: 0.8rem;" 
-                                    ${isLocked ? 'disabled' : ''} onclick="playTrack(${index})">
-                                    ▶ Play
+                        <div id="track-row-${index}" class="pos-audio-row-compact ${lockClass}">
+                            <div class="pos-audio-left">
+                                <img src="https://teamwow-assets.pages.dev/image/custom-emojis/phone.png" onerror="this.src='../image/custom-emojis/phone.png'" alt="Audio" class="pos-audio-mini-icon">
+                                <span class="pos-audio-dot"></span>
+                                <span class="pos-audio-label">${lockIcon}${label}</span>
+                            </div>
+                            <div class="pos-audio-right">
+                                <span id="badge-track-${index}" class="pos-audio-badge">UNHEARD</span>
+                                <button id="btn-track-${index}" class="pos-audio-play-btn" ${isLocked ? 'disabled' : ''} onclick="playTrack(${index})">
+                                    <svg width="11" height="11" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3l15 9-15 9z" fill="#FFFFFF"/></svg>
+                                    <span id="btn-text-${index}">Play</span>
                                 </button>
                             </div>
                         </div>
@@ -1739,10 +1838,17 @@
             const targetTrack = tracks[index];
             if (!targetTrack) return;
 
-            if (currentPlayingTrackIndex === index && !audioPlayer.paused) {
-                audioPlayer.pause();
-                updateTrackUI(index, 'paused');
-                return;
+            if (currentPlayingTrackIndex === index) {
+                if (!audioPlayer.paused) {
+                    audioPlayer.pause();
+                    updateTrackUI(index, 'paused');
+                    return;
+                } else if (audioPlayer.src && !audioPlayer.ended) {
+                    if (isOnHold) toggleHold(); // Auto-unhold if playing
+                    audioPlayer.play().catch(e => console.log("Audio resume error:", e));
+                    updateTrackUI(index, 'playing');
+                    return;
+                }
             }
 
             if (isOnHold) toggleHold(); // Auto-unhold if playing
@@ -1840,7 +1946,7 @@
                         <li><strong>Quick Use Only:</strong> Use Mute <em>only</em> for brief questions. Leaving a customer on Mute too long makes them think you hung up!</li>
                     </ul>
                     <div style="background: var(--crust-med); border-left: 4px solid var(--brand-red); padding: 8px 12px; margin-top: 12px; font-size: 0.85rem; border-radius: 4px; color: var(--crust-burnt);">
-                        ⚠️ <strong>Golden Rule:</strong> NEVER just set the handset on the counter and yell across the store!
+                        <img src="https://teamwow-assets.pages.dev/image/custom-emojis/caution_red.png" onerror="this.src='../image/custom-emojis/caution_red.png'" alt="Caution" class="dominos-emoji" style="width: 15px; height: 15px; object-fit: contain; vertical-align: -2px;"> <strong>Golden Rule:</strong> NEVER just set the handset on the counter and yell across the store!
                     </div>
                 `;
             }
@@ -1939,7 +2045,8 @@
                 if (activeHb.id === "hb-phone-entry" || (stepData.input.placeholder && stepData.input.placeholder.toLowerCase().includes("phone"))) {
                     inputEl.addEventListener("input", (e) => {
                         sanitizeAutofill();
-                        let x = e.target.value.replace(/\D/g, '').match(/(\d{0,3})(\d{0,3})(\d{0,4})/);
+                        let cleanDigits = e.target.value.replace(/\D/g, '').substring(0, 10);
+                        let x = cleanDigits.match(/(\d{0,3})(\d{0,3})(\d{0,4})/);
                         e.target.value = !x[2] ? x[1] : '(' + x[1] + ') ' + x[2] + (x[3] ? '-' + x[3] : '');
                     });
                 } else if (activeHb.id === "hb-street-name") {
@@ -2062,15 +2169,29 @@
         const ORDER_2_END_STEP = 80;
         let order2StepsWithMistakes = new Set();
 
+        function showErrorMessage(message) {
+            const cleanText = (message || "Incorrect action. Try again.").replace(/^[❌⚠️]\s*/, '');
+            const textEl = document.getElementById('error-message-text');
+            if (textEl) {
+                textEl.innerText = cleanText;
+            } else if (errorMsg) {
+                errorMsg.innerText = cleanText;
+            }
+            if (errorMsg) {
+                errorMsg.style.display = 'flex';
+                clearTimeout(window._errorMsgTimer);
+                window._errorMsgTimer = setTimeout(() => {
+                    if (errorMsg) errorMsg.style.display = 'none';
+                }, 3500);
+            }
+        }
+
         function recordMistake(message) {
             wrongClicks++;
             if (currentStep >= ORDER_2_START_STEP && currentStep <= ORDER_2_END_STEP) {
                 order2StepsWithMistakes.add(currentStep);
             }
-            if (errorMsg) {
-                errorMsg.innerText = message || "❌ Incorrect action. Try again.";
-                errorMsg.style.display = 'block';
-            }
+            showErrorMessage(message || "Incorrect action. Try again.");
         }
 
         function validateTextEntry(userTyped, expectedValue) {
@@ -2160,6 +2281,41 @@
             const stepData = sequence[currentStep];
             if (!stepData) return;
 
+            // Dual Input (Physical Keyboard Typing + On-Screen Touch Keypad Clicks) on phone entry
+            if (stepData && (stepData.activeHitbox === 'hb-phone-entry' || (Array.isArray(stepData.activeHitbox) && stepData.activeHitbox.includes('hb-phone-entry')))) {
+                const inputEl = document.querySelector('#hb-phone-entry .hitbox-text-input');
+                if (inputEl) {
+                    if (/^hb-qty-[0-9]$/.test(clickedId) || clickedId === 'hb-phone-0') {
+                        const digit = clickedId.replace(/[^0-9]/g, '');
+                        const rawDigits = inputEl.value.replace(/\D/g, '');
+                        if (rawDigits.length < 10) {
+                            inputEl.value = (rawDigits + digit).replace(/[^0-9]/g, '');
+                            inputEl.dispatchEvent(new Event('input'));
+                        }
+                        return;
+                    } else if (clickedId === 'hb-qty-back') {
+                        const rawDigits = inputEl.value.replace(/\D/g, '');
+                        inputEl.value = rawDigits.slice(0, -1);
+                        inputEl.dispatchEvent(new Event('input'));
+                        return;
+                    } else if (clickedId === 'hb-qty-clear') {
+                        inputEl.value = '';
+                        inputEl.dispatchEvent(new Event('input'));
+                        return;
+                    } else if (clickedId === 'hb-phone-OK' || clickedId === 'hb-qty-OK') {
+                        if (isTextEntryValid(inputEl.value, stepData.input.expectedValue)) {
+                            errorMsg.style.display = 'none';
+                            currentStep++;
+                            loadStep(currentStep);
+                        } else {
+                            showErrorMessage("Incorrect entry. Please check the phone number.");
+                            recordMistake("Incorrect phone number entered");
+                        }
+                        return;
+                    }
+                }
+            }
+
             // If on a text input step:
             if (stepData.input && (stepData.input.type === 'text' || stepData.input.type === 'textarea')) {
                 const targetInputId = stepData.inputHitbox ||
@@ -2245,12 +2401,12 @@
                     return;
                 }
 
-                // Audio completion gate for end of live phone orders
+                // Audio completion gate for end of live phone orders and demo recordings
                 const isAdmin = localStorage.getItem('tw_admin_mode') === 'true' || new URLSearchParams(window.location.search).get('test') === 'true';
-                if (!isAdmin && stepData.audio && stepData.audio.requireAudioFinished) {
+                if (!isAdmin && stepData.audio && (stepData.audio.requireAudioFinished || stepData.audio.allowHold === false)) {
                     const totalTracks = stepData.audio.tracks ? stepData.audio.tracks.length : 1;
                     if (completedTracks.size < totalTracks && (!audioPlayer.ended || audioPlayer.currentTime === 0)) {
-                        errorMsg.innerHTML = "🎧 <strong>Call in Progress:</strong> Please finish listening to the customer call to hear how the team member concludes the order!";
+                        errorMsg.innerHTML = "🎧 <strong>Listening Required:</strong> Please finish listening to the audio recording before proceeding!";
                         errorMsg.style.display = 'block';
                         return;
                     }
@@ -2459,7 +2615,26 @@
             // 2. Clear saved stage (so clicking Module 4 later starts fresh if re-taken)
             localStorage.removeItem('mod4_saved_stage');
 
-            fetch(url, { method: 'GET', credentials: 'omit' });
+            // Sync directly to Cloudflare D1 edge database
+            fetch('/api/lms', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                    action: 'update',
+                    id: id,
+                    market: market,
+                    module: moduleName,
+                    timeSpent: metrics.timeSpentSeconds,
+                    score: metrics.accuracyScore,
+                    grade: metrics.grade,
+                    mistakes: metrics.stepsWithMistakes,
+                    status: status,
+                    answers: answers
+                }),
+                keepalive: true
+            }).catch(() => {});
+
+            fetch(url, { method: 'GET', credentials: 'omit', keepalive: true }).catch(() => {});
         }
 
         let imageRetryTimer = null;
@@ -2538,13 +2713,15 @@
             }
 
             let foundCount = 0;
+            const isAdmin = localStorage.getItem('tw_admin_mode') === 'true' || new URLSearchParams(window.location.search).get('test') === 'true';
+            const requireAudioWait = !isAdmin && stepData && stepData.audio && (stepData.audio.allowHold === false || stepData.audio.requireAudioFinished === true) && completedTracks.size === 0;
 
             if (activeIds.length > 0) {
                 activeIds.forEach(id => {
                     const activeHb = document.getElementById(id);
                     if (activeHb) {
                         foundCount++;
-                        activeHb.style.display = 'block';
+                        activeHb.style.display = requireAudioWait ? 'none' : 'block';
                         activeHb.classList.remove('arrow-bottom');
 
                         if (stepIndex >= 58) {
@@ -2587,7 +2764,276 @@
             }
         }
 
+        function formatActionDirective(rawText) {
+            if (!rawText) return '';
+            let clean = rawText.replace(/^👉\s*/, '').replace(/^Action:\s*/i, '').trim();
+            clean = clean.replace(/<strong[^>]*>(.*?)<\/strong>/gi, '<KEYCHIP>$1</KEYCHIP>');
+            clean = clean.replace(/'([^']+)'/g, '<KEYCHIP>$1</KEYCHIP>');
+            clean = clean.replace(/"([^"]+)"/g, '<KEYCHIP>$1</KEYCHIP>');
+            clean = clean.replace(/\[([^\]]+)\]/g, '<KEYCHIP>$1</KEYCHIP>');
+            // Also chip pizza sizes (10", 12", 14", 16") with inch marks
+            clean = clean.replace(/\b(10"|12"|14"|16")/gi, '<KEYCHIP>$1</KEYCHIP>');
+            clean = clean.replace(/<KEYCHIP>(.*?)<\/KEYCHIP>/gi, '<span class="pos-key-chip">$1</span>');
+            clean = clean.replace(/<span class="pos-key-chip">\s*<span class="pos-key-chip">(.*?)<\/span>\s*<\/span>/gi, '<span class="pos-key-chip">$1</span>');
+            return clean;
+        }
+
+        function formatTicketHtml(rawHtml) {
+            if (!rawHtml) return '';
+            const tempDiv = document.createElement('div');
+            tempDiv.innerHTML = rawHtml;
+
+            const headers = tempDiv.querySelectorAll('.pos-ticket-header');
+            if (headers.length === 0) {
+                return rawHtml.replace(/class=['"]pos-ticket['"]/gi, 'class="pos-ticket-card"');
+            }
+
+            let cardsHtml = '<div class="pos-ticket-container">';
+
+            headers.forEach(hdr => {
+                let cleanTitle = hdr.textContent.replace(/[📋🍴💳]\s*/g, '').trim();
+                let iconSrc = 'https://teamwow-assets.pages.dev/image/custom-emojis/custinfov3.png';
+                let fallbackSrc = '../image/custom-emojis/custinfov3.png';
+                if (/order|item/i.test(cleanTitle)) {
+                    iconSrc = 'https://teamwow-assets.pages.dev/image/custom-emojis/boxv2.png';
+                    fallbackSrc = '../image/custom-emojis/boxv2.png';
+                } else if (/payment|tender/i.test(cleanTitle)) {
+                    iconSrc = 'https://teamwow-assets.pages.dev/image/custom-emojis/paymentv3.png';
+                    fallbackSrc = '../image/custom-emojis/paymentv3.png';
+                } else if (/service|method/i.test(cleanTitle)) {
+                    iconSrc = 'https://teamwow-assets.pages.dev/image/custom-emojis/cartop_simple.png';
+                    fallbackSrc = '../image/custom-emojis/cartop_simple.png';
+                }
+
+                // Extract all nodes between this header and the next header
+                let bodyContent = '';
+                let sibling = hdr.nextSibling;
+                while (sibling && (!sibling.classList || !sibling.classList.contains('pos-ticket-header'))) {
+                    if (sibling.nodeType === Node.TEXT_NODE) {
+                        const txt = sibling.textContent.trim();
+                        if (txt) bodyContent += txt + ' ';
+                    } else if (sibling.nodeType === Node.ELEMENT_NODE) {
+                        bodyContent += sibling.outerHTML;
+                    }
+                    sibling = sibling.nextSibling;
+                }
+
+                // Format bullet items (with styled separator between pizza size/crust and toppings)
+                let formattedBody = bodyContent.replace(/(?:<span[^>]*>[•*]<\/span>|•)\s*([\s\S]*?)(?=(?:<span[^>]*>[•*]<\/span>|•|<br\s*\/?>|$))/gi, function(_, text) {
+                    let itemText = text.replace(/<br\s*\/?>\s*$/i, '').trim();
+                    itemText = itemText.replace(/<span[^>]*>(\[[^\]]+\])<\/span>/gi, '<span class="pos-item-modifier">$1</span>');
+                    if (itemText.includes('[') && !itemText.includes('pos-item-modifier')) {
+                        itemText = itemText.replace(/(\[[^\]]+\])/g, '<span class="pos-item-modifier">$1</span>');
+                    }
+                    const pizzaRegex = /^(\d+["']?\s*(?:Hand-Tossed|Pan|Thin Crust|Thin|New York|Gluten Free|Brooklyn|Hand Tossed)(?:\s*Pizza)?)\s*(?:[-–—]\s*)?([A-Za-z].*)$/i;
+                    if (pizzaRegex.test(itemText)) {
+                        itemText = itemText.replace(pizzaRegex, '<span class="pos-item-base">$1</span> <span class="pos-item-sep">&ndash;</span> <span class="pos-item-toppings">$2</span>');
+                    }
+                    return `<div class="pos-ticket-item-row"><span class="pos-ticket-item-bullet">•</span><span class="pos-ticket-item-text">${itemText}</span></div>`;
+                });
+
+                // Format key-value pairs
+                formattedBody = formattedBody.replace(/<strong>(Phone|Name|Type|Method):<\/strong>\s*([^<]+)/gi, function(_, label, val) {
+                    return `<div class="pos-ticket-data-row"><span class="pos-ticket-label">${label.toUpperCase()}:</span> <span class="pos-ticket-value">${val.trim()}</span></div>`;
+                });
+
+                // Clean any leftover double tags or spaces
+                formattedBody = formattedBody.replace(/(?:<br\s*\/?>\s*)+/gi, '').trim();
+
+                cardsHtml += `
+                    <div class="pos-ticket-card">
+                        <div class="pos-ticket-header-row">
+                            <img src="${iconSrc}" onerror="this.src='${fallbackSrc}'" class="pos-ticket-icon" alt="${cleanTitle}">
+                            <span class="pos-ticket-title">${cleanTitle}</span>
+                        </div>
+                        <div class="pos-ticket-card-body">
+                            ${formattedBody}
+                        </div>
+                    </div>
+                `;
+            });
+
+            cardsHtml += '</div>';
+            return cardsHtml;
+        }
+
+        function renderStepInstruction(stepData, stepIndex) {
+            const badgeEl = document.getElementById('pos-step-badge');
+            const counterEl = document.getElementById('pos-step-counter');
+            const fillEl = document.getElementById('pos-progress-fill');
+            const titleEl = document.getElementById('pos-step-title');
+            const descEl = document.getElementById('pos-step-desc');
+            const cardSlot = document.getElementById('instruction-text');
+            const actionEl = document.getElementById('pos-action-instruction');
+
+            const totalSteps = sequence.length;
+            const currentStepNum = stepIndex + 1;
+            const pct = Math.round((currentStepNum / totalSteps) * 100);
+
+            if (counterEl) counterEl.textContent = `STEP ${currentStepNum} OF ${totalSteps}`;
+            if (fillEl) fillEl.style.width = `${pct}%`;
+
+            // Extract raw HTML
+            const raw = stepData.instruction || '';
+            const temp = document.createElement('div');
+            temp.innerHTML = raw;
+
+            // 1. Badge determination
+            let badgeText = stepIndex >= ORDER_2_START_STEP ? 'ORDER 2 — EVALUATION' : (stepIndex <= 3 ? 'PHONE PLAYBOOK' : 'ORDER 1 PRACTICE');
+            if (stepIndex >= totalSteps - 2) badgeText = 'EVALUATION COMPLETE';
+
+            const firstP = temp.querySelector('p');
+            if (firstP && firstP.textContent) {
+                const txt = firstP.textContent.trim().toUpperCase();
+                if (txt.includes('PHONE ETIQUETTE') || txt.includes('PHONE HARDWARE')) badgeText = 'PHONE PLAYBOOK';
+                else if (txt.includes('BOSS MODE') || txt.includes('ORDER 2')) badgeText = 'ORDER 2 — EVALUATION';
+                else if (txt.includes('ORDER 1')) badgeText = 'ORDER 1 PRACTICE';
+                firstP.remove();
+            }
+            if (badgeEl) {
+                badgeEl.textContent = badgeText;
+                badgeEl.className = 'pos-step-badge ' + (badgeText.includes('EVALUATION') || badgeText.includes('COMPLETE') ? 'badge-live' : 'badge-tutorial');
+            }
+
+            // 2. Extract Ticket
+            const ticketEl = temp.querySelector('.pos-ticket, .pos-card-ticket');
+            let ticketHtml = '';
+            if (ticketEl) {
+                ticketHtml = formatTicketHtml(ticketEl.outerHTML);
+                ticketEl.remove();
+            }
+
+                        // 3. Extract Action directive cleanly via DOM
+            let actionText = stepData.action || '';
+            if (!actionText && temp) {
+                const actionRegex = /(?:<br\s*\/?>)*\s*(?:👉\s*)?(?:<strong>\s*)?Action:\s*(?:<\/strong>\s*)?([\s\S]*)$/i;
+                const match = temp.innerHTML.match(actionRegex);
+                if (match) {
+                    actionText = match[1].replace(/<\/p>$/i, '').trim();
+                    temp.innerHTML = temp.innerHTML.replace(actionRegex, '').trim();
+                }
+            }
+            if (!actionText) {
+                const actionRegex = /(?:👉\s*)?(?:<strong>\s*)?Action:\s*(?:<\/strong>\s*)?([\s\S]*)$/i;
+                const match = temp.innerHTML.match(actionRegex);
+                if (match) {
+                    actionText = match[1].replace(/<\/p>$/i, '').trim();
+                    temp.innerHTML = temp.innerHTML.replace(actionRegex, '').trim();
+                }
+            }
+            // Purge empty elements so no phantom gap is left behind
+            temp.querySelectorAll('p, div, span').forEach(el => {
+                if (!el.textContent.trim() && !el.querySelector('img')) {
+                    el.remove();
+                }
+            });
+            const actionStrip = document.getElementById('pos-action-strip');
+            if (actionText && actionText.trim() && !/follow the on-screen/i.test(actionText)) {
+                if (actionStrip) actionStrip.style.display = 'flex';
+                if (actionEl) actionEl.innerHTML = formatActionDirective(actionText);
+            } else {
+                if (actionStrip) actionStrip.style.display = 'none';
+                if (actionEl) actionEl.innerHTML = '';
+            }
+
+            // 4. Contextual Step Title (Never duplicate badge!)
+            let titleText = 'Live Order Evaluation';
+            if (stepIndex === 0) titleText = 'Phone Etiquette & Standards';
+            else if (stepIndex === 1) titleText = 'Using Hold While You Learn';
+            else if (stepIndex === 2) titleText = 'Hold Call Example';
+            else if (stepIndex === 3) titleText = 'Managing Calls Like a Pro';
+            else if (stepIndex === 4) titleText = 'Full Call Practice Game Plan';
+            else if (stepIndex === ORDER_2_START_STEP) titleText = 'Order 2 — Live Evaluation';
+            else if (stepIndex === 81) titleText = 'You Are A Champion!';
+            else if (stepIndex === 82) titleText = 'Order Entry Simulator Mastered!';
+            else if (ticketHtml) {
+                if (ticketHtml.includes('CUSTOMER DETAILS')) titleText = 'Customer Details & Verification';
+                else if (ticketHtml.includes('SERVICE METHOD')) titleText = 'Service Method Selection';
+                else if (ticketHtml.includes('ORDER ITEMS')) titleText = 'Order Items Entry';
+                else if (ticketHtml.includes('PAYMENT METHOD')) titleText = 'Payment & Tender';
+            }
+
+            // 4. Topic change steps show the header title. Active ticket steps hide it!
+            const isTopicChange = stepIndex <= 4 || stepIndex === ORDER_2_START_STEP || stepIndex >= totalSteps - 2 || !ticketHtml;
+            if (titleEl) {
+                if (isTopicChange) {
+                    titleEl.style.display = 'block';
+                    if (titleText.trim().toLowerCase() === badgeText.trim().toLowerCase()) {
+                        const strongEl = temp.querySelector('strong');
+                        if (strongEl && strongEl.textContent.trim().length > 3) {
+                            titleText = strongEl.textContent.trim();
+                            strongEl.remove();
+                        } else {
+                            titleText = 'Call Practice & POS Steps';
+                        }
+                    }
+                    titleEl.textContent = titleText;
+                } else {
+                    titleEl.style.display = 'none';
+                    titleEl.textContent = '';
+                }
+            }
+
+            // 5. Clean up any strong tags that match title
+            const strongTags = temp.querySelectorAll('strong');
+            strongTags.forEach(st => {
+                if (st.textContent.trim() === titleText) {
+                    const parent = st.parentElement;
+                    if (parent && parent.tagName === 'P' && parent.textContent.trim() === titleText) {
+                        parent.remove();
+                    } else {
+                        st.remove();
+                    }
+                }
+            });
+
+            // 6. Clean up trailing breaks
+            temp.innerHTML = temp.innerHTML.replace(/(?:<br\s*\/?>\s*)+$/gi, '').trim();
+
+                        if (descEl) descEl.innerHTML = '';
+            if (cardSlot) {
+                let combined = '';
+                const narrative = temp.innerHTML.trim();
+
+                // 1. ANCHOR ORDER TICKET AT THE TOP (directly beneath audio control panel or top)
+                if (ticketHtml) {
+                    combined += ticketHtml;
+                }
+
+                // 2. PRONOUNCED STEP GUIDANCE BELOW THE TICKET
+                if (narrative) {
+                    if (ticketHtml) {
+                        combined += `
+                            <div class="pos-step-guidance-card">
+                                <div class="pos-guidance-header">
+                                    <img src="https://teamwow-assets.pages.dev/image/custom-emojis/Lightbulb.png" onerror="this.src='../image/custom-emojis/Lightbulb.png'" alt="Guidance" class="dominos-emoji" style="width: 16px; height: 16px; object-fit: contain;">
+                                    <span class="pos-guidance-label">STEP GUIDANCE</span>
+                                </div>
+                                <div class="pos-guidance-body">
+                                    ${narrative}
+                                </div>
+                            </div>
+                        `;
+                    } else {
+                        combined += `<div class="pos-step-narrative" style="margin-bottom: 8px; font-family: 'Condensed', sans-serif; font-size: 1rem; line-height: 1.35; color: var(--lava-1100);">${narrative}</div>`;
+                    }
+                }
+                cardSlot.innerHTML = combined;
+
+                // Automatic follow-along scrolling (trainee never gets lost)
+                const contentContainer = document.getElementById('pos-step-content');
+                requestAnimationFrame(() => {
+                    if (contentContainer) contentContainer.scrollTop = contentContainer.scrollHeight;
+                    if (cardSlot) cardSlot.scrollTop = cardSlot.scrollHeight;
+                });
+            }
+        }
+
         function loadStep(stepIndex) {
+            removeVisualMarkers();
+            currentStep = stepIndex;
+            window.currentStep = stepIndex;
+            window.sequence = sequence;
             lastAdvanceStepTime = Date.now();
             currentStepHintRevealed = false;
             currentStepAnswerRevealed = false;
@@ -2599,6 +3045,7 @@
                 const finalStepData = sequence[sequence.length - 1];
                 posImage.src = finalStepData.image; // POS_4.70.png
                 document.querySelectorAll('.hitbox').forEach(hb => hb.style.display = 'none');
+                if (simControlCard) simControlCard.style.display = 'none';
                 audioPanel.style.display = 'none';
                 audioPlayer.pause();
                 endSimulation();
@@ -2613,7 +3060,7 @@
             localStorage.setItem('mod4_stage4_step_' + currentUserId, String(stepIndex));
 
             const stepData = sequence[stepIndex];
-            instructionText.innerHTML = stepData.instruction;
+            renderStepInstruction(stepData, stepIndex);
 
             // Preload next 3 steps in background for instant transitions
             for (let i = 1; i <= 3; i++) {
@@ -2669,19 +3116,53 @@
             const retakeBtn = document.getElementById('retake-order2-btn');
             if (retakeBtn) retakeBtn.style.display = 'none';
 
+            const actionStrip = document.getElementById('pos-action-strip');
+            if (actionStrip) actionStrip.style.display = 'flex';
+            const wsFooter = document.querySelector('.pos-nav-strip');
+            if (wsFooter) wsFooter.style.display = 'flex';
+
             loadStep(ORDER_2_START_STEP);
         };
 
         // --- END SIMULATION & SCORECARD DISPLAY ---
         function endSimulation() {
+            currentStep = sequence.length;
+            if (errorMsg) errorMsg.style.display = 'none';
             const currentUserId = localStorage.getItem('tw_id') || 'guest';
             localStorage.removeItem('mod4_stage4_step_' + currentUserId);
             localStorage.removeItem('mod4_stage4_step');
             // Keep POS_4.70.png (Coach Mike) visible as the final background
             posImage.src = "resources/POS_assets/Stage_4/POS_4.70.png";
 
-            const simCard = document.getElementById('sim-control-card');
-            if (simCard) simCard.style.display = 'none';
+            if (simControlCard) simControlCard.style.display = 'none';
+            audioPanel.style.display = 'none';
+            audioPlayer.pause();
+
+            const badgeEl = document.getElementById('pos-step-badge');
+            const counterEl = document.getElementById('pos-step-counter');
+            const fillEl = document.getElementById('pos-progress-fill');
+            const titleEl = document.getElementById('pos-step-title');
+            const descEl = document.getElementById('pos-step-desc');
+            const actionEl = document.getElementById('pos-action-instruction');
+
+            if (badgeEl) {
+                badgeEl.textContent = 'EVALUATION CERTIFIED';
+                badgeEl.className = 'pos-step-badge badge-live';
+            }
+            if (counterEl) counterEl.textContent = `STEP ${sequence.length} OF ${sequence.length}`;
+            if (fillEl) fillEl.style.width = '100%';
+            if (titleEl) titleEl.textContent = 'Order Entry Certified!';
+            if (descEl) descEl.innerHTML = '';
+            if (actionEl) actionEl.innerHTML = 'Outstanding work! Click Save & Return to Day 1 to complete Module 4.';
+            const actionStrip = document.getElementById('pos-action-strip');
+            if (actionStrip) actionStrip.style.display = 'none';
+
+            const wsFooter = document.querySelector('.pos-nav-strip');
+            if (wsFooter) wsFooter.style.display = 'none';
+            if (instructionText) instructionText.style.paddingBottom = '0px';
+
+            const errEl = document.getElementById('error-message');
+            if (errEl) errEl.style.display = 'none';
 
             const metrics = calculateScorecard();
             const mins = Math.floor(metrics.timeSpentSeconds / 60);
@@ -2689,9 +3170,10 @@
             const formattedTime = `${mins}m ${secs}s`;
 
             instructionText.innerHTML = `
-                <p style='font-size: 0.85rem; color: #8085a6; margin-bottom: 4px; text-transform: uppercase;'>Stage 4 Mastered</p>
-                <h3 style="margin-top: 0; color: #27ae60;">🎉 Order Entry Certified!</h3>
-                <p>Outstanding job tackling the live order rush in Stage 4!</p>
+                <div style="text-align: center; margin-bottom: 4px;">
+                    <img src="https://teamwow-assets.pages.dev/image/custom-emojis/celebration_popper.png" onerror="this.src='../image/custom-emojis/celebration_popper.png'" style="width: 34px; height: 34px; object-fit: contain;" alt="Celebration">
+                    <p style="font-family: 'Condensed', sans-serif; font-size: 0.95rem; color: var(--lava-1100); margin: 0;">Outstanding job tackling the live order rush in Stage 4!</p>
+                </div>
                 
                 <div class="scorecard-card">
                     <div class="scorecard-header">
@@ -2730,8 +3212,8 @@
                         <strong>${trainerAssistsUsed} (${trainerAssistsUsed * 5}% deduction)</strong>
                     </div>` : ''}
                     ${trainerPinAbuseFlag ? `
-                    <div style="background: rgba(231, 76, 60, 0.1); border-left: 3px solid #e74c3c; padding: 6px 10px; margin-top: 8px; border-radius: 4px; font-size: 0.8rem; color: #c0392b; text-align: left;">
-                        ⚠️ <strong>Watchdog Alert:</strong> Excessive Trainer PIN usage was flagged and logged for management audit.
+                    <div style="background: var(--red-soft-bg); border-left: 4px solid var(--brand-red); padding: 6px 10px; margin-top: 6px; border-radius: 4px; font-size: 0.8rem; color: var(--dark-red); text-align: left;">
+                        <img src="https://teamwow-assets.pages.dev/image/custom-emojis/caution_red.png" onerror="this.src='../image/custom-emojis/caution_red.png'" alt="Caution" class="dominos-emoji" style="width: 14px; height: 14px; object-fit: contain; vertical-align: -2px;"> <strong>Watchdog Alert:</strong> Excessive Trainer PIN usage was flagged and logged for management audit.
                     </div>` : ''}
                     <div class="scorecard-metric">
                         <span>⏸️ Holds Placed:</span>
@@ -2744,75 +3226,47 @@
                     <div class="scorecard-stars">${metrics.stars}</div>
                     <div class="scorecard-grade">Rating: ${metrics.grade}</div>
                 </div>
-                <div style="display: flex; gap: 10px; margin-top: 14px; flex-wrap: wrap;">
-                    <button type="button" id="retake-order2-btn" onclick="retakeOrder2()" class="btn btn-outline" style="flex: 1; min-width: 200px; padding: 0.7rem 1.2rem; font-family: 'OneDotCd-Bold'; border: 2px solid var(--brand-blue); color: var(--brand-blue); border-radius: 25px; cursor: pointer; background: white;">
-                        🔄 Retake Evaluation (Order 2)
+                <div style="display: flex; gap: 8px; margin-top: 8px; flex-wrap: wrap;">
+                    <button type="button" id="retake-order2-btn" onclick="retakeOrder2()" class="btn btn-outline" style="flex: 1; min-width: 160px; padding: 0.6rem 1rem; font-family: 'Subhead1'; font-size: 1rem; border: 2px solid var(--brand-blue); color: var(--brand-blue); border-radius: 25px; cursor: pointer; background: var(--crust-base); transition: all 0.2s ease;">
+                        🔄 Retake Evaluation
                     </button>
-                    <button type="button" id="finish-sim-btn" class="btn" style="flex: 1; min-width: 200px; padding: 0.7rem 1.2rem; font-family: 'OneDotCd-Bold'; background: #27ae60; color: white; border: none; border-radius: 25px; cursor: pointer;">
+                    <button type="button" id="finish-sim-save-btn" class="btn btn-primary" style="flex: 1; min-width: 160px; padding: 0.6rem 1rem; font-family: 'Subhead1'; font-size: 1rem; background: var(--brand-red); color: white; border: none; border-radius: 25px; cursor: pointer; box-shadow: 0 4px 14px rgba(255, 0, 0, 0.35); transition: background 0.2s ease, transform 0.1s ease;">
                         Save & Return to Day 1
                     </button>
                 </div>
             `;
 
             document.querySelectorAll('.hitbox').forEach(hb => hb.style.display = 'none');
-            if (simControlCard) simControlCard.style.display = 'none';
-            audioPanel.style.display = 'none';
-            audioPlayer.pause();
 
-            const finishBtn = document.getElementById('finish-sim-btn');
-            if (finishBtn) {
-                finishBtn.onclick = function () {
-                    finishBtn.innerText = "Saving Evaluation...";
-                    finishBtn.style.pointerEvents = "none";
-                    finishBtn.style.opacity = "0.5";
+            const saveBtn = document.getElementById('finish-sim-save-btn');
+            if (saveBtn) {
+                saveBtn.onclick = function () {
+                    saveBtn.innerText = "Saving Evaluation...";
+                    saveBtn.style.pointerEvents = "none";
+                    saveBtn.style.opacity = "0.5";
 
                     sendProgressUpdate('Day 1 Mod 4', 'Completed');
                     localStorage.setItem('mod4_complete', 'true');
 
                     setTimeout(() => {
-                        window.location.href = 'lms_dashboard.html#day1';
-                    }, 1500);
+                        if (window.parent && window.parent !== window) {
+                            window.parent.location.hash = '';
+                        } else {
+                            window.location.href = '/wow_way_day1.html';
+                        }
+                    }, 1200);
                 };
             }
         }
 
         function goBack() {
             if (currentStep > 0) {
+                removeVisualMarkers();
                 currentStep--;
                 loadStep(currentStep);
             }
         }
 
-        document.addEventListener("DOMContentLoaded", function () {
-            if (localStorage.getItem('tw_admin_mode') === 'true') {
-                const headerRight = document.querySelector('header > div:last-child');
-                if (headerRight) {
-                    const select = document.createElement('select');
-                    select.style.cssText = "background: #ffc107; color: #000; border: none; border-radius: 20px; padding: 0.3rem 0.8rem; font-family: 'OneDotCd-Bold'; font-size: 0.9rem; cursor: pointer;";
-                    select.onchange = function () { window.location.href = this.value; };
-
-                    const currentFile = window.location.pathname.split('/').pop() || 'POS_Simulator_Stage_4.html';
-
-                    const stages = [
-                        { file: 'POS_Simulator_Stage_0.html', label: '👑 Stage 0 (Tutorial)' },
-                        { file: 'POS_Simulator_Stage_1.html', label: '👑 Stage 1 (Basic Order)' },
-                        { file: 'POS_Simulator_Stage_2.html', label: '👑 Stage 2 (Advanced)' },
-                        { file: 'POS_Simulator_Stage_3.html', label: '👑 Stage 3 (Phone Orders)' },
-                        { file: 'POS_Simulator_Stage_4.html', label: '👑 Stage 4 (Evaluation)' }
-                    ];
-
-                    stages.forEach(st => {
-                        const opt = document.createElement('option');
-                        opt.value = st.file;
-                        opt.textContent = st.label;
-                        if (currentFile.includes(st.file)) opt.selected = true;
-                        select.appendChild(opt);
-                    });
-
-                    headerRight.appendChild(select);
-                }
-            }
-        });
     </script>
 
     <!-- PHONE DEFINITION POPUP MODAL -->
@@ -2845,7 +3299,7 @@
                 <input type="password" id="trainer-pin-input" maxlength="4" placeholder="••••"
                     style="width: 130px; font-size: 1.8rem; text-align: center; letter-spacing: 8px; padding: 6px 12px; border: 2px solid var(--med-blue); border-radius: 8px; font-family: monospace; outline: none;">
                 <div id="trainer-pin-error"
-                    style="display: none; color: #e74c3c; font-size: 0.8rem; font-weight: 700; margin-top: 6px;">Invalid
+                    style="display: none; color: var(--brand-red); font-size: 0.8rem; font-weight: 700; margin-top: 6px;">Invalid
                     PIN. Enter 4-digit trainer code.</div>
             </div>
             <div style="display: flex; gap: 8px;">

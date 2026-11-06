@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PULSE Processing Modal</title>
+<style>
+  /* ============================================================
+     PULSE "Please Wait" modal — standalone preview
+     All values are tokens (--pulse-*) so they can move into the
+     master stylesheet later without hunting through rules.
+     ============================================================ */
+  :root {
+    /* Frame */
+    --pulse-frame-outer:   #000000;   /* thin dark outer edge */
+    --pulse-frame-bevel:   #f2f6f8;   /* light inner bevel line */
+    --pulse-frame-radius:  3px;
+
+    /* Header band */
+    --pulse-header-top:    #6db3e2;
+    --pulse-header-mid:    #3f8dca;
+    --pulse-header-bottom: #2c72b0;
+    --pulse-header-height: 19%;       /* share of total box height */
+
+    /* Body */
+    --pulse-body-light:    #1b4f8c;
+    --pulse-body-base:     #0f3b70;
+    --pulse-body-dark:     #0a2c58;
+
+    /* Pulse line + text */
+    --pulse-line:          #f4f8fb;
+    --pulse-text:          #f4f8fb;
+    --pulse-font-title:    Arial, Helvetica, sans-serif;  /* swap for the matched face */
+    --pulse-title-size:    4.3cqw;    /* scales with the box width */
+
+    /* Preview page only */
+    --preview-bg:          #d3c98f;   /* PULSE tan panel color */
+  }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    display: grid;
+    place-items: center;
+    background: var(--preview-bg);
+    padding: 16px;
+    box-sizing: border-box;
+  }
+
+  /* ---------- The modal ---------- */
+  .pulse-modal {
+    container-type: inline-size;
+    position: relative;
+    width: min(100%, 900px);
+    aspect-ratio: 1140 / 670;
+    border-radius: var(--pulse-frame-radius);
+    background: var(--pulse-frame-outer);
+    padding: 4px;                     /* outer dark edge */
+    box-sizing: border-box;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.45);
+  }
+
+  .pulse-modal__inner {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    border: 2px solid var(--pulse-frame-bevel);
+    border-radius: calc(var(--pulse-frame-radius) - 2px);
+    box-sizing: border-box;
+    overflow: hidden;
+    background:
+      radial-gradient(ellipse 70% 60% at 30% 55%,
+        var(--pulse-body-light) 0%,
+        var(--pulse-body-base) 55%,
+        var(--pulse-body-dark) 100%);
+    box-shadow: inset 0 0 0 2px rgba(0, 0, 0, 0.35);
+  }
+
+  /* Light blue band across the top, with the faint dot texture */
+  /* Light textured strip running down the left edge */
+  .pulse-modal__inner::before {
+    content: "";
+    position: absolute;
+    inset: 0 auto 0 0;
+    width: 1.8%;
+    z-index: 1;
+    pointer-events: none;
+    background:
+      repeating-linear-gradient(180deg,
+        rgba(255, 255, 255, 0.18) 0 1px,
+        transparent 1px 3px),
+      linear-gradient(90deg,
+        rgba(150, 200, 235, 0.55),
+        rgba(150, 200, 235, 0));
+  }
+
+  .pulse-modal__header {
+    position: absolute;
+    inset: 0 0 auto 0;
+    height: var(--pulse-header-height);
+    background:
+      radial-gradient(rgba(255, 255, 255, 0.10) 1px, transparent 1.4px) 0 0 / 6px 6px,
+      linear-gradient(90deg,
+        rgba(0, 0, 0, 0.12) 0%,
+        rgba(255, 255, 255, 0.18) 50%,
+        rgba(255, 255, 255, 0.06) 100%),
+      linear-gradient(180deg,
+        var(--pulse-header-top) 0%,
+        var(--pulse-header-mid) 60%,
+        var(--pulse-header-bottom) 100%);
+  }
+
+  /* Heartbeat line: spikes at the left, then runs flat along the band's edge */
+  .pulse-modal__line {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: auto;
+    display: block;
+    overflow: visible;
+    filter: drop-shadow(0 1px 1px rgba(0, 0, 0, 0.35));
+  }
+
+  .pulse-modal__title {
+    position: absolute;
+    left: 3.6%;
+    top: 30%;
+    margin: 0;
+    font-family: var(--pulse-font-title);
+    font-weight: 700;
+    font-size: var(--pulse-title-size);
+    letter-spacing: 0.01em;
+    color: var(--pulse-text);
+    text-shadow:
+      0 0 2px rgba(0, 0, 0, 0.65),
+      0 0 4px rgba(0, 0, 0, 0.35),
+      0 2px 3px rgba(0, 0, 0, 0.5);
+    white-space: nowrap;
+  }
+</style>
+</head>
+<body>
+
+  <div class="pulse-modal" role="alertdialog" aria-live="assertive" aria-label="Please wait: processing payment">
+    <div class="pulse-modal__inner">
+      <div class="pulse-modal__header"></div>
+
+      <!-- viewBox matches the box's proportions, so the line scales without stretching -->
+      <svg class="pulse-modal__line" viewBox="0 0 1140 200" aria-hidden="true">
+        <path
+          d="M 6 196
+             L 26 34
+             L 50 170
+             L 62 122
+             C 68 106, 76 106, 80 118
+             S 90 140, 96 131
+             S 104 116, 110 122
+             S 118 132, 124 128
+             S 132 124, 138 126
+             L 1140 126"
+          fill="none"
+          stroke="var(--pulse-line)"
+          stroke-width="6"
+          stroke-linejoin="round"
+          stroke-linecap="round" />
+      </svg>
+
+      <p class="pulse-modal__title">Please Wait: Processing Payment</p>
+    </div>
+  </div>
+
+</body>
+</html>

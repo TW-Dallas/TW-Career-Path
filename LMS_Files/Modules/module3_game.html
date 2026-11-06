@@ -3,256 +3,725 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Module 3: Menu Matching</title>
+    <title>Game 1: Pizza Matcher</title>
+    <link rel="icon" type="image/png" href="../../image/tile_blue.png">
     
-    <!-- LINK TO GLOBAL CSS -->
+    <!-- MASTER BRAND CDN & LOCAL FOUNDATIONS -->
+    <link rel="stylesheet" href="https://teamwow-assets.pages.dev/brand_master.css">
     <link rel="stylesheet" href="../Globals/LMS_Global_Styles.css">
-    <script src="../Globals/lms_feedback.js"></script>
+    <script src="../Globals/lms_feedback.js?v=20261007a" defer></script>
 
     <style>
-        /* Game-specific styles only */
-        .game-container {
+        /* Zero-scroll desktop locked viewport */
+        html, body {
+            height: 100vh;
+            max-height: 100vh;
+            margin: 0;
+            padding: 0;
+            background-color: var(--crust-light);
             display: flex;
             flex-direction: column;
-            gap: 12px; 
-            width: 100%;
-            max-width: 1320px; 
-            margin: 0 auto; 
+            overflow: hidden;
+            box-sizing: border-box;
+            font-family: 'Compact', 'OneDotCd', sans-serif;
+            color: var(--crust-burnt);
         }
+
+        /* Adaptive fallback for very small mobile screens */
+        @media (max-height: 480px), (max-width: 600px) {
+            html, body {
+                height: auto;
+                max-height: none;
+                overflow-y: auto;
+            }
+            .classroom-body {
+                overflow-y: auto !important;
+            }
+        }
+
+        /* Classroom Frame Parity with Module 3 & Lobby */
+        .classroom-main {
+            flex: 1 1 auto;
+            min-height: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 10px 16px;
+            overflow: hidden;
+            box-sizing: border-box;
+        }
+
+        .classroom-card {
+            width: 100%;
+            max-width: 1180px;
+            height: 100%;
+            max-height: 100%;
+            min-height: 0;
+            background: var(--crust-base);
+            border: 2px solid var(--crust-dark);
+            border-radius: 14px;
+            box-shadow: 0 10px 30px rgba(71, 43, 16, 0.18), 0 2px 8px rgba(71, 43, 16, 0.10);
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            box-sizing: border-box;
+        }
+
+        .classroom-body {
+            flex: 1 1 auto;
+            min-height: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: flex-start;
+            padding: 10px 20px 6px;
+            overflow: hidden;
+            box-sizing: border-box;
+            width: 100%;
+        }
+
+        /* Centered Header Title (1.6rem Parity, Zero Underline) */
+        .slide-center-title {
+            font-family: 'Header1', 'PizzaPress', serif;
+            color: var(--brand-blue);
+            font-size: 1.6rem;
+            margin: 0 0 2px 0;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            text-align: center;
+            line-height: 1.15;
+            flex-shrink: 0;
+            border-bottom: none !important;
+            padding-bottom: 0 !important;
+        }
+
+        .round-subtitle {
+            font-family: 'Subhead1', sans-serif;
+            font-size: 0.95rem;
+            color: var(--crust-deep);
+            text-transform: uppercase;
+            letter-spacing: 0.6px;
+            margin: 0 0 4px 0;
+            text-align: center;
+        }
+
+        .game-instruction-pill {
+            font-family: 'Compact', sans-serif;
+            font-size: 0.90rem;
+            color: var(--crust-burnt);
+            background: var(--crust-light);
+            border: 1.5px solid var(--crust-med);
+            border-radius: 20px;
+            padding: 4px 16px;
+            margin-bottom: 8px;
+            text-align: center;
+            flex-shrink: 0;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            transition: all 0.25s ease;
+        }
+
+        .skip-timer-btn {
+            background: var(--brand-blue);
+            color: #ffffff;
+            border: none;
+            border-radius: 12px;
+            padding: 2px 10px;
+            font-family: 'Subhead1', sans-serif;
+            font-size: 0.82rem;
+            cursor: pointer;
+            transition: background 0.15s ease, transform 0.15s ease;
+            display: inline-flex;
+            align-items: center;
+            line-height: 1.2;
+        }
+
+        .skip-timer-btn:hover {
+            background: var(--dark-blue);
+            transform: scale(1.04);
+        }
+
+        /* Game Board Area */
+        .game-board {
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            flex: 1 1 auto;
+            min-height: 0;
+            box-sizing: border-box;
+            justify-content: space-between;
+        }
+
+        /* 4 Pizza Drop Columns */
         .drop-zones {
             display: flex;
             justify-content: space-between;
-            gap: 12px; 
+            align-items: stretch;
+            gap: 12px;
             width: 100%;
+            flex: 1 1 auto;
+            min-height: 0;
         }
+
         .column-wrapper {
-            display: flex; 
-            flex-direction: column; 
-            align-items: center; 
-            flex: 1 1 0; 
-            min-width: 0; 
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: flex-start;
+            flex: 1 1 0;
+            min-width: 0;
             cursor: pointer;
             border-radius: 12px;
-            padding: 4px 6px;
-            transition: background-color 0.2s ease, transform 0.15s ease;
+            padding: 8px 8px;
+            background: rgba(254, 250, 246, 0.7);
+            border: 1.5px solid var(--crust-med);
+            transition: background-color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+            box-sizing: border-box;
         }
+
         .column-wrapper:hover {
-            background-color: rgba(0, 100, 145, 0.04);
-        }
-        .column-wrapper.drag-over .drop-zone,
-        .drop-zone.drag-over {
-            border-color: var(--brand-blue);
             background-color: var(--crust-light);
-            transform: scale(1.02);
+            border-color: var(--brand-blue);
+            box-shadow: 0 4px 14px rgba(0, 144, 226, 0.12);
         }
+
+        .column-wrapper.matched {
+            border-color: var(--brand-blue);
+            background-color: #ffffff;
+            box-shadow: 0 2px 8px rgba(0, 144, 226, 0.08);
+        }
+
+        .pizza-img-wrap {
+            width: 100%;
+            height: clamp(72px, 13.5vh, 138px);
+            flex: 0 0 clamp(72px, 13.5vh, 138px);
+            margin-bottom: 2px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: transparent;
+        }
+
+        .pizza-img-wrap img {
+            max-width: 100%;
+            max-height: 100%;
+            width: auto;
+            height: auto;
+            object-fit: contain;
+            display: block;
+            pointer-events: none;
+            user-select: none;
+            filter: drop-shadow(0 4px 10px rgba(71, 43, 16, 0.22));
+            transition: transform 0.2s ease;
+        }
+
+        .column-wrapper:hover .pizza-img-wrap img {
+            transform: scale(1.04);
+        }
+
+        .pizza-name-title {
+            color: var(--dark-blue);
+            pointer-events: none;
+            margin: 2px 0 3px 0;
+            font-family: 'Subhead1', sans-serif;
+            font-size: clamp(0.90rem, 1.1vw, 1.12rem);
+            text-align: center;
+            line-height: 1.15;
+            min-height: 1.8em;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex: 0 0 auto;
+            letter-spacing: 0.3px;
+            width: 100%;
+        }
+
         .drop-zone {
             width: 100%;
-            background: white;
-            border: 3px dashed #ccc;
+            background: #ffffff;
+            border: 2px dashed var(--crust-dark);
             border-radius: 10px;
-            padding: 8px 10px; 
+            padding: 6px;
             text-align: center;
-            min-height: 82px; 
+            flex: 1 1 auto;
+            min-height: 72px;
             display: flex;
             flex-direction: column;
             align-items: center;
             justify-content: center;
-            box-sizing: border-box; 
-            box-shadow: 0 3px 5px rgba(0,0,0,0.05);
-            transition: all 0.25s ease;
+            box-sizing: border-box;
+            box-shadow: inset 0 1px 3px rgba(71, 43, 16, 0.04);
+            margin-top: 4px;
+            overflow: hidden;
+            transition: border-color 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
         }
-        .drop-zone.correct {
-            border: 3px solid var(--brand-blue);
-            background-color: var(--crust-light);
-        }
-        .drop-zone .draggable-pill {
-            animation: smoothSnapIn 0.35s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-            box-shadow: 0 2px 5px rgba(0,0,0,0.15);
-        }
-        @keyframes smoothSnapIn {
-            0% {
-                opacity: 0;
-                transform: translateY(14px) scale(0.92);
-            }
-            60% {
-                opacity: 1;
-                transform: translateY(-2px) scale(1.02);
-            }
-            100% {
-                opacity: 1;
-                transform: translateY(0) scale(1);
-            }
-        }
-        .draggables {
-            display: flex;
-            justify-content: center;
-            flex-wrap: wrap;
-            gap: 10px; 
-            padding: 10px 14px; 
-            background: white;
-            border-radius: 10px;
-            box-shadow: 0 3px 5px rgba(0,0,0,0.05);
-            min-height: 56px;
-        }
-        .draggable-pill {
-            background: var(--dark-blue); 
-            color: white;
-            padding: 8px 16px; 
-            border-radius: 18px; 
-            cursor: grab;
+
+        .drop-placeholder {
+            font-size: clamp(0.82rem, 1vw, 0.92rem);
+            font-family: 'Subhead1', sans-serif;
+            color: var(--crust-dark);
+            pointer-events: none;
             user-select: none;
-            font-weight: bold;
-            font-size: 0.85rem; 
-            line-height: 1.3;
-            text-align: center;
-            max-width: 330px; 
-            box-sizing: border-box; 
-            box-shadow: 0 3px 6px rgba(0,0,0,0.18);
-            transition: transform 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
+            line-height: 1.25;
+            letter-spacing: 0.2px;
         }
-        .draggable-pill:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 5px 10px rgba(0,0,0,0.22);
-        }
-        .draggable-pill:active {
-            cursor: grabbing;
-            transform: scale(0.96);
-        }
-        .draggable-pill.dragging {
-            opacity: 0.45;
-            transform: scale(0.95);
-        }
-        .draggable-pill.selected {
-            background: var(--brand-blue);
-            outline: 3px solid #ffc836;
-            outline-offset: 2px;
-            box-shadow: 0 0 14px rgba(0, 144, 226, 0.6), 0 5px 12px rgba(0,0,0,0.22);
-            transform: translateY(-3px) scale(1.03);
-            animation: pulsePill 1.2s infinite alternate ease-in-out;
-        }
-        @keyframes pulsePill {
-            from { box-shadow: 0 0 8px rgba(0, 144, 226, 0.4); }
-            to { box-shadow: 0 0 18px rgba(255, 200, 54, 0.85); }
-        }
-        #success-message {
+
+        .drop-zone.correct .drop-placeholder {
             display: none;
-            text-align: center;
-            margin-top: 20px;
-            animation: fadeIn 0.5s ease;
         }
-        @keyframes fadeIn {
-            from { opacity: 0; transform: translateY(10px); }
-            to { opacity: 1; transform: translateY(0); }
+
+        .column-wrapper.drag-over .drop-zone,
+        .drop-zone.drag-over {
+            border-color: var(--brand-blue);
+            background-color: rgba(0, 144, 226, 0.08);
+            box-shadow: 0 0 8px rgba(0, 144, 226, 0.35);
         }
-        .game-btn {
-            display: inline-block;
-            background: var(--brand-blue);
-            color: white;
-            padding: 0.8rem 2rem;
-            border-radius: 50px;
-            font-family: 'OneDotCd-Bold';
-            text-decoration: none;
-            transition: transform 0.2s;
-            border: none;
-            font-size: 1.1rem;
-            cursor: pointer;
-            margin-top: 20px;
-        }
-        .game-btn:hover {
-            transform: scale(1.05);
+
+        .drop-zone.correct {
+            border: 2px solid var(--brand-blue);
+            background-color: rgba(0, 144, 226, 0.04);
         }
 
         .drop-zone.incorrect-flash {
-            border: 3px solid var(--brand-red) !important;
+            border: 2px solid var(--brand-red) !important;
             background-color: rgba(255, 0, 0, 0.08) !important;
             animation: shakeRed 0.3s ease-out;
         }
 
         @keyframes shakeRed {
             0%, 100% { transform: translateX(0); }
-            20%, 60% { transform: translateX(-6px); }
-            40%, 80% { transform: translateX(6px); }
+            20%, 60% { transform: translateX(-5px); }
+            40%, 80% { transform: translateX(5px); }
+        }
+
+        /* Draggable Tray (Single Row 4-Pill Alignment) */
+        /* Draggable Tray (Single Row 4-Pill Alignment matching columns above) */
+        .draggables-tray {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            align-items: stretch;
+            gap: 12px;
+            padding: 6px 8px;
+            background: var(--crust-light);
+            border: 1.5px solid var(--crust-med);
+            border-radius: 12px;
+            min-height: clamp(68px, 11.5vh, 90px);
+            height: clamp(68px, 11.5vh, 90px);
+            flex: 0 0 auto;
+            box-sizing: border-box;
+            width: 100%;
+        }
+
+        .tray-slot {
+            display: flex;
+            align-items: stretch;
+            justify-content: center;
+            min-width: 0;
+            height: 100%;
+            width: 100%;
+            box-sizing: border-box;
+        }
+
+        .tray-slot.empty {
+            border: 1.5px dashed var(--crust-dark);
+            border-radius: 10px;
+            background: rgba(254, 250, 246, 0.45);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .tray-slot.empty::after {
+            content: "Matched ✓";
+            font-family: 'Subhead2', sans-serif;
+            font-size: 0.82rem;
+            color: var(--brand-blue);
+            opacity: 0.8;
+            letter-spacing: 0.3px;
+        }
+
+        .draggable-pill {
+            background: var(--dark-blue);
+            color: #ffffff;
+            padding: 6px 10px;
+            border-radius: 10px;
+            border: 2px solid transparent;
+            cursor: grab;
+            user-select: none;
+            font-family: 'Compact', sans-serif;
+            font-size: clamp(0.78rem, 0.95vw, 0.88rem);
+            line-height: 1.24;
+            text-align: center;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-sizing: border-box;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.18);
+            transition: transform 0.15s ease, box-shadow 0.15s ease, background 0.15s ease, border-color 0.15s ease;
+        }
+
+        .draggable-pill:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.22);
+            background: var(--med-blue);
+        }
+
+        .draggable-pill:active {
+            cursor: grabbing;
+            transform: scale(0.97);
+        }
+
+        .draggable-pill.dragging {
+            opacity: 0.45;
+            transform: scale(0.96);
+        }
+
+        .draggable-pill.selected {
+            background: var(--brand-blue);
+            border-color: #ffc836;
+            box-shadow: 0 0 12px rgba(0, 144, 226, 0.6);
+            transform: translateY(-2px);
+            animation: pulsePill 1.2s infinite alternate ease-in-out;
+        }
+
+        @keyframes pulsePill {
+            from { box-shadow: 0 0 6px rgba(0, 144, 226, 0.4); }
+            to { box-shadow: 0 0 14px rgba(255, 200, 54, 0.85); }
+        }
+
+        .drop-zone .draggable-pill {
+            animation: smoothFadeIn 0.2s ease forwards;
+            background: var(--dark-blue);
+            font-size: clamp(0.78rem, 0.95vw, 0.88rem);
+            line-height: 1.24;
+            padding: 6px 8px;
+            max-width: 100%;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            box-sizing: border-box;
+            border-radius: 6px;
+            box-shadow: none;
+            cursor: default;
+        }
+
+        @keyframes smoothFadeIn {
+            0% { opacity: 0; }
+            100% { opacity: 1; }
+        }
+
+        /* Start Screen Overlay */
+        .start-overlay {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 0 1.2rem;
+            box-sizing: border-box;
+            margin: auto 0;
+            width: 100%;
+            animation: fadeIn 0.25s ease-out;
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+        /* Round Transition Card */
+        #round-transition {
+            display: none;
+            text-align: center;
+            margin: auto;
+            padding: 1.5rem;
+            background: var(--crust-light);
+            border: 2px solid var(--crust-med);
+            border-radius: 12px;
+            box-shadow: 0 4px 14px rgba(71, 43, 16, 0.10);
+            max-width: 440px;
+        }
+
+        /* Success Card / Scorecard */
+        #success-message {
+            display: none;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            margin: auto;
+            padding: 0.4rem 1.2rem;
+            animation: fadeIn 0.3s ease;
+            width: 100%;
+            box-sizing: border-box;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(8px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .stats-summary-card {
+            background: #ffffff;
+            border: 2px solid var(--crust-med);
+            border-radius: 12px;
+            padding: 0.75rem 1.4rem;
+            margin: 6px auto 12px auto;
+            text-align: left;
+            box-sizing: border-box;
+            width: 100%;
+            max-width: 420px;
+            box-shadow: 0 4px 12px rgba(71, 43, 16, 0.05);
+        }
+
+        .stat-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 6px 0;
+            font-family: 'Compact', sans-serif;
+            font-size: 1.05rem;
+            border-bottom: 1px dashed var(--crust-med);
+        }
+
+        .stat-row.total-row {
+            border-top: 2px solid var(--brand-blue);
+            border-bottom: none;
+            padding-top: 10px;
+            margin-top: 4px;
+            font-family: 'Subhead1', sans-serif;
+            font-size: 1.2rem;
+            color: var(--brand-blue);
+        }
+
+        /* Classroom Card Footer */
+        .classroom-card-footer {
+            flex-shrink: 0;
+            padding: 10px 24px;
+            background: var(--crust-light);
+            border-top: 2px solid var(--crust-med);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-sizing: border-box;
+        }
+
+        .btn-pill-red {
+            background: var(--brand-red);
+            color: #ffffff;
+            border: none;
+            border-radius: var(--radius-pill);
+            padding: 8px 24px;
+            font-family: 'Subhead1', sans-serif;
+            font-size: 1rem;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            box-shadow: 0 3px 8px rgba(255, 0, 0, 0.28);
+            transition: all 0.2s ease;
+        }
+
+        .btn-pill-red:hover {
+            background: var(--dark-red);
+            transform: translateY(-1px);
+            box-shadow: 0 4px 12px rgba(145, 0, 0, 0.35);
+        }
+
+        .btn-pill-blue {
+            background: var(--brand-blue);
+            color: #ffffff;
+            border: none;
+            border-radius: var(--radius-pill);
+            padding: 8px 24px;
+            font-family: 'Subhead1', sans-serif;
+            font-size: 1rem;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            box-shadow: 0 3px 8px rgba(0, 144, 226, 0.28);
+            transition: all 0.2s ease;
+        }
+
+        .btn-pill-blue:hover {
+            background: var(--dark-blue);
+            transform: translateY(-1px);
+        }
+
+        .btn-pill-outline {
+            background: transparent;
+            color: var(--crust-burnt);
+            border: 1.5px solid var(--crust-dark);
+            border-radius: var(--radius-pill);
+            padding: 8px 20px;
+            font-family: 'Subhead1', sans-serif;
+            font-size: 0.95rem;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            transition: all 0.2s ease;
+        }
+
+        .btn-pill-outline:hover {
+            border-color: var(--brand-blue);
+            color: var(--brand-blue);
+            background: rgba(0, 144, 226, 0.05);
         }
     </style>
 </head>
-<body style="background-color: var(--crust-light);">
+<body>
 
-    <!-- UNIFIED MODULE BRAND NAVBAR -->
-    <header style="background: linear-gradient(135deg, var(--dark-blue), var(--brand-blue)); border-bottom: 4px solid var(--brand-red); padding: 0.8rem 2rem; display: flex; justify-content: space-between; align-items: center; position: sticky; top: 0; z-index: 100; box-shadow: 0 2px 4px rgba(0,0,0,0.1);">
-        <div style="display: flex; align-items: center; gap: 20px;">
-            <img src="../../New_Logo_v2.png" alt="Team Wow Logo" style="height: 35px; width: auto; user-select: none;">
-            <a href="module3_game_lobby.html" class="back-link" style="color: var(--crust-base); text-decoration: none; font-family: 'OneDotCd-Bold'; font-size: 1.05rem; opacity: 0.85; transition: opacity 0.2s; display: inline-flex; align-items: center; gap: 6px;" onmouseover="this.style.opacity='1'" onmouseout="this.style.opacity='0.85'">
-                &#8592; Back to Game Lobby
-            </a>
-        </div>
-        
-        <div style="display: flex; align-items: center; gap: 15px;">
-            <span style="font-family: 'OneDotCd-Bold'; font-size: 1.1rem; color: var(--crust-base); text-transform: uppercase; letter-spacing: 0.5px;">Module 3: Pizza Matcher</span>
-            <span id="step-counter" style="background: rgba(254, 250, 246, 0.15); color: var(--crust-base); padding: 0.3rem 0.8rem; border-radius: 20px; font-family: 'OneDotCd-Bold'; font-size: 0.9rem; border: 1px solid rgba(254, 250, 246, 0.25);">Game 1</span>
+    <!-- STANDARDIZED MASTER CDN HEADER -->
+    <header class="portal-header">
+        <div class="portal-header-inner">
+            <div class="header-left">
+                <a href="../../wow_way_day1.html" class="logo-link" title="Back to Day 1">
+                    <img src="https://teamwow-assets.pages.dev/New_Logo_v2.png" onerror="this.src='../../New_Logo_v2.png'" alt="Team Wow Logo" class="header-logo">
+                </a>
+                <div class="header-titles">
+                    <h1>MODULE 3: PIZZA MATCHER</h1>
+                    <p>DAY 1 TRAINING &bull; <span>GAME 1 OF 4</span></p>
+                </div>
+            </div>
+            
+            <div class="header-actions">
+                <a href="module3_game_lobby.html" class="header-action-btn" title="Return to Arcade Drills">
+                    &#8592; Back to Arcade Drills
+                </a>
+                <button type="button" id="beta-feedback-trigger-custom" class="header-action-btn" onclick="window.openBetaFeedbackModal ? window.openBetaFeedbackModal() : null">
+                    <img src="https://teamwow-assets.pages.dev/image/custom-emojis/support_gear.png" onerror="this.src='../../image/custom-emojis/support_gear.png'" alt="Support" style="width: 14px; height: 14px; object-fit: contain;"> Report Issue
+                </button>
+            </div>
         </div>
     </header>
 
-    <div style="text-align: center; margin-bottom: 12px; margin-top: 14px;">
-        <h1 id="round-title" style="color: var(--dark-blue); font-size: 2.1rem; margin-bottom: 4px; font-family: 'PizzaPress'; text-transform: uppercase;">Module 3: Menu Matching</h1>
-        <p style="font-size: 1.05rem; color: var(--crust-deep); font-family: 'OneDotCd-Bold'; margin: 0 0 3px 0;">Drag ingredients to the pizza, OR click an ingredient and click the pizza to match!</p>
-        <p style="font-size: 0.88rem; color: #666; font-family: 'OneDotCd'; margin: 0;">💡 Tip: You can complete any 3 of the 4 games in the Game Lobby to unlock Module 4.</p>
-    </div>
+    <!-- CLASSROOM CONTAINER (ZERO-SCROLL VIEWPORT) -->
+    <main class="classroom-main">
+        <div class="classroom-card">
+            
+            <div class="classroom-body">
+                <!-- Centered Header Title & Subtitle -->
+                <h2 class="slide-center-title" id="game-main-title">Pizza Matcher</h2>
+                <div class="round-subtitle" id="round-title">Round 1 of 3: Specialty Pizzas</div>
+                <div class="game-instruction-pill" id="instructions-bar">
+                    💡 Drag ingredients to the pizza, OR tap an ingredient then tap the pizza to match!
+                </div>
 
-    <div class="game-container">
-        
-        <!-- DYNAMIC DROP ZONES -->
-        <div class="drop-zones" id="drop-zones-container">
-            <!-- Injected via JavaScript -->
-        </div>
+                <!-- START SCREEN -->
+                <div id="start-panel" class="start-overlay">
+                    <img src="https://teamwow-assets.pages.dev/image/custom-emojis/pizza_matcher.png" 
+                         onerror="this.src='../../image/custom-emojis/pizza_matcher.png'" 
+                         alt="Pizza Matcher" 
+                         style="width: 185px; height: 185px; object-fit: contain; margin: 26px 0 26px 0; filter: drop-shadow(0 6px 14px rgba(71,43,16,0.22));">
+                    <p style="font-size: 1.1rem; max-width: 540px; color: var(--crust-deep); margin: 0 0 24px 0; line-height: 1.45;">
+                        Master 11 Domino's specialty pizza recipes across 3 fast-paced rounds! Match each signature recipe to the right pizza by dragging or tapping.
+                    </p>
+                    <button type="button" class="btn-pill-blue" onclick="startGameChallenge()" style="font-size: 1.1rem; padding: 10px 32px;">
+                        Start Challenge &rarr;
+                    </button>
+                </div>
 
-        <!-- DYNAMIC DRAGGABLES -->
-        <div class="draggables" id="draggable-container">
-            <!-- Injected via JavaScript -->
-        </div>
-    </div>
+                <!-- Main Game Play Viewport -->
+                <div class="game-board hidden" id="active-game-board">
+                    <!-- Dynamic Drop Columns -->
+                    <div class="drop-zones" id="drop-zones-container">
+                        <!-- Populated via JavaScript -->
+                    </div>
 
-    <!-- ROUND TRANSITION MESSAGE -->
-    <div id="round-transition" style="display: none; text-align: center; margin-top: 15px;">
-        <h2 style="color: var(--brand-blue); font-size: 2.1rem; margin-bottom: 8px; font-family: 'PizzaPress';">Round Complete!</h2>
-        <button class="game-btn" onclick="nextRound()" style="background: var(--dark-blue); padding: 0.65rem 2.2rem; font-size: 1.05rem; margin-top: 4px;">Start Next Round</button>
-    </div>
+                    <!-- Dynamic Draggables Tray -->
+                    <div class="draggables-tray" id="draggable-container">
+                        <!-- Populated via JavaScript -->
+                    </div>
+                </div>
 
-<!-- FINAL SUCCESS MESSAGE -->
-    <div id="success-message" style="display: none; text-align: center; margin-top: 30px; animation: fadeIn 0.5s ease;">
-        <h2 style="color: var(--med-blue); font-size: 2.5rem; margin-bottom: 10px; font-family: 'PizzaPress'; text-transform: uppercase;">Perfect Match!</h2>
-        <p style="font-size: 1.2rem; color: var(--crust-deep); font-family: 'OneDotCd-Bold'; margin-bottom: 20px;">You've mastered the specialty pizzas.</p>
-        
-        <div style="background: var(--crust-light); border: 2px solid var(--crust-med); border-radius: 12px; padding: 1.5rem 2.5rem; margin: 15px auto 30px auto; max-width: 320px; text-align: left; box-sizing: border-box;">
-            <div style="display: flex; justify-content: space-between; margin-bottom: 10px; font-family: 'OneDotCd', sans-serif; font-size: 1.1rem;">
-                <span>Accuracy:</span>
-                <strong>11 / 11 Pizza Recipes</strong>
+                <!-- Round Transition Card -->
+                <div id="round-transition">
+                    <h3 style="color: var(--brand-blue); font-family: 'Header2', sans-serif; font-size: 1.6rem; margin: 0 0 6px 0; text-transform: uppercase;">Round Complete!</h3>
+                    <p style="color: var(--crust-deep); font-size: 1rem; margin: 0 0 14px 0;">All recipes in this round matched successfully.</p>
+                    <button type="button" class="btn-pill-blue" onclick="nextRound()">Start Next Round &rarr;</button>
+                </div>
+
+                <!-- Final Success Card -->
+                <div id="success-message">
+                    <img src="https://teamwow-assets.pages.dev/image/custom-emojis/pizza_matcher.png" 
+                         onerror="this.src='../../image/custom-emojis/pizza_matcher.png'" 
+                         alt="Pizza Matcher Champion" 
+                         style="width: 125px; height: 125px; object-fit: contain; margin-bottom: 4px; filter: drop-shadow(0 6px 14px rgba(71,43,16,0.22));">
+                    <h3 style="color: var(--brand-blue); font-family: 'Header2', sans-serif; font-size: 1.65rem; margin: 0 0 2px 0; text-transform: uppercase;">Challenge Complete!</h3>
+                    <p style="font-size: 1rem; color: var(--crust-deep); margin: 0 0 6px 0;">You've mastered all 11 specialty pizza recipes.</p>
+                    
+                    <div class="stats-summary-card">
+                        <div class="stat-row">
+                            <span>Accuracy:</span>
+                            <strong id="final-accuracy">100% (Flawless!)</strong>
+                        </div>
+                        <div class="stat-row">
+                            <span>Total Time:</span>
+                            <strong id="final-time">0.0s</strong>
+                        </div>
+                        <div class="stat-row total-row">
+                            <span>Calculated Score:</span>
+                            <strong id="final-score">0 PTS</strong>
+                        </div>
+                    </div>
+
+                    <div style="display: flex; gap: 12px; justify-content: center; align-items: center; margin-top: 4px;">
+                        <button type="button" class="btn-pill-red" id="btn-finish" onclick="returnToLobby()">
+                            Return to Arcade Drills &rarr;
+                        </button>
+                        <button type="button" class="btn-pill-outline" onclick="location.reload()">
+                            Play Again &#8635;
+                        </button>
+                    </div>
+                </div>
             </div>
-            <div style="display: flex; justify-content: space-between; margin-bottom: 10px; font-family: 'OneDotCd', sans-serif; font-size: 1.1rem;">
-                <span>Total Time:</span>
-                <strong id="final-time">0.0s</strong>
-            </div>
-            <div style="border-top: 2px solid var(--crust-med); padding-top: 10px; display: flex; justify-content: space-between; font-family: 'OneDotCd-Bold', sans-serif; font-size: 1.3rem; color: var(--brand-blue);">
-                <span>Calculated Score:</span>
-                <strong id="final-score">0</strong>
+
+            <!-- Footer Strip -->
+            <div class="classroom-card-footer">
+                <a href="module3_game_lobby.html" class="btn-pill-outline">&larr; Return to Lobby</a>
+                <span style="font-family: 'Subhead1', sans-serif; color: var(--crust-deep); font-size: 0.90rem;" id="drill-progress-indicator">
+                    Round 1 / 3
+                </span>
             </div>
         </div>
+    </main>
 
-        <button class="game-btn" 
-                id="btn-finish" 
-                onclick="returnToLobby()" 
-                style="background: var(--brand-red); cursor: pointer; padding: 1rem 3rem;">
-            Return to Game Lobby
-        </button>    
-    </div>
+    <!-- STANDARDIZED MASTER CDN FOOTER -->
+    <footer class="portal-footer">
+        <div class="portal-footer-inner">
+            <div class="footer-brand">
+                <span class="footer-title">Team Wow &bull; Domino's Pizza</span>
+                <span class="footer-subtitle">The Wow Way Training &amp; Development System</span>
+            </div>
+            <div class="footer-meta">
+                <p class="footer-copy">&copy; 2026 Team Wow, Inc. All rights reserved.</p>
+                <p class="footer-crust-code">Powered by Crust &amp; Code</p>
+            </div>
+        </div>
+    </footer>
 
     <script>
-        // Resolve user identifier
+        // Resolve trainee identity & market
         const userId = localStorage.getItem('tw_id') || 'guest';
+        const userMarket = localStorage.getItem('tw_market') || 'Dallas';
+        const isAdmin = new URLSearchParams(window.location.search).get('admin') === 'true' || localStorage.getItem('tw_admin_mode') === 'true';
 
-        // --- GAME DATA ---
+        // 11 Specialty Pizzas Catalog
         const gameData = [
             {
-                title: "Round 1: Specialty Pizzas (Part 1)",
+                title: "Round 1 of 3: Specialty Pizzas (Part 1)",
                 items: [
                     { id: "extravaganzza", name: "ExtravaganZZa", img: "../resources/Specialty/Extrav.png", desc: "Pepperoni, ham, Italian sausage, beef, onions, green peppers, mushrooms and black olives, all sandwiched between two layers of provolone and cheese." },
                     { id: "meatzza", name: "MeatZZa", img: "../resources/Specialty/Meatzza.png", desc: "Pepperoni, ham, Italian sausage and beef, all sandwiched between two layers of provolone and cheese." },
@@ -261,7 +730,7 @@
                 ]
             },
             {
-                title: "Round 2: Specialty Pizzas (Part 2)",
+                title: "Round 2 of 3: Specialty Pizzas (Part 2)",
                 items: [
                     { id: "ultimate", name: "Ultimate Pepperoni", img: "../resources/Specialty/Ultimate.png", desc: "Two layers of pepperoni sandwiched between provolone, Parmesan-Asiago and cheese, sprinkled with oregano." },
                     { id: "deluxe", name: "The People's Pizza - Deluxe", img: "../resources/Specialty/Deluxe.png", desc: "Pepperoni, Italian sausage, green peppers, mushrooms, onions, provolone and cheese." },
@@ -270,21 +739,20 @@
                 ]
             },
             {
-                title: "Round 3: Specialty Pizzas (Part 3)",
+                title: "Round 3 of 3: Specialty Pizzas (Part 3)",
                 items: [
                     { id: "philly", name: "Philly Cheese Steak", img: "../resources/Specialty/Philly.png", desc: "Steak, onions, green peppers, mushrooms, provolone and American cheese." },
                     { id: "scbr", name: "Spicy Chicken Bacon Ranch", img: "../resources/Specialty/SCBR.png", desc: "Grilled chicken breast, ranch, bacon, jalapeños, provolone, and cheese, finished off with a drizzle of buffalo sauce." },
-                    { id: "spinfeta", name: "Spinach & Feta", img: "../resources/Specialty/SpinFeta.png", desc: "Alfredo sauce, spinach, onions, feta, Parmesan-Asiago, provolone and cheese." },
+                    { id: "spinfeta", name: "Spinach & Feta", img: "../resources/Specialty/SpinFeta.png", desc: "Alfredo sauce, spinach, onions, feta, Parmesan-Asiago, provolone and cheese." }
                 ]
-            },
+            }
         ];
         
         let currentRound = 0;
         let matchedCount = 0;
-
-        // --- RELATIONAL TRACKING STATE ---
-        const moduleStartTime = Date.now(); // Start tracking game duration immediately
-        let userAnswers = {};               // Collects matching pairs as they are correctly dragged
+        let mistakeCount = 0;
+        let moduleStartTime = 0;
+        let userAnswers = {};
 
         function shuffle(array) {
             let currentIndex = array.length, randomIndex;
@@ -304,44 +772,69 @@
             selectedPill = null;
             activeDraggingElement = null;
             const roundData = gameData[roundIndex];
+
             document.getElementById('round-title').innerText = roundData.title;
+            document.getElementById('drill-progress-indicator').innerText = `Round ${roundIndex + 1} / ${gameData.length}`;
+
+            // Reset instructions bar styling
+            const instructionsBar = document.getElementById('instructions-bar');
+            if (instructionsBar) {
+                instructionsBar.innerHTML = '💡 Drag ingredients to the pizza, OR tap an ingredient then tap the pizza to match!';
+                instructionsBar.style.background = 'var(--crust-light)';
+                instructionsBar.style.borderColor = 'var(--crust-med)';
+                instructionsBar.style.color = 'var(--crust-burnt)';
+            }
+
             const dropZonesContainer = document.getElementById('drop-zones-container');
             const draggablesContainer = document.getElementById('draggable-container');
             dropZonesContainer.innerHTML = '';
             draggablesContainer.innerHTML = '';
+
+            // Match grid columns dynamically to round items count (e.g. 4 columns in R1/R2, 3 in R3)
+            draggablesContainer.style.gridTemplateColumns = `repeat(${roundData.items.length}, 1fr)`;
 
             roundData.items.forEach(item => {
                 const col = document.createElement('div');
                 col.className = 'column-wrapper';
                 col.setAttribute('data-pizza', item.id);
                 col.innerHTML = `
-                    <img src="${item.img}" style="width: 95px; height: 95px; border-radius: 50%; pointer-events: none; user-select: none;">
-                    <h3 style="color: var(--dark-blue); pointer-events: none; margin: 4px 0 6px 0; font-family: 'PizzaPress', sans-serif; font-size: 1.05rem;">${item.name}</h3>
-                    <div class="drop-zone" data-pizza="${item.id}"></div>
+                    <div class="pizza-img-wrap">
+                        <img src="${item.img}" alt="${item.name}">
+                    </div>
+                    <div class="pizza-name-title">${item.name}</div>
+                    <div class="drop-zone" data-pizza="${item.id}">
+                        <span class="drop-placeholder">Match Recipe</span>
+                    </div>
                 `;
                 dropZonesContainer.appendChild(col);
             });
 
             const shuffledItems = shuffle([...roundData.items]);
             shuffledItems.forEach(item => {
+                const slot = document.createElement('div');
+                slot.className = 'tray-slot';
+
                 const pill = document.createElement('div');
                 pill.className = 'draggable-pill';
                 pill.setAttribute('draggable', 'true');
                 pill.id = `ing-${item.id}`;
                 pill.setAttribute('data-match', item.id);
                 pill.innerText = item.desc;
-                draggablesContainer.appendChild(pill);
+
+                slot.appendChild(pill);
+                draggablesContainer.appendChild(slot);
             });
             attachEventListeners();
         }
 
-        // Prevents default dragover to allow smooth drops everywhere
+        let wasJustDragging = false;
+
         document.addEventListener("dragover", (e) => {
             e.preventDefault();
         });
 
-        // Clicking outside any card or pill cancels selection
         document.addEventListener("click", (e) => {
+            if (wasJustDragging) return; // Prevent drag release click from clearing selection
             if (!e.target.closest('.draggable-pill') && !e.target.closest('.column-wrapper')) {
                 if (selectedPill) {
                     selectedPill.classList.remove('selected');
@@ -362,8 +855,17 @@
 
             if (targetPizzaId === matchPizzaId) {
                 // Successful Match
+                const placeholder = zone.querySelector('.drop-placeholder');
+                if (placeholder) placeholder.remove();
+
+                const parentSlot = pillElement.closest('.tray-slot');
+                if (parentSlot) {
+                    parentSlot.classList.add('empty');
+                }
+
                 zone.appendChild(pillElement);
                 zone.classList.add('correct');
+                col.classList.add('matched');
                 pillElement.setAttribute('draggable', 'false');
                 pillElement.classList.remove('dragging', 'selected');
                 pillElement.style.cursor = 'default';
@@ -371,13 +873,14 @@
                 if (selectedPill === pillElement) selectedPill = null;
                 matchedCount++;
 
-                const header = col.querySelector('h3');
+                const header = col.querySelector('.pizza-name-title');
                 const itemName = header ? header.innerText : "Unknown Item";
                 userAnswers[itemName] = pillElement.innerText;
 
                 checkWinCondition();
             } else {
-                // Incorrect Flash on both zone and column
+                // Incorrect Flash & Mistake Tracking
+                mistakeCount++;
                 zone.classList.add('incorrect-flash');
                 col.classList.add('incorrect-flash');
                 setTimeout(() => {
@@ -387,42 +890,67 @@
             }
         }
 
+        let lastSelectTime = 0;
+        function togglePillSelection(draggable) {
+            const now = Date.now();
+            if (now - lastSelectTime < 120) return;
+            lastSelectTime = now;
+
+            if (draggable.getAttribute('draggable') === 'false') return;
+
+            if (selectedPill === draggable) {
+                draggable.classList.remove('selected');
+                selectedPill = null;
+            } else {
+                if (selectedPill) selectedPill.classList.remove('selected');
+                selectedPill = draggable;
+                draggable.classList.add('selected');
+            }
+        }
+
         function attachEventListeners() {
             const draggables = document.querySelectorAll('.draggable-pill');
-            const dropTargets = document.querySelectorAll('.column-wrapper, .drop-zone');
+            const dropTargets = document.querySelectorAll('.column-wrapper');
 
             draggables.forEach(draggable => {
-                // Click / Tap to select
                 draggable.addEventListener('click', (e) => {
                     e.stopPropagation();
-                    if (draggable.getAttribute('draggable') === 'false') return;
-
-                    if (selectedPill === draggable) {
-                        draggable.classList.remove('selected');
-                        selectedPill = null;
-                    } else {
-                        if (selectedPill) selectedPill.classList.remove('selected');
-                        selectedPill = draggable;
-                        draggable.classList.add('selected');
-                    }
+                    if (wasJustDragging) return;
+                    togglePillSelection(draggable);
                 });
 
-                // HTML5 Drag
                 draggable.addEventListener('dragstart', (e) => {
+                    wasJustDragging = true;
                     activeDraggingElement = draggable;
                     draggable.classList.add('dragging');
+                    
+                    // Always select this pill so if drag is cancelled or aborted, tap-to-match works immediately
+                    if (selectedPill && selectedPill !== draggable) selectedPill.classList.remove('selected');
+                    selectedPill = draggable;
+                    draggable.classList.add('selected');
+
                     e.dataTransfer.setData('text/plain', draggable.id);
                     e.dataTransfer.effectAllowed = "move";
                 });
 
                 draggable.addEventListener('dragend', () => {
                     draggable.classList.remove('dragging');
-                    setTimeout(() => { activeDraggingElement = null; }, 250);
+                    
+                    // If pill wasn't matched, keep it selected
+                    if (draggable.getAttribute('draggable') !== 'false') {
+                        if (selectedPill && selectedPill !== draggable) selectedPill.classList.remove('selected');
+                        selectedPill = draggable;
+                        draggable.classList.add('selected');
+                    }
+
+                    setTimeout(() => { 
+                        activeDraggingElement = null; 
+                        wasJustDragging = false;
+                    }, 300);
                 });
             });
 
             dropTargets.forEach(target => {
-                // Click to place selected pill
                 target.addEventListener('click', (e) => {
                     if (selectedPill) {
                         e.stopPropagation();
@@ -430,7 +958,6 @@
                     }
                 });
 
-                // Drag & Drop
                 target.addEventListener('dragover', (e) => {
                     e.preventDefault();
                     target.classList.add('drag-over');
@@ -454,75 +981,145 @@
             });
         }
 
+        let countdownInterval = null;
+
         function checkWinCondition() {
             if (matchedCount === gameData[currentRound].items.length) {
                 if (currentRound < gameData.length - 1) {
-                    const dragContainer = document.getElementById('draggable-container');
-                    if (dragContainer) dragContainer.style.display = 'none';
-                    document.getElementById('round-transition').style.display = 'block';
+                    let secondsLeft = 3;
+                    const instructionsBar = document.getElementById('instructions-bar');
+
+                    const updateCountdownBanner = () => {
+                        if (instructionsBar) {
+                            instructionsBar.innerHTML = `
+                                <span>🎉 <strong>Round ${currentRound + 1} Complete!</strong> Next round in <strong>${secondsLeft}s</strong>...</span>
+                                <button type="button" onclick="nextRound()" class="skip-timer-btn" title="Skip Countdown">Next Round &rarr;</button>
+                            `;
+                            instructionsBar.style.background = 'rgba(0, 144, 226, 0.12)';
+                            instructionsBar.style.borderColor = 'var(--brand-blue)';
+                            instructionsBar.style.color = 'var(--dark-blue)';
+                        }
+                    };
+
+                    updateCountdownBanner();
+
+                    if (countdownInterval) clearInterval(countdownInterval);
+                    countdownInterval = setInterval(() => {
+                        secondsLeft--;
+                        if (secondsLeft > 0) {
+                            updateCountdownBanner();
+                        } else {
+                            clearInterval(countdownInterval);
+                            countdownInterval = null;
+                            nextRound();
+                        }
+                    }, 1000);
                 } else {
-                    endGamePlay();
+                    // Final round completion: brief 1.2s beat to admire completed board
+                    const instructionsBar = document.getElementById('instructions-bar');
+                    if (instructionsBar) {
+                        instructionsBar.innerHTML = `<span>🏆 <strong>All Recipes Matched! Loading Drill Results...</strong></span>`;
+                        instructionsBar.style.background = 'rgba(0, 144, 226, 0.12)';
+                        instructionsBar.style.borderColor = 'var(--brand-blue)';
+                        instructionsBar.style.color = 'var(--dark-blue)';
+                    }
+                    setTimeout(() => {
+                        endGamePlay();
+                    }, 1200);
                 }
             }
         }
 
         function nextRound() {
-            const dragContainer = document.getElementById('draggable-container');
-            if (dragContainer) dragContainer.style.display = 'flex';
-            document.getElementById('round-transition').style.display = 'none';
+            if (countdownInterval) {
+                clearInterval(countdownInterval);
+                countdownInterval = null;
+            }
             currentRound++;
             loadRound(currentRound);
         }
 
-function endGamePlay() {
-            // 1. Keep the completed pizza columns, but HIDE only the empty draggable tray
-            const draggableContainer = document.getElementById('draggable-container');
-            if (draggableContainer) draggableContainer.style.display = 'none';
-            
-            // 2. Hide the top header/instructions wrapper to gain vertical screen space
-            const roundTitle = document.getElementById('round-title');
-            if (roundTitle && roundTitle.parentElement) {
-                roundTitle.parentElement.style.display = 'none';
-            }
+        // --- GAME COMPLETION & CLOUDFLARE D1 WRITE ---
+        async function endGamePlay() {
+            // Hide board & transition screens, show success screen
+            document.getElementById('active-game-board').style.display = 'none';
+            document.getElementById('instructions-bar').style.display = 'none';
+            document.getElementById('round-title').style.display = 'none';
+            document.getElementById('round-transition').style.display = 'none';
+            document.getElementById('success-message').style.display = 'flex';
 
-            // 3. SHOW the success card (which now sits beautifully below the completed pizza columns)
-            document.getElementById('success-message').style.display = 'block';
-            
             const elapsedSeconds = ((Date.now() - moduleStartTime) / 1000);
             
-            // Score Formula: 11 matched items * 100 = 1100 base score
-            const totalCorrect = 11;
-            const baseScore = totalCorrect * 100;
-            
-            // Fast bonus: Gives points for finishing faster than 90 seconds
+            // Arcade Scoring Formula:
+            // 11 matched recipes * 100 base (1,100 max base)
+            // -30 PTS deduction per mistake
+            // +300 PTS Flawless Chef bonus if 0 mistakes
+            // Speed Bonus: up to +500 PTS if completed in under 90s
+            const totalPizzas = 11;
+            const baseScore = totalPizzas * 100;
+            const penalty = mistakeCount * 30;
+            const flawlessBonus = (mistakeCount === 0) ? 300 : 0;
             let speedBonus = 0;
             if (elapsedSeconds < 90) {
-                speedBonus = Math.floor((90 - elapsedSeconds) * 20);
+                speedBonus = Math.floor((90 - elapsedSeconds) * 15);
             }
-            
-            const finalScore = baseScore + speedBonus;
-            
-            // Print statistics to DOM
+            const finalScore = Math.max(250, (baseScore - penalty + flawlessBonus + speedBonus));
+
+            // Dynamic Accuracy Calculation
+            const totalAttempts = totalPizzas + mistakeCount;
+            const accuracyPct = Math.round((totalPizzas / totalAttempts) * 100);
+            const missText = mistakeCount === 0 ? 'Flawless!' : `${mistakeCount} ${mistakeCount === 1 ? 'Miss' : 'Misses'}`;
+
+            // Render stats to DOM
+            const accEl = document.getElementById('final-accuracy');
+            if (accEl) accEl.innerText = `${accuracyPct}% (${missText})`;
             document.getElementById('final-time').innerText = `${elapsedSeconds.toFixed(1)}s`;
-            document.getElementById('final-score').innerText = finalScore;
-            
-            // Save state to User-ID scoped keys
+            document.getElementById('final-score').innerText = `${finalScore.toLocaleString()} PTS`;
+
+            // Cache in scoped localStorage
             localStorage.setItem(`tw_${userId}_game1_complete`, 'true');
-            
-            // Set highest score tracking & accumulate active game seconds
             const previousHighScore = parseInt(localStorage.getItem(`tw_${userId}_game1_score`) || '0', 10);
             if (finalScore > previousHighScore) {
                 localStorage.setItem(`tw_${userId}_game1_score`, finalScore);
             }
             const curMod3 = parseInt(localStorage.getItem(`tw_${userId}_mod3_seconds`) || '0', 10);
             localStorage.setItem(`tw_${userId}_mod3_seconds`, curMod3 + Math.round(elapsedSeconds));
+
+            // Write high score immediately to Cloudflare D1
+            if (!isAdmin && userId && userId !== 'guest') {
+                try {
+                    const res = await fetch('/api/lms', {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({
+                            action: 'update',
+                            market: userMarket,
+                            id: userId,
+                            module: 'Day 1 Mod 3',
+                            game1Score: finalScore,
+                            timeSpent: Math.round(elapsedSeconds)
+                        })
+                    });
+                    const data = await res.json();
+                    console.log("⚡ [Cloudflare D1] Game 1 score recorded at edge:", data);
+                } catch (err) {
+                    console.warn("D1 Game 1 score write notice:", err);
+                }
+            }
         }
 
         function returnToLobby() {
             window.location.href = "module3_game_lobby.html";
         }
 
-        window.onload = () => loadRound(currentRound);
+        function startGameChallenge() {
+            moduleStartTime = Date.now();
+            const startPanel = document.getElementById('start-panel');
+            const gameBoard = document.getElementById('active-game-board');
+            if (startPanel) startPanel.classList.add('hidden');
+            if (gameBoard) gameBoard.classList.remove('hidden');
+            loadRound(0);
+        }
     </script>
 </body>
 </html>
