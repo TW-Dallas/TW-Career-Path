@@ -144,7 +144,7 @@
 
                     <div class="pos-dock-actions" id="pos-dock-actions">
                         <button id="btn-request-hint" class="btn btn-hint" onclick="triggerHint()">
-                            <img src="https://teamwow-assets.pages.dev/image/custom-emojis/Lightbulb.png" onerror="this.src=\'../image/custom-emojis/Lightbulb.png\'" alt="Hint" class="dominos-emoji" style="width: 14px; height: 14px; object-fit: contain;"><span>Hint</span>
+                            <img src="https://teamwow-assets.pages.dev/image/custom-emojis/Lightbulb.png" onerror="this.src='../image/custom-emojis/Lightbulb.png'" alt="Hint" class="dominos-emoji" style="width: 14px; height: 14px; object-fit: contain;"><span>Hint</span>
                         </button>
                         <button id="btn-request-answer" class="btn btn-answer" onclick="triggerDirectAnswer()">
                             <img src="https://teamwow-assets.pages.dev/image/custom-emojis/answer.png" onerror="this.src='../image/custom-emojis/answer.png'" alt="Answer" class="dominos-emoji" style="width: 14px; height: 14px; object-fit: contain;"><span>Answer</span>
@@ -342,9 +342,11 @@
                     "hb-qty-8",
                     "hb-qty-9",
                     "hb-phone-0",
+                    "hb-qty-0",
                     "hb-qty-back",
                     "hb-qty-clear",
-                    "hb-phone-OK"
+                    "hb-phone-OK",
+                    "hb-qty-OK"
                 ],
                 "instruction": "<p style='font-size: 0.85rem; color: #8085a6; margin-bottom: 4px; text-transform: uppercase; letter-spacing: 0.05em;'>Order 1</p><div class='pos-ticket' style='margin-bottom: 16px;'><div class='pos-ticket-header'>📋 SERVICE METHOD</div><strong>Method:</strong> Carryout</div>",
                 "audio": { "file": "resources/POS_assets/Stage_4_audio/Example_3_Full.mp3" },
@@ -633,9 +635,11 @@
                     "hb-qty-8",
                     "hb-qty-9",
                     "hb-phone-0",
+                    "hb-qty-0",
                     "hb-qty-back",
                     "hb-qty-clear",
-                    "hb-phone-OK"
+                    "hb-phone-OK",
+                    "hb-qty-OK"
                 ],
                 "instruction": "<p style='font-size: 0.85rem; color: #8085a6; margin-bottom: 4px; text-transform: uppercase; letter-spacing: 0.05em;'>Order 2 — Boss Mode</p><div style='background: rgba(30, 96, 145, 0.08); border-left: 4px solid var(--med-blue); padding: 10px 12px; border-radius: 6px;'><p style='font-size: 0.95rem; font-weight: 700; color: var(--dark-blue); margin-bottom: 3px;'>🎧 Live Customer Call</p><p style='font-size: 0.85rem; color: var(--crust-burnt); margin: 0;'>Listen carefully to the caller and enter their order. Use <strong>Rewind 5s</strong> or <strong>Put on Hold</strong> if needed!</p></div>",
                 "audio": { "file": "resources/POS_assets/Stage_4_audio/Example_4_Full.mp3" },
@@ -2261,6 +2265,7 @@
 
             const now = Date.now();
             if (now - lastAdvanceStepTime < 150) return;
+            lastAdvanceStepTime = now;
 
             const evt = event || window.event;
             if (evt && typeof evt.stopPropagation === 'function') {
@@ -2283,9 +2288,9 @@
 
             // Dual Input (Physical Keyboard Typing + On-Screen Touch Keypad Clicks) on phone entry
             if (stepData && (stepData.activeHitbox === 'hb-phone-entry' || (Array.isArray(stepData.activeHitbox) && stepData.activeHitbox.includes('hb-phone-entry')))) {
-                const inputEl = document.querySelector('#hb-phone-entry .hitbox-text-input');
+                const inputEl = document.querySelector('#hb-phone-entry .hitbox-text-input') || document.querySelector('.hitbox-text-input');
                 if (inputEl) {
-                    if (/^hb-qty-[0-9]$/.test(clickedId) || clickedId === 'hb-phone-0') {
+                    if (/^hb-qty-[0-9]$/.test(clickedId) || clickedId === 'hb-phone-0' || clickedId === 'hb-qty-0') {
                         const digit = clickedId.replace(/[^0-9]/g, '');
                         const rawDigits = inputEl.value.replace(/\D/g, '');
                         if (rawDigits.length < 10) {
@@ -2423,10 +2428,13 @@
         };
 
         function initializeSimulator() {
+            // Bind listeners only to hitboxes that lack an inline onclick to prevent double-firing
             document.querySelectorAll('.hitbox').forEach(hb => {
-                hb.addEventListener('click', function (e) {
-                    advanceStep(this, e);
-                });
+                if (!hb.getAttribute('onclick')) {
+                    hb.addEventListener('click', function (e) {
+                        advanceStep(this, e);
+                    });
+                }
             });
 
             posImage.addEventListener('click', function () {
@@ -2493,7 +2501,7 @@
                 }
             } else if (savedStep !== null) {
                 const targetStep = parseInt(savedStep, 10);
-                if (!isNaN(targetStep) && targetStep > 0 && targetStep < sequence.length - 1) {
+                if (!isNaN(targetStep) && targetStep > 0 && targetStep < sequence.length) {
                     currentStep = targetStep;
                 }
             } else if (order1Done) {
@@ -2550,6 +2558,25 @@
             };
         }
 
+        
+        // Hydrate prior accumulated time from D1 if missing locally (e.g., cross-device)
+        (async function hydrateMod4AccumulatedTime() {
+            try {
+                const curId = localStorage.getItem('tw_id');
+                if (!curId || curId === 'guest') return;
+                const localSec = parseInt(localStorage.getItem('tw_' + curId + '_mod4_seconds') || '0', 10);
+                if (localSec === 0) {
+                    const res = await fetch(`/api/lms?action=getProgress&id=${encodeURIComponent(curId)}&module=Day%201%20Mod%204`);
+                    if (res.ok) {
+                        const data = await res.json();
+                        if (data && data.record && data.record.time_spent > 0) {
+                            localStorage.setItem('tw_' + curId + '_mod4_seconds', String(data.record.time_spent));
+                        }
+                    }
+                }
+            } catch (_) {}
+        })();
+
         function sendProgressUpdate(moduleName, status = 'Completed') {
             if (localStorage.getItem('tw_admin_mode') === 'true') {
                 console.log("[ADMIN MODE] Progress tracking bypassed for executive view.");
@@ -2589,15 +2616,16 @@
                 "Stage 4 Status": status
             };
 
+            // Accumulate active seconds for Module 4 before building payload/URL
+            const curM4 = parseInt(localStorage.getItem('tw_' + id + '_mod4_seconds') || '0', 10);
+            const totalMod4Seconds = curM4 + metrics.timeSpentSeconds;
+            localStorage.setItem('tw_' + id + '_mod4_seconds', totalMod4Seconds);
+
             const answersStr = encodeURIComponent(JSON.stringify(answers));
             // Send standardized database-ready parameters: score, grade, mistakes, timeSpent, status
-            const url = `${AUTH_SCRIPT_URL}?action=update&market=${market}&id=${id}&module=${encodeURIComponent(moduleName)}&timeSpent=${metrics.timeSpentSeconds}&score=${metrics.accuracyScore}&grade=${encodeURIComponent(metrics.grade)}&mistakes=${metrics.stepsWithMistakes}&status=${encodeURIComponent(status)}&answers=${answersStr}`;
+            const url = `${AUTH_SCRIPT_URL}?action=update&market=${market}&id=${id}&module=${encodeURIComponent(moduleName)}&timeSpent=${totalMod4Seconds}&score=${metrics.accuracyScore}&grade=${encodeURIComponent(metrics.grade)}&mistakes=${metrics.stepsWithMistakes}&status=${encodeURIComponent(status)}&answers=${answersStr}`;
 
             console.log("SENDING STAGE 4 EVALUATION DATA: ", url);
-
-            // Accumulate active seconds for Module 4
-            const curM4 = parseInt(localStorage.getItem('tw_' + id + '_mod4_seconds') || '0', 10);
-            localStorage.setItem('tw_' + id + '_mod4_seconds', curM4 + metrics.timeSpentSeconds);
 
             // 1. Mark Module 4 complete and store scorecard for Day 1 Report Card
             localStorage.setItem('mod4_complete', 'true');
@@ -2612,11 +2640,14 @@
                 trainerAssistsUsed: trainerAssistsUsed
             }));
 
-            // 2. Clear saved stage (so clicking Module 4 later starts fresh if re-taken)
+            // 2. Clear saved stage/step markers (so clicking Module 4 later starts fresh if re-taken)
             localStorage.removeItem('mod4_saved_stage');
+            localStorage.removeItem('mod4_saved_step');
+            localStorage.removeItem('mod4_stage4_step_' + id);
+            localStorage.removeItem('mod4_stage4_step');
 
             // Sync directly to Cloudflare D1 edge database
-            fetch('/api/lms', {
+            const d1Sync = fetch('/api/lms', {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify({
@@ -2624,7 +2655,7 @@
                     id: id,
                     market: market,
                     module: moduleName,
-                    timeSpent: metrics.timeSpentSeconds,
+                    timeSpent: totalMod4Seconds,
                     score: metrics.accuracyScore,
                     grade: metrics.grade,
                     mistakes: metrics.stepsWithMistakes,
@@ -2635,6 +2666,7 @@
             }).catch(() => {});
 
             fetch(url, { method: 'GET', credentials: 'omit', keepalive: true }).catch(() => {});
+            return d1Sync;
         }
 
         let imageRetryTimer = null;
@@ -3226,6 +3258,10 @@
                     <div class="scorecard-stars">${metrics.stars}</div>
                     <div class="scorecard-grade">Rating: ${metrics.grade}</div>
                 </div>
+                <div style="background: rgba(0, 92, 145, 0.08); border-left: 4px solid var(--dark-blue); padding: 8px 12px; border-radius: 6px; margin-top: 8px; text-align: left; font-size: 0.86rem; line-height: 1.35; color: var(--crust-deep);">
+                    <strong style="color: var(--dark-blue);">📋 Final Step — Module 5 Sign-Off Required:</strong><br>
+                    Click <strong>Save &amp; Return to Day 1</strong>, open <strong>Module 5</strong>, complete the final check, and <strong>grab a Trainer or Manager</strong> to sign off. Day 1 is not complete until Module 5 is signed off.
+                </div>
                 <div style="display: flex; gap: 8px; margin-top: 8px; flex-wrap: wrap;">
                     <button type="button" id="retake-order2-btn" onclick="retakeOrder2()" class="btn btn-outline" style="flex: 1; min-width: 160px; padding: 0.6rem 1rem; font-family: 'Subhead1'; font-size: 1rem; border: 2px solid var(--brand-blue); color: var(--brand-blue); border-radius: 25px; cursor: pointer; background: var(--crust-base); transition: all 0.2s ease;">
                         🔄 Retake Evaluation
@@ -3240,21 +3276,25 @@
 
             const saveBtn = document.getElementById('finish-sim-save-btn');
             if (saveBtn) {
-                saveBtn.onclick = function () {
+                saveBtn.onclick = async function () {
                     saveBtn.innerText = "Saving Evaluation...";
                     saveBtn.style.pointerEvents = "none";
                     saveBtn.style.opacity = "0.5";
 
-                    sendProgressUpdate('Day 1 Mod 4', 'Completed');
                     localStorage.setItem('mod4_complete', 'true');
+                    try {
+                        const syncPromise = Promise.resolve(sendProgressUpdate('Day 1 Mod 4', 'Completed'));
+                        await Promise.race([
+                            syncPromise,
+                            new Promise(resolve => setTimeout(resolve, 2500))
+                        ]);
+                    } catch (_) {}
 
-                    setTimeout(() => {
-                        if (window.parent && window.parent !== window) {
-                            window.parent.location.hash = '';
-                        } else {
-                            window.location.href = '/wow_way_day1.html';
-                        }
-                    }, 1200);
+                    if (window.parent && window.parent !== window) {
+                        window.parent.location.hash = '';
+                    } else {
+                        window.location.href = '/wow_way_day1.html';
+                    }
                 };
             }
         }
