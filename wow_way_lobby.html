@@ -1697,7 +1697,7 @@
                     </p>
                     <button type="button" class="btn"
                         style="width: 100%; margin: 0; padding: 0.75rem 1.25rem; font-size: 1.05rem;"
-                        onclick="nextStep('tutorial')">
+                        onclick="routeFromProfile()">
                         Yes, Let's Go! →
                     </button>
                     <p style="margin-top: 10px; margin-bottom: 0; font-size: 0.85rem; color: var(--crust-dark); cursor: pointer; text-decoration: underline;"
@@ -3768,7 +3768,8 @@
 
                     if (isAuthorized || isCompleted) {
                         // PIN already authorized (or module previously completed, or Admin): Direct access
-                        const buttonLabel = isCompleted ? rule.reviewText : rule.startText;
+                        const isSavedStage = rule.doneKey === 'mod4_complete' && localStorage.getItem('mod4_saved_stage') !== null;
+                        const buttonLabel = isCompleted ? rule.reviewText : (isSavedStage ? 'Resume Module 4' : rule.startText);
                         if (btn) {
                             btn.outerHTML = `<a href="${rule.targetHash}" class="btn-small" style="background: var(--brand-blue); color: white; border: none; text-decoration: none; display: inline-block;">${buttonLabel}</a>`;
                         }
@@ -3780,6 +3781,7 @@
                     }
                 }
             });
+            if (typeof syncProgressBars === 'function') syncProgressBars();
         }
 
         document.addEventListener("DOMContentLoaded", function () {
@@ -3838,9 +3840,16 @@
         }
 
         function routeFromProfile() {
-            const tutorialDone = localStorage.getItem('tw_tutorial_complete');
+            const hasCompletions = localStorage.getItem('mod1_complete') === 'true' ||
+                                   localStorage.getItem('mod2_complete') === 'true' ||
+                                   localStorage.getItem('mod3_complete') === 'true' ||
+                                   localStorage.getItem('mod4_complete') === 'true' ||
+                                   localStorage.getItem('mod4_saved_stage') !== null;
+            const tutorialDone = localStorage.getItem('tw_tutorial_complete') === 'true';
 
-            if (tutorialDone === 'true') {
+            if (hasCompletions) {
+                nextStep('day1-dashboard');
+            } else if (tutorialDone) {
                 nextStep('gateway');
             } else {
                 nextStep('tutorial');
@@ -4165,6 +4174,10 @@
                         }
 
                         // Load completions (unlocks prerequisite paths; trainer PIN still required for fresh modules)
+                        if ((result.completed && result.completed.length > 0) || (result.inProgress && Object.keys(result.inProgress).length > 0)) {
+                            localStorage.setItem('tw_tutorial_complete', 'true');
+                        }
+
                         if (result.completed && result.completed.length > 0) {
                             result.completed.forEach(modName => {
                                 const m = (modName || '').toLowerCase().trim();
@@ -4189,6 +4202,7 @@
                         // Load in-progress video checkpoints and POS Simulator stages from Cloud Tracking Sheet
                         if (result.inProgress) {
                             if (result.inProgress["day 1 mod 2"]) {
+                                localStorage.setItem('tw_mod2_unlocked', 'true');
                                 const m2Prog = result.inProgress["day 1 mod 2"];
                                 if (m2Prog.completedVideos) {
                                     localStorage.setItem('tw_mod2_completed_videos', JSON.stringify(m2Prog.completedVideos));
@@ -4200,8 +4214,15 @@
                                     localStorage.setItem('tw_' + normalizedId + '_mod2_uniform_parts', JSON.stringify(m2Prog.uniformParts));
                                 }
                             }
+                            if (result.inProgress["day 1 mod 3"]) {
+                                localStorage.setItem('tw_mod3_unlocked', 'true');
+                            }
                             if (result.inProgress["day 1 mod 4"] && result.inProgress["day 1 mod 4"].currentStage !== undefined) {
+                                localStorage.setItem('tw_mod4_unlocked', 'true');
                                 localStorage.setItem('mod4_saved_stage', String(result.inProgress["day 1 mod 4"].currentStage));
+                            }
+                            if (result.inProgress["day 1 mod 5"]) {
+                                localStorage.setItem('tw_mod5_unlocked', 'true');
                             }
                         }
 
