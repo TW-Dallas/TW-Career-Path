@@ -894,16 +894,68 @@ async function handleRequest(context, method) {
             else position = 'Other';
 
             // Check if registrant is an active/registered trainee in employees (never auto-approve trainees as trainers)
+            // + 30-day tenure guardrail against employees.created_at and staffing_records.hire_date
+            const parseHireDateMs = (dStr) => {
+                if (!dStr) return null;
+                const s = String(dStr).trim();
+                if (!s) return null;
+                const num = Number(s);
+                if (!isNaN(num) && num > 30000 && num < 60000) {
+                    return Math.round((num - 25569) * 86400 * 1000);
+                }
+                const datePart = s.split('T')[0].split(' ')[0];
+                if (/^\d{4}-\d{2}-\d{2}$/.test(datePart)) {
+                    const t = Date.parse(datePart + 'T00:00:00Z');
+                    return isNaN(t) ? null : t;
+                }
+                const slashParts = datePart.split('/');
+                if (slashParts.length === 3) {
+                    const m = parseInt(slashParts[0], 10);
+                    const d = parseInt(slashParts[1], 10);
+                    const y = parseInt(slashParts[2], 10);
+                    if (m >= 1 && m <= 12 && d >= 1 && d <= 31 && y >= 1990) {
+                        return Date.UTC(y, m - 1, d);
+                    }
+                }
+                const parsed = Date.parse(s);
+                return isNaN(parsed) ? null : parsed;
+            };
+
             let isEnrolledTrainee = false;
+            let hireMs = null;
             try {
                 const traineeMatch = await db.prepare(`
-                    SELECT id FROM employees
+                    SELECT id, created_at FROM employees
                     WHERE LOWER(id) = LOWER(?)
                        OR (store_num = ? AND LOWER(TRIM(COALESCE(first_name, '') || ' ' || COALESCE(last_name, ''))) = LOWER(?))
                     LIMIT 1
                 `).bind(effectiveId, cleanStoreNum, trainerName).first();
-                if (traineeMatch) isEnrolledTrainee = true;
+                if (traineeMatch) {
+                    isEnrolledTrainee = true;
+                    hireMs = parseHireDateMs(traineeMatch.created_at);
+                }
             } catch (_) {}
+
+            if (hireMs === null && cleanStoreNum && cleanStoreNum !== 'Above-Store' && trainerName) {
+                try {
+                    const srMatch = await db.prepare(`
+                        SELECT hire_date FROM staffing_records
+                        WHERE store_num = ? AND LOWER(TRIM(name)) = LOWER(?) AND hire_date IS NOT NULL AND hire_date != ''
+                        LIMIT 1
+                    `).bind(cleanStoreNum, trainerName).first();
+                    if (srMatch) hireMs = parseHireDateMs(srMatch.hire_date);
+                } catch (_) {}
+            }
+
+            if (hireMs !== null) {
+                const daysSinceHire = Math.floor((Date.now() - hireMs) / 86400000);
+                if (daysSinceHire < 30) {
+                    return new Response(JSON.stringify({
+                        success: false,
+                        error: `Trainer PIN registration requires at least 30 days of tenure since your hire date (currently ${Math.max(0, daysSinceHire)} days). Please ask your General Manager or a certified Store Trainer to unlock modules, or contact Mike Jacobs for an exception.`
+                    }), { status: 403, headers });
+                }
+            }
 
             // Only verified non-trainee leadership roles auto-approve (MIT and Other always require approval)
             const isWowWayAutoApprove = !isEnrolledTrainee && ['General Manager', 'Assistant Manager', 'Director of Ops', 'Admin', 'Executive'].includes(position);
