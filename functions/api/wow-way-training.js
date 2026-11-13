@@ -682,6 +682,31 @@ async function handleRequest(context, method) {
                 }), { status: 404, headers });
             }
 
+            // Prevent trainees from unlocking their own modules
+            if (!trainer.is_exec && !trainer.is_admin) {
+                const cleanTraineeId = String(params.traineeId || '').trim().toLowerCase();
+                const cleanTraineeName = String(params.traineeName || '').trim().toLowerCase();
+                const cleanTraineeStore = String(params.traineeStore || '').trim();
+                const cleanTrainerId = String(trainer.trainer_id || '').trim().toLowerCase();
+                const cleanTrainerName = String(trainer.trainer_name || '').trim().toLowerCase();
+                const cleanTrainerStore = String(trainer.store_num || '').trim();
+
+                const isSelfIdMatch = !!(cleanTraineeId && cleanTrainerId && cleanTraineeId === cleanTrainerId);
+                const isSelfNameMatch = !!(cleanTraineeName && cleanTrainerName && (
+                    cleanTraineeName === cleanTrainerName ||
+                    cleanTrainerName.includes(cleanTraineeName) ||
+                    (cleanTraineeName.includes(cleanTrainerName) && (cleanTrainerName.includes(' ') || (cleanTraineeStore && cleanTraineeStore === cleanTrainerStore)))
+                ));
+
+                if (isSelfIdMatch || isSelfNameMatch) {
+                    return new Response(JSON.stringify({
+                        success: false,
+                        isSelfUnlock: true,
+                        error: "Trainees cannot unlock their own modules. A General Manager, Assistant Manager, or certified Trainer must enter their PIN."
+                    }), { status: 403, headers });
+                }
+            }
+
             // Check authorization level
             if (isMitCheck) {
                 const hasMitAuth = !!(trainer.is_mit_trainer || trainer.is_do || trainer.is_exec || trainer.is_admin);
@@ -868,8 +893,20 @@ async function handleRequest(context, method) {
             else if (/exec/i.test(position)) position = 'Executive';
             else position = 'Other';
 
-            // All roles except "Other" are granted Wow Way Trainer credentials (GM, AM, MIT, Above-Store)
-            const isWowWayAutoApprove = ['General Manager', 'Assistant Manager', 'Manager in Training', 'Director of Ops', 'Admin', 'Executive'].includes(position);
+            // Check if registrant is an active/registered trainee in employees (never auto-approve trainees as trainers)
+            let isEnrolledTrainee = false;
+            try {
+                const traineeMatch = await db.prepare(`
+                    SELECT id FROM employees
+                    WHERE LOWER(id) = LOWER(?)
+                       OR (store_num = ? AND LOWER(TRIM(COALESCE(first_name, '') || ' ' || COALESCE(last_name, ''))) = LOWER(?))
+                    LIMIT 1
+                `).bind(effectiveId, cleanStoreNum, trainerName).first();
+                if (traineeMatch) isEnrolledTrainee = true;
+            } catch (_) {}
+
+            // Only verified non-trainee leadership roles auto-approve (MIT and Other always require approval)
+            const isWowWayAutoApprove = !isEnrolledTrainee && ['General Manager', 'Assistant Manager', 'Director of Ops', 'Admin', 'Executive'].includes(position);
             const assignedRole = position;
             const isMitApproved = (position === 'Director of Ops' || position === 'Executive' || position === 'Admin') ? 1 : 0;
             const isDo = (position === 'Director of Ops') ? 1 : (existingUser ? existingUser.is_do : 0);
