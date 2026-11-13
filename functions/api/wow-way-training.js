@@ -349,7 +349,7 @@ async function handleRequest(context, method) {
                 ON CONFLICT(market, employee_id, module_id) DO UPDATE SET
                     status = CASE WHEN lms_module_tracking.status = 'Completed' THEN 'Completed' ELSE excluded.status END,
                     time_spent = CASE 
-                        WHEN excluded.time_spent > 0 THEN MAX(lms_module_tracking.time_spent, MIN(excluded.time_spent, 5400))
+                        WHEN excluded.time_spent > 0 THEN MAX(lms_module_tracking.time_spent, MIN(excluded.time_spent, 10800))
                         ELSE lms_module_tracking.time_spent 
                     END,
                     score = COALESCE(excluded.score, lms_module_tracking.score),
@@ -581,6 +581,32 @@ async function handleRequest(context, method) {
         // ====================================================================
         // ROUTE 3: TRAINER PIN VERIFICATION (action=verifyTrainerPin / verifyPin)
         // ====================================================================
+        async function recordModuleUnlockTrainer(traineeIdRaw, marketRaw, modNameRaw, pinToSave) {
+            const empId = String(traineeIdRaw || '').trim().toLowerCase();
+            const modMatch = String(modNameRaw || '').match(/day\s*(\d+)\s*mod\s*(\d+)/i);
+            if (!empId || empId === 'guest' || !modMatch || !pinToSave) return;
+
+            const dayNum = parseInt(modMatch[1], 10) || 1;
+            const canonicalModuleId = `Day ${dayNum} Mod ${parseInt(modMatch[2], 10)}`;
+            let resolvedMarket = String(marketRaw || '').trim();
+            if (!resolvedMarket) {
+                try {
+                    const empRow = await db.prepare("SELECT market FROM employees WHERE LOWER(id) = ? LIMIT 1").bind(empId).first();
+                    if (empRow && empRow.market) resolvedMarket = String(empRow.market).trim();
+                } catch (_) {}
+            }
+            if (!resolvedMarket) resolvedMarket = 'Dallas';
+
+            await db.prepare(`
+                INSERT INTO lms_module_tracking (
+                    market, employee_id, module_id, day, status, trainer_pin, last_updated
+                ) VALUES (?, ?, ?, ?, 'In Progress', ?, CURRENT_TIMESTAMP)
+                ON CONFLICT(market, employee_id, module_id) DO UPDATE SET
+                    trainer_pin = CASE WHEN excluded.trainer_pin != '' THEN excluded.trainer_pin ELSE lms_module_tracking.trainer_pin END,
+                    last_updated = CURRENT_TIMESTAMP
+            `).bind(resolvedMarket, empId, canonicalModuleId, dayNum, String(pinToSave).trim()).run();
+        }
+
         if (action === 'verifyTrainerPin' || action === 'verifyPin') {
             const rawPin = (params.pin || '').trim();
             const cleanPin = rawPin.replace(/\D/g, '');
@@ -611,7 +637,8 @@ async function handleRequest(context, method) {
                     await db.prepare(`
                         INSERT INTO credential_usage_logs (trainer_id, trainer_name, store_num, portal, action, metadata, created_at)
                         VALUES (?, ?, ?, ?, ?, ?, CURRENT_TIMESTAMP)
-                    `).bind('exec-bypass', 'Executive Bypass', 'Corporate HQ', isMitCheck ? 'MIT Trainer Portal' : 'Wow Way Training', moduleName ? `Module Unlock: ${moduleName}` : 'Executive Master Unlock', JSON.stringify({ module: moduleName, traineeName: params.traineeName || '' })).run();
+                    `).bind('exec-bypass', 'Executive Bypass', 'Corporate HQ', isMitCheck ? 'MIT Trainer Portal' : 'Wow Way Training', moduleName ? `Module Unlock: ${moduleName}` : 'Executive Master Unlock', JSON.stringify({ module: moduleName, traineeId: params.traineeId || '', traineeName: params.traineeName || '' })).run();
+                    await recordModuleUnlockTrainer(params.traineeId, params.traineeMarket || params.market, moduleName, cleanPin);
                 } catch (_) {}
                 return new Response(JSON.stringify({
                     success: true,
@@ -697,6 +724,7 @@ async function handleRequest(context, method) {
                     actionLabel,
                     JSON.stringify(metaObj)
                 ).run();
+                await recordModuleUnlockTrainer(params.traineeId, params.traineeMarket || params.market, moduleName, trainer.trainer_pin || cleanPin);
             } catch (logErr) {
                 console.error("Usage log error in D1:", logErr);
             }
