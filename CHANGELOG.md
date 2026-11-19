@@ -11,9 +11,10 @@ This hub tracks all new store features, system upgrades, bug fixes, and upcoming
 * 
 
 ### 🛠️ Fixed & Polished (Solved Issues)
+* **POS Simulator Active Time Tracking:** Resolved a telemetry calculation issue where only the final evaluation stage duration was reported to the database instead of accumulating all practice stages. Telemetry and management dashboards now accurately capture the full ~1.5 to 2 hours spent across all simulator stages.
 * **POS Simulator Evaluation Exit & Dashboard Return:** Resolved an issue where completing the final evaluation in the POS simulator kept the practice window open instead of returning learners back to their Day 1 dashboard to unlock Module 5. Learners now transition smoothly and unlock certification without delay.
 * **Card Reader Practice Drill & Modal Typing:** Resolved a stall on the simulated credit card terminal drill where audio buffering after entering a zip code could freeze the screen. Also unblocked physical keyboard typing inside the Trainer PIN Override and Support Desk modals so codes and notes can be entered without interference.
-* **Touch Keypad & Phone Number Input:** Upgraded on-screen touch keypad clicking during phone number entry across all practice orders, ensuring learners can seamlessly click or type all 10 digits with automatic formatting and clean digit filtering.
+* **On-Screen Number Pad Response in POS Simulator:** Resolved a double-click response glitch where clicking an on-screen number button during phone number entry entered two digits at once. Number buttons now respond with clean, single-digit entries across all practice orders, whether learners choose to click on screen or type on their physical keyboard.
 * **Updated New Hire Packets in Resource Hub:** Replaced the legacy 2025 packet with 4 newly formatted, market- and role-specific packets (CSR and Driver for Longhorn and Mountainside) featuring updated image and operational standards.
 
 ### ⚠️ On Our Radar (Known Issues & Quick Interim Fixes)

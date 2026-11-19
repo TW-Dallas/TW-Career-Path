@@ -27,18 +27,6 @@
             color: var(--crust-burnt);
         }
 
-        /* Adaptive fallback for very small mobile screens */
-        @media (max-height: 480px), (max-width: 600px) {
-            html, body {
-                height: auto;
-                max-height: none;
-                overflow-y: auto;
-            }
-            .classroom-body {
-                overflow-y: auto !important;
-            }
-        }
-
         /* Classroom Frame Parity with Module 3 & Lobby */
         .classroom-main {
             flex: 1 1 auto;
@@ -68,14 +56,14 @@
         }
 
         .classroom-body {
-            flex: 1 1 auto;
+            flex: 1 1 0;
             min-height: 0;
             display: flex;
             flex-direction: column;
             align-items: center;
             justify-content: flex-start;
             padding: 10px 20px 6px;
-            overflow: hidden;
+            overflow-y: auto;
             box-sizing: border-box;
             width: 100%;
         }
@@ -150,7 +138,7 @@
             flex-direction: column;
             gap: 10px;
             flex: 1 1 auto;
-            min-height: 0;
+            min-height: 340px;
             box-sizing: border-box;
             justify-content: space-between;
         }
@@ -173,12 +161,13 @@
             justify-content: flex-start;
             flex: 1 1 0;
             min-width: 0;
+            min-height: 0;
             cursor: pointer;
             border-radius: 12px;
             padding: 8px 8px;
             background: rgba(254, 250, 246, 0.7);
             border: 1.5px solid var(--crust-med);
-            transition: background-color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+            transition: background-color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease, transform 0.15s ease;
             box-sizing: border-box;
         }
 
@@ -188,16 +177,24 @@
             box-shadow: 0 4px 14px rgba(0, 144, 226, 0.12);
         }
 
+        .column-wrapper.selected-col {
+            border-color: var(--brand-blue);
+            background-color: rgba(0, 144, 226, 0.10);
+            box-shadow: 0 0 12px rgba(0, 144, 226, 0.45);
+            transform: translateY(-2px);
+        }
+
         .column-wrapper.matched {
             border-color: var(--brand-blue);
             background-color: #ffffff;
             box-shadow: 0 2px 8px rgba(0, 144, 226, 0.08);
+            cursor: default;
         }
 
         .pizza-img-wrap {
             width: 100%;
-            height: clamp(72px, 13.5vh, 138px);
-            flex: 0 0 clamp(72px, 13.5vh, 138px);
+            height: clamp(56px, 11.5vh, 124px);
+            flex: 0 1 clamp(56px, 11.5vh, 124px);
             margin-bottom: 2px;
             display: flex;
             align-items: center;
@@ -247,7 +244,8 @@
             padding: 6px;
             text-align: center;
             flex: 1 1 auto;
-            min-height: 72px;
+            min-height: clamp(54px, 8vh, 72px);
+            max-height: clamp(116px, 17vh, 142px);
             display: flex;
             flex-direction: column;
             align-items: center;
@@ -304,12 +302,12 @@
             grid-template-columns: repeat(4, 1fr);
             align-items: stretch;
             gap: 12px;
-            padding: 6px 8px;
+            padding: 8px 10px;
             background: var(--crust-light);
             border: 1.5px solid var(--crust-med);
             border-radius: 12px;
-            min-height: clamp(68px, 11.5vh, 90px);
-            height: clamp(68px, 11.5vh, 90px);
+            min-height: clamp(98px, 14vh, 116px);
+            height: auto;
             flex: 0 0 auto;
             box-sizing: border-box;
             width: 100%;
@@ -320,7 +318,8 @@
             align-items: stretch;
             justify-content: center;
             min-width: 0;
-            height: 100%;
+            min-height: clamp(82px, 12vh, 98px);
+            height: auto;
             width: 100%;
             box-sizing: border-box;
         }
@@ -614,9 +613,9 @@
             <div class="classroom-body">
                 <!-- Centered Header Title & Subtitle -->
                 <h2 class="slide-center-title" id="game-main-title">Pizza Matcher</h2>
-                <div class="round-subtitle" id="round-title">Round 1 of 3: Specialty Pizzas</div>
-                <div class="game-instruction-pill" id="instructions-bar">
-                    💡 Drag ingredients to the pizza, OR tap an ingredient then tap the pizza to match!
+                <div class="round-subtitle" id="round-title" style="display: none;">Round 1 of 3: Specialty Pizzas</div>
+                <div class="game-instruction-pill" id="instructions-bar" style="display: none;">
+                    <img src="https://teamwow-assets.pages.dev/image/custom-emojis/Lightbulb.png" onerror="this.src='../../image/custom-emojis/Lightbulb.png'" alt="Tip" style="width: 16px; height: 16px; object-fit: contain; flex-shrink: 0;"> Drag or tap to match each pizza with its specialty recipe!
                 </div>
 
                 <!-- START SCREEN -->
@@ -624,11 +623,13 @@
                     <img src="https://teamwow-assets.pages.dev/image/custom-emojis/pizza_matcher.png" 
                          onerror="this.src='../../image/custom-emojis/pizza_matcher.png'" 
                          alt="Pizza Matcher" 
-                         style="width: 185px; height: 185px; object-fit: contain; margin: 26px 0 26px 0; filter: drop-shadow(0 6px 14px rgba(71,43,16,0.22));">
-                    <p style="font-size: 1.1rem; max-width: 540px; color: var(--crust-deep); margin: 0 0 24px 0; line-height: 1.45;">
+                         onclick="startGameChallenge()"
+                         title="Click to Start Challenge"
+                         style="width: clamp(96px, 16vh, 150px); height: clamp(96px, 16vh, 150px); object-fit: contain; margin: clamp(6px, 1.5vh, 16px) 0; cursor: pointer; filter: drop-shadow(0 6px 14px rgba(71,43,16,0.22));">
+                    <p style="font-size: 1rem; max-width: 540px; color: var(--crust-deep); margin: 0 0 14px 0; line-height: 1.4;">
                         Master 11 Domino's specialty pizza recipes across 3 fast-paced rounds! Match each signature recipe to the right pizza by dragging or tapping.
                     </p>
-                    <button type="button" class="btn-pill-blue" onclick="startGameChallenge()" style="font-size: 1.1rem; padding: 10px 32px;">
+                    <button type="button" class="btn-pill-blue" onclick="startGameChallenge()" style="font-size: 1.05rem; padding: 9px 30px;">
                         Start Challenge &rarr;
                     </button>
                 </div>
@@ -765,12 +766,16 @@
         }
 
         let activeDraggingElement = null;
+        let activeDraggingCol = null;
         let selectedPill = null;
+        let selectedCol = null;
 
         function loadRound(roundIndex) {
             matchedCount = 0;
             selectedPill = null;
+            selectedCol = null;
             activeDraggingElement = null;
+            activeDraggingCol = null;
             const roundData = gameData[roundIndex];
 
             document.getElementById('round-title').innerText = roundData.title;
@@ -779,7 +784,7 @@
             // Reset instructions bar styling
             const instructionsBar = document.getElementById('instructions-bar');
             if (instructionsBar) {
-                instructionsBar.innerHTML = '💡 Drag ingredients to the pizza, OR tap an ingredient then tap the pizza to match!';
+                instructionsBar.innerHTML = `<img src="https://teamwow-assets.pages.dev/image/custom-emojis/Lightbulb.png" onerror="this.src='../../image/custom-emojis/Lightbulb.png'" alt="Tip" style="width: 16px; height: 16px; object-fit: contain; flex-shrink: 0;"> Drag or tap to match each pizza with its specialty recipe!`;
                 instructionsBar.style.background = 'var(--crust-light)';
                 instructionsBar.style.borderColor = 'var(--crust-med)';
                 instructionsBar.style.color = 'var(--crust-burnt)';
@@ -797,6 +802,7 @@
                 const col = document.createElement('div');
                 col.className = 'column-wrapper';
                 col.setAttribute('data-pizza', item.id);
+                col.setAttribute('draggable', 'true');
                 col.innerHTML = `
                     <div class="pizza-img-wrap">
                         <img src="${item.img}" alt="${item.name}">
@@ -840,6 +846,10 @@
                     selectedPill.classList.remove('selected');
                     selectedPill = null;
                 }
+                if (selectedCol) {
+                    selectedCol.classList.remove('selected-col');
+                    selectedCol = null;
+                }
             }
         });
 
@@ -866,11 +876,14 @@
                 zone.appendChild(pillElement);
                 zone.classList.add('correct');
                 col.classList.add('matched');
+                col.setAttribute('draggable', 'false');
+                col.classList.remove('selected-col');
                 pillElement.setAttribute('draggable', 'false');
                 pillElement.classList.remove('dragging', 'selected');
                 pillElement.style.cursor = 'default';
                 pillElement.style.pointerEvents = 'none';
                 if (selectedPill === pillElement) selectedPill = null;
+                if (selectedCol === col) selectedCol = null;
                 matchedCount++;
 
                 const header = col.querySelector('.pizza-name-title');
@@ -898,6 +911,11 @@
 
             if (draggable.getAttribute('draggable') === 'false') return;
 
+            if (selectedCol) {
+                selectedCol.classList.remove('selected-col');
+                selectedCol = null;
+            }
+
             if (selectedPill === draggable) {
                 draggable.classList.remove('selected');
                 selectedPill = null;
@@ -905,6 +923,28 @@
                 if (selectedPill) selectedPill.classList.remove('selected');
                 selectedPill = draggable;
                 draggable.classList.add('selected');
+            }
+        }
+
+        function toggleColSelection(col) {
+            const now = Date.now();
+            if (now - lastSelectTime < 120) return;
+            lastSelectTime = now;
+
+            if (col.classList.contains('matched')) return;
+
+            if (selectedPill) {
+                selectedPill.classList.remove('selected');
+                selectedPill = null;
+            }
+
+            if (selectedCol === col) {
+                col.classList.remove('selected-col');
+                selectedCol = null;
+            } else {
+                if (selectedCol) selectedCol.classList.remove('selected-col');
+                selectedCol = col;
+                col.classList.add('selected-col');
             }
         }
 
@@ -916,6 +956,11 @@
                 draggable.addEventListener('click', (e) => {
                     e.stopPropagation();
                     if (wasJustDragging) return;
+                    if (draggable.getAttribute('draggable') === 'false') return;
+                    if (selectedCol) {
+                        handleMatch(selectedCol, draggable);
+                        return;
+                    }
                     togglePillSelection(draggable);
                 });
 
@@ -925,6 +970,7 @@
                     draggable.classList.add('dragging');
                     
                     // Always select this pill so if drag is cancelled or aborted, tap-to-match works immediately
+                    if (selectedCol) { selectedCol.classList.remove('selected-col'); selectedCol = null; }
                     if (selectedPill && selectedPill !== draggable) selectedPill.classList.remove('selected');
                     selectedPill = draggable;
                     draggable.classList.add('selected');
@@ -948,14 +994,65 @@
                         wasJustDragging = false;
                     }, 300);
                 });
+
+                draggable.addEventListener('dragover', (e) => {
+                    if (activeDraggingCol || (e.dataTransfer && Array.from(e.dataTransfer.types || []).includes('text/col'))) {
+                        e.preventDefault();
+                        draggable.style.borderColor = '#ffc836';
+                        e.dataTransfer.dropEffect = "move";
+                    }
+                });
+
+                draggable.addEventListener('dragleave', () => {
+                    draggable.style.borderColor = '';
+                });
+
+                draggable.addEventListener('drop', (e) => {
+                    draggable.style.borderColor = '';
+                    const colId = e.dataTransfer ? e.dataTransfer.getData('text/col') : '';
+                    const droppedCol = activeDraggingCol || (colId ? document.querySelector(`.column-wrapper[data-pizza="${colId}"]`) : null);
+                    if (droppedCol && draggable.getAttribute('draggable') !== 'false') {
+                        e.preventDefault();
+                        e.stopPropagation();
+                        handleMatch(droppedCol, draggable);
+                    }
+                });
             });
 
             dropTargets.forEach(target => {
                 target.addEventListener('click', (e) => {
+                    if (target.classList.contains('matched')) return;
+                    e.stopPropagation();
                     if (selectedPill) {
-                        e.stopPropagation();
                         handleMatch(target, selectedPill);
+                        return;
                     }
+                    if (!wasJustDragging) {
+                        toggleColSelection(target);
+                    }
+                });
+
+                target.addEventListener('dragstart', (e) => {
+                    if (target.classList.contains('matched') || target.getAttribute('draggable') !== 'true') {
+                        e.preventDefault();
+                        return;
+                    }
+                    wasJustDragging = true;
+                    activeDraggingCol = target;
+                    if (selectedPill) { selectedPill.classList.remove('selected'); selectedPill = null; }
+                    if (selectedCol && selectedCol !== target) selectedCol.classList.remove('selected-col');
+                    selectedCol = target;
+                    target.classList.add('selected-col');
+
+                    e.dataTransfer.setData('text/col', target.getAttribute('data-pizza') || '');
+                    e.dataTransfer.effectAllowed = "move";
+                });
+
+                target.addEventListener('dragend', () => {
+                    setTimeout(() => {
+                        activeDraggingCol = null;
+                        wasJustDragging = false;
+                    }, 300);
                 });
 
                 target.addEventListener('dragover', (e) => {
@@ -972,7 +1069,7 @@
                     e.preventDefault();
                     target.classList.remove('drag-over');
                     const droppedEl = activeDraggingElement || 
-                                     document.querySelector('.dragging') || 
+                                     document.querySelector('.draggable-pill.dragging') || 
                                      (e.dataTransfer && e.dataTransfer.getData('text/plain') ? document.getElementById(e.dataTransfer.getData('text/plain')) : null);
                     if (droppedEl) {
                         handleMatch(target, droppedEl);
@@ -1114,8 +1211,12 @@
 
         function startGameChallenge() {
             moduleStartTime = Date.now();
+            const roundTitle = document.getElementById('round-title');
+            const instructionsBar = document.getElementById('instructions-bar');
             const startPanel = document.getElementById('start-panel');
             const gameBoard = document.getElementById('active-game-board');
+            if (roundTitle) roundTitle.style.display = '';
+            if (instructionsBar) instructionsBar.style.display = 'inline-flex';
             if (startPanel) startPanel.classList.add('hidden');
             if (gameBoard) gameBoard.classList.remove('hidden');
             loadRound(0);

@@ -1154,7 +1154,7 @@ async function handleRequest(context, method) {
             const reporterName = (params.name || 'Anonymous').trim();
             const storeNum = (params.store || 'N/A').trim();
             const email = (params.email || '').trim();
-            const employeeId = (params.employeeId || '').trim();
+            const employeeId = (params.employeeId || params.id || params.userId || '').trim();
             const locationPage = (params.pageLocation || params.page || 'unknown').trim();
             const category = (params.category || 'Support & Bug Report').trim();
             const comments = (params.comments || '').trim();
@@ -1168,7 +1168,7 @@ async function handleRequest(context, method) {
 
             // Asynchronously dispatch to Apps Script so Gmail confirmation & admin alerts trigger
             context.waitUntil(
-                fetch(APPS_SCRIPT_URL + '?action=feedback', {
+                fetch(LMS_APPS_SCRIPT_URL + '?action=feedback', {
                     method: 'POST',
                     headers: { 'Content-Type': 'application/json' },
                     body: JSON.stringify({
@@ -1179,7 +1179,7 @@ async function handleRequest(context, method) {
                         email,
                         employeeId,
                         market,
-                        pageLocation,
+                        pageLocation: locationPage,
                         category,
                         comments
                     })

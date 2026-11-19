@@ -736,7 +736,85 @@
             -webkit-user-select: none;
             /* For Safari */
         }
+
+        /* --- Zero-Scroll Document Viewer Mode --- */
+        body.viewer-mode {
+            height: 100vh !important;
+            height: 100dvh !important;
+            min-height: 100vh !important;
+            min-height: 100dvh !important;
+            max-height: 100vh !important;
+            max-height: 100dvh !important;
+            overflow: hidden !important;
+        }
+
+        body.viewer-mode main {
+            flex: 1 1 0 !important;
+            height: 100% !important;
+            min-height: 0 !important;
+            max-height: 100% !important;
+            padding: 0.35rem 0.85rem !important;
+            margin: 0 auto !important;
+            overflow: hidden !important;
+        }
+
+        body.viewer-mode #view-viewer {
+            flex: 1 1 0 !important;
+            display: flex !important;
+            flex-direction: column !important;
+            height: 100% !important;
+            min-height: 0 !important;
+            max-height: 100% !important;
+            width: 100% !important;
+            overflow: hidden !important;
+        }
+
+        body.viewer-mode #content-frame {
+            flex: 1 1 0 !important;
+            width: 100% !important;
+            height: 100% !important;
+            min-height: 0 !important;
+            border: 1.5px solid var(--crust-med);
+            border-radius: 8px;
+            background: #ffffff;
+        }
+
+        body.viewer-mode #content-image {
+            flex: 1 1 0 !important;
+            width: 100% !important;
+            height: 100% !important;
+            min-height: 0 !important;
+            object-fit: contain;
+            background: #ffffff;
+            border: 1.5px solid var(--crust-med);
+            border-radius: 8px;
+        }
+
+        @media print {
+            body.viewer-mode header,
+            body.viewer-mode .portal-footer,
+            body.viewer-mode #beta-feedback-trigger {
+                display: none !important;
+            }
+
+            body.viewer-mode,
+            body.viewer-mode main,
+            body.viewer-mode #view-viewer,
+            body.viewer-mode #content-frame,
+            body.viewer-mode #content-image {
+                margin: 0 !important;
+                padding: 0 !important;
+                border: none !important;
+                border-radius: 0 !important;
+                width: 100% !important;
+                max-width: 100% !important;
+                height: 100vh !important;
+                box-shadow: none !important;
+                background: #ffffff !important;
+            }
+        }
     </style>
+    <script src="https://teamwow-assets.pages.dev/portals_drawer.js?v=3" defer></script>
 </head>
 
 <body>
@@ -756,6 +834,12 @@
             <a id="nav-back-btn" href="#" class="header-action-btn" style="display: none;">
                 <span id="nav-text">&#8592; Back</span>
             </a>
+            <button type="button" id="viewer-print-btn" class="header-action-btn" style="display: none;" onclick="printActiveDocument()" title="Print Document">
+                <img src="https://teamwow-assets.pages.dev/image/custom-emojis/print.png" alt="Print" style="width: 15px; height: 15px; object-fit: contain;"> Print
+            </button>
+            <button type="button" id="tw-portals-trigger-btn" class="header-action-btn header-portals-btn" onclick="window.openPortalsDrawer ? window.openPortalsDrawer() : null" title="Team Wow Portals">
+                <img src="https://teamwow-assets.pages.dev/image/app-icons/app-launcher.png" alt="Portals" style="width: 15px; height: 15px; object-fit: contain;"> Portals
+            </button>
             <button type="button" id="beta-feedback-trigger-custom" class="header-action-btn"
                 onclick="window.openBetaFeedbackModal ? window.openBetaFeedbackModal() : null">
                 <img src="image/custom-emojis/support_gear.png" alt="Support" style="width: 14px; height: 14px; object-fit: contain;"> Report Issue
@@ -810,7 +894,7 @@
                     style="background-image: url('image/photo_training.webp'); background-color: #eee;"></div>
                 <div class="card-content">
                     <div class="card-title">Training</div>
-                    <div class="card-desc">Videos, Quizzes, Certification Paths.</div>
+                    <div class="card-desc">Program FAQs and Training Packets</div>
                 </div>
             </div>
 
@@ -820,7 +904,7 @@
                     style="background-image: url('image/photo_gm.webp'); background-color: #eee;"></div>
                 <div class="card-content">
                     <div class="card-title">Managers</div>
-                    <div class="card-desc">OA Guides, Inventory, Cash, & Labor.</div>
+                    <div class="card-desc">Hiring, OA Standards, and Store Operations</div>
                 </div>
             </div>
 
@@ -830,7 +914,7 @@
                     style="background-image: url('image/photo_driver.jpg'); background-color: #eee;"></div>
                 <div class="card-content">
                     <div class="card-title">Drivers</div>
-                    <div class="card-desc">Safety Cards, Vehicle Inspections, Maps.</div>
+                    <div class="card-desc">Driver Rewards, Delivery App, and Safety Guides</div>
                 </div>
             </div>
 
@@ -840,7 +924,7 @@
                     style="background-image: url('image/makeline.webp'); background-color: #eee;"></div>
                 <div class="card-content">
                     <div class="card-title">Product Guides</div>
-                    <div class="card-desc">Build Guides, Makeline Standards, RTU Sauces.</div>
+                    <div class="card-desc">Recipe Cards, Build Guides, and Video Tutorials</div>
                 </div>
             </div>
 
@@ -850,7 +934,7 @@
                     style="background-image: url('image/photo_team.jpg'); background-color: #eee;"></div>
                 <div class="card-content">
                     <div class="card-title">New Hire</div>
-                    <div class="card-desc">Welcome Packet, Uniforms, First Day Info.</div>
+                    <div class="card-desc">CSR and Driver Onboarding Packets</div>
                 </div>
             </div>
 
@@ -859,8 +943,8 @@
                 <div class="card-image-area"
                     style="background-image: url('image/photo_HR.jpg'); background-color: #eee;"></div>
                 <div class="card-content">
-                    <div class="card-title">HR & Benefits</div>
-                    <div class="card-desc">Benefits, Payroll, Policy Handbook.</div>
+                    <div class="card-title">HR &amp; Benefits</div>
+                    <div class="card-desc">Payroll Guides, Paycards, and Pay Calendars</div>
                 </div>
             </div>
         </div>
@@ -885,18 +969,15 @@
         </div>
 
         <!-- STEP 4: VIEWER (PDF / VIDEO / IMAGE) -->
-        <div id="view-viewer" class="hidden" style="height: 100%; display: flex; flex-direction: column;">
+        <div id="view-viewer" class="hidden">
 
             <!-- Viewer for PDFs, Videos, and Websites -->
-            <iframe id="content-frame" src="" class="hidden"
-                style="width: 100%; height: 80vh; border: none; border-radius: 8px; background: white;" frameborder="0"
-                referrerpolicy="strict-origin-when-cross-origin"
+            <iframe id="content-frame" src="" class="hidden" frameborder="0"
                 allow="autoplay; fullscreen; picture-in-picture; clipboard-write; encrypted-media; web-share"
                 allowfullscreen></iframe>
 
             <!-- Viewer for Images (Auto-Fit) -->
-            <img id="content-image" src="" class="hidden"
-                style="width: 100%; height: 80vh; object-fit: contain; background: white; border-radius: 8px;">
+            <img id="content-image" src="" class="hidden" alt="Resource Image">
 
         </div>
 
@@ -918,6 +999,8 @@
     <script>
         // --- STATE ---
         let currentView = 'lobby'; // lobby, categories, list
+        let activeDocumentUrl = '';
+        let activeDocumentType = '';
 
         // --- DATA ---
         const resources = [
@@ -942,6 +1025,26 @@
                 id: 16, category: 'managers', type: 'PDF', title: 'OA Standards 2026', desc: '2026 Updated Operations Assessment Guidelines',
                 link: 'resources/training/2026_OA_Guide.pdf'
             },
+            {
+                id: 42, category: 'managers', type: 'Link', title: 'Ecotrak - Navigating the Tasks Module', desc: 'Official Ecotrak guide for creating, assigning, and tracking store equipment and facility maintenance tasks.',
+                link: 'https://helpcenter.ecotrak.com/en/articles/17359297-navigating-the-tasks-module'
+            },
+            {
+                id: 43, category: 'managers', type: 'PDF', title: 'Fraud Awareness Poster', desc: 'Store notice and guidelines on identifying, preventing, and reporting common fraud attempts and phone scams.',
+                link: 'resources/gm/Fraud_Poster.pdf'
+            },
+            {
+                id: 44, category: 'managers', type: 'PDF', title: 'Thermometer Calibration Guide', desc: 'Standard operating procedures for calibrating food service and oven thermometers accurately.',
+                link: 'resources/gm/Thermometer_Calibration.pdf'
+            },
+            {
+                id: 45, category: 'managers', type: 'PDF', title: 'Sweet Heat Smokehouse Training Meeting Guide', desc: 'Manager rollout guide and 5-step on-the-job training session plan for the Sweet Heat Smokehouse pizza launch.',
+                link: 'resources/gm/Sweet%20Heat%20Smokehouse%20Training%20Meeting%20Guide.pdf'
+            },
+            {
+                id: 46, category: 'managers', type: 'PDF', title: 'Sweet Heat Smokehouse Training Sign-Off Roster', desc: 'Team member training acknowledgment and shift sign-off roster for the Sweet Heat Smokehouse rollout.',
+                link: 'resources/gm/Training%20Sign%20Off.xlsx%20-%20Sheet1.pdf'
+            },
 
             // DRIVERS
             {
@@ -949,26 +1052,38 @@
                 link: 'https://driver-rewards.pages.dev'
             },
             {
-                id: 5, category: 'drivers', type: 'PDF', title: 'Delivery Expert App FAQ', desc: 'Job Aid for the Delivery Expert App.',
-                link: 'resources/driver/delivery_exp_jobaid.pdf'
+                id: 5, category: 'drivers', type: 'PDF', title: 'Delivery Experience App', desc: 'Visual walkthrough and step-by-step job aid for taking deliveries in the app.',
+                link: 'resources/driver/Delivery%20Experience%20App.pdf'
             },
             {
-                id: 27, category: 'drivers', type: 'PDF', title: 'Driver Rewards Catalog', desc: 'Catalog of available prizes for driver rewards.',
-                link: 'resources/drivosity/Drivosity Prize Catalog.pdf'
+                id: 38, category: 'drivers', type: 'PDF', title: 'How DriveScore Works', desc: 'Guide to driving behavior metrics, safety scoring, and Drivosity points.',
+                link: 'resources/driver/How%20DriveScore%20Works.pdf'
             },
             {
-                id: 28, category: 'drivers', type: 'PDF', title: 'Driver Rewards FAQ - Manager', desc: 'Printer-Friendly FAQ for Managers regarding Driver Rewards.',
-                link: 'resources/drivosity/Drivosity_Manager_Guide.pdf'
+                id: 27, category: 'drivers', type: 'PDF', title: 'Safe Driver Rewards Catalog', desc: 'Catalog of available prizes and gear for safe driving rewards.',
+                link: 'resources/driver/Safe%20Driver%20Rewards%20Catalog.pdf'
             },
             {
-                id: 29, category: 'drivers', type: 'PDF', title: 'Driver Rewards FAQ - Team Member', desc: 'Printer-Friendly FAQ for Team Members regarding Driver Rewards.',
-                link: 'resources/drivosity/Drivosity_TM_Guide.pdf'
+                id: 39, category: 'drivers', type: 'PDF', title: 'Delivery Driver Safety: Avoiding Dog Bites', desc: 'Workplace safety bulletin covering best practices for approaching homes and avoiding dog bites on deliveries.',
+                link: 'resources/driver/Delivery%20Driver%20Safety_%20Avoiding%20Dog%20Bites%20-%20Workplace%20Safety%20Bulletin.pdf'
             },
 
             // PRODUCT GUIDES (CSR)
             {
+                id: 47, category: 'insiders', type: 'PDF', title: 'Sweet Heat Smokehouse Portion & Specialty Key Card', desc: 'Portion specifications, size breakdowns, and updated Specialty Pizza Symbol Key card including Sweet Heat Smokehouse.',
+                link: 'resources/csr/Sweet%20Heat%20Smokehouse%20Portion%20Card%20and%20Updated%20Key%20Card.pdf'
+            },
+            {
+                id: 40, category: 'insiders', type: 'PDF', title: 'Sweet Heat Smokehouse Recipe Card', desc: 'Official build specifications, portion guidelines, and topping standards for the Sweet Heat Smokehouse Specialty Pizza.',
+                link: 'resources/csr/Sweet%20Heat%20Smokehouse%20Recipe%20Card.pdf', pulse: true
+            },
+            {
+                id: 41, category: 'insiders', type: 'Video', title: 'Sweet Heat Smokehouse Specialty Pizza Tutorial', desc: 'Step-by-step video tutorial covering preparation, portioning, and makeline build standards for the Sweet Heat Smokehouse pizza.',
+                link: 'https://player.vimeo.com/video/1246325587?h=c00479b95c'
+            },
+            {
                 id: 8, category: 'insiders', type: 'PDF', title: 'Comprehensive Product Build Guide', desc: 'Interactive job aids for makeline products and Domino Team WOW builds.',
-                link: 'resources/csr/Interactive%20Job%20Aids%20Domino%20Team%20Wow.pdf', pulse: true
+                link: 'resources/csr/Interactive%20Job%20Aids%20Domino%20Team%20Wow.pdf'
             },
             {
                 id: 30, category: 'insiders', type: 'PDF', title: 'Domino Portions Card', desc: 'Official portion guidelines, sauce and cheese standards, and topping limits for Domino builds.',
@@ -995,8 +1110,8 @@
                 link: 'resources/csr/BDE_Builds.pdf'
             },
             {
-                id: 9, category: 'insiders', type: 'Image', title: 'Toppings Codes', desc: 'English and Spanish Toppings Codes.',
-                link: 'resources/csr/toppings.jpg'
+                id: 9, category: 'insiders', type: 'PDF', title: 'Topping Codes', desc: 'English and Spanish topping codes and abbreviations for makeline builds.',
+                link: 'resources/csr/Topping%20Codes.pdf'
             },
             {
                 id: 10, category: 'insiders', type: 'Video', title: 'Parmesan Stuffed Crust Tutorial', desc: 'Step-by-step guide covering how to make the new Parmesan Stuffed Crust pizza.',
@@ -1032,40 +1147,52 @@
             // NEW HIRE
             {
                 id: 31, category: 'newhire', type: 'PDF', title: 'New Hire Training Packet - CSR (Longhorn)', desc: 'Onboarding and training packet for Longhorn Customer Service Representatives (Texas).',
-                link: 'resources/new%20hire/New_Hire_Packet_CSR_Longhorn.pdf'
+                link: 'resources/new%20hire/Team_Wow_New_Hire_Packet_CSR_Longhorn.pdf'
             },
             {
                 id: 32, category: 'newhire', type: 'PDF', title: 'New Hire Training Packet - CSR (Mountainside)', desc: 'Onboarding and training packet for Mountainside Customer Service Representatives (Colorado).',
-                link: 'resources/new%20hire/New_Hire_Packet_CSR_Mountainside.pdf'
+                link: 'resources/new%20hire/Team_Wow_New_Hire_Packet_CSR_Mountainside.pdf'
+            },
+            {
+                id: 35, category: 'newhire', type: 'PDF', title: 'New Hire Training Packet - CSR (LA)', desc: 'Onboarding and training packet for LA Customer Service Representatives.',
+                link: 'resources/new%20hire/Team_Wow_New_Hire_Packet_CSR_LA.pdf'
             },
             {
                 id: 33, category: 'newhire', type: 'PDF', title: 'New Hire Training Packet - Driver (Longhorn)', desc: 'Onboarding and training packet for Longhorn Delivery Experts (Texas).',
-                link: 'resources/new%20hire/New_Hire_Packet_Driver_Longhorn.pdf'
+                link: 'resources/new%20hire/Team_Wow_New_Hire_Packet_Driver_Longhorn.pdf'
             },
             {
                 id: 34, category: 'newhire', type: 'PDF', title: 'New Hire Training Packet - Driver (Mountainside)', desc: 'Onboarding and training packet for Mountainside Delivery Experts (Colorado).',
-                link: 'resources/new%20hire/New_Hire_Packet_Driver_Mountainside.pdf'
+                link: 'resources/new%20hire/Team_Wow_New_Hire_Packet_Driver_Mountainside.pdf'
+            },
+            {
+                id: 36, category: 'newhire', type: 'PDF', title: 'New Hire Training Packet - Driver (LA)', desc: 'Onboarding and training packet for LA Delivery Experts.',
+                link: 'resources/new%20hire/Team_Wow_New_Hire_Packet_Driver_LA.pdf'
             },
 
             // HR
             {
-                id: 19, category: 'hr', type: 'Link', title: 'MyPay FAQ', desc: 'MyPay Support and FAQ',
-                link: 'https://alliancehcm.com/employee-support'
+                id: 19, category: 'hr', type: 'PDF', title: 'MyPay Guide', desc: 'Employee portal guide for accessing pay stubs, tax forms, and account info.',
+                link: 'resources/HR/MyPay.pdf'
             },
             {
-                id: 20, category: 'hr', type: 'PDF', title: 'Netspend FAQ', desc: 'Netspend Skylight ONE Support and FAQ',
-                link: 'resources/HR/Netspend%20FAQ.pdf'
+                id: 20, category: 'hr', type: 'PDF', title: 'Skylight Paycard Guide', desc: 'Netspend Skylight ONE paycard setup, account features, and FAQ.',
+                link: 'resources/HR/Skylight%20Paycard.pdf'
+            },
+            {
+                id: 37, category: 'hr', type: 'PDF', title: 'Payroll Calendar', desc: 'Official pay periods, payroll processing deadlines, and pay dates.',
+                link: 'resources/HR/Payroll%20Calendar.pdf'
             },
         ];
 
         // --- NAVIGATION LOGIC ---
         const categorySubtitles = {
-            'training': 'Videos, Quizzes & Certification Paths',
-            'managers': 'OA Guides, Inventory, Cash & Labor',
-            'drivers': 'Safety Cards, Vehicle Inspections & Maps',
-            'insiders': 'Build Guides, Makeline Standards & RTU Sauces',
-            'newhire': 'Welcome Packet, Uniforms & First Day Info',
-            'hr': 'Benefits, Payroll & Policy Handbook'
+            'training': 'Program FAQs & Training Packets',
+            'managers': 'Hiring, OA Standards, and Store Operations',
+            'drivers': 'Driver Rewards, Delivery App, and Safety Guides',
+            'insiders': 'Recipe Cards, Build Guides, and Video Tutorials',
+            'newhire': 'CSR and Driver Onboarding Packets',
+            'hr': 'Payroll Guides, Paycards, and Pay Calendars'
         };
 
         function setHeader(title, subtitle, hash) {
@@ -1108,10 +1235,21 @@
                 updateNav('back', 'Resources');
             }
 
+            // Zero-scroll lock when in viewer
+            if (view === 'viewer') {
+                document.body.classList.add('viewer-mode');
+            } else {
+                document.body.classList.remove('viewer-mode');
+            }
+
             // Clear frame src when leaving viewer to stop playing videos in the background
             if (view !== 'viewer') {
                 const frame = document.getElementById('content-frame');
                 if (frame && frame.src) frame.src = "";
+                const printBtn = document.getElementById('viewer-print-btn');
+                if (printBtn) printBtn.style.display = 'none';
+                activeDocumentUrl = '';
+                activeDocumentType = '';
             }
 
             // Update State
@@ -1260,7 +1398,7 @@
                     ? `<a href="${res.link}" target="_blank" rel="noopener noreferrer" class="action-link">
                            <span>🔗</span> Open Link ↗
                        </a>`
-                    : `<a href="#" class="action-link" onclick="openDocument('${res.link}'); return false;">
+                    : `<a href="#" class="action-link" onclick="openDocument('${res.link}', '${(res.title || '').replace(/'/g, "\\'")}'); return false;">
                            <span>👁️</span> View
                        </a>`;
 
@@ -1307,23 +1445,80 @@
             const frame = document.getElementById('content-frame');
             const img = document.getElementById('content-image');
 
-            // Check if it's an image or video
+            // Check file type
             const isImage = url.match(/\.(jpeg|jpg|gif|png|webp)$/i);
             const isVideo = url.includes('vimeo.com') || url.includes('youtube.com') || url.includes('youtu.be');
+            const isPdf = url.match(/\.pdf$/i);
+
+            activeDocumentUrl = url;
+            activeDocumentType = isImage ? 'image' : (isVideo ? 'video' : (isPdf ? 'pdf' : 'other'));
 
             if (isImage) {
                 frame.classList.add('hidden');
                 img.classList.remove('hidden');
                 img.src = url;
+            } else if (isVideo) {
+                img.classList.add('hidden');
+                frame.classList.remove('hidden');
+                frame.style.background = '#000000';
+                frame.src = url;
             } else {
                 img.classList.add('hidden');
                 frame.classList.remove('hidden');
-                frame.style.background = isVideo ? '#000000' : '#ffffff';
-                frame.src = url;
+                frame.style.background = '#ffffff';
+
+                // Mobile Android Chrome blocks raw PDFs inside iframes; use Google Docs Viewer fallback on Android
+                const isAndroid = /Android/i.test(navigator.userAgent);
+                if (isAndroid && isPdf) {
+                    const absUrl = url.startsWith('http') ? url : (window.location.origin + '/' + url.replace(/^\//, ''));
+                    frame.src = 'https://docs.google.com/viewer?url=' + encodeURIComponent(absUrl) + '&embedded=true';
+                } else {
+                    frame.src = url;
+                }
             }
 
             navigateTo('viewer');
+
+            const printBtn = document.getElementById('viewer-print-btn');
+            if (printBtn) {
+                printBtn.style.display = isVideo ? 'none' : 'inline-flex';
+            }
         }
+
+        function printActiveDocument() {
+            if (currentView !== 'viewer' || activeDocumentType === 'video') return;
+
+            const frame = document.getElementById('content-frame');
+            if (activeDocumentType === 'image') {
+                window.print();
+                return;
+            }
+
+            if (frame && !frame.classList.contains('hidden')) {
+                try {
+                    if (frame.contentWindow) {
+                        frame.contentWindow.focus();
+                        frame.contentWindow.print();
+                        return;
+                    }
+                } catch (err) {
+                    console.warn('Iframe direct print blocked or unavailable, opening raw document for print:', err);
+                }
+            }
+
+            if (activeDocumentUrl) {
+                window.open(activeDocumentUrl, '_blank');
+            }
+        }
+
+        window.addEventListener('keydown', function (e) {
+            if ((e.ctrlKey || e.metaKey) && e.key && e.key.toLowerCase() === 'p') {
+                if (currentView === 'viewer' && activeDocumentType !== 'video' && activeDocumentUrl) {
+                    e.preventDefault();
+                    printActiveDocument();
+                }
+            }
+        });
 
         // ==========================================
         // TRAINER PIN ANNOUNCEMENT & MODAL LOGIC

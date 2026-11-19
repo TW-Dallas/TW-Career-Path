@@ -7,10 +7,12 @@ All Team Wow frontend web applications are hosted on **Cloudflare Pages** under 
 
 | Project Name                 | Production URL                           | Local Repository Path                    | Deploy Command                                                      |
 | :--------------------------- | :--------------------------------------- | :--------------------------------------- | :------------------------------------------------------------------ |
+| **tw-launchpad**       | `https://tw-launchpad.pages.dev`       | `...\TW-Homepage`                      | `npx wrangler pages deploy . --project-name tw-launchpad`         |
 | **driver-rewards**     | `https://driver-rewards.pages.dev`     | `...\Driver_Rewards`                   | `npx wrangler pages deploy public --project-name driver-rewards`  |
 | **teamwow-assets**     | `https://teamwow-assets.pages.dev`     | `...\Team_Wow_Assets`                  | `npx wrangler pages deploy public --project-name teamwow-assets`  |
 | **tw-career-path**     | `https://tw-career-path.pages.dev`     | `...\LMS_Git\TW-Career-Path`           | `npx wrangler pages deploy . --project-name tw-career-path`       |
-| **tw-dallas-staffing** | `https://tw-dallas-staffing.pages.dev` | `...\Staffing_Git\TW-Staffing-Tracker` | `npx wrangler pages deploy . --project-name tw-dallas-staffing`   |
+| **tw-staffing**        | `https://tw-staffing.pages.dev`        | `...\Staffing_Git\TW-Staffing-Tracker` | `npx wrangler pages deploy . --project-name tw-staffing`          |
+| **tw-do-tracker**      | `https://tw-do-tracker.pages.dev`      | `...\Staffing_Git\TW-DO-Tracker`       | `npx wrangler pages deploy . --project-name tw-do-tracker`        |
 | **tw-catering-hub**    | `https://tw-catering-hub.pages.dev`    | `...\tw-catering-hub`                  | `npx wrangler pages deploy public --project-name tw-catering-hub` |
 
 ### What is a "Deployment"?
@@ -29,9 +31,18 @@ The central repository for shared design tokens, Domino's fonts, and brand asset
 
 - **Base CDN URL:** `https://teamwow-assets.pages.dev`
 - **Master CSS:** `https://teamwow-assets.pages.dev/brand_master.css` (Canonical styles, headers, typography, buttons, modals, footers)
+- **Universal Portals Drawer & Welcome Modal:** `https://teamwow-assets.pages.dev/portals_drawer.js?v=3` (Self-contained slide-out drawer on desktop, 4-column pull-up sheet on mobile, keyword search, and `"What's New"` modal)
 - **Legacy LMS CSS:** `https://teamwow-assets.pages.dev/LMS_Global_Styles.css`
 - **Images:** `https://teamwow-assets.pages.dev/image/<filename>.png`
 - **Fonts:** `https://teamwow-assets.pages.dev/fonts/<fontname>.ttf`
+
+### Universal Portals Drawer & `"What's New"` Contract (`portals_drawer.js`):
+
+- **Trigger Convention:** Standard header button `#tw-portals-trigger-btn` (`.header-portals-btn`) invokes `window.openPortalsDrawer()`. Never injected into `tw-launchpad` or `tw-catering-hub`.
+- **Search Matching:** Driven by programmed `keywords` lists + card titles/audiences/markets (`applyDrawerSearch`); requires all query words to match. `wow-way-training` strictly represents **New Hires** (not MIT classes).
+- **`"What's New"` Welcome Modal & Suppression Rules:**
+  - **Persistence:** `localStorage` key `tw_whats_new_portals_v1` (when `"Don't show this again"` is checked) and per-session `sessionStorage` key `tw_whats_new_portals_session_v1`.
+  - **Strict Exclusions (`isWhatsNewEligiblePage`):** Never auto-displays on trainee/form/admin/directory routes (`wow_way_`, `learning_hub`, `lms_dashboard`, `pos_simulator`, `/modules`, `orientation`, `completion`, `catering`, `admin`, `tw-launchpad`) or when `#trainerPinOverlay`, `#updateModal`, or `#pushSetupModal` is already open.
 
 ### Master Typography Contract & Fallback Protection:
 
@@ -546,4 +557,41 @@ To add or update a card in the Resource Library, append or insert an object in t
 | `'newhire'` | **New Hire Onboarding**| `#newhire`, `#onboarding` | `resources/new hire/` |
 | `'hr'` | **Human Resources** | `#hr`, `#benefit` | `resources/HR/` |
 
-Card display order matches array insertion order within each category.
+Card display order matches array insertion order within each category. Unless otherwise requested, new resources should be inserted at the top of their category so the most recently added items appear first.
+
+---
+
+## 8. Live Training Lobby (`wow_way_lobby.html`) & Day 2 Architecture
+
+### 8.1 Canonical Lobby & `_redirects`
+* `TW-Career-Path/_redirects` routes `/wow_way_day1`, `/wow_way_day1.html`, `/wow_way_training`, `/wow_way_training.html`, `/LMS_Files/`, and `/LMS_Files/lms_dashboard.html` via `302` to **`/wow_way_lobby`** (`TW-Career-Path/wow_way_lobby.html`). All live lobby updates must target `wow_way_lobby.html`.
+* **Day Overview Cards (`#step-master-lobby`):** `980px` max-width, full-height stretch (`flex: 1 1 auto`, `min-height: 440px`), full-width `.btn-small` pills, and `aspect-ratio: 4 / 3` banners (`2400 × 1792 px`):
+  * Day 1: `/image/Day-1.png` (*"Culture, Service Basics & Order Entry"*)
+  * Day 2 (track-dynamic): `/image/CSR-Day-2.png` or `/image/Driver-Day-2.png`
+  * Day 3 (track-dynamic): `/image/CSR-Day-3.png` or `/image/Driver-Day-3.png`
+* **Day 1 Printable Certificate (`module5.html`):** Screen uses `certificate_bg.png`; `@media print` locks `@page { size: letter landscape; margin: 0; }`, renders `<img class="cert-print-bg" src="../../image/Certificate_v2.png">` edge-to-edge, hides `.cert-footer-reminder`, and centers `.cert-details-strip`. Print button uses `https://teamwow-assets.pages.dev/image/custom-emojis/print.png`.
+
+### 8.2 Private Dev Gate (`isMikeOnlyDay2()`)
+* Day 2 remains locked (`showUnreleasedNotice('Day 2')`) for **all** trainees, store trainers (even with Trainer PIN), and executives (`TW2026!exec` / `9999` / `tw_admin_mode`).
+* Only `tw_id === 'mjacobs'` or explicit `?admin=true` unlocks `#card-day2`, `nextStep('day2-dashboard')`, `#day2*` hash routes, and the header track-preview switcher (`#day2-track-switcher`).
+
+### 8.3 Conditional Day 2 Position Tracks (`#step-day2-dashboard`)
+Single lobby container renders cards dynamically via `getDay2Track()` (`tw_role.toLowerCase().includes('driver') ? 'driver' : 'insider'`) and `getDay2ModulesForTrack(track)`:
+* **Universal Modules (Both Tracks):**
+  * **Module 0 (`#day2_mod0` → `Modules2/module0.html`):** *Check-in, Recap, & Quiz* (`day2_mod0_complete`)
+  * **Module 1 (`#day2_mod1` → `Modules2/module1.html`):** *LEADS in Action* (`day2_mod1_complete`)
+  * **Module 2 (`#day2_mod2` → `Modules2/module2.html`):** *Cleaning & Sanitation* (`day2_mod2_complete`)
+* **CSR / Insider Track (6 Modules Total — `6`-column desktop grid):**
+  * **Module 3:** *RTU/RTE & PRP* (`day2_mod3_complete` — In Production)
+  * **Module 4:** *Product Training & The Makeline* (`day2_mod4_complete` — In Production)
+  * **Module 5:** *Recap & Trainer Authorization* (`day2_mod5_complete` — In Production)
+* **Delivery Driver Track (5 Modules Total — `.track-driver` `5`-column desktop grid):**
+  * **Module 3:** *Driver Safety & Curbside Delivery* (`day2_driver_mod3_complete` — In Production)
+  * **Module 4:** *Recap & Trainer Authorization* (`day2_driver_mod4_complete` — In Production)
+* **Progress Sync (`syncProgressBars()`):** `#day2-progress-text` / `#day2-progress-fill` uses the active track's denominator (`6` or `5`); `#master-dash-progress-text` / `#master-dash-progress-fill` sums `day1Count + day2Count` out of `TOTAL_COURSE_MODULES = 15`.
+
+### 8.4 Day 2 Module 0 (`LMS_Files/Modules2/module0.html`) Contract
+* **Audio & Synced Graphics:** Plays `../resources/Day2_audio/Day 2 intro.wav?v=5` (`149.95s` trimmed WAV) and swaps `#tape-coach-image` across 5 preloaded `1024×828` graphics (`Tape_Review_Intro.jpg` at `0s`, `Tape_Review_Point1.jpg` at `35.9s`, `Tape_Review_Point2.jpg` at `47.6s`, `Tape_Review_Point3.jpg` at `77.1s`, `Tape_Review_Point4.jpg` at `110.9s`).
+* **Play/Pause Icon & Next Gate:** `setAudioState(state)` swaps `#tape-audio-btn-icon` between Play triangle and two-bar Pause SVG; `#btn-next` starts `disabled` (greyed out via `LMS_Global_Styles.css`) for regular trainees until `markAudioComplete()` fires, and unlocks immediately when `isAdmin` (`?admin=true`).
+* **Score & Progress Persistence:** `computeQuizScore()` calculates `score` (`Math.round((firstTryCorrect / totalQ) * 100)`), `grade` (`"${firstTryCorrect}/${totalQ} (${score}%)"`), and `mistakes` across the 7 randomized recap questions, then `POST`s JSON (`action: 'saveProgress'`, `module: 'Day 2 Mod 0'`) to **`/api/lms`** (with Apps Script fallback), skipping DB writes when `isAdmin || !traineeId || traineeId === 'guest'`.
+* **Return Routing:** Header Back & Finish buttons route to `/wow_way_lobby#day2` (or `window.parent.location.hash = '#day2'` inside the lobby iframe).

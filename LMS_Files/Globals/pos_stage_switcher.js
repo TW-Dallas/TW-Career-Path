@@ -35,6 +35,10 @@
     // =========================================================================
     let syncTimeout = null;
     function syncPosProgressToD1(stageIdx, stepIdx, immediate = false) {
+        if (window.__posSimulationCompleted || (stageIdx === 4 && localStorage.getItem('mod4_complete') === 'true')) {
+            if (syncTimeout) clearTimeout(syncTimeout);
+            return;
+        }
         const id = localStorage.getItem('tw_id');
         const market = localStorage.getItem('tw_market') || 'Dallas';
         if (!id || id === 'guest' || isUserAdminOrExec()) {
@@ -155,6 +159,10 @@
 
     // Flush pending checkpoint on page leave
     window.addEventListener('beforeunload', () => {
+        if (window.__posSimulationCompleted) return;
+        if (activeStage.index === 4 && localStorage.getItem('mod4_complete') === 'true') return;
+        const totalSteps = (typeof window.sequence !== 'undefined' && Array.isArray(window.sequence)) ? window.sequence.length : 83;
+        if (activeStage.index === 4 && typeof window.currentStep === 'number' && window.currentStep >= totalSteps - 1) return;
         if (typeof window.currentStep !== 'undefined') {
             syncPosProgressToD1(activeStage.index, window.currentStep, true);
         }

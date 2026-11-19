@@ -638,53 +638,71 @@
         }
 
         .modal-card {
-            background-color: var(--crust-light);
+            background-color: var(--crust-base, #fefaf6);
             border-radius: 14px;
             max-width: 600px;
             width: 100%;
-            max-height: 88vh;
+            max-height: 90vh;
             display: flex;
             flex-direction: column;
-            box-shadow: 0 16px 40px rgba(71, 43, 16, 0.28);
+            box-shadow: 0 16px 48px rgba(71, 43, 16, 0.28);
             border: 2px solid var(--crust-med);
+            border-top: 6px solid var(--brand-blue);
             overflow: hidden;
-            animation: modalSlide 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+            position: relative;
+            box-sizing: border-box;
+            animation: modalSlide 0.25s cubic-bezier(0.16, 1, 0.3, 1);
         }
 
         @keyframes modalSlide {
-            from { transform: translateY(20px) scale(0.98); }
-            to { transform: translateY(0) scale(1); }
+            from { opacity: 0; transform: translateY(14px) scale(0.98); }
+            to { opacity: 1; transform: translateY(0) scale(1); }
         }
 
         .modal-header {
-            background-color: var(--brand-blue);
-            color: white;
-            padding: 16px 22px;
+            background: transparent;
+            color: var(--dark-blue);
+            padding: 20px 22px 6px 22px;
             display: flex;
-            align-items: center;
+            align-items: flex-start;
             justify-content: space-between;
+            border-bottom: none;
+            position: relative;
         }
 
         .modal-header h3 {
             margin: 0;
+            padding-right: 28px;
             font-family: 'Subhead1', sans-serif;
-            font-size: 21px;
+            font-size: 22px;
             letter-spacing: 0.5px;
             text-transform: uppercase;
+            color: var(--dark-blue) !important;
+            font-weight: normal !important;
+            line-height: 1.2;
         }
 
         .modal-close-btn {
+            position: absolute;
+            top: 14px;
+            right: 16px;
             background: none;
             border: none;
-            color: white;
+            color: var(--crust-dark);
             font-size: 26px;
             cursor: pointer;
             line-height: 1;
-            padding: 0;
+            padding: 2px 6px;
+            border-radius: 6px;
+            transition: color 0.2s, transform 0.15s ease;
+        }
+
+        .modal-close-btn:hover {
+            color: var(--brand-red);
         }
 
         .modal-body {
-            padding: 22px;
+            padding: 12px 22px 22px 22px;
             overflow-y: auto;
             flex: 1;
             font-size: 16px;
@@ -766,6 +784,7 @@
             }
         }
     </style>
+    <script src="https://teamwow-assets.pages.dev/portals_drawer.js?v=3" defer></script>
 </head>
 
 <body>
@@ -782,6 +801,9 @@
         </div>
         <div class="header-actions">
             <div class="market-pill">Denver Market</div>
+            <button type="button" id="tw-portals-trigger-btn" class="header-action-btn header-portals-btn" onclick="window.openPortalsDrawer ? window.openPortalsDrawer() : null" title="Team Wow Portals">
+                <img src="https://teamwow-assets.pages.dev/image/app-icons/app-launcher.png" alt="Portals" style="width: 15px; height: 15px; object-fit: contain;"> Portals
+            </button>
             <a href="denver_trainer_dashboard.html" class="header-action-btn">
                 <img src="image/custom-emojis/manager_lock.png" alt="Lock" style="width: 14px; height: 14px; object-fit: contain;"> Trainer Portal
             </a>
@@ -961,7 +983,7 @@
     <div id="trainerModal" class="modal-overlay">
         <div class="modal-card" style="max-width: 600px;">
             <div class="modal-header">
-                <h3>📖 Denver Trainer Directory</h3>
+                <h3>Denver Trainer Directory</h3>
                 <button type="button" class="modal-close-btn" onclick="closeTrainerModal()">&times;</button>
             </div>
             <div class="modal-body">
@@ -969,33 +991,33 @@
 
                 <!-- DENVER TRAINERS -->
                 <div style="margin-bottom: 14px; background: white; border: 1.5px solid var(--crust-med); border-radius: 8px; padding: 12px 14px;">
-                    <div style="font-family: 'Subhead1'; font-size: 13.5px; color: var(--dark-blue); text-transform: uppercase; margin-bottom: 8px; display: flex; align-items: center; gap: 6px;">
+                    <div style="font-family: 'Subhead1', sans-serif; font-size: 13.5px; color: var(--dark-blue); text-transform: uppercase; margin-bottom: 8px; display: flex; align-items: center; gap: 6px;">
                         <img src="image/custom-emojis/location-base.png" alt="Location" style="width: 15px; height: 15px;"> Denver Trainers
                     </div>
                     <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px; font-size: 14.5px;">
-                        <div>Aaron: <a href="tel:9709859676" style="color: var(--dark-blue); text-decoration: none; font-weight: bold;">(970) 985-9676</a></div>
-                        <div>Jake: <a href="tel:5128276435" style="color: var(--dark-blue); text-decoration: none; font-weight: bold;">(512) 827-6435</a></div>
-                        <div>Jeff: <a href="tel:3038847453" style="color: var(--dark-blue); text-decoration: none; font-weight: bold;">(303) 884-7453</a></div>
-                        <div>Jeremy: <a href="tel:7208858916" style="color: var(--dark-blue); text-decoration: none; font-weight: bold;">(720) 885-8916</a></div>
-                        <div>Nick: <a href="tel:7202086044" style="color: var(--dark-blue); text-decoration: none; font-weight: bold;">(720) 208-6044</a></div>
-                        <div>Richard: <a href="tel:7207038287" style="color: var(--dark-blue); text-decoration: none; font-weight: bold;">(720) 703-8287</a></div>
+                        <div>Aaron: <a href="tel:9709859676" style="color: var(--dark-blue); text-decoration: none; font-family: 'Subhead1', sans-serif;">(970) 985-9676</a></div>
+                        <div>Jake: <a href="tel:5128276435" style="color: var(--dark-blue); text-decoration: none; font-family: 'Subhead1', sans-serif;">(512) 827-6435</a></div>
+                        <div>Jeff: <a href="tel:3038847453" style="color: var(--dark-blue); text-decoration: none; font-family: 'Subhead1', sans-serif;">(303) 884-7453</a></div>
+                        <div>Jeremy: <a href="tel:7208858916" style="color: var(--dark-blue); text-decoration: none; font-family: 'Subhead1', sans-serif;">(720) 885-8916</a></div>
+                        <div>Nick: <a href="tel:7202086044" style="color: var(--dark-blue); text-decoration: none; font-family: 'Subhead1', sans-serif;">(720) 208-6044</a></div>
+                        <div>Richard: <a href="tel:7207038287" style="color: var(--dark-blue); text-decoration: none; font-family: 'Subhead1', sans-serif;">(720) 703-8287</a></div>
                     </div>
                 </div>
 
                 <!-- OFFICE & LEADERSHIP -->
                 <div style="background: white; border: 1.5px solid var(--crust-med); border-radius: 8px; padding: 12px 14px;">
-                    <div style="font-family: 'Subhead1'; font-size: 13.5px; color: var(--dark-blue); text-transform: uppercase; margin-bottom: 8px; display: flex; align-items: center; gap: 6px;">
-                        🏢 Office &amp; Operations Support
+                    <div style="font-family: 'Subhead1', sans-serif; font-size: 13.5px; color: var(--dark-blue); text-transform: uppercase; margin-bottom: 8px; display: flex; align-items: center; gap: 6px;">
+                        Office &amp; Operations Support
                     </div>
                     <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px; font-size: 14.5px;">
-                        <div>Steve: <a href="tel:3032044272" style="color: var(--dark-blue); text-decoration: none; font-weight: bold;">(303) 204-4272</a></div>
-                        <div>Janet: <a href="tel:3039898390" style="color: var(--dark-blue); text-decoration: none; font-weight: bold;">(303) 989-8390</a></div>
-                        <div>Jenny: <a href="tel:7193138403" style="color: var(--dark-blue); text-decoration: none; font-weight: bold;">(719) 313-8403</a></div>
+                        <div>Steve: <a href="tel:3032044272" style="color: var(--dark-blue); text-decoration: none; font-family: 'Subhead1', sans-serif;">(303) 204-4272</a></div>
+                        <div>Janet: <a href="tel:3039898390" style="color: var(--dark-blue); text-decoration: none; font-family: 'Subhead1', sans-serif;">(303) 989-8390</a></div>
+                        <div>Jenny: <a href="tel:7193138403" style="color: var(--dark-blue); text-decoration: none; font-family: 'Subhead1', sans-serif;">(719) 313-8403</a></div>
                     </div>
                 </div>
             </div>
-            <div style="padding: 12px 20px; background-color: var(--crust-med); text-align: center;">
-                <button type="button" class="register-btn" onclick="closeTrainerModal()" style="max-width: 160px; margin: 0 auto; padding: 7px 16px; font-size: 13px;">Close Directory</button>
+            <div style="padding: 14px 22px; background-color: var(--crust-light); border-top: 1.5px solid var(--crust-med); text-align: center;">
+                <button type="button" class="register-btn" onclick="closeTrainerModal()" style="max-width: 180px; margin: 0 auto; padding: 8px 18px; font-size: 13.5px;">Close Directory</button>
             </div>
         </div>
     </div>

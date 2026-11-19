@@ -1,272 +1,291 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
-<meta charset="UTF-8">
-<title>Exec Call Notes — The Wow Way</title>
-<style>
-  body {
-    background-color: #f1f5f9;
-    color: #1e293b;
-    font-family: Arial, sans-serif;
-    font-size: 14px;
-    line-height: 1.5;
-    padding: 30px 20px;
-    max-width: 840px;
-    margin: 0 auto;
-  }
-  .card {
-    background: #ffffff;
-    border: 1px solid #e2e8f0;
-    border-radius: 8px;
-    padding: 24px 28px;
-    margin-bottom: 24px;
-    box-shadow: 0 2px 5px rgba(0,0,0,0.04);
-  }
-  .card-toolbar {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    border-bottom: 2px solid #e2e8f0;
-    padding-bottom: 10px;
-    margin-bottom: 16px;
-  }
-  .card-toolbar h2 {
-    margin: 0;
-    font-size: 16px;
-    color: #0056b3;
-  }
-  .copy-btn {
-    background: #0056b3;
-    color: #ffffff;
-    border: none;
-    padding: 7px 16px;
-    font-weight: bold;
-    font-size: 12.5px;
-    border-radius: 20px;
-    cursor: pointer;
-    box-shadow: 0 2px 4px rgba(0,86,179,0.2);
-    transition: all 0.2s ease;
-  }
-  .copy-btn:hover {
-    background: #004494;
-    transform: translateY(-1px);
-  }
-  h1.main-title {
-    color: #0056b3;
-    margin: 0 0 12px 0;
-    font-size: 20px;
-    font-weight: bold;
-  }
-  .section-tag {
-    font-weight: bold;
-    color: #0f172a;
-    font-size: 14px;
-    margin: 16px 0 6px 0;
-    text-transform: uppercase;
-    letter-spacing: 0.4px;
-  }
-  .role-tag {
-    font-weight: bold;
-    font-size: 15px;
-    color: #0284c7;
-    margin: 20px 0 4px 0;
-  }
-  .role-desc {
-    font-size: 12.5px;
-    color: #64748b;
-    font-style: italic;
-    margin: 0 0 10px 0;
-  }
-  ul {
-    margin: 4px 0 12px 0;
-    padding-left: 20px;
-  }
-  li {
-    margin-bottom: 6px;
-  }
-  ul ul {
-    margin-top: 4px;
-    margin-bottom: 6px;
-    padding-left: 20px;
-  }
-  blockquote {
-    border-left: 3px solid #0284c7;
-    margin: 8px 0 10px 12px;
-    padding: 8px 14px;
-    background: #f8fafc;
-    color: #334155;
-    font-style: italic;
-    font-size: 13.5px;
-    line-height: 1.55;
-    border-radius: 0 4px 4px 0;
-  }
-  .highlight-stat {
-    color: #0369a1;
-    font-weight: bold;
-  }
-  .shoutout {
-    color: #b45309;
-    font-weight: bold;
-  }
-  .toast {
-    display: none;
-    position: fixed;
-    bottom: 25px;
-    right: 25px;
-    background: #10b981;
-    color: white;
-    padding: 10px 18px;
-    border-radius: 6px;
-    font-weight: bold;
-    font-size: 13.5px;
-    box-shadow: 0 4px 12px rgba(0,0,0,0.15);
-    z-index: 9999;
-  }
-</style>
+  <meta charset="UTF-8">
+  <title>Exec Call Notes — The Wow Way</title>
+  <style>
+    body {
+      background-color: #f1f5f9;
+      color: #1e293b;
+      font-family: Arial, sans-serif;
+      font-size: 14px;
+      line-height: 1.5;
+      padding: 30px 20px;
+      max-width: 840px;
+      margin: 0 auto;
+    }
+
+    .card {
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 8px;
+      padding: 24px 28px;
+      margin-bottom: 24px;
+      box-shadow: 0 2px 5px rgba(0, 0, 0, 0.04);
+    }
+
+    .card-toolbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 2px solid #e2e8f0;
+      padding-bottom: 10px;
+      margin-bottom: 16px;
+    }
+
+    .card-toolbar h2 {
+      margin: 0;
+      font-size: 16px;
+      color: #0056b3;
+    }
+
+    .copy-btn {
+      background: #0056b3;
+      color: #ffffff;
+      border: none;
+      padding: 7px 16px;
+      font-weight: bold;
+      font-size: 12.5px;
+      border-radius: 20px;
+      cursor: pointer;
+      box-shadow: 0 2px 4px rgba(0, 86, 179, 0.2);
+      transition: all 0.2s ease;
+    }
+
+    .copy-btn:hover {
+      background: #004494;
+      transform: translateY(-1px);
+    }
+
+    h1.main-title {
+      color: #0056b3;
+      margin: 0 0 12px 0;
+      font-size: 20px;
+      font-weight: bold;
+    }
+
+    .section-tag {
+      font-weight: bold;
+      color: #0f172a;
+      font-size: 14px;
+      margin: 16px 0 6px 0;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+    }
+
+    .role-tag {
+      font-weight: bold;
+      font-size: 15px;
+      color: #0284c7;
+      margin: 20px 0 4px 0;
+    }
+
+    .role-desc {
+      font-size: 12.5px;
+      color: #64748b;
+      font-style: italic;
+      margin: 0 0 10px 0;
+    }
+
+    ul {
+      margin: 4px 0 12px 0;
+      padding-left: 20px;
+    }
+
+    li {
+      margin-bottom: 6px;
+    }
+
+    ul ul {
+      margin-top: 4px;
+      margin-bottom: 6px;
+      padding-left: 20px;
+    }
+
+    blockquote {
+      border-left: 3px solid #0284c7;
+      margin: 8px 0 10px 12px;
+      padding: 8px 14px;
+      background: #f8fafc;
+      color: #334155;
+      font-style: italic;
+      font-size: 13.5px;
+      line-height: 1.55;
+      border-radius: 0 4px 4px 0;
+    }
+
+    .highlight-stat {
+      color: #0369a1;
+      font-weight: bold;
+    }
+
+    .shoutout {
+      color: #b45309;
+      font-weight: bold;
+    }
+
+    .toast {
+      display: none;
+      position: fixed;
+      bottom: 25px;
+      right: 25px;
+      background: #10b981;
+      color: white;
+      padding: 10px 18px;
+      border-radius: 6px;
+      font-weight: bold;
+      font-size: 13.5px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+      z-index: 9999;
+    }
+  </style>
 </head>
+
 <body>
 
-<!-- CARD 1: WOW WAY TRAINING UPDATE -->
-<div class="card">
-  <div class="card-toolbar">
-    <h2>1. Wow Way Training Update</h2>
-    <button class="copy-btn" id="copyTrainingBtn" onclick="copyBlock('trainingContent', 'copyTrainingBtn')">📋 Copy Training Notes</button>
+  <!-- CARD 1: WOW WAY TRAINING UPDATE -->
+  <div class="card">
+    <div class="card-toolbar">
+      <h2>1. Wow Way Training Update</h2>
+      <button class="copy-btn" id="copyTrainingBtn" onclick="copyBlock('trainingContent', 'copyTrainingBtn')">📋 Copy
+        Training Notes</button>
+    </div>
+
+    <div id="trainingContent">
+      <h1 class="main-title">## Wow Way Training Update ##</h1>
+
+      <!-- SECTION: BOBBY -->
+      <div class="role-tag"># Bobby #</div>
+      <div class="role-desc">*All in-person, hands-on training updates. Includes media creation (video footage),
+        on-shift execution, and hands-on skill development.*</div>
+
+      <div class="section-tag">Key Dates / Status</div>
+      <ul>
+        <li><strong>The Wow Way Trainer Class &mdash; Dallas Next Thursday (Nov 19):</strong> The <strong>Dallas
+            market</strong> goes through <strong>The Wow Way Trainer Class</strong> next Thursday, November 19. Online
+          signup for all other markets opens immediately afterward&mdash;best scheduled as a <strong>whole market or
+            full DO area</strong>.</li>
+        <li><strong>Day 2 Hands-On Content &amp; Media:</strong> Continuing hands-on training content and floor media
+          creation for Day 2.</li>
+      </ul>
+
+      <div class="section-tag">Required Action Items (DOs)</div>
+      <ul>
+        <li><strong>Coordinate Market / DO Trainer Class Groups:</strong> Non-Dallas DOs prepare to schedule
+          whole-market or full DO-area sessions once online signup opens after Nov 19.</li>
+        <li><strong>Prevent Duplicate Store Logins:</strong> Remind GMs that new hires receive their credentials right
+          after NTO (with the store email CC&#8217;d), and <strong>Trainer PINs also work as learner
+            logins</strong>&mdash;no
+          need to create duplicate accounts.</li>
+        <li><strong>Shift Logout Habit:</strong> Remind trainers to have learners tap &ldquo;Log Out&rdquo; at the end
+          of every shift on shared store stations.</li>
+      </ul>
+
+      <div class="section-tag">DO Follow Up (Next Meeting)</div>
+      <ul>
+        <li><strong>Dallas Trainer Class Debrief &amp; Market Signups:</strong> Review Dallas session feedback and open
+          Denver, El Paso, and LA DO-area enrollment.</li>
+      </ul>
+
+      <!-- SECTION: MIKE -->
+      <div class="role-tag"># Mike #</div>
+      <div class="role-desc">*All tech specs. Website development, bug fixes, procedural content creation (such as
+        safety and sanitation standards), and metrics/data from learners and trainers.*</div>
+
+      <ul>
+        <li><strong>Team Wow Launchpad &amp; Portals Switcher:</strong> Launched <a
+            href="https://tw-launchpad.pages.dev" target="_blank"
+            style="color: #0056b3; font-weight: bold;">tw-launchpad.pages.dev</a> (installable PWA with role filters
+          &amp;
+          keyword search), added the unified <strong>Portals</strong> drawer across all franchise hubs, and streamlined
+          the Career Path header.</li>
+        <li><strong>POS Simulator &amp; LMS Fixes:</strong>
+          <ul>
+            <li>Fixed returning-learner routing and added <strong>Resume Module 4</strong> checkpoints to eliminate
+              redundant Trainer PIN prompts.</li>
+            <li>Fixed the final evaluation save/completion crash, multi-stage active time tracking, Module 2 uniform
+              hitboxes, card reader drill buffering, on-screen keypad double-entry, and modal typing.</li>
+          </ul>
+        </li>
+        <li><strong>Resource Hub, DO Tracker &amp; Support Hygiene:</strong> Published 4 updated <strong>2026 New Hire
+            Packets</strong> (CSR &amp; Driver for Longhorn and Mountainside), reassigned Store #6299 to Nolan
+          Lewellen on DO Tracker, fixed support email emoji/mobile formatting, and cleared all open tickets (<strong>0
+            open WOW-XXXX tickets remaining</strong>).</li>
+        <li><strong>Learner Telemetry Snapshot:</strong> <span class="highlight-stat">438</span> active eligible new
+          hires (<span class="highlight-stat">626</span> total profiles) &mdash; <span class="highlight-stat">69</span>
+          Day 1 certified (5/5), <span class="highlight-stat">111</span> in progress, <span
+            class="highlight-stat">821</span> completed modules, and <span class="highlight-stat">337</span> active
+          training hours logged.</li>
+      </ul>
+    </div>
   </div>
 
-  <div id="trainingContent">
-    <h1 class="main-title">## Wow Way Training Update ##</h1>
+  <!-- CARD 2: WINS -->
+  <div class="card">
+    <div class="card-toolbar">
+      <h2>2. Wins (Dallas Highlights — P12W1)</h2>
+      <button class="copy-btn" id="copyWinsBtn" onclick="copyBlock('winsContent', 'copyWinsBtn')">📋 Copy Wins</button>
+    </div>
 
-    <div class="section-tag">Key Dates / Status</div>
-    <ul>
-      <li><strong>The Wow Way Huddle &amp; Resource Hub Reminder:</strong> Remind GMs, shift runners, and trainers to read the weekly Wow Way Huddle. Most questions asked over the last few weeks have been answered multiple times! Encourage teams to utilize the <a href="https://tw-career-path.pages.dev/wow_way_hub#resource" target="_blank" style="color: #0056b3; font-weight: bold;">Resource Hub</a> to find printable job aids and FAQs.</li>
-      <li><strong>Wow Way Trainer Class for DOs:</strong> Online sign-up for DOs to take the Wow Way Trainer class will open next week!</li>
-      <li><strong>Admin Hub Regional Testing:</strong> LA and El Paso are now actively testing their own regional Admin Hubs.</li>
-    </ul>
-
-    <div class="section-tag">Required Action Items (DOs)</div>
-    <ul>
-      <li><strong>Store Photos:</strong> Continue submitting store photos for training media. (Big thank you to Nick for submitting photos!)</li>
-      <li><strong>Individual Credentials Only:</strong> Reiterate to GMs and trainers that all system credentials&mdash;both Learner Credentials and Trainer PINs&mdash;are strictly 100% individual. There are no shared store accounts.</li>
-      <li><strong>Shift Logout Habit on Shared Stations:</strong> Remind trainers to have learners tap &ldquo;Log Out&rdquo; at the end of their shift to keep training time records clean.</li>
-      <li><strong>Front-Line Issue Reporting:</strong> Encourage GMs and trainers to tap &ldquo;Report Issue&rdquo; at the bottom of any screen whenever they spot quirks. <em>&ldquo;We do not know what we do not know until you tell us!&rdquo;</em></li>
-    </ul>
-
-    <div class="section-tag">DO Follow Up (Next Meeting)</div>
-    <ul>
-      <li><strong>Admin Hub Regional Testing (LA &amp; El Paso):</strong> Review initial user testing feedback and regional roster tracking.</li>
-      <li><strong>Wow Way Trainer Class DO Enrollment:</strong> Review enrollment flow as online sign-up opens next week.</li>
-    </ul>
-
-    <!-- SECTION: BOBBY -->
-    <div class="role-tag"># Bobby #</div>
-    <div class="role-desc">*All in-person, hands-on training updates. Includes media creation (video footage), on-shift execution, and hands-on skill development.*</div>
-
-    <ul>
-      <li><strong>Store Photos Shoutout:</strong> Big thank you to Nick for submitting photos! Reminding all DOs to continue submitting store photos for training media.</li>
-      <li><strong>Wow Way Trainer Class for DOs:</strong> Online sign-up for DOs to take the Wow Way Trainer class will open next week.</li>
-      <li><strong>Trainer Class Video Review:</strong> Reviewing compiled in-store video clips and coaching demonstrations as we finalize the modular video lessons.</li>
-      <li><strong>Day 2 Content Creation:</strong> Working on creating hands-on training content and media for Day 2 (packet completed by Mike).</li>
-    </ul>
-
-    <!-- SECTION: MIKE -->
-    <div class="role-tag"># Mike #</div>
-    <div class="role-desc">*All tech specs. Website development, bug fixes, procedural content creation (such as safety and sanitation standards), and metrics/data from learners and trainers.*</div>
-
-    <ul>
-      <li><strong>Day 2 Modernization &amp; Visual Standardization:</strong>
-        <ul>
-          <li>Reviewing and standardizing Day 2 module layouts to our updated format (audio-synced kickoff review and makeline training).</li>
-        </ul>
-      </li>
-      <li><strong>Admin Hub Regional Testing (LA &amp; El Paso):</strong>
-        <ul>
-          <li>LA and El Paso are now testing their own dedicated Admin Hubs for class registration, orientation tracking, and regional training oversight.</li>
-        </ul>
-      </li>
-      <li><strong>Video Playback &amp; Firewall Hardening:</strong>
-        <ul>
-          <li>Resolved store firewall loading bottlenecks for Module 2 video lessons (direct stream binding).</li>
-        </ul>
-      </li>
-      <li><strong>UX &amp; Telemetry Polish:</strong>
-        <ul>
-          <li>Updated finished module button wording to &ldquo;Review&rdquo; for clarity.</li>
-          <li>Cleaned up POS practice tickets (removed unneeded default crust/cut options) and resolved hint pulse radar persistence.</li>
-          <li>Fixed POS simulator practice audio playback (pause/resume resumes smoothly from paused second).</li>
-          <li>Hardened active seat-time tracking against idle browser stacking and deployed shared computer auto-resets.</li>
-        </ul>
-      </li>
-      <li><strong>Global App Drawer:</strong>
-        <ul>
-          <li>Designing unified ecosystem app drawer across company hubs.</li>
-        </ul>
-      </li>
-    </ul>
-  </div>
-</div>
-
-<!-- CARD 2: WINS -->
-<div class="card">
-  <div class="card-toolbar">
-    <h2>2. Wins (Dallas Highlights — P11W4)</h2>
-    <button class="copy-btn" id="copyWinsBtn" onclick="copyBlock('winsContent', 'copyWinsBtn')">📋 Copy Wins</button>
+    <div id="winsContent">
+      <div style="font-weight: bold; font-size: 15px; margin-bottom: 6px; color: #0056b3;">&bull; Wins</div>
+      <div style="font-weight: bold; font-size: 14px; margin-bottom: 6px; color: #0f172a;">&bull; Dallas:</div>
+      <ul style="margin: 0; padding-left: 20px; font-size: 13.5px; line-height: 1.6;">
+        <li>2 stores in the TW top 10: 6977 #8 (#1 in Dallas) and 8791 #10 (8068 #11 &amp; 6994 #12 right behind)</li>
+        <li>Dallas holds 3 of the top 4 DOs in Team Wow: Kevin #2, Paul #3, Stephanie #4</li>
+        <li>6977 #1 in Team Wow AOT at 99.5% (6974 #3 at 98.7%, 6984 #4 at 97.7% &mdash; 3 of top 4 in TW)</li>
+        <li>Swept the top 5 spots in Team Wow % Triples: 8791, 6816, 6579 &amp; 6836 tied #1 at 0% (8068 #5 at 0.5%)
+        </li>
+        <li>6994, 6910 &amp; 6974 hit 100% VOC (tied #1 in TW); 6816 led Dallas PCYA at +12.6% &amp; 6977 led AWUS at
+          $47,151.46</li>
+      </ul>
+    </div>
   </div>
 
-  <div id="winsContent">
-    <div style="font-weight: bold; font-size: 15px; margin-bottom: 6px; color: #0056b3;">&bull; Wins</div>
-    <div style="font-weight: bold; font-size: 14px; margin-bottom: 6px; color: #0f172a;">&bull; Dallas:</div>
-    <ul style="margin: 0; padding-left: 20px; font-size: 13.5px; line-height: 1.6;">
-      <li>5 stores in the top ten in TW (6977 #2, 8071 #4, 6876 #6, 6974 #8, 6579 #9)</li>
-      <li>Kevin holds #1 DO in Team Wow (Bobby #5, Paul #4 &mdash; Dallas holds 3 of top 5 DOs)</li>
-      <li>Swept the top 4 spots in Team Wow carryout load time (6977 at 2.2 min, 6910 at 2.4 min, 6914 &amp; 6928 at 2.6 min)</li>
-      <li>#1 and #2 in Team Wow AOT (6984 at 98.3%, 6974 at 98.1%)</li>
-      <li>6386 led Dallas in PCYA at 15.4% (6814 #2 at 9.1%)</li>
-    </ul>
-  </div>
-</div>
+  <div class="toast" id="toast">✅ Copied to Clipboard!</div>
 
-<div class="toast" id="toast">✅ Copied to Clipboard!</div>
+  <script>
+    async function copyBlock(contentId, btnId) {
+      const el = document.getElementById(contentId);
+      const btn = document.getElementById(btnId);
+      const toast = document.getElementById('toast');
+      const originalText = btn.innerText;
 
-<script>
-async function copyBlock(contentId, btnId) {
-  const el = document.getElementById(contentId);
-  const btn = document.getElementById(btnId);
-  const toast = document.getElementById('toast');
-  const originalText = btn.innerText;
+      try {
+        const htmlBlob = new Blob([el.outerHTML], { type: 'text/html' });
+        const textBlob = new Blob([el.innerText], { type: 'text/plain' });
+        const item = new ClipboardItem({
+          'text/html': htmlBlob,
+          'text/plain': textBlob
+        });
 
-  try {
-    const htmlBlob = new Blob([el.outerHTML], { type: 'text/html' });
-    const textBlob = new Blob([el.innerText], { type: 'text/plain' });
-    const item = new ClipboardItem({
-      'text/html': htmlBlob,
-      'text/plain': textBlob
-    });
-
-    await navigator.clipboard.write([item]);
-    btn.innerText = '✅ Copied!';
-    toast.innerText = '✅ ' + (contentId === 'winsContent' ? 'Wins' : 'Training Notes') + ' Copied to Clipboard!';
-    toast.style.display = 'block';
-    setTimeout(() => {
-      btn.innerText = originalText;
-      toast.style.display = 'none';
-    }, 2000);
-  } catch (err) {
-    const range = document.createRange();
-    range.selectNode(el);
-    window.getSelection().removeAllRanges();
-    window.getSelection().addRange(range);
-    document.execCommand('copy');
-    window.getSelection().removeAllRanges();
-    btn.innerText = '✅ Copied!';
-    toast.innerText = '✅ Copied to Clipboard!';
-    toast.style.display = 'block';
-    setTimeout(() => {
-      btn.innerText = originalText;
-      toast.style.display = 'none';
-    }, 2000);
-  }
-}
-</script>
+        await navigator.clipboard.write([item]);
+        btn.innerText = '✅ Copied!';
+        toast.innerText = '✅ ' + (contentId === 'winsContent' ? 'Wins' : 'Training Notes') + ' Copied to Clipboard!';
+        toast.style.display = 'block';
+        setTimeout(() => {
+          btn.innerText = originalText;
+          toast.style.display = 'none';
+        }, 2000);
+      } catch (err) {
+        const range = document.createRange();
+        range.selectNode(el);
+        window.getSelection().removeAllRanges();
+        window.getSelection().addRange(range);
+        document.execCommand('copy');
+        window.getSelection().removeAllRanges();
+        btn.innerText = '✅ Copied!';
+        toast.innerText = '✅ Copied to Clipboard!';
+        toast.style.display = 'block';
+        setTimeout(() => {
+          btn.innerText = originalText;
+          toast.style.display = 'none';
+        }, 2000);
+      }
+    }
+  </script>
 
 </body>
+
 </html>

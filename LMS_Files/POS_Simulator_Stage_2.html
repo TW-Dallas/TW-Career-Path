@@ -976,6 +976,7 @@
 
             const now = Date.now();
             if (now - lastAdvanceStepTime < 150) return;
+            lastAdvanceStepTime = now;
 
             const evt = event || window.event;
             if (evt && typeof evt.stopPropagation === 'function') {
@@ -1351,11 +1352,13 @@
         }
 
         function initializeSimulator() {
-            // Bind listeners to all hitboxes to guarantee execution if inline onclick is missing
+            // Bind listeners only to hitboxes that lack an inline onclick to prevent double-firing
             document.querySelectorAll('.hitbox').forEach(hb => {
-                hb.addEventListener('click', function (e) {
-                    advanceStep(this, e);
-                });
+                if (!hb.getAttribute('onclick')) {
+                    hb.addEventListener('click', function (e) {
+                        advanceStep(this, e);
+                    });
+                }
             });
 
             // Tracks incorrect clicks on the background image
@@ -1393,6 +1396,25 @@
             return Array.isArray(stepData.activeHitbox) ? stepData.activeHitbox : [stepData.activeHitbox];
         }
 
+        
+        // Hydrate prior accumulated time from D1 if missing locally (e.g., cross-device)
+        (async function hydrateMod4AccumulatedTime() {
+            try {
+                const curId = localStorage.getItem('tw_id');
+                if (!curId || curId === 'guest') return;
+                const localSec = parseInt(localStorage.getItem('tw_' + curId + '_mod4_seconds') || '0', 10);
+                if (localSec === 0) {
+                    const res = await fetch(`/api/lms?action=getProgress&id=${encodeURIComponent(curId)}&module=Day%201%20Mod%204`);
+                    if (res.ok) {
+                        const data = await res.json();
+                        if (data && data.record && data.record.time_spent > 0) {
+                            localStorage.setItem('tw_' + curId + '_mod4_seconds', String(data.record.time_spent));
+                        }
+                    }
+                }
+            } catch (_) {}
+        })();
+
         function sendProgressUpdate(moduleName, status = "In Progress") {
             const market = localStorage.getItem('tw_market');
             const id = localStorage.getItem('tw_id');
@@ -1400,7 +1422,8 @@
 
             const timeSpent = Math.floor((Date.now() - moduleStartTime) / 1000);
             const curM4 = parseInt(localStorage.getItem('tw_' + id + '_mod4_seconds') || '0', 10);
-            localStorage.setItem('tw_' + id + '_mod4_seconds', curM4 + timeSpent);
+            const totalAccum = curM4 + timeSpent;
+            localStorage.setItem('tw_' + id + '_mod4_seconds', totalAccum);
 
             // Save that Stage 2 is complete and Stage 3 is up next
             const answers = {
@@ -1420,14 +1443,14 @@
                     id: id,
                     market: market,
                     module: moduleName,
-                    timeSpent: timeSpent,
+                    timeSpent: totalAccum,
                     status: status,
                     answers: answers
                 }),
                 keepalive: true
             }).catch(() => {});
 
-            const url = `${AUTH_SCRIPT_URL}?action=update&market=${market}&id=${id}&module=${encodeURIComponent(moduleName)}&timeSpent=${timeSpent}&answers=${answersStr}&status=${status}`;
+            const url = `${AUTH_SCRIPT_URL}?action=update&market=${market}&id=${id}&module=${encodeURIComponent(moduleName)}&timeSpent=${totalAccum}&answers=${answersStr}&status=${status}`;
             fetch(url, { method: 'GET', credentials: 'omit', keepalive: true }).catch(() => {});
         }
 

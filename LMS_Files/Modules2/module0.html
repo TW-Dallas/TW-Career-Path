@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Day 2 - Module 1: Morning Kickoff &amp; Tape Review</title>
+    <title>Day 2 - Module 1: Day 2 Kickoff &amp; Tape Review</title>
     <link rel="icon" type="image/png" href="../../image/tile_blue.png">
 
     <!-- MASTER BRAND CDN & LOCAL FOUNDATIONS -->
@@ -23,21 +23,21 @@
     <header class="portal-header">
         <div class="portal-header-inner">
             <div class="header-left">
-                <a href="/wow_way_hub.html#day2"
-                    onclick="if(window.parent&&window.parent!==window){window.parent.location.hash='';return false;}"
+                <a href="/wow_way_lobby#day2"
+                    onclick="if(window.parent&&window.parent!==window){window.parent.location.hash='#day2';return false;}"
                     class="logo-link" title="Back to Day 2">
                     <img src="https://teamwow-assets.pages.dev/New_Logo_v2.png"
                         onerror="this.src='../../New_Logo_v2.png'" alt="Team Wow Logo" class="header-logo">
                 </a>
                 <div class="header-titles">
-                    <h1>MODULE 1: MORNING KICKOFF &amp; TAPE REVIEW</h1>
+                    <h1>MODULE 1: DAY 2 KICKOFF &amp; TAPE REVIEW</h1>
                     <p>DAY 2 TRAINING &bull; <span id="header-step-counter">STEP 1 OF 2</span></p>
                 </div>
             </div>
 
             <div class="header-actions">
-                <a href="/wow_way_hub.html#day2"
-                    onclick="if(window.parent&&window.parent!==window){window.parent.location.hash='';return false;}"
+                <a href="/wow_way_lobby#day2"
+                    onclick="if(window.parent&&window.parent!==window){window.parent.location.hash='#day2';return false;}"
                     class="header-action-btn">
                     &#8592; Back to Day 2
                 </a>
@@ -73,7 +73,7 @@
                 <!-- STEP 1: DAY 1 TAPE REVIEW (Layout 2: Left Audio + Coach, Right Points) -->
                 <div id="content-step1" class="tape-review-container">
                     <h2 class="slide-center-title">Day 1 Tape Review</h2>
-                    <p class="slide-subtitle">Listen to Coach Bobby's breakdown to unlock your morning warm-up quiz.</p>
+                    <p class="slide-subtitle">Listen to Coach Bobby's breakdown to unlock your Day 2 warm-up quiz.</p>
 
                     <div class="tape-two-col">
                         <!-- Left Column: Audio Bar + Coach Bobby Graphic -->
@@ -88,7 +88,7 @@
                                     <span id="tape-audio-badge" class="pos-audio-badge">Unheard</span>
                                     <button type="button" id="tape-audio-btn" class="pos-audio-play-btn"
                                         onclick="toggleTapeAudio()">
-                                        <svg width="11" height="11" viewBox="0 0 24 24" aria-hidden="true">
+                                        <svg id="tape-audio-btn-icon" width="11" height="11" viewBox="0 0 24 24" aria-hidden="true">
                                             <path d="M6 3l15 9-15 9z" fill="#FFFFFF" />
                                         </svg>
                                         <span id="tape-audio-btn-text">Play</span>
@@ -98,8 +98,8 @@
 
                             <div class="tape-coach-wrap">
                                 <img id="tape-coach-image" class="tape-coach-img"
-                                    src="../resources/Image_Guides/Game_Ready1.png"
-                                    onerror="this.src='https://teamwow-assets.pages.dev/image/Team%20Wow%20Upscaled%20PNG.png'"
+                                    src="../resources/Image_Guides/Tape_Review_Intro.jpg"
+                                    onerror="this.onerror=null; this.src='https://teamwow-assets.pages.dev/image/Team%20Wow%20Upscaled%20PNG.png'"
                                     alt="Coach Bobby Tape Review">
                             </div>
                         </div>
@@ -147,7 +147,7 @@
 
                 <!-- STEP 2: RANDOMIZED 7-QUESTION WARM-UP QUIZ -->
                 <div id="content-step2" class="quiz-container hidden">
-                    <h2 class="slide-center-title">Morning Warm-Up Quiz</h2>
+                    <h2 class="slide-center-title">Day 2 Warm-Up Quiz</h2>
                     <p class="slide-subtitle">Demonstrate your Day 1 retention to officially unlock Day 2 curriculum.
                     </p>
                     <div id="quiz-dynamic-target">
@@ -205,7 +205,7 @@
             sessionStorage.getItem('tw_admin_mode') === 'true';
 
         // --- BACKEND API ENDPOINTS ---
-        const CLOUDFLARE_API_URL = "https://tw-career-path.pages.dev/api/progress";
+        const CLOUDFLARE_API_URL = "/api/lms";
         const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbyRM9OqqGMhDmrssDQ3MMEleWEsWbYra9xtuwlJJYLct4WeBA5j15B53Bzcmla54Pcfig/exec";
 
         // --- MODULE STATE ---
@@ -214,19 +214,33 @@
         let quizPassed = false;
         const moduleStartTime = Date.now();
 
-        // --- COACH BOBBY TAPE REVIEW TIMESTAMPS ---
-        // Mike: When Bobby's audio recording is ready, update the audio file src & timestamps (seconds) below!
-        const TAPE_AUDIO_SRC = "../resources/Day2_audio/Day 2 intro.m4a";
+        // --- COACH BOBBY TAPE REVIEW TIMESTAMPS & DYNAMIC GRAPHICS ---
+        const TAPE_AUDIO_SRC = "../resources/Day2_audio/Day 2 intro.wav?v=5";
+        const TAPE_INTRO_IMG = "../resources/Image_Guides/Tape_Review_Intro.jpg";
         const TAPE_POINTS = [
-            { at: 0 },
-            { at: 8 },
-            { at: 16 },
-            { at: 24 }
+            { at: 35.9, img: "../resources/Image_Guides/Tape_Review_Point1.jpg" },
+            { at: 47.6, img: "../resources/Image_Guides/Tape_Review_Point2.jpg" },
+            { at: 77.1, img: "../resources/Image_Guides/Tape_Review_Point3.jpg" },
+            { at: 110.9, img: "../resources/Image_Guides/Tape_Review_Point4.jpg" }
         ];
+
+        // Preload all 5 tape review graphics for instant zero-flicker swaps
+        [TAPE_INTRO_IMG, ...TAPE_POINTS.map(p => p.img)].forEach(src => {
+            const preloadImg = new Image();
+            preloadImg.src = src;
+        });
 
         // --- AUDIO ENGINE ---
         const audioEl = document.getElementById('tape-audio-player');
+        const coachImgEl = document.getElementById('tape-coach-image');
+        let currentCoachImgSrc = TAPE_INTRO_IMG;
         audioEl.src = TAPE_AUDIO_SRC;
+
+        function setCoachImage(src) {
+            if (!coachImgEl || currentCoachImgSrc === src) return;
+            currentCoachImgSrc = src;
+            coachImgEl.src = src;
+        }
 
         function toggleTapeAudio() {
             if (!audioEl.paused) {
@@ -234,7 +248,10 @@
                 setAudioState('paused');
                 return;
             }
-            if (audioEl.ended) audioEl.currentTime = 0;
+            if (audioEl.ended) {
+                audioEl.currentTime = 0;
+                setCoachImage(TAPE_INTRO_IMG);
+            }
             audioEl.play()
                 .then(() => setAudioState('playing'))
                 .catch(err => {
@@ -245,6 +262,7 @@
 
         audioEl.addEventListener('timeupdate', () => {
             const cur = audioEl.currentTime;
+            let activeImg = TAPE_INTRO_IMG;
             TAPE_POINTS.forEach((pt, i) => {
                 const el = document.getElementById(`tape-point-${i}`);
                 if (!el) return;
@@ -253,6 +271,7 @@
                     const nextPt = TAPE_POINTS[i + 1];
                     if (!nextPt || cur < nextPt.at) {
                         el.classList.add('active');
+                        activeImg = pt.img;
                     } else {
                         el.classList.remove('active');
                     }
@@ -260,6 +279,7 @@
                     el.classList.remove('visible', 'active');
                 }
             });
+            setCoachImage(activeImg);
         });
 
         audioEl.addEventListener('ended', markAudioComplete);
@@ -274,6 +294,7 @@
                 const el = document.getElementById(`tape-point-${i}`);
                 if (el) el.classList.add('visible', 'active');
             });
+            if (TAPE_POINTS.length) setCoachImage(TAPE_POINTS[TAPE_POINTS.length - 1].img);
             if (currentStep === 1) enableNextButton();
         }
 
@@ -285,6 +306,7 @@
             const row = document.getElementById('tape-audio-row');
             const badge = document.getElementById('tape-audio-badge');
             const text = document.getElementById('tape-audio-btn-text');
+            const icon = document.getElementById('tape-audio-btn-icon');
             if (!row) return;
             row.classList.remove('pending', 'playing', 'paused', 'complete');
             row.classList.add(state);
@@ -298,6 +320,11 @@
             const [cls, badgeText, btnText] = labels[state];
             if (badge) { badge.className = cls; badge.innerText = badgeText; }
             if (text) text.innerText = btnText;
+            if (icon) {
+                icon.innerHTML = state === 'playing'
+                    ? '<rect x="6" y="4" width="4" height="16" fill="#FFFFFF" /><rect x="14" y="4" width="4" height="16" fill="#FFFFFF" />'
+                    : '<path d="M6 3l15 9-15 9z" fill="#FFFFFF" />';
+            }
         }
 
         // --- DYNAMIC QUIZ ENGINE ---
@@ -359,12 +386,13 @@
                     quizPassed = true;
                     localStorage.setItem('day2_mod0_complete', 'true');
                     localStorage.setItem('tw_day2_mod1_unlocked', 'true');
-                    sendProgressCheckpoint('Completed');
+                    const scoreData = computeQuizScore();
+                    sendProgressCheckpoint('Completed', scoreData);
 
                     setTimeout(() => {
                         container.innerHTML = `
                             <div class="quiz-passed-box">
-                                <h3 class="quiz-passed-title">Morning Warm-Up Passed!</h3>
+                                <h3 class="quiz-passed-title">Warm-Up Quiz Passed!</h3>
                                 <p class="quiz-passed-desc">You are officially locked in and ready for Day 2. Tap below to return to the dashboard and dive into Module 2.</p>
                             </div>
                         `;
@@ -456,15 +484,47 @@
         }
 
         // --- PROGRESS & STATE PERSISTENCE ---
-        function sendProgressCheckpoint(status) {
+        let lastScoreData = null;
+
+        function computeQuizScore() {
+            const totalQ = activeQuestions.length || 7;
+            let mistakes = 0;
+            let firstTryCorrect = 0;
+            activeQuestions.forEach(q => {
+                const attempts = (userAnswers[q.id] || []).length;
+                if (attempts === 1) firstTryCorrect++;
+                if (attempts > 1) mistakes += (attempts - 1);
+            });
+            const score = totalQ > 0 ? Math.round((firstTryCorrect / totalQ) * 100) : 100;
+            const grade = `${firstTryCorrect}/${totalQ} (${score}%)`;
+            lastScoreData = { score, grade, mistakes };
+            return lastScoreData;
+        }
+
+        function sendProgressCheckpoint(status, scoreData = lastScoreData) {
             const traineeId = (localStorage.getItem('tw_id') || 'guest').trim().toLowerCase();
+            if (isAdmin || !traineeId || traineeId === 'guest') return;
             const traineeMarket = localStorage.getItem('tw_market') || 'Dallas';
             const elapsed = Math.floor((Date.now() - moduleStartTime) / 1000);
 
-            fetch(`${CLOUDFLARE_API_URL}?action=saveProgress&id=${encodeURIComponent(traineeId)}&module=Day%202%20Mod%200&status=${encodeURIComponent(status)}&timeSpent=${elapsed}`)
-                .catch(() => { });
+            fetch(CLOUDFLARE_API_URL, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                    action: 'saveProgress',
+                    market: traineeMarket,
+                    id: traineeId,
+                    module: 'Day 2 Mod 0',
+                    status: status,
+                    timeSpent: elapsed,
+                    score: scoreData ? scoreData.score : null,
+                    grade: scoreData ? scoreData.grade : '',
+                    mistakes: scoreData ? scoreData.mistakes : 0
+                })
+            }).catch(() => { });
 
-            const gasUrl = `${APPS_SCRIPT_URL}?action=update&market=${encodeURIComponent(traineeMarket)}&id=${encodeURIComponent(traineeId)}&module=${encodeURIComponent('Day 2 Mod 0')}&timeSpent=${elapsed}&status=${encodeURIComponent(status)}`;
+            const scoreParam = scoreData ? `&score=${encodeURIComponent(scoreData.score)}&mistakes=${encodeURIComponent(scoreData.mistakes)}` : '';
+            const gasUrl = `${APPS_SCRIPT_URL}?action=update&market=${encodeURIComponent(traineeMarket)}&id=${encodeURIComponent(traineeId)}&module=${encodeURIComponent('Day 2 Mod 0')}&timeSpent=${elapsed}&status=${encodeURIComponent(status)}${scoreParam}`;
             fetch(gasUrl, { method: 'GET', credentials: 'omit' }).catch(() => { });
         }
 
@@ -474,7 +534,7 @@
                 btn.innerText = "Saving Progress...";
                 btn.style.pointerEvents = "none";
             }
-            sendProgressCheckpoint('Completed');
+            sendProgressCheckpoint('Completed', lastScoreData || computeQuizScore());
             localStorage.setItem('day2_mod0_complete', 'true');
             localStorage.setItem('tw_day2_mod1_unlocked', 'true');
             setTimeout(returnToDashboard, 800);
@@ -482,9 +542,10 @@
 
         function returnToDashboard() {
             if (window.parent && window.parent !== window) {
-                window.parent.location.hash = '';
+                window.parent.location.hash = '#day2';
             } else {
-                window.location.href = '/wow_way_hub.html#day2';
+                const adminQ = isAdmin ? '?admin=true' : '';
+                window.location.href = `/wow_way_lobby${adminQ}#day2`;
             }
         }
 
@@ -492,10 +553,6 @@
         if (isAdmin) {
             reviewCompleted = true;
             quizPassed = true;
-            TAPE_POINTS.forEach((_, i) => {
-                const el = document.getElementById(`tape-point-${i}`);
-                if (el) el.classList.add('visible', 'active');
-            });
         }
         updateUI();
     </script>
