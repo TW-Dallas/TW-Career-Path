@@ -129,72 +129,99 @@ async function handleRequest(context, method) {
             }
 
             if (!empRes || String(empRes.password || '').trim().toLowerCase() !== inputPass.toLowerCase()) {
-                // Fallback to legacy Apps Script in case user exists in Google Sheets
+                // Check D1 trainer_credentials first (sub-50ms auth for trainers, GMs, DOs, Execs, and Admins)
                 try {
-                    const fallbackUrl = `${APPS_SCRIPT_URL}?action=login&market=${encodeURIComponent(inputMarket)}&id=${encodeURIComponent(inputId)}&password=${encodeURIComponent(inputPass)}`;
-                    const fbRes = await fetch(fallbackUrl);
-                    if (fbRes.ok) {
-                        const fbData = await fbRes.json();
-                        if (fbData && fbData.success) {
-                            return new Response(JSON.stringify(fbData), { status: 200, headers });
-                        }
-                    }
-                } catch (_) { }
+                    const cleanLookupId = inputId.replace(/^0+/, '') || inputId;
+                    const trainerCheck = await db.prepare(`
+                        SELECT * FROM trainer_credentials 
+                        WHERE (
+                            LOWER(trainer_id) = ? 
+                            OR LOWER(LTRIM(trainer_id, '0')) = ?
+                            OR LOWER(trainer_name) = ? 
+                            OR (email != '' AND LOWER(email) = ?)
+                        )
+                          AND is_active = 1
+                        LIMIT 1
+                    `).bind(inputId, cleanLookupId, inputId, inputId).first();
 
-                if (!empRes) {
-                    // Check if inputId belongs to a manager/trainer in trainer_credentials
-                    try {
-                        const trainerCheck = await db.prepare(`
-                            SELECT * FROM trainer_credentials 
-                            WHERE (LOWER(trainer_id) = ? OR LOWER(trainer_name) = ? OR (email != '' AND LOWER(email) = ?))
-                              AND is_active = 1
-                            LIMIT 1
-                        `).bind(inputId, inputId, inputId).first();
+                    if (trainerCheck) {
+                        const cleanInputPass = inputPass.replace(/\D/g, '').trim();
+                        const cleanTrainerPin = String(trainerCheck.trainer_pin || '').replace(/\D/g, '').trim();
 
-                        if (trainerCheck) {
-                            const cleanInputPass = inputPass.replace(/\D/g, '').trim();
-                            const cleanTrainerPin = String(trainerCheck.trainer_pin || '').replace(/\D/g, '').trim();
+                        // Trainer / Leadership Curriculum Preview Authentication
+                        if (cleanInputPass && cleanInputPass === cleanTrainerPin) {
+                            const isAboveStore = !!(
+                                trainerCheck.is_do || 
+                                trainerCheck.is_exec || 
+                                trainerCheck.is_admin || 
+                                trainerCheck.role === 'Executive' || 
+                                trainerCheck.role === 'Director of Ops' || 
+                                trainerCheck.role === 'Supervisor' || 
+                                trainerCheck.role === 'Training Director' || 
+                                trainerCheck.role === 'Market Leader' || 
+                                trainerCheck.store_num === 'Above-Store' || 
+                                trainerCheck.store_num === 'Exec' || 
+                                trainerCheck.store_num === 'DO'
+                            );
 
-                            // Trainer / Leadership Curriculum Preview Authentication
-                            if (cleanInputPass && cleanInputPass === cleanTrainerPin) {
-                                const isAboveStore = !!(
-                                    trainerCheck.is_do || 
-                                    trainerCheck.is_exec || 
-                                    trainerCheck.is_admin || 
-                                    trainerCheck.role === 'Executive' || 
-                                    trainerCheck.role === 'Director of Ops' || 
-                                    trainerCheck.role === 'Supervisor' || 
-                                    trainerCheck.role === 'Training Director' || 
-                                    trainerCheck.role === 'Market Leader' || 
-                                    trainerCheck.store_num === 'Above-Store' || 
-                                    trainerCheck.store_num === 'Exec' || 
-                                    trainerCheck.store_num === 'DO'
-                                );
+                            const nameParts = (trainerCheck.trainer_name || 'Trainer').trim().split(' ');
+                            const firstName = nameParts[0] || 'Trainer';
+                            const lastName = nameParts.slice(1).join(' ');
+                            const canonicalTrainerId = String(trainerCheck.trainer_id || inputId).trim().toLowerCase();
 
-                                const nameParts = (trainerCheck.trainer_name || 'Trainer').trim().split(' ');
-                                const firstName = nameParts[0] || 'Trainer';
-                                const lastName = nameParts.slice(1).join(' ');
+                            // Store-level trainers (GMs, AMs, MITs, Trainers) take the real tracked course
+                            let trainerCompleted = [];
+                            const trainerInProgress = {};
+                            let trainerProgressLabel = 'Day 1 Mod 1';
 
-                                return new Response(JSON.stringify({
-                                    success: true,
-                                    isTrainerPreview: true,
-                                    isExec: isAboveStore,
-                                    isAdmin: isAboveStore && !!trainerCheck.is_admin,
-                                    isAboveStore: isAboveStore,
-                                    firstName: firstName,
-                                    lastName: lastName,
-                                    market: trainerCheck.market || '',
-                                    store: trainerCheck.store_num || (isAboveStore ? 'Above-Store' : 'Store'),
-                                    role: trainerCheck.role || (isAboveStore ? 'Executive' : 'Trainer'),
-                                    authLevel: isAboveStore ? (trainerCheck.role || 'Executive Review') : 'Store Trainer',
-                                    progress: isAboveStore ? 'Master Access' : 'Day 1 Mod 1',
-                                    completed: isAboveStore 
-                                        ? ["day 1 mod 1", "day 1 mod 2", "day 1 mod 3", "day 1 mod 4", "day 1 mod 5"] 
-                                        : [],
-                                    inProgress: {}
-                                }), { status: 200, headers });
+                            if (isAboveStore) {
+                                trainerCompleted = ["day 1 mod 1", "day 1 mod 2", "day 1 mod 3", "day 1 mod 4", "day 1 mod 5"];
+                                trainerProgressLabel = 'Master Access';
+                            } else {
+                                const tCompRows = await db.prepare(`
+                                    SELECT module_id FROM lms_module_tracking 
+                                    WHERE LOWER(employee_id) = ? AND status = 'Completed'
+                                `).bind(canonicalTrainerId).all();
+                                trainerCompleted = (tCompRows.results || []).map(r => String(r.module_id || '').toLowerCase().trim());
+
+                                const tInProgRows = await db.prepare(`
+                                    SELECT module_id, session_state FROM lms_module_tracking 
+                                    WHERE LOWER(employee_id) = ? AND status = 'In Progress'
+                                `).bind(canonicalTrainerId).all();
+                                (tInProgRows.results || []).forEach(r => {
+                                    const modKey = String(r.module_id || '').toLowerCase().trim();
+                                    let stateObj = {};
+                                    try { stateObj = JSON.parse(r.session_state || '{}'); } catch (_) { }
+                                    trainerInProgress[modKey] = stateObj;
+                                });
+
+                                if (trainerCompleted.length > 0) {
+                                    const highestMod = Math.min(5, trainerCompleted.filter(m => m.startsWith('day 1 mod')).length);
+                                    trainerProgressLabel = highestMod > 0 ? `Day 1 Mod ${highestMod}` : 'Day 1 Mod 1';
+                                }
                             }
 
+                            return new Response(JSON.stringify({
+                                success: true,
+                                id: canonicalTrainerId,
+                                isTrainerPreview: isAboveStore,
+                                isTrainerLearner: !isAboveStore,
+                                isExec: isAboveStore,
+                                isAdmin: isAboveStore && !!trainerCheck.is_admin,
+                                isAboveStore: isAboveStore,
+                                firstName: firstName,
+                                lastName: lastName,
+                                market: trainerCheck.market || '',
+                                store: trainerCheck.store_num || (isAboveStore ? 'Above-Store' : 'Store'),
+                                role: trainerCheck.role || (isAboveStore ? 'Executive' : 'Trainer'),
+                                authLevel: isAboveStore ? (trainerCheck.role || 'Executive Review') : 'Store Trainer',
+                                progress: trainerProgressLabel,
+                                completed: trainerCompleted,
+                                inProgress: trainerInProgress
+                            }), { status: 200, headers });
+                        }
+
+                        if (!empRes) {
                             if (cleanInputPass && cleanInputPass !== cleanTrainerPin) {
                                 return new Response(JSON.stringify({
                                     success: false,
@@ -208,8 +235,22 @@ async function handleRequest(context, method) {
                                 error: `To access Course Preview Mode, enter your 4-digit ID and your 4-digit Trainer PIN in the Password box.`
                             }), { status: 401, headers });
                         }
-                    } catch (_) {}
+                    }
+                } catch (_) {}
 
+                // Fallback to legacy Apps Script in case user exists in Google Sheets
+                try {
+                    const fallbackUrl = `${LMS_APPS_SCRIPT_URL}?action=login&market=${encodeURIComponent(inputMarket)}&id=${encodeURIComponent(inputId)}&password=${encodeURIComponent(inputPass)}`;
+                    const fbRes = await fetch(fallbackUrl);
+                    if (fbRes.ok) {
+                        const fbData = await fbRes.json();
+                        if (fbData && fbData.success) {
+                            return new Response(JSON.stringify(fbData), { status: 200, headers });
+                        }
+                    }
+                } catch (_) { }
+
+                if (!empRes) {
                     return new Response(JSON.stringify({
                         success: false,
                         error: "User ID not found. New hires: please verify your Market & Employee ID with your General Manager."
@@ -319,23 +360,39 @@ async function handleRequest(context, method) {
                 dayNum = parseInt(dayMatch[1], 10) || 1;
             }
 
-            // If this is a Trainer / Leadership preview session, return calculated scores without polluting learner DB!
+            // If this is an Above-Store / Executive preview session, return calculated scores without polluting learner DB.
+            // Store-level trainers (GMs, AMs, MITs, Trainers) ARE tracked in lms_module_tracking!
             try {
-                const isTrainerSession = await db.prepare("SELECT 1 FROM trainer_credentials WHERE LOWER(trainer_id) = ? AND is_active = 1 LIMIT 1").bind(empId).first();
-                if (isTrainerSession) {
-                    return new Response(JSON.stringify({
-                        success: true,
-                        previewMode: true,
-                        message: "Preview score calculated (learner tracking unchanged).",
-                        moduleId,
-                        score,
-                        grade,
-                        game1Score: game1,
-                        game2Score: game2,
-                        game3Score: game3,
-                        game4Score: game4,
-                        arcadeTotal: arcadeTotal
-                    }), { status: 200, headers });
+                const trainerRow = await db.prepare("SELECT is_do, is_exec, is_admin, role, store_num FROM trainer_credentials WHERE LOWER(trainer_id) = ? AND is_active = 1 LIMIT 1").bind(empId).first();
+                if (trainerRow) {
+                    const isAboveStorePreview = !!(
+                        trainerRow.is_do ||
+                        trainerRow.is_exec ||
+                        trainerRow.is_admin ||
+                        trainerRow.role === 'Executive' ||
+                        trainerRow.role === 'Director of Ops' ||
+                        trainerRow.role === 'Supervisor' ||
+                        trainerRow.role === 'Training Director' ||
+                        trainerRow.role === 'Market Leader' ||
+                        trainerRow.store_num === 'Above-Store' ||
+                        trainerRow.store_num === 'Exec' ||
+                        trainerRow.store_num === 'DO'
+                    );
+                    if (isAboveStorePreview) {
+                        return new Response(JSON.stringify({
+                            success: true,
+                            previewMode: true,
+                            message: "Preview score calculated (learner tracking unchanged).",
+                            moduleId,
+                            score,
+                            grade,
+                            game1Score: game1,
+                            game2Score: game2,
+                            game3Score: game3,
+                            game4Score: game4,
+                            arcadeTotal: arcadeTotal
+                        }), { status: 200, headers });
+                    }
                 }
             } catch (_) {}
 
@@ -682,8 +739,18 @@ async function handleRequest(context, method) {
                 }), { status: 404, headers });
             }
 
-            // Prevent trainees from unlocking their own modules
-            if (!trainer.is_exec && !trainer.is_admin) {
+            // Prevent non-management trainees from unlocking their own modules.
+            // GMs, AMs, DOs, Execs, and Admins are permitted to unlock their own sequential modules when taking Wow Way.
+            const trainerRoleLower = String(trainer.role || '').trim().toLowerCase();
+            const canSelfUnlock = !!(
+                trainer.is_exec ||
+                trainer.is_admin ||
+                trainer.is_do ||
+                trainer.is_gm ||
+                trainerRoleLower === 'general manager' ||
+                trainerRoleLower === 'assistant manager'
+            );
+            if (!canSelfUnlock) {
                 const cleanTraineeId = String(params.traineeId || '').trim().toLowerCase();
                 const cleanTraineeName = String(params.traineeName || '').trim().toLowerCase();
                 const cleanTraineeStore = String(params.traineeStore || '').trim();

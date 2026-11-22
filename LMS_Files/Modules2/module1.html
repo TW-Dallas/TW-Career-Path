@@ -1,608 +1,642 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Day 2 - Module 1: The Art of Customer Recovery</title>
+    <title>Day 2 - Module 2: LEADS in Action &amp; Customer Recovery</title>
     <link rel="icon" type="image/png" href="../../image/tile_blue.png">
-    <link rel="stylesheet" href="../Globals/LMS_Global_Styles.css">
-    <script src="../Globals/lms_feedback.js"></script>
-    <script src="../Globals/question_bank.js"></script>
-    <style>
-        @font-face { font-family: 'PizzaPress'; src: url('../../fonts/Dominos Sans Header 1.ttf') format('truetype'); }
-        @font-face { font-family: 'Header2'; src: url('../../fonts/Dominos Sans Header 2.ttf') format('truetype'); }
-        @font-face { font-family: 'Subhead1'; src: url('../../fonts/Dominos Sans Subhead 1.ttf') format('truetype'); }
-        @font-face { font-family: 'Subhead2'; src: url('../../fonts/Dominos Sans Subhead 2.ttf') format('truetype'); }
-        @font-face { font-family: 'OneDotCd-Bold'; src: url('../../fonts/Dominos Sans Bold.ttf') format('truetype'); font-weight: bold; }
-        @font-face { font-family: 'OneDotCd'; src: url('../../fonts/Dominos Sans Body.ttf') format('truetype'); }
-        @font-face { font-family: 'Compact'; src: url('../../fonts/Dominos Sans Body Compact.ttf') format('truetype'); }
-        @font-face { font-family: 'Condensed'; src: url('../../fonts/Dominos Sans Body Condensed.ttf') format('truetype'); }
-    </style>
-</head>
-<body style="background-color: var(--crust-light);">
 
-    <!-- UNIFIED MODULE BRAND NAVBAR -->
-    <header style="background: linear-gradient(135deg, var(--dark-blue), var(--brand-blue)); border-bottom: 4px solid var(--brand-red); padding: 0.8rem 2rem; display: flex; justify-content: space-between; align-items: center; position: sticky; top: 0; z-index: 100; box-shadow: 0 2px 4px rgba(0,0,0,0.1);">
-        <div style="display: flex; align-items: center; gap: 20px;">
-            <img src="../../New_Logo_v2.png" alt="Team Wow Logo" style="height: 35px; width: auto; user-select: none;">
-            <a href="../lms_dashboard.html#day2" class="back-link" style="color: var(--crust-base); text-decoration: none; font-family: 'Subhead2', sans-serif; font-size: 1.05rem; opacity: 0.85; transition: opacity 0.2s; display: inline-flex; align-items: center; gap: 6px;" onmouseover="this.style.opacity='1'" onmouseout="this.style.opacity='0.85'">
-                &#8592; Back to Day 2
-            </a>
-        </div>
-        
-        <div style="display: flex; align-items: center; gap: 15px;">
-            <span style="font-family: 'Subhead1', 'OneDotCd-Bold', sans-serif; font-size: 1.1rem; color: var(--crust-base); text-transform: uppercase; letter-spacing: 0.5px;">Module 1: Customer Recovery & Q-TIP</span>
-            <span id="step-counter" style="background: rgba(254, 250, 246, 0.15); color: var(--crust-base); padding: 0.3rem 0.8rem; border-radius: 20px; font-family: 'Subhead2', 'OneDotCd-Bold', sans-serif; font-size: 0.9rem; border: 1px solid rgba(254, 250, 246, 0.25);">Step 1 of 7</span>
+    <!-- MASTER BRAND CDN & LOCAL FOUNDATIONS -->
+    <link rel="stylesheet" href="https://teamwow-assets.pages.dev/brand_master.css">
+    <link rel="stylesheet" href="../Globals/LMS_Global_Styles.css">
+    <link rel="stylesheet" href="module1.css?v=20261119d">
+
+    <!-- SUPPORT DESK & QUESTION BANK -->
+    <script src="../Globals/lms_feedback.js?v=20261007a" defer></script>
+    <script src="../Globals/question_bank.js"></script>
+</head>
+
+<body>
+
+    <!-- STANDARDIZED MASTER CDN HEADER (Matches Module 1 & Module 5 1:1) -->
+    <header class="portal-header">
+        <div class="portal-header-inner">
+            <div class="header-left">
+                <a href="/wow_way_lobby#day2"
+                    onclick="if(window.parent&&window.parent!==window){window.parent.location.hash='#day2';return false;}"
+                    class="logo-link" title="Back to Day 2">
+                    <img src="https://teamwow-assets.pages.dev/New_Logo_v2.png"
+                        onerror="this.src='../../New_Logo_v2.png'" alt="Team Wow Logo" class="header-logo">
+                </a>
+                <div class="header-titles">
+                    <h1>MODULE 2: LEADS IN ACTION &amp; CUSTOMER RECOVERY</h1>
+                    <p>DAY 2 TRAINING &bull; <span id="header-step-counter">STEP 1 OF 7</span></p>
+                </div>
+            </div>
+
+            <div class="header-actions">
+                <a href="/wow_way_lobby#day2"
+                    onclick="if(window.parent&&window.parent!==window){window.parent.location.hash='#day2';return false;}"
+                    class="header-action-btn">
+                    &#8592; Back to Day 2
+                </a>
+                <button type="button" id="beta-feedback-trigger-custom" class="header-action-btn"
+                    onclick="window.openBetaFeedbackModal ? window.openBetaFeedbackModal() : null">
+                    <img src="https://teamwow-assets.pages.dev/image/custom-emojis/support_gear.png"
+                        onerror="this.src='../image/custom-emojis/support_gear.png'" alt="Support"
+                        style="width: 14px; height: 14px; object-fit: contain;"> Report Issue
+                </button>
+            </div>
         </div>
     </header>
 
-    <div class="classroom-container-wide" style="max-width: 960px; margin: 0.4rem auto; overflow: hidden;">
-        
-        <div class="classroom-content" style="padding: 0.75rem 1.25rem 0.75rem 1.25rem; min-height: auto; justify-content: flex-start;">
-            
-            <!-- ======================================================== -->
-            <!-- STEP 1: COACH MIKE'S PRE-GAME HUDDLE (THE Q-TIP MINDSET) -->
-            <!-- ======================================================== -->
-            <div id="step1-container" style="width: 100%;">
-                <div style="text-align: center; margin-bottom: 1.25rem;">
-                    <h3 style="font-family: 'PizzaPress', sans-serif; color: var(--brand-blue); font-size: 1.95rem; margin: 0 0 0.35rem 0;">Coach Mike's Pre-Game Huddle</h3>
-                    <p style="font-family: 'Compact', 'OneDotCd', sans-serif; color: var(--crust-deep); font-size: 1.1rem; margin: 0;">Master the winning mindset before stepping onto the store floor.</p>
+    <!-- CLASSROOM CONTAINER (ZERO-SCROLL VIEWPORT) -->
+    <main class="classroom-main">
+        <div class="classroom-card">
+
+            <!-- STAGE PROGRESS HEADER (7 Steps) -->
+            <div class="classroom-stage-header">
+                <div class="stage-pill-track">
+                    <div class="stage-pill active" id="pill-step1" onclick="goToStep(1)"><span>1.</span> Q-TIP Mindset</div>
+                    <div class="stage-pill" id="pill-step2" onclick="goToStep(2)"><span>2.</span> Film Study 1</div>
+                    <div class="stage-pill" id="pill-step3" onclick="goToStep(3)"><span>3.</span> Film Study 2</div>
+                    <div class="stage-pill" id="pill-step4" onclick="goToStep(4)"><span>4.</span> Own or Escalate</div>
+                    <div class="stage-pill" id="pill-step5" onclick="goToStep(5)"><span>5.</span> Practice Call 1</div>
+                    <div class="stage-pill" id="pill-step6" onclick="goToStep(6)"><span>6.</span> Practice Call 2</div>
+                    <div class="stage-pill" id="pill-step7" onclick="goToStep(7)"><span>7.</span> Decision Guide</div>
                 </div>
-
-                <div style="display: grid; grid-template-columns: 340px 1fr; gap: 1.5rem; align-items: stretch;">
-                    
-                    <!-- Left: Large High-Res Coach Mike Artwork -->
-                    <div style="background: #fff; border: 2px solid var(--brand-blue); border-radius: 12px; padding: 0.85rem; display: flex; flex-direction: column; align-items: center; justify-content: center; box-shadow: 0 4px 6px rgba(0,0,0,0.04);">
-                        <img src="../resources/Image_Guides/Mike_QTIP.png" alt="Coach Mike - Q-TIP Playbook" style="width: 100%; max-height: 380px; object-fit: contain; display: block; border-radius: 6px;">
-                    </div>
-
-                    <!-- Right: Coach Audio, Playbook Breakdown & Action -->
-                    <div style="background: var(--crust-base); border: 2px solid var(--brand-blue); border-radius: 12px; padding: 1.35rem 1.5rem; text-align: left; display: flex; flex-direction: column; justify-content: space-between;">
-                        
-                        <div>
-                            <!-- Coach Mike Audio Bar -->
-                            <div class="audio-player-pill" style="margin-bottom: 1rem; background: #fff; border: 1.5px solid var(--brand-blue); padding: 0.5rem 1rem;">
-                                <button type="button" class="audio-play-btn" id="coach-play-btn" onclick="toggleCoachAudio()" style="width: 32px; height: 32px; font-size: 0.95rem;">▶</button>
-                                <div class="audio-info" style="flex-grow: 1;">
-                                    <span class="audio-title" style="font-family: 'Subhead1', 'OneDotCd-Bold', sans-serif; font-size: 0.95rem;">Coach Mike: The Q-TIP Game Plan</span>
-                                    <span class="audio-time" id="coach-audio-time" style="font-family: 'Condensed', sans-serif; font-size: 0.88rem;">0:00 / 1:38</span>
-                                </div>
-                                <audio id="audio-coach" src="../resources/Day2_audio/Concerns_Intro.mp3" ontimeupdate="onCoachTimeUpdate()" onended="onCoachEnded()"></audio>
-                            </div>
-
-                            <!-- Core Mindset Points -->
-                            <div style="background: #fff; border: 1.5px solid var(--crust-med); border-radius: 8px; padding: 1rem; margin-bottom: 1rem;">
-                                <div style="display: flex; align-items: center; gap: 8px; margin-bottom: 0.4rem;">
-                                    <span style="font-size: 1.4rem;">📋</span>
-                                    <h4 style="font-family: 'Subhead1', 'OneDotCd-Bold', sans-serif; font-size: 1.25rem; color: var(--brand-blue); margin: 0; text-transform: uppercase; letter-spacing: 0.5px;">The Q-TIP Playbook</h4>
-                                </div>
-                                <p style="font-family: 'Subhead2', 'OneDotCd-Bold', sans-serif; font-size: 1.05rem; color: var(--brand-red); margin: 0 0 0.5rem 0; text-transform: uppercase; letter-spacing: 0.3px;">
-                                    Quit Taking It Personally!
-                                </p>
-                                <p style="font-family: 'Compact', 'OneDotCd', sans-serif; font-size: 0.98rem; line-height: 1.4; color: var(--crust-deep); margin: 0 0 0.5rem 0;">
-                                    <strong>Hungry + Angry = Hangry!</strong> When a customer calls with a problem, their frustration isn't about you—it’s about their missing dinner.
-                                </p>
-                                <p style="font-family: 'Compact', 'OneDotCd', sans-serif; font-size: 0.98rem; line-height: 1.4; color: var(--brand-blue); margin: 0;">
-                                    <em>"Someone else's inability to communicate during times of stress is their foul—don't let it put you on the bench, too!"</em>
-                                </p>
-                            </div>
-                        </div>
-
-                        <!-- Takeaway Note -->
-                        <div style="background: rgba(0, 144, 226, 0.08); border-radius: 8px; padding: 0.75rem 1rem; border-left: 4px solid var(--brand-blue);">
-                            <p style="font-family: 'Subhead2', 'OneDotCd-Bold', sans-serif; font-size: 0.95rem; color: var(--dark-blue); margin: 0;">
-                                🎧 Listen to Coach Mike's game plan above, then click <strong>Next Step</strong> below to scout the film!
-                            </p>
-                        </div>
-
-                    </div>
-
+                <div id="step-quick-status" class="step-quick-status">
+                    Step 1 of 7 &bull; Q-TIP Mindset
                 </div>
             </div>
 
-            <!-- ======================================================== -->
-            <!-- STEP 2: FILM STUDY #1 — THE INITIAL GREETING             -->
-            <!-- ======================================================== -->
-            <div id="step2-container" class="hidden" style="width: 100%;">
-                <div style="text-align: center; margin-bottom: 1.25rem;">
-                    <h3 style="font-family: 'PizzaPress', sans-serif; color: var(--brand-blue); font-size: 1.85rem; margin: 0 0 0.25rem 0;">🎬 Film Study 1 of 2: The Initial Greeting</h3>
-                    <p style="font-family: 'Compact', 'OneDotCd', sans-serif; color: var(--crust-deep); font-size: 1.05rem; margin: 0;">Mushroom Pizza Mix-Up — Tone, Empathy, & Immediate Ownership</p>
-                </div>
+            <!-- CLASSROOM CARD BODY -->
+            <div class="classroom-body">
 
-                <!-- Physical Playbook Note Prompt (Above Call Containers) -->
-                <div style="background: var(--crust-base); border: 2px solid var(--brand-blue); border-radius: 10px; padding: 1rem 1.25rem; text-align: left; margin-bottom: 1.25rem;">
-                    <div style="display: flex; align-items: center; gap: 6px; margin-bottom: 0.35rem;">
-                        <span style="font-size: 1.2rem;">📓</span>
-                        <strong style="font-family: 'Subhead1', 'OneDotCd-Bold', sans-serif; font-size: 1.05rem; color: var(--brand-blue); text-transform: uppercase;">Physical Playbook Film Study Notes</strong>
-                    </div>
-                    <p style="font-family: 'Compact', 'OneDotCd', sans-serif; font-size: 0.98rem; color: var(--crust-deep); line-height: 1.35; margin: 0;">
-                        Open your physical playbook to the <strong>Customer Recovery</strong> page. Write down:
-                        <br><strong>Prompt:</strong> <em>What specific phrases in the Winning Play immediately lowered tension before offering a replacement?</em>
-                    </p>
-                </div>
+                <!-- ======================================================== -->
+                <!-- STEP 1: COACH MIKE'S PRE-GAME HUDDLE (THE Q-TIP MINDSET) -->
+                <!-- ======================================================== -->
+                <div id="step1-container" class="step-view">
+                    <h2 class="slide-center-title">Coach Mike's Pre-Game Huddle</h2>
+                    <p class="slide-subtitle">Listen to Coach Mike's pre-game breakdown to unlock Film Study 1.</p>
 
-                <!-- 2 Side-by-Side Comparison Cards (Bad Left, Good Right) -->
-                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem; margin-bottom: 1.25rem;">
-                    
-                    <!-- Bad Clip Card (Left) -->
-                    <div style="background: #fff; border: 2px solid var(--brand-red); border-radius: 10px; padding: 1.15rem; text-align: left; display: flex; flex-direction: column; justify-content: space-between;">
-                        <div>
-                            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.65rem;">
-                                <div style="display: flex; align-items: center; gap: 6px;">
-                                    <span style="font-size: 1.2rem;">🔴</span>
-                                    <strong style="font-family: 'Subhead1', 'OneDotCd-Bold', sans-serif; font-size: 1.2rem; color: var(--brand-red); text-transform: uppercase; letter-spacing: 0.5px;">1. The Defensive Fumble</strong>
+                    <div class="tape-two-col">
+                        <!-- Left: Audio Bar + Coach Mike Artwork -->
+                        <div class="tape-left-col">
+                            <div class="pos-audio-row-compact pending" id="coach-audio-row">
+                                <div class="pos-audio-left">
+                                    <span class="pos-audio-dot"></span>
+                                    <span class="pos-audio-label">Coach Mike: The Q-TIP Game Plan</span>
                                 </div>
-                                <span style="font-family: 'Condensed', sans-serif; font-size: 0.9rem; color: #64748b;">0:26</span>
-                            </div>
-
-                            <!-- Audio Player -->
-                            <div style="display: flex; align-items: center; gap: 8px; background: var(--crust-base); border: 1.5px solid var(--brand-red); padding: 0.4rem 0.85rem; border-radius: 20px; margin-bottom: 0.75rem;">
-                                <button type="button" class="audio-play-btn" id="ex1-bad-btn" onclick="toggleExAudio('ex1-bad')" style="width: 28px; height: 28px; font-size: 0.85rem; background: var(--brand-red);">▶</button>
-                                <span style="font-family: 'Subhead1', 'OneDotCd-Bold', sans-serif; font-size: 0.9rem; color: var(--brand-red); flex-grow: 1;">Play Fumble Tape</span>
-                                <audio id="audio-ex1-bad" src="../resources/Day2_audio/Example1_Bad.mp3" onended="onExEnded('ex1-bad')"></audio>
-                            </div>
-
-                            <p style="font-family: 'Compact', 'OneDotCd', sans-serif; font-size: 0.98rem; line-height: 1.4; color: var(--crust-deep); margin: 0 0 0.5rem 0;">
-                                <em>"Domino's, what can I get you?... Uh, okay then. What are you claiming was wrong?... No, I made that myself. I know I made it right. I can't do anything for you."</em>
-                            </p>
-                        </div>
-
-                        <div style="background: rgba(227, 24, 55, 0.08); border-radius: 6px; padding: 0.5rem 0.75rem;">
-                            <strong style="font-family: 'Subhead2', 'OneDotCd-Bold', sans-serif; font-size: 0.88rem; color: var(--brand-red); text-transform: uppercase;">✗ Personal Foul:</strong>
-                            <p style="font-family: 'Compact', 'OneDotCd', sans-serif; font-size: 0.88rem; color: var(--crust-deep); margin: 0;">Takes the complaint personally, argues with the customer, and creates instant hostility.</p>
-                        </div>
-                    </div>
-
-                    <!-- Good Clip Card (Right - Locked until Bad finishes) -->
-                    <div id="ex1-good-card" style="background: #fff; border: 2px solid var(--brand-blue); border-radius: 10px; padding: 1.15rem; text-align: left; display: flex; flex-direction: column; justify-content: space-between;">
-                        <div>
-                            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.65rem;">
-                                <div style="display: flex; align-items: center; gap: 6px;">
-                                    <span style="font-size: 1.2rem;">🟢</span>
-                                    <strong style="font-family: 'Subhead1', 'OneDotCd-Bold', sans-serif; font-size: 1.2rem; color: var(--dark-blue); text-transform: uppercase; letter-spacing: 0.5px;">2. The Winning Play</strong>
+                                <div class="pos-audio-right">
+                                    <span id="coach-audio-badge" class="pos-audio-badge">Unheard</span>
+                                    <button type="button" id="coach-play-btn" class="pos-audio-play-btn" onclick="toggleCoachAudio()">
+                                        <svg id="coach-play-btn-icon" width="11" height="11" viewBox="0 0 24 24" aria-hidden="true">
+                                            <path d="M6 3l15 9-15 9z" fill="#FFFFFF" />
+                                        </svg>
+                                        <span id="coach-play-btn-text">Play</span>
+                                    </button>
                                 </div>
-                                <span style="font-family: 'Condensed', sans-serif; font-size: 0.9rem; color: #64748b;">0:35</span>
                             </div>
+                            <audio id="audio-coach" src="../resources/Day2_audio/Concerns_Intro.mp3" ontimeupdate="onCoachTimeUpdate()" onended="onCoachEnded()" onerror="onCoachError()"></audio>
 
-                            <!-- Audio Player -->
-                            <div id="ex1-good-player-box" style="display: flex; align-items: center; gap: 8px; background: var(--crust-base); border: 1.5px solid var(--brand-blue); padding: 0.4rem 0.85rem; border-radius: 20px; margin-bottom: 0.75rem;">
-                                <button type="button" class="audio-play-btn" id="ex1-good-btn" onclick="toggleExAudio('ex1-good')" style="width: 28px; height: 28px; font-size: 0.85rem; background: #16a34a;">▶</button>
-                                <span id="ex1-good-status" style="font-family: 'Subhead1', 'OneDotCd-Bold', sans-serif; font-size: 0.9rem; color: var(--dark-blue); flex-grow: 1;">Play Winning Tape</span>
-                                <audio id="audio-ex1-good" src="../resources/Day2_audio/Example1_Good.mp3" onended="onExEnded('ex1-good')"></audio>
+                            <div class="tape-coach-wrap">
+                                <img id="coach-huddle-image" class="tape-coach-img"
+                                    src="../resources/Image_Guides/QTIP_Huddle_Intro.jpg?v=1"
+                                    alt="Coach Mike - Q-TIP Playbook">
                             </div>
-
-                            <p style="font-family: 'Compact', 'OneDotCd', sans-serif; font-size: 0.98rem; line-height: 1.4; color: var(--crust-deep); margin: 0 0 0.5rem 0;">
-                                <em>"Oh no, I am so sorry about that. Can you please provide me with some additional details so we can make it right?... I completely understand your frustration. That would upset me too. I'll get a replacement in the oven for you right away."</em>
-                            </p>
                         </div>
 
-                        <div style="background: rgba(0, 144, 226, 0.08); border-radius: 6px; padding: 0.5rem 0.75rem;">
-                            <strong style="font-family: 'Subhead2', 'OneDotCd-Bold', sans-serif; font-size: 0.88rem; color: var(--dark-blue); text-transform: uppercase;">✓ Key Coaching Takeaway:</strong>
-                            <p style="font-family: 'Compact', 'OneDotCd', sans-serif; font-size: 0.88rem; color: var(--crust-deep); margin: 0;">Validates frustration immediately, uses sincere empathy, and moves straight into action.</p>
-                        </div>
-                    </div>
-
-                </div>
-            </div>
-
-            <!-- ======================================================== -->
-            <!-- STEP 3: FILM STUDY #2 — SOLUTIONS & PROACTIVE CREDIT     -->
-            <!-- ======================================================== -->
-            <div id="step3-container" class="hidden" style="width: 100%;">
-                <div style="text-align: center; margin-bottom: 1.25rem;">
-                    <h3 style="font-family: 'PizzaPress', sans-serif; color: var(--brand-blue); font-size: 1.85rem; margin: 0 0 0.25rem 0;">🎬 Film Study 2 of 2: Solutions & Proactive Credit</h3>
-                    <p style="font-family: 'Compact', 'OneDotCd', sans-serif; color: var(--crust-deep); font-size: 1.05rem; margin: 0;">Late Delivery on a School Night — Excuses vs. Do What It Takes</p>
-                </div>
-
-                <!-- Physical Playbook Note Prompt (Above Call Containers) -->
-                <div style="background: var(--crust-base); border: 2px solid var(--brand-blue); border-radius: 10px; padding: 1rem 1.25rem; text-align: left; margin-bottom: 1.25rem;">
-                    <div style="display: flex; align-items: center; gap: 6px; margin-bottom: 0.35rem;">
-                        <span style="font-size: 1.2rem;">📓</span>
-                        <strong style="font-family: 'Subhead1', 'OneDotCd-Bold', sans-serif; font-size: 1.05rem; color: var(--brand-blue); text-transform: uppercase;">Physical Playbook Film Study Notes</strong>
-                    </div>
-                    <p style="font-family: 'Compact', 'OneDotCd', sans-serif; font-size: 0.98rem; color: var(--crust-deep); line-height: 1.35; margin: 0;">
-                        Open your physical playbook to the <strong>Customer Recovery</strong> page. Write down:
-                        <br><strong>Prompt:</strong> <em>Why does making store excuses destroy customer trust, and how does a proactive credit protect customer retention?</em>
-                    </p>
-                </div>
-
-                <!-- 2 Side-by-Side Comparison Cards (Bad Left, Good Right) -->
-                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem; margin-bottom: 1.25rem;">
-                    
-                    <!-- Bad Clip Card (Left) -->
-                    <div style="background: #fff; border: 2px solid var(--brand-red); border-radius: 10px; padding: 1.15rem; text-align: left; display: flex; flex-direction: column; justify-content: space-between;">
-                        <div>
-                            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.65rem;">
-                                <div style="display: flex; align-items: center; gap: 6px;">
-                                    <span style="font-size: 1.2rem;">🔴</span>
-                                    <strong style="font-family: 'Subhead1', 'OneDotCd-Bold', sans-serif; font-size: 1.2rem; color: var(--brand-red); text-transform: uppercase; letter-spacing: 0.5px;">1. The Defensive Fumble</strong>
+                        <!-- Right: Animated Timed Key Mindset Points -->
+                        <div class="tape-right-col" id="coach-points-container">
+                            <div class="tape-point-item" id="coach-point-0">
+                                <div class="tape-point-num">1.</div>
+                                <div class="tape-point-content">
+                                    <div class="tape-point-title">You Have the Power to Make It Right</div>
+                                    <div class="tape-point-sub">The customer's experience starts and ends with you&mdash;your initial reaction determines whether we keep them for life or lose them forever.</div>
                                 </div>
-                                <span style="font-family: 'Condensed', sans-serif; font-size: 0.9rem; color: #64748b;">0:46</span>
                             </div>
 
-                            <!-- Audio Player -->
-                            <div style="display: flex; align-items: center; gap: 8px; background: var(--crust-base); border: 1.5px solid var(--brand-red); padding: 0.4rem 0.85rem; border-radius: 20px; margin-bottom: 0.75rem;">
-                                <button type="button" class="audio-play-btn" id="ex2-bad-btn" onclick="toggleExAudio('ex2-bad')" style="width: 28px; height: 28px; font-size: 0.85rem; background: var(--brand-red);">▶</button>
-                                <span style="font-family: 'Subhead1', 'OneDotCd-Bold', sans-serif; font-size: 0.9rem; color: var(--brand-red); flex-grow: 1;">Play Fumble Tape</span>
-                                <audio id="audio-ex2-bad" src="../resources/Day2_audio/Example2_Bad.mp3" onended="onExEnded('ex2-bad')"></audio>
+                            <div class="tape-point-item" id="coach-point-1">
+                                <div class="tape-point-num">2.</div>
+                                <div class="tape-point-content">
+                                    <div class="tape-point-title">The Q-TIP Pro Tip: Quit Taking It Personally</div>
+                                    <div class="tape-point-sub">Before running the LEADS playbook, lock in the Q-TIP mindset and stay calm under pressure.</div>
+                                </div>
                             </div>
 
-                            <p style="font-family: 'Compact', 'OneDotCd', sans-serif; font-size: 0.98rem; line-height: 1.4; color: var(--crust-deep); margin: 0 0 0.5rem 0;">
-                                <em>"Well, it's Friday night and two of our drivers called out, so there wasn't really anything we could do about it. If you want a fresh one, you'll have to drive up here and pick it up yourself, otherwise you'll just have to reheat it."</em>
-                            </p>
-                        </div>
+                            <div class="tape-point-item" id="coach-point-2">
+                                <div class="tape-point-num">3.</div>
+                                <div class="tape-point-content">
+                                    <div class="tape-point-title">Hungry + Angry = Hangry!</div>
+                                    <div class="tape-point-sub">When a customer calls frustrated, it isn't about you&mdash;it's about their missing dinner.</div>
+                                </div>
+                            </div>
 
-                        <div style="background: rgba(227, 24, 55, 0.08); border-radius: 6px; padding: 0.5rem 0.75rem;">
-                            <strong style="font-family: 'Subhead2', 'OneDotCd-Bold', sans-serif; font-size: 0.88rem; color: var(--brand-red); text-transform: uppercase;">✗ Personal Foul:</strong>
-                            <p style="font-family: 'Compact', 'OneDotCd', sans-serif; font-size: 0.88rem; color: var(--crust-deep); margin: 0;">Blaming staffing and rush conditions makes the customer feel dismissed and abandoned.</p>
+                            <div class="tape-point-item" id="coach-point-3">
+                                <div class="tape-point-num">4.</div>
+                                <div class="tape-point-content">
+                                    <div class="tape-point-title">Don't Let Their Foul Put You on the Bench</div>
+                                    <div class="tape-point-sub">Someone else's inability to communicate during times of stress is their foul. Stay composed and call the winning play.</div>
+                                </div>
+                            </div>
                         </div>
                     </div>
+                </div>
 
-                    <!-- Good Clip Card (Right - Locked until Bad finishes) -->
-                    <div id="ex2-good-card" style="background: #fff; border: 2px solid var(--brand-blue); border-radius: 10px; padding: 1.15rem; text-align: left; display: flex; flex-direction: column; justify-content: space-between;">
-                        <div>
-                            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.65rem;">
-                                <div style="display: flex; align-items: center; gap: 6px;">
-                                    <span style="font-size: 1.2rem;">🟢</span>
-                                    <strong style="font-family: 'Subhead1', 'OneDotCd-Bold', sans-serif; font-size: 1.2rem; color: var(--dark-blue); text-transform: uppercase; letter-spacing: 0.5px;">2. The Winning Play</strong>
+                <!-- ======================================================== -->
+                <!-- STEP 2: FILM STUDY #1 — THE INITIAL GREETING             -->
+                <!-- ======================================================== -->
+                <div id="step2-container" class="step-view hidden">
+                    <h2 class="slide-center-title">Film Study 1 of 2: The Initial Greeting</h2>
+                    <p class="slide-subtitle">Responding to Concerns &mdash; Tone, Empathy, &amp; Immediate Ownership</p>
+
+                    <div class="film-compare-grid">
+                        <!-- Bad Clip Card (Left) -->
+                        <div class="film-card fumble">
+                            <div class="film-card-top">
+                                <div class="film-card-head">
+                                    <span class="film-card-title fumble"><img src="https://teamwow-assets.pages.dev/image/custom-emojis/no.png" alt="" class="custom-emoji-icon"> 1. The Defensive Fumble</span>
+                                    <span class="duration-chip" id="ex1-bad-time">0:26</span>
                                 </div>
-                                <span style="font-family: 'Condensed', sans-serif; font-size: 0.9rem; color: #64748b;">1:06</span>
+
+                                <div class="pos-audio-row-compact pending fumble-row" id="ex1-bad-row">
+                                    <div class="pos-audio-left">
+                                        <span class="pos-audio-dot"></span>
+                                        <span class="pos-audio-label">Fumble Tape</span>
+                                    </div>
+                                    <div class="pos-audio-right">
+                                        <span id="ex1-bad-badge" class="pos-audio-badge">Unheard</span>
+                                        <button type="button" id="ex1-bad-btn" class="pos-audio-play-btn fumble-btn" onclick="toggleExAudio('ex1-bad')">
+                                            <svg id="ex1-bad-btn-icon" width="11" height="11" viewBox="0 0 24 24" aria-hidden="true">
+                                                <path d="M6 3l15 9-15 9z" fill="#FFFFFF" />
+                                            </svg>
+                                            <span id="ex1-bad-btn-text">Play</span>
+                                        </button>
+                                    </div>
+                                </div>
+                                <audio id="audio-ex1-bad" src="../resources/Day2_audio/Example1_Bad.mp3" ontimeupdate="onExTimeUpdate('ex1-bad')" onended="onExEnded('ex1-bad')"></audio>
                             </div>
 
-                            <!-- Audio Player -->
-                            <div id="ex2-good-player-box" style="display: flex; align-items: center; gap: 8px; background: var(--crust-base); border: 1.5px solid var(--brand-blue); padding: 0.4rem 0.85rem; border-radius: 20px; margin-bottom: 0.75rem;">
-                                <button type="button" class="audio-play-btn" id="ex2-good-btn" onclick="toggleExAudio('ex2-good')" style="width: 28px; height: 28px; font-size: 0.85rem; background: #16a34a;">▶</button>
-                                <span id="ex2-good-status" style="font-family: 'Subhead1', 'OneDotCd-Bold', sans-serif; font-size: 0.9rem; color: var(--dark-blue); flex-grow: 1;">Play Winning Tape</span>
-                                <audio id="audio-ex2-good" src="../resources/Day2_audio/Example2_Good.mp3" onended="onExEnded('ex2-good')"></audio>
+                            <div id="feed-ex1-bad" class="film-dialogue-feed">
+                                <!-- Populated dynamically via JS -->
                             </div>
 
-                            <p style="font-family: 'Compact', 'OneDotCd', sans-serif; font-size: 0.98rem; line-height: 1.4; color: var(--crust-deep); margin: 0 0 0.5rem 0;">
-                                <em>"Oh no, I am so sorry about that! I completely understand how frustrating that is, especially on a school night with hungry kids... Since it's getting late, I am going to credit your entire order back to your phone number—and I'm adding an extra $10 credit on top so dinner is on us next time."</em>
-                            </p>
+                            <div id="takeaway-ex1-bad" class="film-takeaway fumble">
+                                <span class="takeaway-label fumble"><img src="https://teamwow-assets.pages.dev/image/custom-emojis/no.png" alt="" class="custom-emoji-icon"> Personal Foul:</span>
+                                <p class="takeaway-copy">Takes the complaint personally, argues with the customer, and creates instant hostility.</p>
+                            </div>
                         </div>
 
-                        <div style="background: rgba(0, 144, 226, 0.08); border-radius: 6px; padding: 0.5rem 0.75rem;">
-                            <strong style="font-family: 'Subhead2', 'OneDotCd-Bold', sans-serif; font-size: 0.88rem; color: var(--dark-blue); text-transform: uppercase;">✓ Key Coaching Takeaway:</strong>
-                            <p style="font-family: 'Compact', 'OneDotCd', sans-serif; font-size: 0.88rem; color: var(--crust-deep); margin: 0;">Solves the customer's actual time problem, over-delivers on store credit, and secures lifelong brand loyalty.</p>
+                        <!-- Good Clip Card (Right - Locked until Bad finishes) -->
+                        <div class="film-card winning" id="ex1-good-card">
+                            <div class="film-card-top">
+                                <div class="film-card-head">
+                                    <span class="film-card-title winning"><img src="https://teamwow-assets.pages.dev/image/custom-emojis/yes.png" alt="" class="custom-emoji-icon"> 2. The Winning Play</span>
+                                    <span class="duration-chip" id="ex1-good-time">0:35</span>
+                                </div>
+
+                                <div class="pos-audio-row-compact locked" id="ex1-good-row">
+                                    <div class="pos-audio-left">
+                                        <span class="pos-audio-dot"></span>
+                                        <span class="pos-audio-label">Winning Tape</span>
+                                    </div>
+                                    <div class="pos-audio-right">
+                                        <span id="ex1-good-badge" class="pos-audio-badge">Locked</span>
+                                        <button type="button" id="ex1-good-btn" class="pos-audio-play-btn" onclick="toggleExAudio('ex1-good')">
+                                            <svg id="ex1-good-btn-icon" width="11" height="11" viewBox="0 0 24 24" aria-hidden="true">
+                                                <path d="M6 3l15 9-15 9z" fill="#FFFFFF" />
+                                            </svg>
+                                            <span id="ex1-good-btn-text">Play</span>
+                                        </button>
+                                    </div>
+                                </div>
+                                <audio id="audio-ex1-good" src="../resources/Day2_audio/Example1_Good.mp3" ontimeupdate="onExTimeUpdate('ex1-good')" onended="onExEnded('ex1-good')"></audio>
+                                <div id="ex1-good-lock-hint" class="film-lock-hint hidden">
+                                    Listen to 1. The Defensive Fumble tape first to unlock The Winning Play!
+                                </div>
+                            </div>
+
+                            <div id="feed-ex1-good" class="film-dialogue-feed">
+                                <!-- Populated dynamically via JS -->
+                            </div>
+
+                            <div id="takeaway-ex1-good" class="film-takeaway winning">
+                                <span class="takeaway-label winning"><img src="https://teamwow-assets.pages.dev/image/custom-emojis/yes.png" alt="" class="custom-emoji-icon"> Key Coaching Takeaway:</span>
+                                <p class="takeaway-copy">Validates frustration immediately, uses sincere empathy, and moves straight into action.</p>
+                            </div>
                         </div>
                     </div>
-
-                </div>
-            </div>
-
-            <!-- ======================================================== -->
-            <!-- STEP 4: EMPOWERMENT & ESCALATION (OWN IT OR ESCALATE?)   -->
-            <!-- ======================================================== -->
-            <div id="step4-container" class="hidden" style="width: 100%;">
-                <div style="text-align: center; margin-bottom: 0.85rem;">
-                    <h3 style="font-family: 'PizzaPress', sans-serif; color: var(--brand-blue); font-size: 1.75rem; margin: 0 0 0.2rem 0;">🛡️ Empowerment & Escalation: Own It or Escalate?</h3>
-                    <p style="font-family: 'Compact', 'OneDotCd', sans-serif; color: var(--crust-deep); font-size: 1rem; margin: 0;">You have the power to make it right — know when to run the play and when to get leadership.</p>
                 </div>
 
-                <!-- 2-Column Coach Wisdom & Guardrails -->
-                <div style="display: grid; grid-template-columns: 1.05fr 1fr; gap: 1rem; margin-bottom: 0.85rem; text-align: left;">
-                    
-                    <!-- Left: Coach Mike Audio & Core Philosophy -->
-                    <div style="background: var(--crust-base); border: 2px solid var(--brand-blue); border-radius: 10px; padding: 0.85rem 1rem; display: flex; flex-direction: column; justify-content: space-between;">
-                        <div>
-                            <!-- Coach Audio Bar -->
-                            <div class="audio-player-pill" style="margin-bottom: 0.65rem; background: #fff; border: 1.5px solid var(--brand-blue); padding: 0.4rem 0.85rem; border-radius: 8px;">
-                                <button type="button" class="audio-play-btn" id="escalation-play-btn" onclick="toggleEscalationAudio()" style="width: 28px; height: 28px; font-size: 0.85rem;">▶</button>
-                                <div class="audio-info" style="flex-grow: 1;">
-                                    <span class="audio-title" style="font-family: 'Subhead1', 'OneDotCd-Bold', sans-serif; font-size: 0.9rem; color: var(--dark-blue);">Coach Mike: The Power to Make It Right</span>
-                                    <span class="audio-time" id="escalation-audio-time" style="font-family: 'Condensed', sans-serif; font-size: 0.82rem; color: #64748b;">0:00 / 1:45</span>
+                <!-- ======================================================== -->
+                <!-- STEP 3: FILM STUDY #2 — SOLUTIONS & PROACTIVE CREDIT     -->
+                <!-- ======================================================== -->
+                <div id="step3-container" class="step-view hidden">
+                    <h2 class="slide-center-title">Film Study 2 of 2: Solutions &amp; Proactive Credit</h2>
+                    <p class="slide-subtitle">Late Delivery on a School Night &mdash; Excuses vs. Do What It Takes</p>
+
+                    <div class="film-compare-grid">
+                        <!-- Bad Clip Card (Left) -->
+                        <div class="film-card fumble">
+                            <div class="film-card-top">
+                                <div class="film-card-head">
+                                    <span class="film-card-title fumble"><img src="https://teamwow-assets.pages.dev/image/custom-emojis/no.png" alt="" class="custom-emoji-icon"> 1. The Defensive Fumble</span>
+                                    <span class="duration-chip" id="ex2-bad-time">0:46</span>
                                 </div>
-                                <audio id="audio-escalation" src="../resources/Day2_audio/Manager_Escalation.mp3" ontimeupdate="onEscalationTimeUpdate()" onended="onEscalationEnded()"></audio>
+
+                                <div class="pos-audio-row-compact pending fumble-row" id="ex2-bad-row">
+                                    <div class="pos-audio-left">
+                                        <span class="pos-audio-dot"></span>
+                                        <span class="pos-audio-label">Fumble Tape</span>
+                                    </div>
+                                    <div class="pos-audio-right">
+                                        <span id="ex2-bad-badge" class="pos-audio-badge">Unheard</span>
+                                        <button type="button" id="ex2-bad-btn" class="pos-audio-play-btn fumble-btn" onclick="toggleExAudio('ex2-bad')">
+                                            <svg id="ex2-bad-btn-icon" width="11" height="11" viewBox="0 0 24 24" aria-hidden="true">
+                                                <path d="M6 3l15 9-15 9z" fill="#FFFFFF" />
+                                            </svg>
+                                            <span id="ex2-bad-btn-text">Play</span>
+                                        </button>
+                                    </div>
+                                </div>
+                                <audio id="audio-ex2-bad" src="../resources/Day2_audio/Example2_Bad.mp3" ontimeupdate="onExTimeUpdate('ex2-bad')" onended="onExEnded('ex2-bad')"></audio>
                             </div>
 
-                            <!-- Fender Bender Rule -->
-                            <div style="background: #fff; border-left: 3.5px solid var(--brand-blue); border-radius: 6px; padding: 0.5rem 0.75rem; margin-bottom: 0.6rem;">
-                                <strong style="font-family: 'Subhead1', 'OneDotCd-Bold', sans-serif; font-size: 0.92rem; color: var(--brand-blue); display: flex; align-items: center; gap: 6px;">
-                                    🚗 The Fender-Bender Analogy
-                                </strong>
-                                <p style="font-family: 'Compact', 'OneDotCd', sans-serif; font-size: 0.9rem; color: var(--crust-deep); line-height: 1.35; margin: 2px 0 0 0;">
-                                    <em>"If you rear-end someone in traffic, you can't likely get out of your car, say sorry, and offer a free pizza hoping they don't call insurance! But here, you get the rare opportunity to completely turn someone's day around on the spot."</em>
+                            <div id="feed-ex2-bad" class="film-dialogue-feed">
+                                <!-- Populated dynamically via JS -->
+                            </div>
+
+                            <div id="takeaway-ex2-bad" class="film-takeaway fumble">
+                                <span class="takeaway-label fumble"><img src="https://teamwow-assets.pages.dev/image/custom-emojis/no.png" alt="" class="custom-emoji-icon"> Personal Foul:</span>
+                                <p class="takeaway-copy">Blaming staffing and rush conditions makes the customer feel dismissed and abandoned.</p>
+                            </div>
+                        </div>
+
+                        <!-- Good Clip Card (Right - Locked until Bad finishes) -->
+                        <div class="film-card winning" id="ex2-good-card">
+                            <div class="film-card-top">
+                                <div class="film-card-head">
+                                    <span class="film-card-title winning"><img src="https://teamwow-assets.pages.dev/image/custom-emojis/yes.png" alt="" class="custom-emoji-icon"> 2. The Winning Play</span>
+                                    <span class="duration-chip" id="ex2-good-time">1:06</span>
+                                </div>
+
+                                <div class="pos-audio-row-compact locked" id="ex2-good-row">
+                                    <div class="pos-audio-left">
+                                        <span class="pos-audio-dot"></span>
+                                        <span class="pos-audio-label">Winning Tape</span>
+                                    </div>
+                                    <div class="pos-audio-right">
+                                        <span id="ex2-good-badge" class="pos-audio-badge">Locked</span>
+                                        <button type="button" id="ex2-good-btn" class="pos-audio-play-btn" onclick="toggleExAudio('ex2-good')">
+                                            <svg id="ex2-good-btn-icon" width="11" height="11" viewBox="0 0 24 24" aria-hidden="true">
+                                                <path d="M6 3l15 9-15 9z" fill="#FFFFFF" />
+                                            </svg>
+                                            <span id="ex2-good-btn-text">Play</span>
+                                        </button>
+                                    </div>
+                                </div>
+                                <audio id="audio-ex2-good" src="../resources/Day2_audio/Example2_Good.mp3" ontimeupdate="onExTimeUpdate('ex2-good')" onended="onExEnded('ex2-good')"></audio>
+                                <div id="ex2-good-lock-hint" class="film-lock-hint hidden">
+                                    Listen to 1. The Defensive Fumble tape first to unlock The Winning Play!
+                                </div>
+                            </div>
+
+                            <div id="feed-ex2-good" class="film-dialogue-feed">
+                                <!-- Populated dynamically via JS -->
+                            </div>
+
+                            <div id="takeaway-ex2-good" class="film-takeaway winning">
+                                <span class="takeaway-label winning"><img src="https://teamwow-assets.pages.dev/image/custom-emojis/yes.png" alt="" class="custom-emoji-icon"> Key Coaching Takeaway:</span>
+                                <p class="takeaway-copy">Solves the customer's actual time problem, over-delivers on store credit, and secures lifelong brand loyalty.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ======================================================== -->
+                <!-- STEP 4: EMPOWERMENT & ESCALATION (OWN IT OR ESCALATE?)   -->
+                <!-- ======================================================== -->
+                <div id="step4-container" class="step-view hidden">
+                    <h2 class="slide-center-title">Empowerment &amp; Escalation: Own It or Escalate?</h2>
+                    <p class="slide-subtitle">You have the power to make it right &mdash; know when to run the play and when to get leadership.</p>
+
+                    <div class="step4-grid">
+                        <!-- Left: Coach Audio, Insights & Guardrails -->
+                        <div class="step4-left">
+                            <div class="pos-audio-row-compact pending" id="escalation-audio-row">
+                                <div class="pos-audio-left">
+                                    <span class="pos-audio-dot"></span>
+                                    <span class="pos-audio-label">Coach Mike: The Power to Make It Right</span>
+                                </div>
+                                <div class="pos-audio-right">
+                                    <span id="escalation-audio-time" class="audio-time-chip">0:00 / 1:45</span>
+                                    <span id="escalation-audio-badge" class="pos-audio-badge">Unheard</span>
+                                    <button type="button" id="escalation-play-btn" class="pos-audio-play-btn" onclick="toggleEscalationAudio()">
+                                        <svg id="escalation-play-btn-icon" width="11" height="11" viewBox="0 0 24 24" aria-hidden="true">
+                                            <path d="M6 3l15 9-15 9z" fill="#FFFFFF" />
+                                        </svg>
+                                        <span id="escalation-play-btn-text">Play</span>
+                                    </button>
+                                </div>
+                            </div>
+                            <audio id="audio-escalation" src="../resources/Day2_audio/Manager_Escalation.mp3" ontimeupdate="onEscalationTimeUpdate()" onended="onEscalationEnded()" onerror="onEscalationError()"></audio>
+
+                            <div class="insight-card">
+                                <div class="insight-title">🚗 The Fender-Bender Analogy</div>
+                                <p class="insight-copy">
+                                    "If you rear-end someone in traffic, you can't get out of your car, say sorry, and offer a free pizza hoping they don't call insurance! Here, you get the rare opportunity to completely turn someone's day around on the spot."
                                 </p>
                             </div>
 
-                            <!-- 90% Loyalty Rule -->
-                            <div style="background: #fff; border-left: 3.5px solid #2e7d32; border-radius: 6px; padding: 0.5rem 0.75rem;">
-                                <strong style="font-family: 'Subhead1', 'OneDotCd-Bold', sans-serif; font-size: 0.92rem; color: #2e7d32; display: flex; align-items: center; gap: 6px;">
-                                    📈 The 90% Loyalty Fact
-                                </strong>
-                                <p style="font-family: 'Compact', 'OneDotCd', sans-serif; font-size: 0.9rem; color: var(--crust-deep); line-height: 1.35; margin: 2px 0 0 0;">
-                                    A customer is <strong>90% more likely</strong> to become a lifelong loyal customer after a problem is handled correctly than if they never experienced an issue at all.
+                            <div class="insight-card dark-blue">
+                                <div class="insight-title">📈 The 90% Loyalty Fact</div>
+                                <p class="insight-copy">
+                                    A customer is <span class="txt-sub1 txt-dark-blue">90% more likely</span> to become a lifelong loyal customer after a problem is handled correctly than if they never experienced an issue at all.
                                 </p>
                             </div>
-                        </div>
-                    </div>
 
-                    <!-- Right: The 4 Store Guardrails (When MUST You Involve a Manager?) -->
-                    <div style="background: #fff; border: 2px solid var(--crust-med); border-radius: 10px; padding: 0.85rem 1rem; display: flex; flex-direction: column; justify-content: space-between;">
-                        <div style="display: flex; align-items: center; gap: 6px; margin-bottom: 0.4rem;">
-                            <span style="font-size: 1.15rem;">🛑</span>
-                            <strong style="font-family: 'Subhead1', 'OneDotCd-Bold', sans-serif; font-size: 1.05rem; color: var(--dark-blue); text-transform: uppercase; letter-spacing: 0.3px;">When MUST You Involve a Manager?</strong>
-                        </div>
-
-                        <div style="display: flex; flex-direction: column; gap: 6px;">
-                            <div style="display: flex; gap: 8px; align-items: flex-start;">
-                                <span style="font-size: 1rem;">💵</span>
-                                <span style="font-family: 'Compact', 'OneDotCd', sans-serif; font-size: 0.88rem; color: var(--crust-deep); line-height: 1.3;">
-                                    <strong>Orders Over $30:</strong> Any financial refund, large discount, or void over $30 requires manager authorization (always check your store's threshold).
-                                </span>
-                            </div>
-                            <div style="display: flex; gap: 8px; align-items: flex-start;">
-                                <span style="font-size: 1rem;">👔</span>
-                                <span style="font-family: 'Compact', 'OneDotCd', sans-serif; font-size: 0.88rem; color: var(--crust-deep); line-height: 1.3;">
-                                    <strong>Firm Insistence:</strong> If a customer firmly insists on leadership after your best efforts, <strong>never argue or deny them</strong>. Get a manager politely.
-                                </span>
-                            </div>
-                            <div style="display: flex; gap: 8px; align-items: flex-start;">
-                                <span style="font-size: 1rem;">🚫</span>
-                                <span style="font-family: 'Compact', 'OneDotCd', sans-serif; font-size: 0.88rem; color: var(--crust-deep); line-height: 1.3;">
-                                    <strong>Never Lie:</strong> Never pretend to be a manager. Be proud: <em>"I'm not the manager on duty, but I am fully empowered to fix this for you right now!"</em>
-                                </span>
-                            </div>
-                            <div style="display: flex; gap: 8px; align-items: flex-start;">
-                                <span style="font-size: 1rem;">⚠️</span>
-                                <span style="font-family: 'Compact', 'OneDotCd', sans-serif; font-size: 0.88rem; color: var(--crust-deep); line-height: 1.3;">
-                                    <strong>Zero Abuse:</strong> You are never expected to endure profanity, harassment, or verbal threats. Step back and alert management immediately.
-                                </span>
-                            </div>
-                        </div>
-                    </div>
-
-                </div>
-
-                <!-- Interactive 6-Card Sorter Challenge -->
-                <div style="background: #fff; border: 2px solid var(--brand-blue); border-radius: 12px; padding: 1rem 1.25rem; box-shadow: 0 4px 12px rgba(0,0,0,0.04); text-align: left;">
-                    
-                    <!-- Sorter Top Bar -->
-                    <div style="display: flex; justify-content: space-between; align-items: center; border-bottom: 1.5px solid var(--crust-med); padding-bottom: 0.5rem; margin-bottom: 0.85rem;">
-                        <div style="display: flex; align-items: center; gap: 8px;">
-                            <span style="font-size: 1.25rem;">🎮</span>
-                            <strong style="font-family: 'Subhead1', 'OneDotCd-Bold', sans-serif; font-size: 1.15rem; color: var(--brand-blue); text-transform: uppercase; letter-spacing: 0.5px;">Interactive Sorter: Own It or Escalate?</strong>
-                        </div>
-                        <span id="sorter-progress-badge" style="font-family: 'Subhead2', 'OneDotCd-Bold', sans-serif; font-size: 0.85rem; background: #e0f2fe; color: #0284c7; padding: 3px 10px; border-radius: 12px;">
-                            Scenario 1 of 6
-                        </span>
-                    </div>
-
-                    <!-- Scenario Card Container -->
-                    <div id="sorter-card-area">
-                        <!-- Populated dynamically via JS -->
-                    </div>
-
-                </div>
-            </div>
-
-            <!-- ======================================================== -->
-            <!-- STEP 5: PRACTICE CALL 1 (DECONSTRUCTING ANGEL & JONATHAN) -->
-            <!-- ======================================================== -->
-            <div id="step5-container" class="hidden" style="width: 100%;">
-                <div style="text-align: center; margin-bottom: 0.4rem;">
-                    <h3 style="font-family: 'PizzaPress', sans-serif; color: var(--brand-blue); font-size: 1.6rem; margin: 0 0 0.1rem 0;">📞 Practice Call 1 of 2: Angel & Jonathan</h3>
-                    <p style="font-family: 'Compact', 'OneDotCd', sans-serif; color: var(--crust-deep); font-size: 0.98rem; margin: 0;">Deconstructing a Live Carryout Recovery Call (2:47)</p>
-                </div>
-
-                <!-- Sleek Single-Bar Instructions -->
-                <div style="background: var(--crust-base); border: 1.5px solid var(--brand-blue); border-radius: 6px; padding: 0.35rem 0.85rem; text-align: left; margin-bottom: 0.5rem; display: flex; align-items: center; justify-content: space-between; gap: 10px;">
-                    <div style="display: flex; align-items: center; gap: 8px;">
-                        <span style="font-size: 1.15rem;">🎧</span>
-                        <span style="font-family: 'Compact', 'OneDotCd', sans-serif; font-size: 0.94rem; color: var(--crust-deep); line-height: 1.3;">
-                            Click <strong>▶ Play</strong> to start the recording. The audio will <strong>automatically pause at 4 checkpoints</strong> for you to select the winning response!
-                        </span>
-                    </div>
-                    <span style="font-family: 'Subhead2', 'OneDotCd-Bold', sans-serif; font-size: 0.82rem; background: #e0f2fe; color: #0284c7; padding: 2px 8px; border-radius: 10px; white-space: nowrap;">4 Checkpoints</span>
-                </div>
-
-                <!-- 2-Column Workspace (Left: Audio + Transcript | Right: Checkpoint Question Engine) -->
-                <div style="display: grid; grid-template-columns: 1.05fr 1fr; gap: 1rem; align-items: stretch; margin-bottom: 0.25rem;">
-                    
-                    <!-- Left: Audio Player + Synchronized Transcript Feed -->
-                    <div style="display: flex; flex-direction: column; gap: 0.45rem; box-sizing: border-box;">
-                        <!-- Call 1 Player Card (Sized to match transcript) -->
-                        <div class="audio-player-pill" style="margin-bottom: 0; background: #fff; border: 1.5px solid var(--brand-blue); padding: 0.35rem 0.65rem; border-radius: 8px; box-shadow: 0 2px 4px rgba(0,0,0,0.03); flex-shrink: 0; box-sizing: border-box;">
-                            <button type="button" class="audio-play-btn" id="call1-play-btn" onclick="toggleCall1Audio()" style="width: 30px; height: 30px; font-size: 0.88rem;">▶</button>
-                            
-                            <div style="flex-grow: 1; display: flex; flex-direction: column; gap: 2px;">
-                                <div style="display: flex; justify-content: space-between; align-items: center;">
-                                    <span style="font-family: 'Subhead1', 'OneDotCd-Bold', sans-serif; font-size: 0.92rem; color: var(--dark-blue); text-transform: uppercase;">Carryout Mix-Up: Angel & Jonathan</span>
-                                    <span id="call1-status-pill" style="font-family: 'Subhead2', 'OneDotCd-Bold', sans-serif; font-size: 0.78rem; background: #e0f2fe; color: #0284c7; padding: 1px 6px; border-radius: 8px;">Ready</span>
+                            <div class="guardrails-card">
+                                <div class="guardrails-title">🛑 When MUST You Involve a Manager?</div>
+                                <div class="guardrail-row">
+                                    <span>💵</span>
+                                    <span><span class="txt-sub1 txt-dark-blue">Orders Over $30:</span> Any financial refund, large discount, or void over $30 requires manager authorization (always check your store's threshold).</span>
                                 </div>
-                                <div class="audio-progress-container" style="background: var(--crust-med); height: 4px; border-radius: 2px; overflow: hidden; cursor: pointer;">
-                                    <div class="audio-progress-bar" id="call1-progress-bar" style="background: var(--brand-blue); height: 100%; width: 0%; transition: width 0.1s linear;"></div>
+                                <div class="guardrail-row">
+                                    <span>👔</span>
+                                    <span><span class="txt-sub1 txt-dark-blue">Firm Insistence:</span> If a customer firmly insists on leadership after your best efforts, <span class="txt-sub1">never argue or deny them</span>. Get a manager politely.</span>
                                 </div>
-                                <div style="display: flex; justify-content: space-between;">
-                                    <span class="audio-time" id="call1-time" style="font-family: 'Condensed', sans-serif; font-size: 0.82rem; color: #64748b;">0:00 / 2:47</span>
-                                    <span style="font-family: 'Compact', sans-serif; font-size: 0.8rem; color: #64748b;">4 Checkpoints</span>
+                                <div class="guardrail-row">
+                                    <span>🚫</span>
+                                    <span><span class="txt-sub1 txt-dark-blue">Never Lie:</span> Never pretend to be a manager. Be proud: "I'm not the manager on duty, but I am fully empowered to fix this for you right now!"</span>
+                                </div>
+                                <div class="guardrail-row">
+                                    <span>⚠️</span>
+                                    <span><span class="txt-sub1 txt-dark-blue">Zero Abuse:</span> You are never expected to endure profanity, harassment, or verbal threats. Step back and alert management immediately.</span>
                                 </div>
                             </div>
-
-                            <audio id="audio-call1" src="../resources/Day2_audio/Customer_Concern_Credit_V2.mp3" ontimeupdate="onCall1TimeUpdate()" onended="onCall1Ended()"></audio>
                         </div>
 
-                        <!-- Transcript Box (Fills full height of container) -->
-                        <div style="background: #fff; border: 1.5px solid var(--crust-med); border-radius: 8px; padding: 0.5rem 0.75rem; text-align: left; flex-grow: 1; display: flex; flex-direction: column; min-height: 0; box-sizing: border-box;">
-                            <div style="display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--crust-med); padding-bottom: 0.25rem; margin-bottom: 0.35rem; flex-shrink: 0;">
-                                <strong style="font-family: 'Subhead1', 'OneDotCd-Bold', sans-serif; font-size: 0.9rem; color: var(--dark-blue); text-transform: uppercase;">Live Transcript</strong>
-                                <span style="font-family: 'Compact', sans-serif; font-size: 0.78rem; color: #64748b;">Auto-Scrolls with Audio</span>
+                        <!-- Right: Interactive 6-Card Sorter Challenge -->
+                        <div class="step4-right">
+                            <div class="sorter-topbar">
+                                <span class="card-eyebrow" style="font-size: 1.05rem;">🎮 Interactive Sorter: Own It or Escalate?</span>
+                                <span id="sorter-progress-badge" class="sorter-badge">Scenario 1 of 6</span>
                             </div>
-                            <div id="call1-transcript-box" style="flex: 1 1 0; overflow-y: auto; display: flex; flex-direction: column; gap: 4px; padding-right: 3px; font-size: 0.92rem;">
+
+                            <div id="sorter-card-area" style="flex: 1 1 0; display: flex; flex-direction: column; justify-content: center;">
                                 <!-- Populated dynamically via JS -->
                             </div>
                         </div>
                     </div>
+                </div>
 
-                    <!-- Right: Dynamic Checkpoint Question Engine (Even with top of audio player) -->
-                    <div style="background: #fff; border: 2px solid var(--brand-blue); border-radius: 8px; padding: 0.65rem 0.85rem; text-align: left; display: flex; flex-direction: column; justify-content: space-between; box-shadow: 0 2px 6px rgba(0,0,0,0.03); box-sizing: border-box;">
-                        <div>
-                            <p id="call1-cp-badge" style="font-family: 'Subhead1', 'OneDotCd-Bold', sans-serif; color: var(--brand-blue); font-size: 1.15rem; margin: 0 0 0.25rem 0; text-transform: uppercase; letter-spacing: 0.5px;">
-                                🎯 LEADS Checkpoint 1 of 4: Listen & Empathize
-                            </p>
-                            <p id="call1-cp-prompt" style="font-family: 'Compact', 'OneDotCd', sans-serif; font-size: 0.98rem; color: var(--crust-deep); line-height: 1.32; margin: 0 0 0.4rem 0;">
-                                When Jonathan asks to speak to a manager about his wrong order, Angel responds: <em>"Oh no! Okay, yeah, I can definitely help you with this."</em> Which opening steps of LEADS did Angel demonstrate?
-                            </p>
+                <!-- ======================================================== -->
+                <!-- STEP 5: PRACTICE CALL 1 (DECONSTRUCTING ANGEL & JONATHAN) -->
+                <!-- ======================================================== -->
+                <div id="step5-container" class="step-view hidden">
+                    <h2 class="slide-center-title">Practice Call 1 of 2: Angel &amp; Jonathan</h2>
+                    <p class="slide-subtitle">Deconstructing a Live Carryout Recovery Call (2:47)</p>
 
-                            <div id="call1-options" style="display: flex; flex-direction: column; gap: 4px;">
-                                <!-- Populated dynamically via JS -->
+                    <div class="call-instruction-bar">
+                        <div class="call-instruction-text">
+                            <img src="https://teamwow-assets.pages.dev/image/custom-emojis/headphones.png" alt="" class="custom-emoji-icon"> Click <span class="txt-sub1 txt-dark-blue">Play</span> to start the recording. The audio will <span class="txt-sub1 txt-dark-blue">automatically pause at 4 checkpoints</span> for you to select the winning response.
+                        </div>
+                        <span class="call-count-pill">4 Checkpoints</span>
+                    </div>
+
+                    <div class="call-workspace-grid">
+                        <!-- Left: Audio Player + Synchronized Transcript Feed -->
+                        <div class="call-left-col">
+                            <div class="call-player-card">
+                                <button type="button" class="pos-audio-play-btn" id="call1-play-btn" onclick="toggleCall1Audio()">
+                                    <svg id="call1-play-btn-icon" width="11" height="11" viewBox="0 0 24 24" aria-hidden="true">
+                                        <path d="M6 3l15 9-15 9z" fill="#FFFFFF" />
+                                    </svg>
+                                    <span id="call1-play-btn-text">Play</span>
+                                </button>
+                                <div class="call-player-meta">
+                                    <div class="call-player-top">
+                                        <span class="pos-audio-label">Carryout Mix-Up: Angel &amp; Jonathan</span>
+                                        <span id="call1-status-pill" class="pos-audio-badge">Ready</span>
+                                    </div>
+                                    <div class="call-progress-track">
+                                        <div class="call-progress-fill" id="call1-progress-bar"></div>
+                                    </div>
+                                    <div class="call-player-sub">
+                                        <span id="call1-time">0:00 / 2:47</span>
+                                        <span>4 Checkpoints</span>
+                                    </div>
+                                </div>
+                                <audio id="audio-call1" src="../resources/Day2_audio/Customer_Concern_Credit_V2.mp3" ontimeupdate="onCall1TimeUpdate()" onended="onCall1Ended()"></audio>
+                            </div>
+
+                            <div class="transcript-card">
+                                <div class="transcript-head">
+                                    <span class="txt-sub1 txt-dark-blue" style="font-size: 0.9rem; text-transform: uppercase;">Live Transcript</span>
+                                    <span class="txt-sub2" style="font-size: 0.78rem; color: var(--crust-deep);">Auto-Scrolls with Audio</span>
+                                </div>
+                                <div id="call1-transcript-box" class="transcript-feed">
+                                    <!-- Populated dynamically via JS -->
+                                </div>
                             </div>
                         </div>
 
-                        <p id="call1-feedback" style="font-family: 'Compact', 'OneDotCd-Bold', sans-serif; font-size: 0.95rem; margin-top: 0.35rem; margin-bottom: 0; display: none; line-height: 1.3;"></p>
+                        <!-- Right: Dynamic Checkpoint Question Engine -->
+                        <div class="checkpoint-card">
+                            <div>
+                                <p id="call1-cp-badge" class="checkpoint-badge">
+                                    🎯 LEADS Checkpoint 1 of 4: Listen &amp; Empathize
+                                </p>
+                                <p id="call1-cp-prompt" class="checkpoint-prompt"></p>
+                                <div id="call1-options" class="checkpoint-options">
+                                    <!-- Populated dynamically via JS -->
+                                </div>
+                            </div>
+                            <p id="call1-feedback" class="checkpoint-feedback"></p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ======================================================== -->
+                <!-- STEP 6: PRACTICE CALL 2 (CALL THE SHOT — LIZ & AIDEN)   -->
+                <!-- ======================================================== -->
+                <div id="step6-container" class="step-view hidden">
+                    <h2 class="slide-center-title">Practice Call 2 of 2: Liz &amp; Aiden</h2>
+                    <p class="slide-subtitle">Call the Shot Simulator: Choose Liz's Winning Responses in Real Time (2:06)</p>
+
+                    <div class="call-instruction-bar">
+                        <div class="call-instruction-text">
+                            🎮 Click <span class="txt-sub1 txt-dark-blue">Play</span> to start the call. When the audio pauses at each decision point, <span class="txt-sub1 txt-dark-blue">choose Liz's winning response</span> on the right to resume.
+                        </div>
+                        <span class="call-count-pill">3 Decisions</span>
                     </div>
 
+                    <div class="call-workspace-grid">
+                        <!-- Left: Audio Player + Synchronized Transcript Feed -->
+                        <div class="call-left-col">
+                            <div class="call-player-card">
+                                <button type="button" class="pos-audio-play-btn" id="call2-play-btn" onclick="toggleCall2Audio()">
+                                    <svg id="call2-play-btn-icon" width="11" height="11" viewBox="0 0 24 24" aria-hidden="true">
+                                        <path d="M6 3l15 9-15 9z" fill="#FFFFFF" />
+                                    </svg>
+                                    <span id="call2-play-btn-text">Play</span>
+                                </button>
+                                <div class="call-player-meta">
+                                    <div class="call-player-top">
+                                        <span class="pos-audio-label">Delivery Mix-Up: Liz &amp; Aiden</span>
+                                        <span id="call2-status-pill" class="pos-audio-badge">Ready</span>
+                                    </div>
+                                    <div class="call-progress-track">
+                                        <div class="call-progress-fill" id="call2-progress-bar"></div>
+                                    </div>
+                                    <div class="call-player-sub">
+                                        <span id="call2-time">0:00 / 2:06</span>
+                                        <span>3 Decisions</span>
+                                    </div>
+                                </div>
+                                <audio id="audio-call2" src="../resources/Day2_audio/Customer_Concern_Credit_2_V2.mp3" ontimeupdate="onCall2TimeUpdate()" onended="onCall2Ended()"></audio>
+                            </div>
+
+                            <div class="transcript-card">
+                                <div class="transcript-head">
+                                    <span class="txt-sub1 txt-dark-blue" style="font-size: 0.9rem; text-transform: uppercase;">Live Transcript</span>
+                                    <span class="txt-sub2" style="font-size: 0.78rem; color: var(--crust-deep);">Auto-Scrolls with Audio</span>
+                                </div>
+                                <div id="call2-transcript-box" class="transcript-feed">
+                                    <!-- Populated dynamically via JS -->
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Right: Dynamic Multi-Decision Call the Shot Engine -->
+                        <div class="checkpoint-card">
+                            <div>
+                                <p id="call2-cp-badge" class="checkpoint-badge">
+                                    🎮 Call the Shot 1 of 3: Opening Recovery
+                                </p>
+                                <p id="call2-cp-prompt" class="checkpoint-prompt"></p>
+                                <div id="call2-options" class="checkpoint-options">
+                                    <!-- Populated dynamically via JS -->
+                                </div>
+                            </div>
+                            <p id="call2-feedback" class="checkpoint-feedback"></p>
+                        </div>
+                    </div>
                 </div>
+
+                <!-- ======================================================== -->
+                <!-- STEP 7: DECISION GUIDE & COMPLETION                      -->
+                <!-- ======================================================== -->
+                <div id="step7-container" class="step-view hidden">
+                    <h2 class="slide-center-title">Store Decision Guide &amp; Wrap-Up</h2>
+                    <p class="slide-subtitle">Remake vs. Store Credit &mdash; Calling the right play every time.</p>
+
+                    <div class="decision-grid">
+                        <!-- REMAKE -->
+                        <div class="decision-card remake">
+                            <div class="decision-head">
+                                <span style="font-size: 1.35rem;">🍕</span>
+                                <h3 class="decision-title txt-blue">When to REMAKE</h3>
+                            </div>
+                            <ul class="decision-list">
+                                <li>Guest wants dinner <span class="txt-sub1">tonight</span> and has time to wait.</li>
+                                <li>Mark as a <span class="txt-sub1">Priority Remake</span> on the makeline.</li>
+                                <li>For deliveries: Rush a driver immediately with fresh hot items.</li>
+                            </ul>
+                        </div>
+
+                        <!-- CREDIT -->
+                        <div class="decision-card credit">
+                            <div class="decision-head">
+                                <span style="font-size: 1.35rem;">💳</span>
+                                <h3 class="decision-title">When to CREDIT</h3>
+                            </div>
+                            <ul class="decision-list">
+                                <li>Guest already ate or doesn't have time for a remake.</li>
+                                <li>Apply store credit directly to their phone profile in the POS.</li>
+                                <li>Always confirm the credit amount and thank them sincerely!</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="golden-rule-card">
+                        <div class="card-eyebrow" style="font-size: 1.05rem; margin-bottom: 4px;">🏆 The Golden Rule of Recovery</div>
+                        <p class="body-copy">
+                            Never make the customer feel like an inconvenience. When a mistake happens, taking complete ownership and executing the <span class="txt-sub1 txt-dark-blue">LEADS</span> playbook turns an upset customer into a dedicated brand advocate for life!
+                        </p>
+                    </div>
+
+                    <div class="quiz-passed-box">
+                        <h3 class="quiz-passed-title">Module 2 Complete!</h3>
+                        <p class="quiz-passed-desc">
+                            Grab your trainer for a quick live de-escalation practice order, then tap Return to Dashboard below.
+                        </p>
+                    </div>
+                </div>
+
             </div>
 
-            <!-- ======================================================== -->
-            <!-- STEP 6: PRACTICE CALL 2 (CALL THE SHOT — LIZ & AIDEN)   -->
-            <!-- ======================================================== -->
-            <div id="step6-container" class="hidden" style="width: 100%;">
-                <div style="text-align: center; margin-bottom: 0.4rem;">
-                    <h3 style="font-family: 'PizzaPress', sans-serif; color: var(--brand-blue); font-size: 1.6rem; margin: 0 0 0.1rem 0;">📞 Practice Call 2 of 2: Liz & Aiden</h3>
-                    <p style="font-family: 'Compact', 'OneDotCd', sans-serif; color: var(--crust-deep); font-size: 0.98rem; margin: 0;">Call the Shot Simulator: Choose Liz's Winning Responses in Real Time (2:06)</p>
-                </div>
-
-                <!-- Sleek Single-Bar Instructions -->
-                <div style="background: var(--crust-base); border: 1.5px solid var(--brand-blue); border-radius: 6px; padding: 0.35rem 0.85rem; text-align: left; margin-bottom: 0.5rem; display: flex; align-items: center; justify-content: space-between; gap: 10px;">
-                    <div style="display: flex; align-items: center; gap: 8px;">
-                        <span style="font-size: 1.15rem;">🎮</span>
-                        <span style="font-family: 'Compact', 'OneDotCd', sans-serif; font-size: 0.94rem; color: var(--crust-deep); line-height: 1.3;">
-                            Click <strong>▶ Play</strong> to start the call. When the audio pauses at each decision point, <strong>choose Liz's winning response</strong> on the right to resume!
-                        </span>
-                    </div>
-                    <span style="font-family: 'Subhead2', 'OneDotCd-Bold', sans-serif; font-size: 0.82rem; background: #e0f2fe; color: #0284c7; padding: 2px 8px; border-radius: 10px; white-space: nowrap;">3 Decisions</span>
-                </div>
-
-                <!-- 2-Column Workspace (Left: Audio + Transcript | Right: Decision Question Engine) -->
-                <div style="display: grid; grid-template-columns: 1.05fr 1fr; gap: 1rem; align-items: stretch; margin-bottom: 0.25rem;">
-                    
-                    <!-- Left: Audio Player + Synchronized Transcript Feed -->
-                    <div style="display: flex; flex-direction: column; gap: 0.45rem; height: 100%; box-sizing: border-box;">
-                        <!-- Call 2 Player Card (Sized to match transcript) -->
-                        <div class="audio-player-pill" style="margin-bottom: 0; background: #fff; border: 1.5px solid var(--brand-blue); padding: 0.35rem 0.65rem; border-radius: 8px; box-shadow: 0 2px 4px rgba(0,0,0,0.03); flex-shrink: 0; box-sizing: border-box;">
-                            <button type="button" class="audio-play-btn" id="call2-play-btn" onclick="toggleCall2Audio()" style="width: 30px; height: 30px; font-size: 0.88rem;">▶</button>
-                            
-                            <div style="flex-grow: 1; display: flex; flex-direction: column; gap: 2px;">
-                                <div style="display: flex; justify-content: space-between; align-items: center;">
-                                    <span style="font-family: 'Subhead1', 'OneDotCd-Bold', sans-serif; font-size: 0.92rem; color: var(--dark-blue); text-transform: uppercase;">Delivery Mix-Up: Liz & Aiden</span>
-                                    <span id="call2-status-pill" style="font-family: 'Subhead2', 'OneDotCd-Bold', sans-serif; font-size: 0.78rem; background: #e0f2fe; color: #0284c7; padding: 1px 6px; border-radius: 8px;">Ready</span>
-                                </div>
-                                <div class="audio-progress-container" style="background: var(--crust-med); height: 4px; border-radius: 2px; overflow: hidden; cursor: pointer;">
-                                    <div class="audio-progress-bar" id="call2-progress-bar" style="background: var(--brand-blue); height: 100%; width: 0%; transition: width 0.1s linear;"></div>
-                                </div>
-                                <div style="display: flex; justify-content: space-between;">
-                                    <span class="audio-time" id="call2-time" style="font-family: 'Condensed', sans-serif; font-size: 0.82rem; color: #64748b;">0:00 / 2:06</span>
-                                    <span style="font-family: 'Compact', sans-serif; font-size: 0.8rem; color: #64748b;">3 Decisions</span>
-                                </div>
-                            </div>
-
-                            <audio id="audio-call2" src="../resources/Day2_audio/Customer_Concern_Credit_2_V2.mp3" ontimeupdate="onCall2TimeUpdate()" onended="onCall2Ended()"></audio>
-                        </div>
-
-                        <!-- Transcript Box (Fills full height of container) -->
-                        <div style="background: #fff; border: 1.5px solid var(--crust-med); border-radius: 8px; padding: 0.5rem 0.75rem; text-align: left; flex-grow: 1; display: flex; flex-direction: column; min-height: 0; box-sizing: border-box;">
-                            <div style="display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--crust-med); padding-bottom: 0.25rem; margin-bottom: 0.35rem; flex-shrink: 0;">
-                                <strong style="font-family: 'Subhead1', 'OneDotCd-Bold', sans-serif; font-size: 0.9rem; color: var(--dark-blue); text-transform: uppercase;">Live Transcript</strong>
-                                <span style="font-family: 'Compact', sans-serif; font-size: 0.78rem; color: #64748b;">Auto-Scrolls with Audio</span>
-                            </div>
-                            <div id="call2-transcript-box" style="flex: 1 1 0; overflow-y: auto; display: flex; flex-direction: column; gap: 4px; padding-right: 3px; font-size: 0.92rem;">
-                                <!-- Populated dynamically via JS -->
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- Right: Dynamic Multi-Decision Call the Shot Engine (Even with top of audio player) -->
-                    <div style="background: #fff; border: 2px solid var(--brand-blue); border-radius: 8px; padding: 0.65rem 0.85rem; text-align: left; display: flex; flex-direction: column; justify-content: space-between; box-shadow: 0 2px 6px rgba(0,0,0,0.03); box-sizing: border-box;">
-                        <div>
-                            <p id="call2-cp-badge" style="font-family: 'Subhead1', 'OneDotCd-Bold', sans-serif; color: var(--brand-blue); font-size: 1.15rem; margin: 0 0 0.25rem 0; text-transform: uppercase; letter-spacing: 0.5px;">
-                                🎮 Call the Shot 1 of 3: Opening Recovery
-                            </p>
-                            <p id="call2-cp-prompt" style="font-family: 'Compact', 'OneDotCd', sans-serif; font-size: 0.98rem; color: var(--crust-deep); line-height: 1.32; margin: 0 0 0.4rem 0;">
-                                Aiden calls explaining she received the wrong pizza. What is the most effective immediate response for Liz to say next?
-                            </p>
-
-                            <div id="call2-options" style="display: flex; flex-direction: column; gap: 4px;">
-                                <!-- Populated dynamically via JS -->
-                            </div>
-                        </div>
-
-                        <p id="call2-feedback" style="font-family: 'Compact', 'OneDotCd-Bold', sans-serif; font-size: 0.95rem; margin-top: 0.35rem; margin-bottom: 0; display: none; line-height: 1.3;"></p>
-                    </div>
-
-                </div>
-            </div>
-
-            <!-- ======================================================== -->
-            <!-- STEP 7: DECISION GUIDE & COMPLETION                      -->
-            <!-- ======================================================== -->
-            <div id="step7-container" class="hidden" style="width: 100%; text-align: center;">
-                <h3 style="font-family: 'PizzaPress', sans-serif; color: var(--brand-blue); font-size: 1.85rem; margin: 0 0 0.35rem 0;">Store Decision Guide & Wrap-Up</h3>
-                <p style="font-family: 'Compact', 'OneDotCd', sans-serif; color: var(--crust-deep); font-size: 1.05rem; margin: 0 0 1rem 0;">Remake vs. Store Credit — Calling the right play every time.</p>
-
-                <!-- Decision Grid -->
-                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-bottom: 1.25rem; text-align: left;">
-                    <!-- REMAKE -->
-                    <div style="background: var(--crust-base); border: 2px solid var(--brand-blue); border-radius: 10px; padding: 1rem;">
-                        <div style="display: flex; align-items: center; gap: 8px; margin-bottom: 0.35rem;">
-                            <span style="font-size: 1.4rem;">🍕⚡</span>
-                            <h4 style="font-family: 'Subhead1', 'OneDotCd-Bold', sans-serif; font-size: 1.25rem; color: var(--brand-blue); margin: 0; text-transform: uppercase; letter-spacing: 0.5px;">When to REMAKE</h4>
-                        </div>
-                        <ul style="margin: 0; padding-left: 1.15rem; font-family: 'Compact', 'OneDotCd', sans-serif; font-size: 0.95rem; color: var(--crust-deep); line-height: 1.35;">
-                            <li style="margin-bottom: 0.3rem;">Guest wants dinner <strong>tonight</strong> and has time to wait.</li>
-                            <li style="margin-bottom: 0.3rem;">Mark as a <strong>Priority Remake</strong> on the makeline.</li>
-                            <li>For deliveries: Rush a driver immediately with fresh hot items.</li>
-                        </ul>
-                    </div>
-
-                    <!-- CREDIT -->
-                    <div style="background: var(--crust-base); border: 2px solid #2e7d32; border-radius: 10px; padding: 1rem;">
-                        <div style="display: flex; align-items: center; gap: 8px; margin-bottom: 0.35rem;">
-                            <span style="font-size: 1.4rem;">💳✨</span>
-                            <h4 style="font-family: 'Subhead1', 'OneDotCd-Bold', sans-serif; font-size: 1.25rem; color: #2e7d32; margin: 0; text-transform: uppercase; letter-spacing: 0.5px;">When to CREDIT</h4>
-                        </div>
-                        <ul style="margin: 0; padding-left: 1.15rem; font-family: 'Compact', 'OneDotCd', sans-serif; font-size: 0.95rem; color: var(--crust-deep); line-height: 1.35;">
-                            <li style="margin-bottom: 0.3rem;">Guest already ate or doesn't have time for a remake.</li>
-                            <li style="margin-bottom: 0.3rem;">Apply store credit directly to their phone profile in the POS.</li>
-                            <li>Always confirm the credit amount and thank them sincerely!</li>
-                        </ul>
-                    </div>
-                </div>
-
-                <div style="background: #fff; border: 1.5px solid var(--crust-med); border-radius: 8px; padding: 1rem; margin-bottom: 1.25rem; text-align: left;">
-                    <h4 style="font-family: 'Subhead1', 'OneDotCd-Bold', sans-serif; color: var(--brand-blue); font-size: 1.2rem; margin: 0 0 0.35rem 0; text-transform: uppercase; letter-spacing: 0.5px;">🏆 The Golden Rule of Recovery</h4>
-                    <p style="font-family: 'Compact', 'OneDotCd', sans-serif; font-size: 0.98rem; line-height: 1.4; color: var(--crust-deep); margin: 0;">
-                        Never make the customer feel like an inconvenience. When a mistake happens, taking complete ownership and executing the <strong>LEADS</strong> playbook turns an upset customer into a dedicated brand advocate for life!
-                    </p>
-                </div>
-
-                <!-- Sign off alert -->
-                <div style="background: #f0fdf4; border: 1.5px solid #2e7d32; border-radius: 8px; padding: 0.75rem 1rem; max-width: 620px; margin: 0 auto;">
-                    <p style="margin: 0; font-family: 'Subhead2', 'OneDotCd-Bold', sans-serif; font-size: 1rem; color: #166534;">
-                        🎉 Module Complete! Grab your trainer for a quick live de-escalation practice order.
-                    </p>
+            <!-- STANDARDIZED CARD FOOTER (Matches Module 1 & Module 5 1:1) -->
+            <div class="classroom-card-footer">
+                <button type="button" class="btn-pill-outline" id="btn-back" onclick="changeStep(-1)"
+                    style="visibility: hidden;">
+                    &#8592; Back
+                </button>
+                <div class="footer-action-group">
+                    <button type="button" class="btn-pill-red" id="btn-next" onclick="changeStep(1)" disabled
+                        style="padding: 10px 24px; font-size: 15px;">
+                        Next Step &#8594;
+                    </button>
+                    <button type="button" class="btn-pill-red hidden" id="btn-finish" onclick="finishAndReturn()"
+                        style="padding: 10px 28px; font-size: 15px;">
+                        Return to Dashboard &#8594;
+                    </button>
                 </div>
             </div>
 
         </div>
+    </main>
 
-        <div class="classroom-footer" style="padding: 0.75rem 1.5rem;">
-            <button class="btn btn-outline hidden" id="btn-back" onclick="changeStep(-1)" style="padding: 0.6rem 1.5rem; font-family: 'Subhead1', 'OneDotCd-Bold', sans-serif; font-size: 1rem; width: auto;">Back</button>
-            <div style="flex-grow: 1;"></div>
-            <button class="btn btn-disabled" id="btn-next" onclick="changeStep(1)" style="padding: 0.6rem 1.5rem; font-family: 'Subhead1', 'OneDotCd-Bold', sans-serif; font-size: 1rem; width: auto; margin-top: 0;">Next Step</button>
-            <button class="btn hidden" id="btn-finish" onclick="finishAndReturn()" style="padding: 0.6rem 1.5rem; font-family: 'Subhead1', 'OneDotCd-Bold', sans-serif; font-size: 1rem; width: auto; margin-top: 0; background: var(--brand-red); color: white;">Return to Dashboard</button>
+    <!-- STANDARDIZED MASTER CDN FOOTER (Matches Module 1 & Module 5 1:1) -->
+    <footer class="portal-footer">
+        <div class="portal-footer-inner">
+            <div class="footer-brand">
+                <span class="footer-title">Team Wow &bull; Domino's Pizza</span>
+                <span class="footer-subtitle">The Wow Way Training &amp; Development System</span>
+            </div>
+            <div class="footer-meta">
+                <p class="footer-copy">&copy; 2026 Team Wow, Inc. All rights reserved.</p>
+                <p class="footer-crust-code">Powered by Crust &amp; Code</p>
+            </div>
         </div>
-
-    </div>
+    </footer>
 
     <script>
         const urlParams = new URLSearchParams(window.location.search);
-        const isDevAdmin = urlParams.get('admin') === 'true' || urlParams.get('dev') === 'true' || urlParams.get('unlock') === 'all';
-        const isAdmin = isDevAdmin || localStorage.getItem('tw_admin_mode') === 'true';
+        const isDevAdmin = urlParams.get('admin') === 'true' || urlParams.get('dev') === 'true' || urlParams.get('unlock') === 'all' || urlParams.get('unlockAll') === 'true';
+        const isAdmin = isDevAdmin || localStorage.getItem('tw_admin_mode') === 'true' || sessionStorage.getItem('tw_admin_mode') === 'true';
+
+        // --- BACKEND API ENDPOINTS ---
+        const CLOUDFLARE_API_URL = "/api/lms";
+        const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbyRM9OqqGMhDmrssDQ3MMEleWEsWbYra9xtuwlJJYLct4WeBA5j15B53Bzcmla54Pcfig/exec";
+
+        const SVG_PLAY = '<path d="M6 3l15 9-15 9z" fill="#FFFFFF" />';
+        const SVG_PAUSE = '<rect x="6" y="4" width="4" height="16" fill="#FFFFFF" /><rect x="14" y="4" width="4" height="16" fill="#FFFFFF" />';
 
         let currentStep = 1;
         const totalSteps = 7;
+
+        const STEP_NAMES = {
+            1: 'Q-TIP Mindset',
+            2: 'Film Study 1',
+            3: 'Film Study 2',
+            4: 'Own or Escalate',
+            5: 'Practice Call 1',
+            6: 'Practice Call 2',
+            7: 'Decision Guide'
+        };
 
         // Step completion flags
         let step1Passed = isAdmin;
@@ -612,208 +646,375 @@
         let step5Passed = isAdmin;
         let step6Passed = isAdmin;
 
-        window.unlockAll = function() {
-            step1Passed = true;
-            step2Passed = true;
-            step3Passed = true;
-            step4Passed = true;
-            step5Passed = true;
-            step6Passed = true;
-            step2BadFinished = true;
-            step2GoodFinished = true;
-            step3BadFinished = true;
-            step3GoodFinished = true;
-            if (typeof unlockStep2Good === 'function') unlockStep2Good();
-            if (typeof unlockStep3Good === 'function') unlockStep3Good();
-            if (typeof call1AudioCompleted !== 'undefined') call1AudioCompleted = true;
-            if (typeof call1CpCompleted !== 'undefined') call1CpCompleted = [true, true, true, true];
-            if (typeof call2AudioCompleted !== 'undefined') call2AudioCompleted = true;
-            if (typeof call2CpCompleted !== 'undefined') call2CpCompleted = [true, true, true];
-            updateUI();
-            console.log("🔓 DEV MODE: All Day 2 Module 1 steps unlocked!");
-        };
-
         // Tracking state
         const moduleStartTime = Date.now();
         let userAnswers = {};
 
-        // ========================================================
-        // AUDIO HELPERS & STEP 1-3 CONTROLS
-        // ========================================================
-        const audioCoach = document.getElementById('audio-coach');
+        // Audio completion trackers
+        let coachAudioFinished = false;
+        let step2BadFinished = false;
+        let step2GoodFinished = false;
+        let step3BadFinished = false;
+        let step3GoodFinished = false;
+        let escalationAudioFinished = false;
+        let escalationUnavailable = false;
+
+        function formatTime(sec) {
+            if (!sec || isNaN(sec)) return '0:00';
+            const m = Math.floor(sec / 60);
+            const s = Math.floor(sec % 60).toString().padStart(2, '0');
+            return `${m}:${s}`;
+        }
+
+        function setAudioRowState(rowId, badgeId, iconId, textId, state) {
+            const row = document.getElementById(rowId);
+            const badge = document.getElementById(badgeId);
+            const icon = document.getElementById(iconId);
+            const text = document.getElementById(textId);
+
+            if (row) {
+                row.classList.remove('pending', 'playing', 'paused', 'complete', 'locked', 'unavailable');
+                row.classList.add(state);
+            }
+
+            const config = {
+                pending:     { cls: 'pos-audio-badge',          badge: 'Unheard',     btn: 'Play',    svg: SVG_PLAY },
+                playing:     { cls: 'pos-audio-badge playing',  badge: 'Playing',     btn: 'Pause',   svg: SVG_PAUSE },
+                paused:      { cls: 'pos-audio-badge',          badge: 'Paused',      btn: 'Resume',  svg: SVG_PLAY },
+                complete:    { cls: 'pos-audio-badge complete', badge: 'Heard',       btn: 'Replay',  svg: SVG_PLAY },
+                locked:      { cls: 'pos-audio-badge',          badge: 'Locked',      btn: 'Play',    svg: SVG_PLAY },
+                unavailable: { cls: 'pos-audio-badge',          badge: 'Unavailable', btn: 'Play',    svg: SVG_PLAY }
+            };
+            const cfg = config[state] || config.pending;
+
+            if (badge) {
+                badge.className = cfg.cls;
+                badge.innerText = cfg.badge;
+            }
+            if (text) text.innerText = cfg.btn;
+            if (icon) icon.innerHTML = cfg.svg;
+        }
+
+        function setCallPlayerBtn(prefix, isPlaying) {
+            const icon = document.getElementById(`${prefix}-play-btn-icon`);
+            const text = document.getElementById(`${prefix}-play-btn-text`);
+            if (icon) icon.innerHTML = isPlaying ? SVG_PAUSE : SVG_PLAY;
+            if (text) text.innerText = isPlaying ? 'Pause' : 'Play';
+        }
 
         function pauseAllAudio() {
-            if (audioCoach) {
-                audioCoach.pause();
-                const coachBtn = document.getElementById('coach-play-btn');
-                if (coachBtn) coachBtn.innerText = "▶";
+            const audioCoachEl = document.getElementById('audio-coach');
+            if (audioCoachEl && !audioCoachEl.paused) {
+                audioCoachEl.pause();
+                setAudioRowState('coach-audio-row', 'coach-audio-badge', 'coach-play-btn-icon', 'coach-play-btn-text', coachAudioFinished ? 'complete' : 'paused');
             }
+
             const escAudio = document.getElementById('audio-escalation');
-            if (escAudio) {
+            if (escAudio && !escAudio.paused) {
                 escAudio.pause();
-                const escBtn = document.getElementById('escalation-play-btn');
-                if (escBtn) escBtn.innerText = "▶";
+                if (!escalationUnavailable) {
+                    setAudioRowState('escalation-audio-row', 'escalation-audio-badge', 'escalation-play-btn-icon', 'escalation-play-btn-text', escalationAudioFinished ? 'complete' : 'paused');
+                }
             }
-            ['ex1-good', 'ex1-bad', 'ex2-bad', 'ex2-good'].forEach(id => {
-                const el = document.getElementById(`audio-${id}`);
-                if (el) el.pause();
-                const btn = document.getElementById(`${id}-btn`);
-                if (btn) btn.innerText = "▶";
+
+            const exMap = [
+                { key: 'ex1-bad',  done: () => step2BadFinished,  locked: () => false },
+                { key: 'ex1-good', done: () => step2GoodFinished, locked: () => !isAdmin && !step2BadFinished },
+                { key: 'ex2-bad',  done: () => step3BadFinished,  locked: () => false },
+                { key: 'ex2-good', done: () => step3GoodFinished, locked: () => !isAdmin && !step3BadFinished }
+            ];
+            exMap.forEach(item => {
+                const el = document.getElementById(`audio-${item.key}`);
+                if (el && !el.paused) {
+                    el.pause();
+                    const state = item.done() ? 'complete' : (item.locked() ? 'locked' : 'paused');
+                    setAudioRowState(`${item.key}-row`, `${item.key}-badge`, `${item.key}-btn-icon`, `${item.key}-btn-text`, state);
+                }
             });
-            if (typeof audio1 !== 'undefined' && audio1) {
+
+            if (typeof audio1 !== 'undefined' && audio1 && !audio1.paused) {
                 audio1.pause();
-                const b1 = document.getElementById('call1-play-btn');
-                if (b1) b1.innerText = "▶";
+                setCallPlayerBtn('call1', false);
             }
-            if (typeof audio2 !== 'undefined' && audio2) {
+            if (typeof audio2 !== 'undefined' && audio2 && !audio2.paused) {
                 audio2.pause();
-                const b2 = document.getElementById('call2-play-btn');
-                if (b2) b2.innerText = "▶";
+                setCallPlayerBtn('call2', false);
             }
         }
 
-        // Audio completion trackers
-        let coachAudioFinished = false;
-        let step2GoodFinished = false;
-        let step2BadFinished = false;
-        let step3GoodFinished = false;
-        let step3BadFinished = false;
+        // ========================================================
+        // STEP 1–3 AUDIO CONTROLLERS
+        // ========================================================
+        const audioCoach = document.getElementById('audio-coach');
+        const coachHuddleImgEl = document.getElementById('coach-huddle-image');
+        const COACH_INTRO_IMG = "../resources/Image_Guides/QTIP_Huddle_Intro.jpg?v=1";
+        const COACH_POINTS = [
+            { at: 18.5, img: "../resources/Image_Guides/QTIP_Huddle_Point1.jpg?v=1" },
+            { at: 43.1, img: "../resources/Image_Guides/QTIP_Huddle_Point2.jpg?v=1" },
+            { at: 53.7, img: "../resources/Image_Guides/QTIP_Huddle_Point3.jpg?v=1" },
+            { at: 68.3, img: "../resources/Image_Guides/QTIP_Huddle_Point4.jpg?v=1" }
+        ];
+        let currentCoachImgSrc = COACH_INTRO_IMG;
+
+        [COACH_INTRO_IMG, ...COACH_POINTS.map(p => p.img)].forEach(src => {
+            const preloadImg = new Image();
+            preloadImg.src = src;
+        });
+
+        function setCoachHuddleImage(src) {
+            if (!coachHuddleImgEl || currentCoachImgSrc === src) return;
+            currentCoachImgSrc = src;
+            coachHuddleImgEl.src = src;
+        }
+
+        function revealAllCoachPoints() {
+            COACH_POINTS.forEach((_, i) => {
+                const el = document.getElementById(`coach-point-${i}`);
+                if (el) el.classList.add('visible', 'active');
+            });
+            if (COACH_POINTS.length) setCoachHuddleImage(COACH_POINTS[COACH_POINTS.length - 1].img);
+        }
 
         function toggleCoachAudio() {
-            const btn = document.getElementById('coach-play-btn');
-            if (audioCoach.paused) {
-                pauseAllAudio();
-                audioCoach.play();
-                btn.innerText = "⏸";
-            } else {
+            if (!audioCoach) return;
+            if (!audioCoach.paused) {
                 audioCoach.pause();
-                btn.innerText = "▶";
+                setAudioRowState('coach-audio-row', 'coach-audio-badge', 'coach-play-btn-icon', 'coach-play-btn-text', coachAudioFinished ? 'complete' : 'paused');
+                return;
             }
+            if (audioCoach.ended) {
+                audioCoach.currentTime = 0;
+                setCoachHuddleImage(COACH_INTRO_IMG);
+            }
+            pauseAllAudio();
+            audioCoach.play()
+                .then(() => {
+                    setAudioRowState('coach-audio-row', 'coach-audio-badge', 'coach-play-btn-icon', 'coach-play-btn-text', 'playing');
+                })
+                .catch(err => {
+                    console.warn('Coach audio unavailable:', err);
+                    onCoachError();
+                });
         }
 
         function onCoachTimeUpdate() {
-            if (audioCoach && audioCoach.duration) {
-                const curM = Math.floor(audioCoach.currentTime / 60);
-                const curS = Math.floor(audioCoach.currentTime % 60).toString().padStart(2, '0');
-                const durM = Math.floor(audioCoach.duration / 60);
-                const durS = Math.floor(audioCoach.duration % 60).toString().padStart(2, '0');
-                document.getElementById('coach-audio-time').innerText = `${curM}:${curS} / ${durM}:${durS}`;
-            }
+            if (!audioCoach) return;
+            const cur = audioCoach.currentTime;
+            let activeImg = COACH_INTRO_IMG;
+            COACH_POINTS.forEach((pt, i) => {
+                const el = document.getElementById(`coach-point-${i}`);
+                if (!el) return;
+                if (cur >= pt.at) {
+                    el.classList.add('visible');
+                    const nextPt = COACH_POINTS[i + 1];
+                    if (!nextPt || cur < nextPt.at) {
+                        el.classList.add('active');
+                        activeImg = pt.img;
+                    } else {
+                        el.classList.remove('active');
+                    }
+                } else {
+                    el.classList.remove('visible', 'active');
+                }
+            });
+            setCoachHuddleImage(activeImg);
         }
 
         function onCoachEnded() {
-            const btn = document.getElementById('coach-play-btn');
-            if (btn) btn.innerText = "▶";
             coachAudioFinished = true;
             step1Passed = true;
-            const nextBtn = document.getElementById('btn-next');
-            if (nextBtn) {
-                nextBtn.classList.remove('btn-disabled');
-                nextBtn.disabled = false;
+            setAudioRowState('coach-audio-row', 'coach-audio-badge', 'coach-play-btn-icon', 'coach-play-btn-text', 'complete');
+            revealAllCoachPoints();
+            if (currentStep === 1) updateNextButtonState();
+        }
+
+        function onCoachError() {
+            coachAudioFinished = true;
+            step1Passed = true;
+            setAudioRowState('coach-audio-row', 'coach-audio-badge', 'coach-play-btn-icon', 'coach-play-btn-text', 'unavailable');
+            revealAllCoachPoints();
+            if (currentStep === 1) updateNextButtonState();
+        }
+
+        function flashLockReminder(badRowId, hintId) {
+            const badRow = document.getElementById(badRowId);
+            const hint = document.getElementById(hintId);
+            if (hint) {
+                hint.classList.remove('hidden');
             }
+            if (badRow) {
+                badRow.classList.add('audio-attention-pulse');
+                setTimeout(() => badRow.classList.remove('audio-attention-pulse'), 1400);
+            }
+        }
+
+        const EX_TRANSCRIPTS = {
+            'ex1-bad': [
+                { at: 0.5,  speaker: 'CSR',      role: 'csr',      text: "Domino's, what can I get you?" },
+                { at: 3.4,  speaker: 'Customer', role: 'customer', text: "Hi, yeah, I just placed an order, and y'all got it all wrong." },
+                { at: 8.1,  speaker: 'CSR',      role: 'csr',      text: "Uh, okay then. What are you claiming was wrong?" },
+                { at: 12.2, speaker: 'Customer', role: 'customer', text: "I ordered a pepperoni, but this pizza has mushrooms on it. I hate mushrooms. What is wrong with y'all?" },
+                { at: 20.0, speaker: 'CSR',      role: 'csr',      text: "No, I made that myself. I know I made it right. I can't do anything for you." }
+            ],
+            'ex1-good': [
+                { at: 0.0,  speaker: 'CSR',      role: 'csr',      text: "Thank you for calling Domino's, how can I help you today?" },
+                { at: 3.5,  speaker: 'Customer', role: 'customer', text: "Hi, yeah, I just placed an order, and y'all got it all wrong." },
+                { at: 8.2,  speaker: 'CSR',      role: 'csr',      text: "Oh no, I am so sorry about that. Can you please provide me with some additional details so we can make it right?" },
+                { at: 15.9, speaker: 'Customer', role: 'customer', text: "I ordered a pepperoni, but this pizza has mushrooms on it. I hate mushrooms. What is wrong with y'all?" },
+                { at: 23.7, speaker: 'CSR',      role: 'csr',      text: "Oh wow, yeah, I completely understand your frustration. That would upset me too. I'll get a replacement in the oven for you right away. We'll have it delivered to your door in 20 minutes." }
+            ],
+            'ex2-bad': [
+                { at: 0.0,  speaker: 'CSR',      role: 'csr',      text: "Domino's, can you hold?... Yeah, what's going on?" },
+                { at: 6.9,  speaker: 'Customer', role: 'customer', text: "Hi, our delivery just arrived 45 minutes late and the food is completely cold. The kids have school in the morning and we've been waiting over an hour." },
+                { at: 16.0, speaker: 'CSR',      role: 'csr',      text: "Well, it's Friday night and two of our drivers called out, so there wasn't really anything we could do about it. If you can't be patient, you can come pick it up yourself, otherwise you'll just have to wait. You can reheat it." },
+                { at: 30.4, speaker: 'Customer', role: 'customer', text: "Are you serious? We paid for delivery." },
+                { at: 33.4, speaker: 'CSR',      role: 'csr',      text: "Look, I'm just telling you the situation. It's not my fault we're short staffed." },
+                { at: 38.8, speaker: 'Customer', role: 'customer', text: "Oh wow, you've been no help at all, Jamie." },
+                { at: 41.5, speaker: 'CSR',      role: 'csr',      text: "Okay, well, I can't change anything. I'll just cancel your order." }
+            ],
+            'ex2-good': [
+                { at: 0.0,  speaker: 'CSR',      role: 'csr',      text: "Thank you for calling Domino's, this is Jamie, how can I help you tonight?" },
+                { at: 4.8,  speaker: 'Customer', role: 'customer', text: "Hi, our delivery just arrived 45 minutes late and the food is completely cold. The kids have school in the morning and we've been waiting over an hour." },
+                { at: 14.1, speaker: 'CSR',      role: 'csr',      text: "Oh no, I am so sorry about that. I completely understand how frustrating that is, especially on a school night with hungry kids. You deserve dinner hot, fresh, and on time." },
+                { at: 28.6, speaker: 'Customer', role: 'customer', text: "Thank you, I just don't know what to do at this point." },
+                { at: 31.8, speaker: 'CSR',      role: 'csr',      text: "I've got you taken care of. Since it's getting late, I am going to credit your entire order back to your phone number. And, I'm adding an extra $10 credit on top, so dinner is on us next time. That way, you can get the kids to bed tonight, and have a free pizza night whenever you're ready." },
+                { at: 52.2, speaker: 'Customer', role: 'customer', text: "Oh wow, that really helps a lot. Thank you so much, Jamie." },
+                { at: 56.1, speaker: 'CSR',      role: 'csr',      text: "You're very welcome. We truly appreciate your patience, and we'll make sure your next experience is five-star. Have a great night." }
+            ]
+        };
+
+        function renderExTranscripts() {
+            Object.keys(EX_TRANSCRIPTS).forEach(key => {
+                const feed = document.getElementById(`feed-${key}`);
+                if (!feed) return;
+                const hintText = key.endsWith('bad')
+                    ? 'Press <span class="txt-sub1 txt-dark-red">Play</span> above to hear the call unfold line by line.'
+                    : 'Listen to the Fumble Tape first, then press <span class="txt-sub1 txt-dark-blue">Play</span> above to see the Winning Play unfold live.';
+                let html = `<div id="hint-${key}" class="film-dialogue-hint">${hintText}</div>`;
+                EX_TRANSCRIPTS[key].forEach((line, idx) => {
+                    html += `
+                        <p id="line-${key}-${idx}" class="film-dialogue-line">
+                            <span class="film-speaker ${line.role}">${line.speaker}:</span> "${line.text}"
+                        </p>
+                    `;
+                });
+                feed.innerHTML = html;
+            });
+        }
+
+        function onExTimeUpdate(key) {
+            const audio = document.getElementById(`audio-${key}`);
+            const feed = document.getElementById(`feed-${key}`);
+            const lines = EX_TRANSCRIPTS[key];
+            if (!audio || !feed || !lines) return;
+
+            const cur = audio.currentTime;
+            const hint = document.getElementById(`hint-${key}`);
+            if (hint && cur > 0.05) hint.style.display = 'none';
+
+            let activeIdx = -1;
+            lines.forEach((line, idx) => {
+                const el = document.getElementById(`line-${key}-${idx}`);
+                if (!el) return;
+                if (cur >= line.at) {
+                    el.classList.add('visible');
+                    activeIdx = idx;
+                } else {
+                    el.classList.remove('visible', 'active-line');
+                }
+            });
+
+            lines.forEach((_, idx) => {
+                const el = document.getElementById(`line-${key}-${idx}`);
+                if (!el) return;
+                el.classList.toggle('active-line', idx === activeIdx);
+            });
+
+            if (activeIdx !== -1) {
+                const activeEl = document.getElementById(`line-${key}-${activeIdx}`);
+                if (activeEl) {
+                    const targetTop = activeEl.offsetTop - feed.offsetTop - 12;
+                    feed.scrollTo({ top: Math.max(0, targetTop), behavior: 'smooth' });
+                }
+            }
+        }
+
+        function revealExTranscriptAndTakeaway(key) {
+            const hint = document.getElementById(`hint-${key}`);
+            if (hint) hint.style.display = 'none';
+            const lines = EX_TRANSCRIPTS[key] || [];
+            lines.forEach((_, idx) => {
+                const el = document.getElementById(`line-${key}-${idx}`);
+                if (el) {
+                    el.classList.add('visible');
+                    el.classList.remove('active-line');
+                }
+            });
+            const takeaway = document.getElementById(`takeaway-${key}`);
+            if (takeaway) takeaway.classList.add('revealed');
         }
 
         function toggleExAudio(key) {
             if (key === 'ex1-good' && !step2BadFinished && !isAdmin) {
-                alert("Please listen to 1. The Defensive Fumble tape first before scouting The Winning Play!");
+                flashLockReminder('ex1-bad-row', 'ex1-good-lock-hint');
                 return;
             }
             if (key === 'ex2-good' && !step3BadFinished && !isAdmin) {
-                alert("Please listen to 1. The Defensive Fumble tape first before scouting The Winning Play!");
+                flashLockReminder('ex2-bad-row', 'ex2-good-lock-hint');
                 return;
             }
 
             const audio = document.getElementById(`audio-${key}`);
-            const btn = document.getElementById(`${key}-btn`);
-            if (!audio || !btn) return;
+            if (!audio) return;
+
+            const isDone = (key === 'ex1-bad' && step2BadFinished) ||
+                           (key === 'ex1-good' && step2GoodFinished) ||
+                           (key === 'ex2-bad' && step3BadFinished) ||
+                           (key === 'ex2-good' && step3GoodFinished);
 
             if (audio.paused) {
+                if (audio.ended) audio.currentTime = 0;
                 pauseAllAudio();
-                audio.play();
-                btn.innerText = "⏸";
+                audio.play()
+                    .then(() => {
+                        setAudioRowState(`${key}-row`, `${key}-badge`, `${key}-btn-icon`, `${key}-btn-text`, 'playing');
+                        onExTimeUpdate(key);
+                    })
+                    .catch(err => {
+                        console.warn(`Audio unavailable for ${key}:`, err);
+                        onExEnded(key);
+                    });
             } else {
                 audio.pause();
-                btn.innerText = "▶";
+                setAudioRowState(`${key}-row`, `${key}-badge`, `${key}-btn-icon`, `${key}-btn-text`, isDone ? 'complete' : 'paused');
             }
         }
 
         function unlockStep2Good() {
-            const btn = document.getElementById('ex1-good-btn');
-            const status = document.getElementById('ex1-good-status');
-            const playerBox = document.getElementById('ex1-good-player-box');
-            if (btn) {
-                btn.disabled = false;
-                btn.style.opacity = '1';
-                btn.style.cursor = 'pointer';
-            }
-            if (status) {
-                status.innerText = "Play Winning Tape";
-                status.style.color = "var(--dark-blue)";
-            }
-            if (playerBox) {
-                playerBox.style.opacity = '1';
-            }
+            const hint = document.getElementById('ex1-good-lock-hint');
+            if (hint) hint.classList.add('hidden');
+            setAudioRowState('ex1-good-row', 'ex1-good-badge', 'ex1-good-btn-icon', 'ex1-good-btn-text', step2GoodFinished ? 'complete' : 'pending');
         }
 
         function lockStep2Good() {
             if (isAdmin || step2BadFinished) return;
-            const btn = document.getElementById('ex1-good-btn');
-            const status = document.getElementById('ex1-good-status');
-            const playerBox = document.getElementById('ex1-good-player-box');
-            if (btn) {
-                btn.disabled = true;
-                btn.style.opacity = '0.5';
-                btn.style.cursor = 'not-allowed';
-            }
-            if (status) {
-                status.innerText = "🔒 Complete Fumble Tape First";
-                status.style.color = "#64748b";
-            }
-            if (playerBox) {
-                playerBox.style.opacity = '0.7';
-            }
+            setAudioRowState('ex1-good-row', 'ex1-good-badge', 'ex1-good-btn-icon', 'ex1-good-btn-text', 'locked');
         }
 
         function unlockStep3Good() {
-            const btn = document.getElementById('ex2-good-btn');
-            const status = document.getElementById('ex2-good-status');
-            const playerBox = document.getElementById('ex2-good-player-box');
-            if (btn) {
-                btn.disabled = false;
-                btn.style.opacity = '1';
-                btn.style.cursor = 'pointer';
-            }
-            if (status) {
-                status.innerText = "Play Winning Tape";
-                status.style.color = "var(--dark-blue)";
-            }
-            if (playerBox) {
-                playerBox.style.opacity = '1';
-            }
+            const hint = document.getElementById('ex2-good-lock-hint');
+            if (hint) hint.classList.add('hidden');
+            setAudioRowState('ex2-good-row', 'ex2-good-badge', 'ex2-good-btn-icon', 'ex2-good-btn-text', step3GoodFinished ? 'complete' : 'pending');
         }
 
         function lockStep3Good() {
             if (isAdmin || step3BadFinished) return;
-            const btn = document.getElementById('ex2-good-btn');
-            const status = document.getElementById('ex2-good-status');
-            const playerBox = document.getElementById('ex2-good-player-box');
-            if (btn) {
-                btn.disabled = true;
-                btn.style.opacity = '0.5';
-                btn.style.cursor = 'not-allowed';
-            }
-            if (status) {
-                status.innerText = "🔒 Complete Fumble Tape First";
-                status.style.color = "#64748b";
-            }
-            if (playerBox) {
-                playerBox.style.opacity = '0.7';
-            }
+            setAudioRowState('ex2-good-row', 'ex2-good-badge', 'ex2-good-btn-icon', 'ex2-good-btn-text', 'locked');
         }
 
         function onExEnded(key) {
-            const btn = document.getElementById(`${key}-btn`);
-            if (btn) btn.innerText = "▶";
+            setAudioRowState(`${key}-row`, `${key}-badge`, `${key}-btn-icon`, `${key}-btn-text`, 'complete');
+            revealExTranscriptAndTakeaway(key);
 
             if (key === 'ex1-bad') {
                 step2BadFinished = true;
@@ -824,13 +1025,7 @@
             }
             if (step2GoodFinished && step2BadFinished) {
                 step2Passed = true;
-                if (currentStep === 2) {
-                    const nextBtn = document.getElementById('btn-next');
-                    if (nextBtn) {
-                        nextBtn.classList.remove('btn-disabled');
-                        nextBtn.disabled = false;
-                    }
-                }
+                if (currentStep === 2) updateNextButtonState();
             }
 
             if (key === 'ex2-bad') {
@@ -842,21 +1037,15 @@
             }
             if (step3GoodFinished && step3BadFinished) {
                 step3Passed = true;
-                if (currentStep === 3) {
-                    const nextBtn = document.getElementById('btn-next');
-                    if (nextBtn) {
-                        nextBtn.classList.remove('btn-disabled');
-                        nextBtn.disabled = false;
-                    }
-                }
+                if (currentStep === 3) updateNextButtonState();
             }
         }
 
         // ========================================================
         // STEP 4: EMPOWERMENT & ESCALATION SORTER ENGINE
         // ========================================================
-        let escalationAudioFinished = false;
         let currentSorterIndex = 0;
+        let sorterAnswered = false;
 
         const ESCALATION_SCENARIOS = [
             {
@@ -925,30 +1114,23 @@
             const area = document.getElementById('sorter-card-area');
             const badge = document.getElementById('sorter-progress-badge');
             if (!area) return;
+            sorterAnswered = false;
 
             if (idx >= ESCALATION_SCENARIOS.length) {
                 step4Passed = true;
-                const nextBtn = document.getElementById('btn-next');
-                if (nextBtn && currentStep === 4) {
-                    nextBtn.classList.remove('btn-disabled');
-                    nextBtn.disabled = false;
-                }
+                if (currentStep === 4) updateNextButtonState();
                 if (badge) {
                     badge.innerText = "✓ Complete";
-                    badge.style.background = "#dcfce7";
-                    badge.style.color = "#15803d";
+                    badge.classList.add('done');
                 }
                 area.innerHTML = `
-                    <div style="text-align: center; padding: 1.5rem 1rem; background: #f0fdf4; border: 2px solid #86efac; border-radius: 10px;">
-                        <span style="font-size: 2.2rem; display: block; margin-bottom: 0.5rem;">🎉</span>
-                        <h4 style="font-family: 'Subhead1', 'OneDotCd-Bold', sans-serif; font-size: 1.35rem; color: #166534; margin: 0 0 0.35rem 0; text-transform: uppercase;">
-                            Master of Customer Recovery Unlocked!
-                        </h4>
-                        <p style="font-family: 'Compact', 'OneDotCd', sans-serif; font-size: 1.05rem; color: #1e3a8a; margin: 0 0 1rem 0;">
+                    <div class="quiz-passed-box" style="margin: 0 auto;">
+                        <h4 class="quiz-passed-title" style="font-size: 1.25rem;">Master of Customer Recovery Unlocked!</h4>
+                        <p class="quiz-passed-desc" style="margin-bottom: 14px;">
                             You nailed all 6 scenarios! You know exactly when to take the wheel and solve problems, and when store policy requires a manager handoff.
                         </p>
-                        <button type="button" class="btn" onclick="changeStep(1)" style="padding: 0.65rem 2rem; font-family: 'Subhead1', 'OneDotCd-Bold', sans-serif; font-size: 1.05rem; background: var(--brand-blue); color: white; border-radius: 25px; border: none; cursor: pointer;">
-                            Continue to Practice Call 1 ➔
+                        <button type="button" class="btn-pill-red" onclick="changeStep(1)" style="padding: 9px 22px; font-size: 0.95rem;">
+                            Continue to Practice Call 1 &#8594;
                         </button>
                     </div>
                 `;
@@ -956,80 +1138,66 @@
             }
 
             const sc = ESCALATION_SCENARIOS[idx];
-            if (badge) badge.innerText = `Scenario ${idx + 1} of ${ESCALATION_SCENARIOS.length}`;
+            if (badge) {
+                badge.innerText = `Scenario ${idx + 1} of ${ESCALATION_SCENARIOS.length}`;
+                badge.classList.remove('done');
+            }
 
             area.innerHTML = `
-                <div style="background: var(--crust-light); border: 1.5px solid var(--crust-med); border-radius: 10px; padding: 1rem 1.15rem; margin-bottom: 0.85rem;">
-                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.5rem;">
-                        <span style="font-family: 'Subhead2', 'OneDotCd-Bold', sans-serif; font-size: 0.85rem; color: var(--dark-blue); text-transform: uppercase; letter-spacing: 0.5px;">
-                            ${sc.speaker} • ${sc.situation}
-                        </span>
-                        <span style="font-family: 'Condensed', sans-serif; font-size: 0.8rem; background: #fff; border: 1px solid #cbd5e1; color: #475569; padding: 2px 8px; border-radius: 10px;">
-                            ${sc.badge}
-                        </span>
+                <div class="sorter-stage-box">
+                    <div class="sorter-meta-row">
+                        <span class="sorter-speaker">${sc.speaker} &bull; ${sc.situation}</span>
+                        <span class="sorter-tag">${sc.badge}</span>
                     </div>
 
-                    <!-- Customer Speech Bubble -->
-                    <div style="background: #fff; border-left: 4px solid var(--brand-blue); border-radius: 8px; padding: 0.85rem 1rem; margin-bottom: 1rem; box-shadow: 0 2px 4px rgba(0,0,0,0.03);">
-                        <p style="font-family: 'Subhead1', 'OneDotCd-Bold', sans-serif; font-size: 1.08rem; color: var(--dark-blue); line-height: 1.35; margin: 0;">
-                            ${sc.quote}
-                        </p>
-                    </div>
+                    <p class="sorter-quote">${sc.quote}</p>
 
-                    <div style="text-align: center; margin-bottom: 0.5rem;">
-                        <span style="font-family: 'Subhead1', 'OneDotCd-Bold', sans-serif; font-size: 0.95rem; color: var(--crust-burnt); text-transform: uppercase; letter-spacing: 0.5px;">
-                            What is the winning play?
-                        </span>
-                    </div>
+                    <div class="sorter-prompt">What is the winning play?</div>
 
-                    <!-- Decision Buttons -->
-                    <div id="sorter-btn-row" style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 0.5rem;">
-                        <button type="button" id="btn-choice-own" onclick="handleSorterChoice('own')" class="btn" style="padding: 0.75rem 1rem; font-family: 'Subhead1', 'OneDotCd-Bold', sans-serif; font-size: 1.05rem; border-radius: 25px; background: var(--brand-blue); color: white; border: none; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 8px;">
-                            <span>🍕</span> Own It & Make It Right
+                    <div class="sorter-btn-row">
+                        <button type="button" id="btn-choice-own" onclick="handleSorterChoice('own')" class="sorter-choice-btn own">
+                            <span>🍕</span> Own It &amp; Make It Right
                         </button>
-                        <button type="button" id="btn-choice-esc" onclick="handleSorterChoice('escalate')" class="btn" style="padding: 0.75rem 1rem; font-family: 'Subhead1', 'OneDotCd-Bold', sans-serif; font-size: 1.05rem; border-radius: 25px; background: var(--dark-blue); color: white; border: none; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 8px;">
+                        <button type="button" id="btn-choice-esc" onclick="handleSorterChoice('escalate')" class="sorter-choice-btn escalate">
                             <span>👔</span> Escalate to Manager
                         </button>
                     </div>
 
-                    <!-- Dynamic Feedback Box -->
-                    <div id="sorter-feedback-box" style="display: none; border-radius: 8px; padding: 0.75rem 1rem; margin-top: 0.75rem;"></div>
+                    <div id="sorter-feedback-box" class="sorter-feedback"></div>
                 </div>
             `;
         }
 
         function handleSorterChoice(choice) {
+            if (sorterAnswered) return;
+            sorterAnswered = true;
+
             const sc = ESCALATION_SCENARIOS[currentSorterIndex];
             const isCorrect = (choice === sc.correct);
             const feedbackBox = document.getElementById('sorter-feedback-box');
             const btnOwn = document.getElementById('btn-choice-own');
             const btnEsc = document.getElementById('btn-choice-esc');
 
-            if (btnOwn) btnOwn.disabled = true;
-            if (btnEsc) btnEsc.disabled = true;
+            if (!userAnswers[`m2_sorter_${sc.id}`]) userAnswers[`m2_sorter_${sc.id}`] = [];
+            userAnswers[`m2_sorter_${sc.id}`].push(choice);
 
-            if (choice === 'own' && btnOwn) {
-                btnOwn.style.boxShadow = isCorrect ? "0 0 0 3px #86efac" : "0 0 0 3px #fca5a5";
-            }
-            if (choice === 'escalate' && btnEsc) {
-                btnEsc.style.boxShadow = isCorrect ? "0 0 0 3px #86efac" : "0 0 0 3px #fca5a5";
+            if (choice === 'own') {
+                if (btnOwn) btnOwn.classList.add(isCorrect ? 'choice-correct' : 'choice-wrong');
+                if (btnEsc) btnEsc.classList.add('locked-choice');
+            } else {
+                if (btnEsc) btnEsc.classList.add(isCorrect ? 'choice-correct' : 'choice-wrong');
+                if (btnOwn) btnOwn.classList.add('locked-choice');
             }
 
             const explanation = (choice === 'own') ? sc.ownFeedback : sc.escalateFeedback;
 
             if (feedbackBox) {
-                feedbackBox.style.display = 'block';
-                feedbackBox.style.background = isCorrect ? '#f0fdf4' : '#fff7ed';
-                feedbackBox.style.border = isCorrect ? '1.5px solid #86efac' : '1.5px solid #fdba74';
+                feedbackBox.className = `sorter-feedback ${isCorrect ? 'correct' : 'wrong'}`;
                 feedbackBox.innerHTML = `
-                    <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 10px;">
-                        <p style="font-family: 'Compact', 'OneDotCd', sans-serif; font-size: 0.98rem; color: ${isCorrect ? '#166534' : '#9a3412'}; line-height: 1.35; margin: 0;">
-                            ${explanation}
-                        </p>
-                        <button type="button" class="btn" onclick="nextSorterScenario()" style="padding: 0.45rem 1.15rem; font-family: 'Subhead1', 'OneDotCd-Bold', sans-serif; font-size: 0.92rem; background: ${isCorrect ? '#16a34a' : 'var(--brand-blue)'}; color: white; border-radius: 20px; border: none; cursor: pointer; white-space: nowrap;">
-                            ${currentSorterIndex + 1 < ESCALATION_SCENARIOS.length ? 'Next Scenario ➔' : 'Complete Challenge ✓'}
-                        </button>
-                    </div>
+                    <p class="sorter-feedback-text">${explanation}</p>
+                    <button type="button" class="${isCorrect ? 'btn-pill-blue' : 'btn-pill-red'}" onclick="nextSorterScenario()" style="padding: 8px 16px; font-size: 0.85rem; white-space: nowrap; flex-shrink: 0;">
+                        ${currentSorterIndex + 1 < ESCALATION_SCENARIOS.length ? 'Next Scenario &#8594;' : 'Complete Challenge &#10003;'}
+                    </button>
                 `;
             }
         }
@@ -1041,22 +1209,28 @@
 
         function toggleEscalationAudio() {
             const audio = document.getElementById('audio-escalation');
-            const btn = document.getElementById('escalation-play-btn');
-            if (!audio) return;
+            if (!audio || escalationUnavailable) return;
+
             if (audio.paused) {
                 pauseAllAudio();
-                audio.play().catch(console.warn);
-                if (btn) btn.innerText = "⏸";
+                audio.play()
+                    .then(() => {
+                        setAudioRowState('escalation-audio-row', 'escalation-audio-badge', 'escalation-play-btn-icon', 'escalation-play-btn-text', 'playing');
+                    })
+                    .catch(err => {
+                        console.warn('Step 4 escalation audio placeholder unavailable:', err);
+                        onEscalationError();
+                    });
             } else {
                 audio.pause();
-                if (btn) btn.innerText = "▶";
+                setAudioRowState('escalation-audio-row', 'escalation-audio-badge', 'escalation-play-btn-icon', 'escalation-play-btn-text', escalationAudioFinished ? 'complete' : 'paused');
             }
         }
 
         function onEscalationTimeUpdate() {
             const audio = document.getElementById('audio-escalation');
             const timeEl = document.getElementById('escalation-audio-time');
-            if (audio && timeEl) {
+            if (audio && timeEl && !escalationUnavailable) {
                 const cur = formatTime(audio.currentTime);
                 const dur = formatTime(audio.duration || 105);
                 timeEl.innerText = `${cur} / ${dur}`;
@@ -1064,9 +1238,17 @@
         }
 
         function onEscalationEnded() {
-            const btn = document.getElementById('escalation-play-btn');
-            if (btn) btn.innerText = "▶";
             escalationAudioFinished = true;
+            setAudioRowState('escalation-audio-row', 'escalation-audio-badge', 'escalation-play-btn-icon', 'escalation-play-btn-text', 'complete');
+        }
+
+        function onEscalationError() {
+            escalationUnavailable = true;
+            const btn = document.getElementById('escalation-play-btn');
+            if (btn) btn.disabled = true;
+            const timeEl = document.getElementById('escalation-audio-time');
+            if (timeEl) timeEl.innerText = 'Draft';
+            setAudioRowState('escalation-audio-row', 'escalation-audio-badge', 'escalation-play-btn-icon', 'escalation-play-btn-text', 'unavailable');
         }
 
         // ========================================================
@@ -1098,7 +1280,7 @@
             // Section 0: Opening exchange (0:00 to 0:11)
             { start: 0.0, end: 3.9, speaker: "Liz", text: "Domino's Pizza, this is Liz, what can I get started for you today?", section: 0 },
             { start: 3.9, end: 11.0, speaker: "Aiden", text: "Hi there, good evening Liz, this is Aiden. I placed a delivery order and I kind of didn't get what I ordered.", section: 0 },
-            
+
             // Section 1: Decision 1 Outcome & Inquiry (0:11 to 1:01)
             { start: 11.0, end: 16.6, speaker: "Liz", text: "Oh no, I'm so sorry about that. Was that a delivery order placed for today?", section: 1 },
             { start: 16.6, end: 19.8, speaker: "Aiden", text: "Yes, I just got it about five minutes ago.", section: 1 },
@@ -1107,12 +1289,12 @@
             { start: 36.3, end: 41.0, speaker: "Liz", text: "Perfect, thank you. And if you don't mind me asking, what was missing or incorrect?", section: 1 },
             { start: 41.8, end: 47.8, speaker: "Aiden", text: "I was supposed to have a large pizza with jalapenos, but I received one with sausage and bell peppers.", section: 1 },
             { start: 48.6, end: 61.3, speaker: "Liz", text: "Oh goodness, I apologize about that. That would frustrate me too. I can see right here that's exactly what you ordered: Large pizza with jalapenos. I can do one of two things for you.", section: 1 },
-            
+
             // Section 2: Decision 2 Outcome & Options (1:01 to 1:27)
             { start: 61.8, end: 76.1, speaker: "Liz", text: "We're running a delivery time of about 25 to 35 minutes right now, and I'd be more than happy to get that made hot and fresh and sent right back out to you. Or if it's more convenient, I can issue a store credit for the next time you order.", section: 2 },
             { start: 77.0, end: 80.6, speaker: "Aiden", text: "Yeah, it's already kind of getting late, so I'll take the credit.", section: 2 },
             { start: 81.2, end: 87.0, speaker: "Liz", text: "Okay, not a problem at all. Your order total was $24.37.", section: 2 },
-            
+
             // Section 3: Decision 3 Outcome & Final Wrap-Up (1:27 to 2:06)
             { start: 87.0, end: 92.8, speaker: "Liz", text: "What I'm going to do is bump that up to an even $35 credit on your account.", section: 3 },
             { start: 93.4, end: 99.9, speaker: "Liz", text: "Not only will that cover your pizza next time, but it'll give you the chance to try one of our desserts or add on some wings.", section: 3 },
@@ -1129,8 +1311,8 @@
             const box1 = document.getElementById('call1-transcript-box');
             if (box1) {
                 box1.innerHTML = CALL1_TRANSCRIPT.map((item, idx) => `
-                    <p id="c1-line-${idx}" style="margin: 0 0 0.45rem 0; padding: 2px 4px; border-radius: 4px; transition: all 0.2s ease;">
-                        <strong>${item.speaker}:</strong> <em>"${item.text}"</em>
+                    <p id="c1-line-${idx}" class="transcript-line">
+                        <span class="transcript-speaker">${item.speaker}:</span> "${item.text}"
                     </p>
                 `).join('');
             }
@@ -1138,21 +1320,21 @@
             const box2 = document.getElementById('call2-transcript-box');
             if (box2) {
                 let html = `
-                    <div id="c2-initial-hint" style="color: #64748b; font-style: italic; text-align: center; padding: 1.5rem 0.5rem; font-size: 0.88rem; line-height: 1.4;">
-                        🎧 Press <strong>▶ Play</strong> above to start the live call.<br>
+                    <div id="c2-initial-hint" class="transcript-hint">
+                        <img src="https://teamwow-assets.pages.dev/image/custom-emojis/headphones.png" alt="" class="custom-emoji-icon"> Press <span class="txt-sub1 txt-dark-blue">Play</span> above to start the live call.<br>
                         The transcript will unfold live as each person speaks!
                     </div>
                 `;
                 CALL2_TRANSCRIPT.forEach((item, idx) => {
                     html += `
-                        <p id="c2-line-${idx}" style="margin: 0 0 0.45rem 0; padding: 3px 6px; border-radius: 4px; transition: all 0.25s ease; display: none;">
-                            <strong>${item.speaker}:</strong> <em>"${item.text}"</em>
+                        <p id="c2-line-${idx}" class="transcript-line" style="display: none;">
+                            <span class="transcript-speaker">${item.speaker}:</span> "${item.text}"
                         </p>
                     `;
                 });
                 html += `
-                    <div id="c2-decision-banner" style="display: none; background: rgba(0, 144, 226, 0.08); border: 1.5px dashed var(--brand-blue); border-radius: 6px; padding: 6px 10px; margin: 6px 0; color: var(--dark-blue); font-size: 0.84rem; font-family: 'Subhead2', sans-serif;">
-                        ⏸️ <strong>Call Paused:</strong> Choose Liz's winning response on the right to resume...
+                    <div id="c2-decision-banner" class="call-decision-banner">
+                        ⏸️ <span class="txt-sub1">Call Paused:</span> Choose Liz's winning response on the right to resume...
                     </div>
                 `;
                 box2.innerHTML = html;
@@ -1170,18 +1352,15 @@
                 if (c1ActiveIdx !== -1) {
                     const prev = document.getElementById(`c1-line-${c1ActiveIdx}`);
                     if (prev) {
-                        prev.style.color = "#64748b";
-                        prev.style.fontWeight = "normal";
-                        prev.style.background = "transparent";
+                        prev.classList.remove('active-line');
+                        prev.classList.add('spoken');
                     }
                 }
                 const cur = document.getElementById(`c1-line-${idx}`);
                 const box = document.getElementById('call1-transcript-box');
                 if (cur && box) {
-                    cur.style.color = "var(--dark-blue)";
-                    cur.style.fontWeight = "bold";
-                    cur.style.background = "rgba(0, 144, 226, 0.08)";
-                    
+                    cur.classList.remove('spoken');
+                    cur.classList.add('active-line');
                     const targetTop = cur.offsetTop - box.offsetTop - 15;
                     box.scrollTo({ top: Math.max(0, targetTop), behavior: 'smooth' });
                 }
@@ -1190,13 +1369,11 @@
         }
 
         function syncCall2Transcript(time) {
-            const isAdmin = localStorage.getItem('tw_admin_mode') === 'true';
             const hint = document.getElementById('c2-initial-hint');
             if (hint && time > 0.2) {
                 hint.style.display = 'none';
             }
 
-            // Determine highest unlocked section
             const maxSection = isAdmin ? 3 : (
                 call2CpCompleted[2] ? 3 : (
                     call2CpCompleted[1] ? 2 : (
@@ -1228,18 +1405,15 @@
                 if (c2ActiveIdx !== -1) {
                     const prev = document.getElementById(`c2-line-${c2ActiveIdx}`);
                     if (prev) {
-                        prev.style.color = "#64748b";
-                        prev.style.fontWeight = "normal";
-                        prev.style.background = "transparent";
+                        prev.classList.remove('active-line');
+                        prev.classList.add('spoken');
                     }
                 }
                 const cur = document.getElementById(`c2-line-${activeIdx}`);
                 const box = document.getElementById('call2-transcript-box');
                 if (cur && box) {
-                    cur.style.color = "var(--dark-blue)";
-                    cur.style.fontWeight = "bold";
-                    cur.style.background = "rgba(0, 144, 226, 0.08)";
-                    
+                    cur.classList.remove('spoken');
+                    cur.classList.add('active-line');
                     const targetTop = cur.offsetTop - box.offsetTop - 15;
                     box.scrollTo({ top: Math.max(0, targetTop), behavior: 'smooth' });
                 }
@@ -1248,7 +1422,7 @@
         }
 
         // ========================================================
-        // STEP 2: SCENARIO 1 AUDIO (DECONSTRUCT THE PLAY)
+        // STEP 5: PRACTICE CALL 1 (DECONSTRUCT THE PLAY)
         // ========================================================
         const audio1 = document.getElementById('audio-call1');
         let call1CpIndex = 0;
@@ -1259,19 +1433,19 @@
             {
                 time: 16.6,
                 badge: "🎯 LEADS Checkpoint 1 of 4: Listen & Empathize",
-                prompt: "When Jonathan asks to speak to a manager about his wrong order, Angel responds: <em>\"Oh no! Okay, yeah, I can definitely help you with this.\"</em> Which opening steps of LEADS did Angel demonstrate?",
+                prompt: "When Jonathan asks to speak to a manager about his wrong order, Angel responds: \"Oh no! Okay, yeah, I can definitely help you with this.\" Which opening steps of LEADS did Angel demonstrate?",
                 options: [
-                    { text: "A. <strong>D — Do What It Takes</strong> (Jumped straight to offering free food before understanding the issue)", correct: false, feedback: "Not quite! You must actively listen and connect with empathy before offering solutions." },
-                    { text: "B. <strong>L & E — Listen & Empathize</strong> (Actively listened and responded with genuine care and personal ownership)", correct: true, feedback: "🎯 <strong>Spot on!</strong> Angel listened actively, validated the situation with sincere empathy (<em>'Oh no!'</em>), and took personal ownership (<em>'I can definitely help you'</em>)." },
-                    { text: "C. <strong>S — Stand By Our Promise</strong> (Placed the customer on hold to escalate to a manager)", correct: false, feedback: "Incorrect! Leaving an upset customer on hold increases frustration." }
+                    { text: "A. <span class=\"txt-sub1\">D &mdash; Do What It Takes</span> (Jumped straight to offering free food before understanding the issue)", correct: false, feedback: "Not quite! You must actively listen and connect with empathy before offering solutions." },
+                    { text: "B. <span class=\"txt-sub1\">L &amp; E &mdash; Listen &amp; Empathize</span> (Actively listened and responded with genuine care and personal ownership)", correct: true, feedback: "🎯 <span class=\"txt-sub1\">Spot on!</span> Angel listened actively, validated the situation with sincere empathy ('Oh no!'), and took personal ownership ('I can definitely help you')." },
+                    { text: "C. <span class=\"txt-sub1\">S &mdash; Stand By Our Promise</span> (Placed the customer on hold to escalate to a manager)", correct: false, feedback: "Incorrect! Leaving an upset customer on hold increases frustration." }
                 ]
             },
             {
                 time: 62.0,
                 badge: "🎯 LEADS Checkpoint 2 of 4: Apologize",
-                prompt: "Jonathan explains he is running late to pick up his kids and is frustrated with the mistake. Angel replies: <em>\"I completely understand the frustration, Jonathan. I am very, very sorry that you received the wrong order, and I can for sure make that right for you.\"</em> How does Angel execute the 'Apologize' step in LEADS?",
+                prompt: "Jonathan explains he is running late to pick up his kids and is frustrated with the mistake. Angel replies: \"I completely understand the frustration, Jonathan. I am very, very sorry that you received the wrong order, and I can for sure make that right for you.\" How does Angel execute the 'Apologize' step in LEADS?",
                 options: [
-                    { text: "A. Validated his frustration by name and delivered a sincere, 100% no-excuse apology", correct: true, feedback: "🌟 <strong>Boom!</strong> Sincere apologies never contain 'but' or excuses. Angel acknowledged Jonathan's feelings by name and took complete ownership to make it right." },
+                    { text: "A. Validated his frustration by name and delivered a sincere, 100% no-excuse apology", correct: true, feedback: "🌟 <span class=\"txt-sub1\">Boom!</span> Sincere apologies never contain 'but' or excuses. Angel acknowledged Jonathan's feelings by name and took complete ownership to make it right." },
                     { text: "B. Explained that the Friday rush was chaotic and the make-line was short-staffed", correct: false, feedback: "Defensive Trap! Giving store excuses makes the customer feel dismissed rather than supported." },
                     { text: "C. Reminded the customer that mix-ups occasionally happen during peak dinner rush", correct: false, feedback: "Incorrect! Dismissing a customer's frustration as 'normal' damages trust." }
                 ]
@@ -1279,9 +1453,9 @@
             {
                 time: 93.6,
                 badge: "🎯 LEADS Checkpoint 3 of 4: Do What It Takes",
-                prompt: "Jonathan explains he can't drive back to the store because he's running late with his kids. Angel offers: <em>\"I see you're in our delivery area... I'd be happy to remake that pizza right now and send it out to your house for delivery for free.\"</em> How does this execute 'Do What It Takes'?",
+                prompt: "Jonathan explains he can't drive back to the store because he's running late with his kids. Angel offers: \"I see you're in our delivery area... I'd be happy to remake that pizza right now and send it out to your house for delivery for free.\" How does this execute 'Do What It Takes'?",
                 options: [
-                    { text: "A. Solved the customer's actual time crunch by delivering dinner directly to his door for free", correct: true, feedback: "🏆 <strong>5-Star Move!</strong> Angel didn't just remake a pizza; he solved Jonathan's evening by bringing dinner straight to his doorstep for free." },
+                    { text: "A. Solved the customer's actual time crunch by delivering dinner directly to his door for free", correct: true, feedback: "🏆 <span class=\"txt-sub1\">5-Star Move!</span> Angel didn't just remake a pizza; he solved Jonathan's evening by bringing dinner straight to his doorstep for free." },
                     { text: "B. Saved store labor by offering a $5 coupon code for his next online order", correct: false, feedback: "Incorrect! Coupons do not solve the customer's dinner tonight." },
                     { text: "C. Required the customer to return the wrong pizza to the store before making the remake", correct: false, feedback: "Incorrect! Forcing a customer to return a mistake creates friction and ruins retention." }
                 ]
@@ -1292,7 +1466,7 @@
                 prompt: "Angel tells Jonathan to keep the mistake cheese pizza for the kids, and adds a free order of Marbled Cookie Brownies. How does Angel execute 'Stand By Our Promise'?",
                 options: [
                     { text: "A. Disposed of leftover dessert inventory that was about to expire", correct: false, feedback: "Incorrect! Brownies are inventory, but this is intentional customer recovery." },
-                    { text: "B. Exceeded expectations with extra care to turn a mishap into lifelong customer loyalty", correct: true, feedback: "🎉 <strong>The WOW Way!</strong> Standing by our promise means going above and beyond to transform a disappointed customer into a dedicated brand advocate for life." },
+                    { text: "B. Exceeded expectations with extra care to turn a mishap into lifelong customer loyalty", correct: true, feedback: "🎉 <span class=\"txt-sub1\">The WOW Way!</span> Standing by our promise means going above and beyond to transform a disappointed customer into a dedicated brand advocate for life." },
                     { text: "C. Provided compensation only after the customer demanded free items", correct: false, feedback: "Incorrect! Proactive generosity is what turns a mistake into lifelong loyalty." }
                 ]
             }
@@ -1304,48 +1478,55 @@
             const badgeEl = document.getElementById('call1-cp-badge');
             if (badgeEl) {
                 badgeEl.innerText = isUnlocked ? cp.badge : `🔒 LEADS Checkpoint ${idx + 1} of 4 (Audio Pauses Here)`;
-                badgeEl.style.color = isUnlocked ? "var(--brand-blue)" : "#64748b";
+                badgeEl.classList.toggle('locked', !isUnlocked);
             }
             document.getElementById('call1-cp-prompt').innerHTML = cp.prompt;
             const optBox = document.getElementById('call1-options');
-            
-            const lockBanner = isUnlocked 
-                ? `<div style="background: #f0fdf4; border: 1.5px solid #86efac; border-radius: 6px; padding: 0.35rem 0.65rem; margin-bottom: 0.35rem; font-family: 'Subhead2', sans-serif; font-size: 0.86rem; color: #16a34a; text-align: center;">👉 Choose the winning response below to resume:</div>`
-                : `<div style="background: var(--crust-light); border: 1.5px dashed #cbd5e1; border-radius: 6px; padding: 0.35rem 0.65rem; margin-bottom: 0.35rem; font-family: 'Subhead2', sans-serif; font-size: 0.86rem; color: #64748b; text-align: center;">🔒 Press ▶ Play on the left. Unlocks when audio pauses here!</div>`;
+            optBox.dataset.locked = isUnlocked ? 'false' : 'true';
+
+            const lockBanner = isUnlocked
+                ? `<div class="checkpoint-lock-banner unlocked">👉 Choose the winning response below to resume:</div>`
+                : `<div class="checkpoint-lock-banner locked">🔒 Press Play on the left. Unlocks when audio pauses here!</div>`;
 
             optBox.innerHTML = lockBanner + cp.options.map((opt, oIdx) => `
-                <button type="button" class="quiz-option" ${!isUnlocked ? 'disabled' : ''} style="padding: 0.5rem 0.8rem; font-size: 0.92rem; line-height: 1.3; margin-bottom: 4px; ${!isUnlocked ? 'opacity: 0.55; cursor: not-allowed; pointer-events: none;' : 'cursor: pointer;'}" onclick="handleCall1CheckpointChoice(this, ${idx}, ${oIdx})">
+                <button type="button" class="quiz-option" ${!isUnlocked ? 'disabled' : ''} onclick="handleCall1CheckpointChoice(this, ${idx}, ${oIdx})">
                     ${opt.text}
                 </button>
             `).join('');
             const feedback = document.getElementById('call1-feedback');
+            feedback.className = 'checkpoint-feedback';
             feedback.style.display = 'none';
         }
 
         function toggleCall1Audio() {
-            const btn = document.getElementById('call1-play-btn');
+            if (!audio1) return;
+            const pill = document.getElementById('call1-status-pill');
             if (audio1.paused) {
-                audio1.play();
-                btn.innerText = "⏸";
-                document.getElementById('call1-status-pill').innerText = "Playing...";
-                document.getElementById('call1-status-pill').style.background = "rgba(0, 144, 226, 0.15)";
-                document.getElementById('call1-status-pill').style.color = "var(--brand-blue)";
+                pauseAllAudio();
+                audio1.play()
+                    .then(() => {
+                        setCallPlayerBtn('call1', true);
+                        if (pill) {
+                            pill.className = 'pos-audio-badge playing';
+                            pill.innerText = 'Playing';
+                        }
+                    })
+                    .catch(console.warn);
             } else {
                 audio1.pause();
-                btn.innerText = "▶";
+                setCallPlayerBtn('call1', false);
+                if (pill) {
+                    pill.className = 'pos-audio-badge';
+                    pill.innerText = 'Paused';
+                }
             }
         }
 
         function onCall1TimeUpdate() {
-            if (audio1.duration) {
+            if (audio1 && audio1.duration) {
                 const percent = (audio1.currentTime / audio1.duration) * 100;
                 document.getElementById('call1-progress-bar').style.width = percent + '%';
-                
-                const curM = Math.floor(audio1.currentTime / 60);
-                const curS = Math.floor(audio1.currentTime % 60).toString().padStart(2, '0');
-                const durM = Math.floor(audio1.duration / 60);
-                const durS = Math.floor(audio1.duration % 60).toString().padStart(2, '0');
-                document.getElementById('call1-time').innerText = `${curM}:${curS} / ${durM}:${durS}`;
+                document.getElementById('call1-time').innerText = `${formatTime(audio1.currentTime)} / ${formatTime(audio1.duration)}`;
 
                 syncCall1Transcript(audio1.currentTime);
 
@@ -1354,10 +1535,12 @@
                         audio1.pause();
                         call1CpIndex = i;
                         renderCall1Checkpoint(i, true);
-                        document.getElementById('call1-play-btn').innerText = "▶";
-                        document.getElementById('call1-status-pill').innerText = `Checkpoint ${i + 1}/4 ⏸`;
-                        document.getElementById('call1-status-pill').style.background = "#fef3c7";
-                        document.getElementById('call1-status-pill').style.color = "#b45309";
+                        setCallPlayerBtn('call1', false);
+                        const pill = document.getElementById('call1-status-pill');
+                        if (pill) {
+                            pill.className = 'pos-audio-badge';
+                            pill.innerText = `Checkpoint ${i + 1}/4 ⏸`;
+                        }
                         break;
                     }
                 }
@@ -1366,43 +1549,52 @@
 
         function onCall1Ended() {
             call1AudioCompleted = true;
-            document.getElementById('call1-play-btn').innerText = "▶";
-            document.getElementById('call1-status-pill').innerText = "Call Complete ✓";
-            document.getElementById('call1-status-pill').style.background = "rgba(0, 144, 226, 0.15)";
-            document.getElementById('call1-status-pill').style.color = "var(--dark-blue)";
+            setCallPlayerBtn('call1', false);
+            const pill = document.getElementById('call1-status-pill');
+            if (pill) {
+                pill.className = 'pos-audio-badge complete';
+                pill.innerText = 'Call Complete ✓';
+            }
 
-            const allPassed = call1CpCompleted.every(Boolean);
-            if (allPassed) {
+            if (call1CpCompleted.every(Boolean)) {
                 step5Passed = true;
-                document.getElementById('btn-next').classList.remove('btn-disabled');
+                if (currentStep === 5) updateNextButtonState();
             }
         }
 
         function handleCall1CheckpointChoice(btn, cpIdx, optIdx) {
+            const block = document.getElementById('call1-options');
+            if (block.dataset.locked === 'true' || call1CpCompleted[cpIdx]) return;
+
             const cp = CALL1_CHECKPOINTS[cpIdx];
             const opt = cp.options[optIdx];
-            const block = document.getElementById('call1-options');
-            
+
             if (!userAnswers[`m1_call1_cp${cpIdx + 1}`]) userAnswers[`m1_call1_cp${cpIdx + 1}`] = [];
             userAnswers[`m1_call1_cp${cpIdx + 1}`].push(btn.innerText.trim());
 
             const feedback = document.getElementById('call1-feedback');
-            const nextBtn = document.getElementById('btn-next');
 
             if (opt.correct) {
-                block.querySelectorAll('.quiz-option').forEach(el => { el.disabled = true; el.style.pointerEvents = 'none'; });
+                block.dataset.locked = 'true';
+                block.querySelectorAll('.quiz-option').forEach(el => { el.style.pointerEvents = 'none'; });
+                btn.classList.remove('wrong');
                 btn.classList.add('correct');
-                feedback.style.color = "var(--dark-blue)";
                 const isLast = (cpIdx === CALL1_CHECKPOINTS.length - 1);
-                const nextTxt = isLast ? "Resuming in 3 seconds to hear the call wrap-up..." : `Resuming recording in 3 seconds to hear the next play...`;
-                feedback.innerHTML = `${opt.feedback}<br><span style='font-family: OneDotCd; font-size: 0.9rem; color: #64748b;'>${nextTxt}</span>`;
+                const nextTxt = isLast ? "Resuming in 3 seconds to hear the call wrap-up..." : "Resuming recording in 3 seconds to hear the next play...";
+                feedback.className = 'checkpoint-feedback correct';
+                feedback.innerHTML = `${opt.feedback}<br><span style="color: var(--crust-deep);">${nextTxt}</span>`;
                 feedback.style.display = 'block';
                 call1CpCompleted[cpIdx] = true;
 
                 if (!call1AudioCompleted) {
                     setTimeout(() => {
-                        audio1.play();
-                        document.getElementById('call1-play-btn').innerText = "⏸";
+                        audio1.play().catch(console.warn);
+                        setCallPlayerBtn('call1', true);
+                        const pill = document.getElementById('call1-status-pill');
+                        if (pill) {
+                            pill.className = 'pos-audio-badge playing';
+                            pill.innerText = 'Playing';
+                        }
                         if (cpIdx + 1 < CALL1_CHECKPOINTS.length) {
                             renderCall1Checkpoint(cpIdx + 1, false);
                         }
@@ -1410,19 +1602,19 @@
                 } else {
                     if (call1CpCompleted.every(Boolean)) {
                         step5Passed = true;
-                        nextBtn.classList.remove('btn-disabled');
+                        if (currentStep === 5) updateNextButtonState();
                     }
                 }
             } else {
                 btn.classList.add('wrong');
-                feedback.style.color = "var(--brand-red)";
+                feedback.className = 'checkpoint-feedback wrong';
                 feedback.innerHTML = `⚠️ ${opt.feedback}`;
                 feedback.style.display = 'block';
             }
         }
 
         // ========================================================
-        // STEP 5: SCENARIO 2 AUDIO (CALL THE SHOT)
+        // STEP 6: PRACTICE CALL 2 (CALL THE SHOT)
         // ========================================================
         const audio2 = document.getElementById('audio-call2');
         let call2CpIndex = 0;
@@ -1432,31 +1624,31 @@
         const CALL2_CHECKPOINTS = [
             {
                 time: 11.0,
-                badge: "🎧 Call the Shot 1 of 3: Opening Recovery (Listen & Empathize)",
+                badge: "<img src=\"https://teamwow-assets.pages.dev/image/custom-emojis/headphones.png\" alt=\"\" class=\"custom-emoji-icon\"> Call the Shot 1 of 3: Opening Recovery (Listen &amp; Empathize)",
                 prompt: "Aiden calls explaining she received the wrong pizza. What is the most effective immediate response for Liz to say next?",
                 options: [
                     { text: "A. \"What did the driver give you? Are you sure you checked the whole box?\"", correct: false, feedback: "Questioning the customer immediately creates defensive friction." },
                     { text: "B. \"Hold on, let me put you on hold while I ask someone in back.\"", correct: false, feedback: "Putting an upset customer on hold immediately hurts the interaction." },
-                    { text: "C. \"Oh no, I'm so sorry about that. Was that a delivery order placed for today?\"", correct: true, feedback: "🏆 <strong>Exact winning play!</strong> Liz takes immediate personal ownership with an empathetic apology." }
+                    { text: "C. \"Oh no, I'm so sorry about that. Was that a delivery order placed for today?\"", correct: true, feedback: "🏆 <span class=\"txt-sub1\">Exact winning play!</span> Liz takes immediate personal ownership with an empathetic apology." }
                 ]
             },
             {
                 time: 61.3,
-                badge: "🎧 Call the Shot 2 of 3: Offering Solutions (Do What It Takes)",
+                badge: "<img src=\"https://teamwow-assets.pages.dev/image/custom-emojis/headphones.png\" alt=\"\" class=\"custom-emoji-icon\"> Call the Shot 2 of 3: Offering Solutions (Do What It Takes)",
                 prompt: "Liz verified that Aiden ordered a Large Jalapeño pizza but received sausage and peppers. What recovery options should Liz present?",
                 options: [
                     { text: "A. \"Well, you can bring it back up to the store and we will swap it out.\"", correct: false, feedback: "Forcing a delivery customer to drive to the store is not 5-star service." },
-                    { text: "B. \"We're running a delivery time of about 25 to 35 minutes right now, and I'd be more than happy to get that made hot and fresh and sent right back out to you. Or if it's more convenient, I can issue a store credit for the next time you order.\"", correct: true, feedback: "🌟 <strong>Spot on!</strong> Giving the customer the choice between an immediate fresh delivery remake or a store credit puts them in control." },
+                    { text: "B. \"We're running a delivery time of about 25 to 35 minutes right now, and I'd be more than happy to get that made hot and fresh and sent right back out to you. Or if it's more convenient, I can issue a store credit for the next time you order.\"", correct: true, feedback: "🌟 <span class=\"txt-sub1\">Spot on!</span> Giving the customer the choice between an immediate fresh delivery remake or a store credit puts them in control." },
                     { text: "C. \"I can give you a coupon code for $5 off your next online order.\"", correct: false, feedback: "Coupons do not make up for an incorrect meal delivered tonight." }
                 ]
             },
             {
                 time: 87.0,
-                badge: "🎧 Call the Shot 3 of 3: The WOW Recovery (Stand by Our Promise)",
+                badge: "<img src=\"https://teamwow-assets.pages.dev/image/custom-emojis/headphones.png\" alt=\"\" class=\"custom-emoji-icon\"> Call the Shot 3 of 3: The WOW Recovery (Stand by Our Promise)",
                 prompt: "Aiden chooses the store credit because it's getting late. Her order total was $24.37. How should Liz finalize the credit to build lifelong loyalty?",
                 options: [
                     { text: "A. \"Okay, I wrote down $24.37 under your name in our store book.\"", correct: false, feedback: "A bare-minimum credit does nothing to turn a mistake into a memorable positive experience." },
-                    { text: "B. \"What I'm going to do is bump that up to an even $35 credit on your account. Not only will that cover your pizza next time, but it'll give you the chance to try one of our desserts or add on some wings.\"", correct: true, feedback: "🎉 <strong>The WOW Move!</strong> Bumping the credit to $35 completely covers the remake plus treats next time, turning a mistake into lifelong customer loyalty!" },
+                    { text: "B. \"What I'm going to do is bump that up to an even $35 credit on your account. Not only will that cover your pizza next time, but it'll give you the chance to try one of our desserts or add on some wings.\"", correct: true, feedback: "🎉 <span class=\"txt-sub1\">The WOW Move!</span> Bumping the credit to $35 completely covers the remake plus treats next time, turning a mistake into lifelong customer loyalty!" },
                     { text: "C. \"I will credit $20.00 since the delivery driver tip cannot be credited.\"", correct: false, feedback: "Shortchanging the customer will guarantee they never order again." }
                 ]
             }
@@ -1467,49 +1659,56 @@
             if (!cp) return;
             const badgeEl = document.getElementById('call2-cp-badge');
             if (badgeEl) {
-                badgeEl.innerText = isUnlocked ? cp.badge : `🔒 Call the Shot ${idx + 1} of 3 (Audio Pauses Here)`;
-                badgeEl.style.color = isUnlocked ? "var(--brand-blue)" : "#64748b";
+                badgeEl.innerHTML = isUnlocked ? cp.badge : `🔒 Call the Shot ${idx + 1} of 3 (Audio Pauses Here)`;
+                badgeEl.classList.toggle('locked', !isUnlocked);
             }
             document.getElementById('call2-cp-prompt').innerHTML = cp.prompt;
             const optBox = document.getElementById('call2-options');
-            
-            const lockBanner = isUnlocked 
-                ? `<div style="background: #f0fdf4; border: 1.5px solid #86efac; border-radius: 6px; padding: 0.35rem 0.65rem; margin-bottom: 0.35rem; font-family: 'Subhead2', sans-serif; font-size: 0.86rem; color: #16a34a; text-align: center;">👉 Choose the winning response below to resume:</div>`
-                : `<div style="background: var(--crust-light); border: 1.5px dashed #cbd5e1; border-radius: 6px; padding: 0.35rem 0.65rem; margin-bottom: 0.35rem; font-family: 'Subhead2', sans-serif; font-size: 0.86rem; color: #64748b; text-align: center;">🔒 Press ▶ Play on the left. Unlocks when audio pauses here!</div>`;
+            optBox.dataset.locked = isUnlocked ? 'false' : 'true';
+
+            const lockBanner = isUnlocked
+                ? `<div class="checkpoint-lock-banner unlocked">👉 Choose the winning response below to resume:</div>`
+                : `<div class="checkpoint-lock-banner locked">🔒 Press Play on the left. Unlocks when audio pauses here!</div>`;
 
             optBox.innerHTML = lockBanner + cp.options.map((opt, oIdx) => `
-                <button type="button" class="quiz-option" ${!isUnlocked ? 'disabled' : ''} style="padding: 0.5rem 0.8rem; font-size: 0.92rem; line-height: 1.3; margin-bottom: 4px; ${!isUnlocked ? 'opacity: 0.55; cursor: not-allowed; pointer-events: none;' : 'cursor: pointer;'}" onclick="handleCall2CheckpointChoice(this, ${idx}, ${oIdx})">
+                <button type="button" class="quiz-option" ${!isUnlocked ? 'disabled' : ''} onclick="handleCall2CheckpointChoice(this, ${idx}, ${oIdx})">
                     ${opt.text}
                 </button>
             `).join('');
             const feedback = document.getElementById('call2-feedback');
+            feedback.className = 'checkpoint-feedback';
             feedback.style.display = 'none';
         }
 
         function toggleCall2Audio() {
-            const btn = document.getElementById('call2-play-btn');
+            if (!audio2) return;
+            const pill = document.getElementById('call2-status-pill');
             if (audio2.paused) {
-                audio2.play();
-                btn.innerText = "⏸";
-                document.getElementById('call2-status-pill').innerText = "Playing...";
-                document.getElementById('call2-status-pill').style.background = "rgba(0, 144, 226, 0.15)";
-                document.getElementById('call2-status-pill').style.color = "var(--brand-blue)";
+                pauseAllAudio();
+                audio2.play()
+                    .then(() => {
+                        setCallPlayerBtn('call2', true);
+                        if (pill) {
+                            pill.className = 'pos-audio-badge playing';
+                            pill.innerText = 'Playing';
+                        }
+                    })
+                    .catch(console.warn);
             } else {
                 audio2.pause();
-                btn.innerText = "▶";
+                setCallPlayerBtn('call2', false);
+                if (pill) {
+                    pill.className = 'pos-audio-badge';
+                    pill.innerText = 'Paused';
+                }
             }
         }
 
         function onCall2TimeUpdate() {
-            if (audio2.duration) {
+            if (audio2 && audio2.duration) {
                 const percent = (audio2.currentTime / audio2.duration) * 100;
                 document.getElementById('call2-progress-bar').style.width = percent + '%';
-                
-                const curM = Math.floor(audio2.currentTime / 60);
-                const curS = Math.floor(audio2.currentTime % 60).toString().padStart(2, '0');
-                const durM = Math.floor(audio2.duration / 60);
-                const durS = Math.floor(audio2.duration % 60).toString().padStart(2, '0');
-                document.getElementById('call2-time').innerText = `${curM}:${curS} / ${durM}:${durS}`;
+                document.getElementById('call2-time').innerText = `${formatTime(audio2.currentTime)} / ${formatTime(audio2.duration)}`;
 
                 syncCall2Transcript(audio2.currentTime);
 
@@ -1518,18 +1717,18 @@
                         audio2.pause();
                         call2CpIndex = i;
                         renderCall2Checkpoint(i, true);
-                        document.getElementById('call2-play-btn').innerText = "▶";
-                        document.getElementById('call2-status-pill').innerText = `Decision ${i + 1}/3 ⏸`;
-                        document.getElementById('call2-status-pill').style.background = "#fef3c7";
-                        document.getElementById('call2-status-pill').style.color = "#b45309";
+                        setCallPlayerBtn('call2', false);
+                        const pill = document.getElementById('call2-status-pill');
+                        if (pill) {
+                            pill.className = 'pos-audio-badge';
+                            pill.innerText = `Decision ${i + 1}/3 ⏸`;
+                        }
 
                         const banner = document.getElementById('c2-decision-banner');
                         if (banner) {
-                            banner.innerHTML = `⏸️ <strong>Decision ${i + 1} of 3:</strong> Choose Liz's winning response on the right to resume...`;
+                            banner.className = 'call-decision-banner';
+                            banner.innerHTML = `⏸️ <span class="txt-sub1">Decision ${i + 1} of 3:</span> Choose Liz's winning response on the right to resume...`;
                             banner.style.display = 'block';
-                            banner.style.background = "rgba(0, 144, 226, 0.08)";
-                            banner.style.borderColor = "var(--brand-blue)";
-                            banner.style.color = "var(--dark-blue)";
                             const box = document.getElementById('call2-transcript-box');
                             if (box) box.scrollTo({ top: box.scrollHeight, behavior: 'smooth' });
                         }
@@ -1541,57 +1740,64 @@
 
         function onCall2Ended() {
             call2AudioCompleted = true;
-            document.getElementById('call2-play-btn').innerText = "▶";
-            document.getElementById('call2-status-pill').innerText = "Call Complete ✓";
-            document.getElementById('call2-status-pill').style.background = "rgba(0, 144, 226, 0.15)";
-            document.getElementById('call2-status-pill').style.color = "var(--dark-blue)";
+            setCallPlayerBtn('call2', false);
+            const pill = document.getElementById('call2-status-pill');
+            if (pill) {
+                pill.className = 'pos-audio-badge complete';
+                pill.innerText = 'Call Complete ✓';
+            }
 
             const banner = document.getElementById('c2-decision-banner');
             if (banner) banner.style.display = 'none';
             syncCall2Transcript(audio2.duration || audio2.currentTime);
 
-            const allPassed = call2CpCompleted.every(Boolean);
-            if (allPassed) {
+            if (call2CpCompleted.every(Boolean)) {
                 step6Passed = true;
-                document.getElementById('btn-next').classList.remove('btn-disabled');
+                if (currentStep === 6) updateNextButtonState();
             }
         }
 
         function handleCall2CheckpointChoice(btn, cpIdx, optIdx) {
+            const block = document.getElementById('call2-options');
+            if (block.dataset.locked === 'true' || call2CpCompleted[cpIdx]) return;
+
             const cp = CALL2_CHECKPOINTS[cpIdx];
             const opt = cp.options[optIdx];
-            const block = document.getElementById('call2-options');
-            
+
             if (!userAnswers[`m1_call2_cp${cpIdx + 1}`]) userAnswers[`m1_call2_cp${cpIdx + 1}`] = [];
             userAnswers[`m1_call2_cp${cpIdx + 1}`].push(btn.innerText.trim());
 
             const feedback = document.getElementById('call2-feedback');
-            const nextBtn = document.getElementById('btn-next');
 
             if (opt.correct) {
-                block.querySelectorAll('.quiz-option').forEach(el => { el.disabled = true; el.style.pointerEvents = 'none'; });
+                block.dataset.locked = 'true';
+                block.querySelectorAll('.quiz-option').forEach(el => { el.style.pointerEvents = 'none'; });
+                btn.classList.remove('wrong');
                 btn.classList.add('correct');
-                feedback.style.color = "var(--dark-blue)";
                 const isLast = (cpIdx === CALL2_CHECKPOINTS.length - 1);
-                const nextTxt = isLast ? "Resuming in 3 seconds to hear the call wrap-up..." : `Resuming recording in 3 seconds to hear the next decision...`;
-                feedback.innerHTML = `${opt.feedback}<br><span style='font-family: OneDotCd; font-size: 0.88rem; color: #64748b;'>${nextTxt}</span>`;
+                const nextTxt = isLast ? "Resuming in 3 seconds to hear the call wrap-up..." : "Resuming recording in 3 seconds to hear the next decision...";
+                feedback.className = 'checkpoint-feedback correct';
+                feedback.innerHTML = `${opt.feedback}<br><span style="color: var(--crust-deep);">${nextTxt}</span>`;
                 feedback.style.display = 'block';
                 call2CpCompleted[cpIdx] = true;
 
                 const banner = document.getElementById('c2-decision-banner');
                 if (banner) {
-                    banner.innerHTML = `✓ <strong>Winning Play Chosen!</strong> Resuming call in 3 seconds...`;
-                    banner.style.background = "#f0fdf4";
-                    banner.style.borderColor = "#86efac";
-                    banner.style.color = "#16a34a";
+                    banner.className = 'call-decision-banner resuming';
+                    banner.innerHTML = `✓ <span class="txt-sub1">Winning Play Chosen!</span> Resuming call in 3 seconds...`;
                 }
 
                 if (!call2AudioCompleted) {
                     setTimeout(() => {
                         const b = document.getElementById('c2-decision-banner');
                         if (b) b.style.display = 'none';
-                        audio2.play();
-                        document.getElementById('call2-play-btn').innerText = "⏸";
+                        audio2.play().catch(console.warn);
+                        setCallPlayerBtn('call2', true);
+                        const pill = document.getElementById('call2-status-pill');
+                        if (pill) {
+                            pill.className = 'pos-audio-badge playing';
+                            pill.innerText = 'Playing';
+                        }
                         if (cpIdx + 1 < CALL2_CHECKPOINTS.length) {
                             renderCall2Checkpoint(cpIdx + 1, false);
                         }
@@ -1600,116 +1806,171 @@
                 } else {
                     if (call2CpCompleted.every(Boolean)) {
                         step6Passed = true;
-                        nextBtn.classList.remove('btn-disabled');
+                        if (currentStep === 6) updateNextButtonState();
                     }
                 }
             } else {
                 btn.classList.add('wrong');
-                feedback.style.color = "var(--brand-red)";
+                feedback.className = 'checkpoint-feedback wrong';
                 feedback.innerHTML = `⚠️ ${opt.feedback}`;
                 feedback.style.display = 'block';
             }
         }
 
         // ========================================================
-        // STEP NAVIGATION
+        // STEP NAVIGATION & STAGE PILLS
         // ========================================================
-        function changeStep(direction) {
-            pauseAllAudio();
+        function canAdvanceFrom(step) {
+            if (isAdmin) return true;
+            if (step === 1) return step1Passed;
+            if (step === 2) return step2Passed;
+            if (step === 3) return step3Passed;
+            if (step === 4) return step4Passed;
+            if (step === 5) return step5Passed;
+            if (step === 6) return step6Passed;
+            return true;
+        }
 
-            if (direction === 1 && !isAdmin) {
-                if (currentStep === 1 && !step1Passed) return;
-                if (currentStep === 2 && !step2Passed) return;
-                if (currentStep === 3 && !step3Passed) return;
-                if (currentStep === 4 && !step4Passed) return;
-                if (currentStep === 5 && !step5Passed) return;
-                if (currentStep === 6 && !step6Passed) return;
+        function goToStep(targetStep) {
+            if (targetStep === currentStep || targetStep < 1 || targetStep > totalSteps) return;
+            if (targetStep > currentStep) {
+                for (let s = currentStep; s < targetStep; s++) {
+                    if (!canAdvanceFrom(s)) return;
+                }
             }
-
-            currentStep += direction;
+            pauseAllAudio();
+            currentStep = targetStep;
             updateUI();
         }
 
-        function updateUI() {
-            document.getElementById('step1-container').classList.add('hidden');
-            document.getElementById('step2-container').classList.add('hidden');
-            document.getElementById('step3-container').classList.add('hidden');
-            document.getElementById('step4-container').classList.add('hidden');
-            document.getElementById('step5-container').classList.add('hidden');
-            document.getElementById('step6-container').classList.add('hidden');
-            document.getElementById('step7-container').classList.add('hidden');
+        function changeStep(direction) {
+            if (direction === 1 && !canAdvanceFrom(currentStep)) return;
+            pauseAllAudio();
+            currentStep = Math.min(totalSteps, Math.max(1, currentStep + direction));
+            updateUI();
+        }
 
+        function updateNextButtonState() {
+            const btnNext = document.getElementById('btn-next');
+            if (!btnNext) return;
+            btnNext.disabled = !canAdvanceFrom(currentStep);
+        }
+
+        function updateUI() {
+            for (let s = 1; s <= totalSteps; s++) {
+                const container = document.getElementById(`step${s}-container`);
+                const pill = document.getElementById(`pill-step${s}`);
+                if (container) container.classList.toggle('hidden', s !== currentStep);
+                if (pill) {
+                    pill.classList.remove('active', 'completed');
+                    if (s < currentStep) pill.classList.add('completed');
+                    if (s === currentStep) pill.classList.add('active');
+                }
+            }
+
+            const headerCounter = document.getElementById('header-step-counter');
+            const quickStatus = document.getElementById('step-quick-status');
             const btnBack = document.getElementById('btn-back');
             const btnNext = document.getElementById('btn-next');
             const btnFinish = document.getElementById('btn-finish');
 
-            btnBack.classList.remove('hidden');
-            btnNext.classList.remove('hidden');
-            btnFinish.classList.add('hidden');
+            if (headerCounter) headerCounter.innerText = `STEP ${currentStep} OF ${totalSteps}`;
+            if (quickStatus) quickStatus.innerHTML = `Step ${currentStep} of ${totalSteps} &bull; ${STEP_NAMES[currentStep]}`;
+            if (btnBack) btnBack.style.visibility = currentStep === 1 ? 'hidden' : 'visible';
 
-            document.getElementById('step-counter').innerText = `Step ${currentStep} of ${totalSteps}`;
-
-            if (currentStep === 1) {
-                document.getElementById('step1-container').classList.remove('hidden');
-                btnBack.classList.add('hidden');
-                btnNext.disabled = !step1Passed && !isAdmin;
-                if (!step1Passed && !isAdmin) btnNext.classList.add('btn-disabled');
-                else btnNext.classList.remove('btn-disabled');
-            } 
-            else if (currentStep === 2) {
-                document.getElementById('step2-container').classList.remove('hidden');
-                btnNext.disabled = !step2Passed && !isAdmin;
-                if (!step2Passed && !isAdmin) btnNext.classList.add('btn-disabled');
-                else btnNext.classList.remove('btn-disabled');
-            } 
-            else if (currentStep === 3) {
-                document.getElementById('step3-container').classList.remove('hidden');
-                btnNext.disabled = !step3Passed && !isAdmin;
-                if (!step3Passed && !isAdmin) btnNext.classList.add('btn-disabled');
-                else btnNext.classList.remove('btn-disabled');
-            }
-            else if (currentStep === 4) {
-                document.getElementById('step4-container').classList.remove('hidden');
-                btnNext.disabled = !step4Passed && !isAdmin;
-                if (!step4Passed && !isAdmin) btnNext.classList.add('btn-disabled');
-                else btnNext.classList.remove('btn-disabled');
-            }
-            else if (currentStep === 5) {
-                document.getElementById('step5-container').classList.remove('hidden');
-                btnNext.disabled = !step5Passed && !isAdmin;
-                if (!step5Passed && !isAdmin) btnNext.classList.add('btn-disabled');
-                else btnNext.classList.remove('btn-disabled');
-            }
-            else if (currentStep === 6) {
-                document.getElementById('step6-container').classList.remove('hidden');
-                btnNext.disabled = !step6Passed && !isAdmin;
-                if (!step6Passed && !isAdmin) btnNext.classList.add('btn-disabled');
-                else btnNext.classList.remove('btn-disabled');
-            }
-            else if (currentStep === 7) {
-                document.getElementById('step7-container').classList.remove('hidden');
-                btnNext.classList.add('hidden');
-                btnFinish.classList.remove('hidden');
+            if (currentStep === totalSteps) {
+                if (btnNext) btnNext.classList.add('hidden');
+                if (btnFinish) btnFinish.classList.remove('hidden');
                 localStorage.setItem('day2_mod1_complete', 'true');
+                localStorage.setItem('tw_day2_mod2_unlocked', 'true');
+            } else {
+                if (btnNext) {
+                    btnNext.classList.remove('hidden');
+                    btnNext.disabled = !canAdvanceFrom(currentStep);
+                }
+                if (btnFinish) btnFinish.classList.add('hidden');
             }
         }
 
+        window.unlockAll = function () {
+            step1Passed = true;
+            step2Passed = true;
+            step3Passed = true;
+            step4Passed = true;
+            step5Passed = true;
+            step6Passed = true;
+            step2BadFinished = true;
+            step2GoodFinished = true;
+            step3BadFinished = true;
+            step3GoodFinished = true;
+            revealAllCoachPoints();
+            unlockStep2Good();
+            unlockStep3Good();
+            ['ex1-bad', 'ex1-good', 'ex2-bad', 'ex2-good'].forEach(revealExTranscriptAndTakeaway);
+            call1AudioCompleted = true;
+            call1CpCompleted = [true, true, true, true];
+            call2AudioCompleted = true;
+            call2CpCompleted = [true, true, true];
+            updateUI();
+            console.log("🔓 DEV MODE: All Day 2 Module 2 steps unlocked!");
+        };
+
         // ========================================================
-        // SAVE PROGRESS & RETURN
+        // SAVE PROGRESS & RETURN (/api/lms + Apps Script Fallback)
         // ========================================================
-        const AUTH_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbyRM9OqqGMhDmrssDQ3MMEleWEsWbYra9xtuwlJJYLct4WeBA5j15B53Bzcmla54Pcfig/exec';
+        function computeModuleScore() {
+            const keys = Object.keys(userAnswers);
+            const totalItems = Math.max(keys.length, 1);
+            let firstTryCorrect = 0;
+            let mistakes = 0;
+            keys.forEach(k => {
+                const attempts = userAnswers[k] || [];
+                if (attempts.length === 1) {
+                    // Check sorter exactness vs call choices
+                    if (k.startsWith('m2_sorter_')) {
+                        const scId = parseInt(k.replace('m2_sorter_', ''), 10);
+                        const sc = ESCALATION_SCENARIOS.find(item => item.id === scId);
+                        if (sc && attempts[0] === sc.correct) firstTryCorrect++;
+                        else mistakes++;
+                    } else {
+                        firstTryCorrect++;
+                    }
+                } else if (attempts.length > 1) {
+                    mistakes += (attempts.length - 1);
+                }
+            });
+            const score = keys.length > 0 ? Math.round((firstTryCorrect / totalItems) * 100) : 100;
+            const grade = `${firstTryCorrect}/${totalItems} (${score}%)`;
+            return { score, grade, mistakes };
+        }
 
         function sendProgressUpdate(moduleName) {
-            if (localStorage.getItem('tw_admin_mode') === 'true') return;
-            const market = localStorage.getItem('tw_market');
-            const id = localStorage.getItem('tw_id');
-            if (!market || !id) return;
-
+            const traineeId = (localStorage.getItem('tw_id') || 'guest').trim().toLowerCase();
+            if (isAdmin || !traineeId || traineeId === 'guest') return;
+            const market = localStorage.getItem('tw_market') || 'Dallas';
             const timeSpent = Math.floor((Date.now() - moduleStartTime) / 1000);
-            const answersStr = encodeURIComponent(JSON.stringify(userAnswers));
-            const url = `${AUTH_SCRIPT_URL}?action=update&market=${market}&id=${id}&module=${encodeURIComponent(moduleName)}&timeSpent=${timeSpent}&answers=${answersStr}&status=Completed`;
+            const scoreData = computeModuleScore();
 
-            fetch(url, { method: 'GET', credentials: 'omit' }).catch(console.error);
+            fetch(CLOUDFLARE_API_URL, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                    action: 'saveProgress',
+                    market: market,
+                    id: traineeId,
+                    module: moduleName,
+                    status: 'Completed',
+                    timeSpent: timeSpent,
+                    score: scoreData.score,
+                    grade: scoreData.grade,
+                    mistakes: scoreData.mistakes,
+                    answers: userAnswers
+                })
+            }).catch(() => { });
+
+            const answersStr = encodeURIComponent(JSON.stringify(userAnswers));
+            const gasUrl = `${APPS_SCRIPT_URL}?action=update&market=${encodeURIComponent(market)}&id=${encodeURIComponent(traineeId)}&module=${encodeURIComponent(moduleName)}&timeSpent=${timeSpent}&score=${encodeURIComponent(scoreData.score)}&mistakes=${encodeURIComponent(scoreData.mistakes)}&answers=${answersStr}&status=Completed`;
+            fetch(gasUrl, { method: 'GET', credentials: 'omit' }).catch(() => { });
         }
 
         function finishAndReturn() {
@@ -1721,13 +1982,21 @@
 
             sendProgressUpdate('Day 2 Mod 1');
             localStorage.setItem('day2_mod1_complete', 'true');
+            localStorage.setItem('tw_day2_mod2_unlocked', 'true');
 
-            setTimeout(() => {
-                window.location.href = '../lms_dashboard.html#day2';
-            }, 1200);
+            setTimeout(returnToDashboard, 800);
         }
 
-        // Executive bypass & initialization
+        function returnToDashboard() {
+            if (window.parent && window.parent !== window) {
+                window.parent.location.hash = '#day2';
+            } else {
+                const adminQ = isAdmin ? '?admin=true' : '';
+                window.location.href = `/wow_way_lobby${adminQ}#day2`;
+            }
+        }
+
+        // --- INITIALIZATION ---
         if (isAdmin) {
             step1Passed = true;
             step2Passed = true;
@@ -1735,10 +2004,6 @@
             step4Passed = true;
             step5Passed = true;
             step6Passed = true;
-            step2BadFinished = true;
-            step2GoodFinished = true;
-            step3BadFinished = true;
-            step3GoodFinished = true;
             unlockStep2Good();
             unlockStep3Good();
         } else {
@@ -1747,12 +2012,12 @@
         }
 
         updateUI();
-
-        // Initialize dynamic live transcripts, sorter game, and first checkpoints
         renderSorterScenario(0);
+        renderExTranscripts();
         renderTranscripts();
         renderCall1Checkpoint(0);
         renderCall2Checkpoint(0);
     </script>
 </body>
+
 </html>

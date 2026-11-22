@@ -483,6 +483,86 @@
             height: 48px;
         }
 
+        /* End-Screen Blocker Overlay (Completely covers Vimeo recommended videos on ended) */
+        .video-ended-overlay {
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(circle at center, rgba(0, 92, 145, 0.96) 0%, rgba(0, 26, 51, 0.98) 100%);
+            z-index: 1020;
+            display: none;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 24px;
+            box-sizing: border-box;
+            text-align: center;
+            color: #ffffff;
+            animation: fadeIn 0.25s ease-out;
+        }
+
+        .video-ended-overlay.active {
+            display: flex;
+        }
+
+        .video-ended-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: rgba(255, 255, 255, 0.14);
+            border: 1.5px solid rgba(255, 255, 255, 0.35);
+            color: #ffffff;
+            padding: 4px 14px;
+            border-radius: 20px;
+            font-family: 'Subhead2', sans-serif;
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 0.6px;
+            margin-bottom: 10px;
+        }
+
+        .video-ended-title {
+            font-family: 'Header1', 'PizzaPress', sans-serif;
+            font-size: 1.6rem;
+            margin: 0 0 8px 0;
+            color: #ffffff;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+        }
+
+        .video-ended-sub {
+            font-family: 'Compact', sans-serif;
+            font-size: 0.98rem;
+            color: #dbeafe;
+            margin: 0 0 18px 0;
+            max-width: 420px;
+            line-height: 1.35;
+        }
+
+        .video-ended-actions {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .video-ended-rewatch {
+            background: rgba(255, 255, 255, 0.12);
+            color: #ffffff;
+            border: 1.5px solid rgba(255, 255, 255, 0.45);
+            border-radius: 50px;
+            padding: 9px 18px;
+            font-family: 'Subhead1', sans-serif;
+            font-size: 0.92rem;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .video-ended-rewatch:hover {
+            background: rgba(255, 255, 255, 0.24);
+            transform: translateY(-1px);
+        }
+
         /* HEADER ACTIONS CONTAINER (MATCHING REST OF PORTALS) */
         .header-actions {
             display: inline-flex;
@@ -560,6 +640,21 @@
                                 <img src="https://teamwow-assets.pages.dev/tow_loader.png" onerror="this.src='../resources/Title_Slides/tow_loader.png'" alt="Team WOW" class="tw-loader-logo">
                                 <p id="tw-loader-status" class="tw-loader-text">Connecting to training stream...</p>
                                 <button type="button" id="tw-stream-retry-btn" class="tw-retry-btn" onclick="retryVideoStream()">🔄 Tap to Reload Stream</button>
+                            </div>
+
+                            <!-- END-SCREEN BLOCKER (Prevents Vimeo recommended videos from appearing or being clicked) -->
+                            <div id="video-ended-overlay" class="video-ended-overlay">
+                                <div class="video-ended-badge">&#10003; Step 1 Complete</div>
+                                <h3 class="video-ended-title">Welcome Video Complete!</h3>
+                                <p class="video-ended-sub">Great job! Continue to the quick Knowledge Check to wrap up Module 1.</p>
+                                <div class="video-ended-actions">
+                                    <button type="button" class="btn-pill-red" onclick="changeStep(1)" style="padding: 10px 22px; font-size: 0.95rem;">
+                                        Start Knowledge Check &#8594;
+                                    </button>
+                                    <button type="button" class="video-ended-rewatch" onclick="rewatchModule1Video()">
+                                        &#8635; Rewatch Video
+                                    </button>
+                                </div>
                             </div>
 
                             <!-- Vimeo Player Target -->
@@ -711,6 +806,7 @@
         let currentStep = 1;
         let videoWatched = false;
         let quizPassed = false;
+        let isMod1Done = localStorage.getItem('mod1_complete') === 'true';
         let player = null;
         let mistakesCount = 0;
         let totalAttempts = 0;
@@ -766,7 +862,7 @@
         // --- TRAINER PIN GATE CHECK (BRANDED MODAL — ZERO SYSTEM ALERTS) ---
         function checkTrainerAuthorization() {
             const isMod1Unlocked = localStorage.getItem('tw_mod1_unlocked') === 'true';
-            const isMod1Done = localStorage.getItem('mod1_complete') === 'true';
+            isMod1Done = localStorage.getItem('mod1_complete') === 'true';
 
             if (!isAdmin && !isMod1Unlocked && !isMod1Done) {
                 // If embedded inside wow_way_day1.html iframe, hand off to parent's branded modal
@@ -1009,7 +1105,11 @@
                 hideStreamLoader();
             });
 
-            player.on('play', hideStreamLoader);
+            player.on('play', function() {
+                hideStreamLoader();
+                const endedOverlay = document.getElementById('video-ended-overlay');
+                if (endedOverlay) endedOverlay.classList.remove('active');
+            });
             player.on('playing', hideStreamLoader);
 
             player.on('timeupdate', function(data) {
@@ -1043,6 +1143,19 @@
                 videoWatched = true;
                 enableNextButton();
 
+                // Exit fullscreen automatically so learners return cleanly to the classroom card
+                try {
+                    if (document.fullscreenElement && document.exitFullscreen) {
+                        document.exitFullscreen().catch(() => {});
+                    } else if (document.webkitFullscreenElement && document.webkitExitFullscreen) {
+                        document.webkitExitFullscreen();
+                    }
+                } catch (_) {}
+
+                // Show full-frame completion overlay to completely block Vimeo's recommended video links
+                const endedOverlay = document.getElementById('video-ended-overlay');
+                if (endedOverlay) endedOverlay.classList.add('active');
+
                 const caption = document.getElementById('video-caption');
                 if (caption) {
                     caption.innerText = "✅ Video Complete! Tap 'Next Step' to begin the Knowledge Check.";
@@ -1052,6 +1165,14 @@
                 // Checkpoint watch milestone to D1
                 sendD1Checkpoint('In Progress');
             });
+        }
+
+        function rewatchModule1Video() {
+            const endedOverlay = document.getElementById('video-ended-overlay');
+            if (endedOverlay) endedOverlay.classList.remove('active');
+            if (player) {
+                player.setCurrentTime(0).then(() => player.play()).catch(() => {});
+            }
         }
 
         function enableNextButton() {

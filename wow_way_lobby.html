@@ -329,7 +329,7 @@
             font-size: 1.35rem !important;
         }
 
-        #card-day2-mod0 .course-image {
+        #card-day2-mod1 .course-image {
             background-position: center 15% !important;
         }
 
@@ -3849,7 +3849,7 @@
         function getDay2ModulesForTrack(track) {
             const universal = [
                 {
-                    num: 0,
+                    num: 1,
                     title: 'Check-in, Recap, & Quiz',
                     meta: 'Welcome Back, Day 1 Tape Review & Warm-Up Quiz',
                     img: '/LMS_Files/resources/Image_Guides/Tape_Review_Intro.jpg',
@@ -3858,7 +3858,7 @@
                     live: true
                 },
                 {
-                    num: 1,
+                    num: 2,
                     title: 'LEADS in Action',
                     meta: 'Customer Recovery, Empathy & Roleplay Scenarios',
                     img: '/image/csr-counter.jpg',
@@ -3867,7 +3867,7 @@
                     live: true
                 },
                 {
-                    num: 2,
+                    num: 3,
                     title: 'Cleaning & Sanitation',
                     meta: 'Handwashing, Gloves, 3-Compartment Sink & Chemical Safety',
                     img: '/image/photo_training.webp',
@@ -3881,7 +3881,7 @@
                 return [
                     ...universal,
                     {
-                        num: 3,
+                        num: 4,
                         title: 'Driver Safety & Curbside Delivery',
                         meta: 'Curbside Delivery, $20 Bank, Delivery App & Ride-Alongs',
                         img: '/image/photo_training.webp',
@@ -3890,7 +3890,7 @@
                         live: false
                     },
                     {
-                        num: 4,
+                        num: 5,
                         title: 'Recap & Trainer Authorization',
                         meta: 'Summary Review & Trainer Sign-Off PIN',
                         img: '/image/photo_gm.webp',
@@ -3904,7 +3904,7 @@
             return [
                 ...universal,
                 {
-                    num: 3,
+                    num: 4,
                     title: 'RTU/RTE & PRP',
                     meta: 'Prep Area Tour, RTU Sauce, Pans, Bites & Label King',
                     img: '/image/specialty-pizzas.jpg',
@@ -3913,7 +3913,7 @@
                     live: false
                 },
                 {
-                    num: 4,
+                    num: 5,
                     title: 'Product Training & The Makeline',
                     meta: 'Makeline Tour, Portions, Scales & Topping Guide',
                     img: '/image/specialty-pizzas.jpg',
@@ -3922,7 +3922,7 @@
                     live: false
                 },
                 {
-                    num: 5,
+                    num: 6,
                     title: 'Recap & Trainer Authorization',
                     meta: '"Know it, build it, sell it" Review & Trainer Sign-Off PIN',
                     img: '/image/photo_gm.webp',
@@ -3949,8 +3949,8 @@
             }
             if (subEl) {
                 subEl.innerText = track === 'driver'
-                    ? 'Day 2 Driver Progress (Modules 0–4 • Private Dev Preview)'
-                    : 'Day 2 CSR / Insider Progress (Modules 0–5 • Private Dev Preview)';
+                    ? 'Day 2 Driver Progress (Modules 1–5 • Private Dev Preview)'
+                    : 'Day 2 CSR / Insider Progress (Modules 1–6 • Private Dev Preview)';
             }
 
             const switcher = document.getElementById('day2-track-switcher');
@@ -4557,19 +4557,20 @@
                         localStorage.removeItem('tw_mod2_completed_videos');
                         localStorage.removeItem('tw_admin_mode');
 
-                        // Save session states
+                        // Save session states (use canonical backend ID when returned so trainer_id always matches D1)
+                        const canonicalId = String(result.id || normalizedId).trim().toLowerCase();
                         localStorage.setItem('tw_market', result.market || market);
-                        localStorage.setItem('tw_id', normalizedId);
+                        localStorage.setItem('tw_id', canonicalId);
                         localStorage.setItem('tw_firstName', result.firstName);
                         localStorage.setItem('tw_lastName', result.lastName);
                         localStorage.setItem('tw_role', result.role);
                         localStorage.setItem('tw_store', result.store);
 
-                        const existingStartStr = localStorage.getItem('tw_day1_start_time_' + normalizedId);
+                        const existingStartStr = localStorage.getItem('tw_day1_start_time_' + canonicalId);
                         const existingStartMs = existingStartStr ? parseInt(existingStartStr, 10) : null;
                         const isStartToday = existingStartMs && (new Date(existingStartMs)).toDateString() === (new Date()).toDateString();
                         if (!existingStartMs || !isStartToday) {
-                            localStorage.setItem('tw_day1_start_time_' + normalizedId, Date.now());
+                            localStorage.setItem('tw_day1_start_time_' + canonicalId, Date.now());
                         }
 
                         const userRole = String(result.role || '').toLowerCase();
@@ -4635,10 +4636,10 @@
                                     localStorage.setItem('tw_mod2_completed_videos', JSON.stringify(m2Prog.completedVideos));
                                 }
                                 if (m2Prog.videoStates) {
-                                    localStorage.setItem('tw_' + normalizedId + '_mod2_video_states', JSON.stringify(m2Prog.videoStates));
+                                    localStorage.setItem('tw_' + canonicalId + '_mod2_video_states', JSON.stringify(m2Prog.videoStates));
                                 }
                                 if (m2Prog.uniformParts) {
-                                    localStorage.setItem('tw_' + normalizedId + '_mod2_uniform_parts', JSON.stringify(m2Prog.uniformParts));
+                                    localStorage.setItem('tw_' + canonicalId + '_mod2_uniform_parts', JSON.stringify(m2Prog.uniformParts));
                                 }
                             }
                             if (result.inProgress["day 1 mod 3"]) {
