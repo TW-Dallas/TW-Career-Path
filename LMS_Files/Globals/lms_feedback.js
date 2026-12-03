@@ -753,7 +753,10 @@
 
             let stepInfo = '';
             if (typeof currentStep !== 'undefined') {
-                stepInfo = ` (Step ${currentStep})`;
+                const displayStep = (pageName.toLowerCase().includes('pos_simulator') && typeof currentStep === 'number')
+                    ? currentStep + 1
+                    : currentStep;
+                stepInfo = ` (Step ${displayStep})`;
             } else if (document.getElementById('step-counter')) {
                 stepInfo = ` (${document.getElementById('step-counter').innerText.trim()})`;
             }

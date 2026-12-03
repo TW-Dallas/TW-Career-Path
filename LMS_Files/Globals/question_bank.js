@@ -231,6 +231,16 @@ const QUESTION_BANK = {
                 { text: 'B. It is available in 14" Large with unlimited toppings and standard pie cut', correct: false },
                 { text: 'C. It is an XL thin crust cut into 16 party squares', correct: false }
             ]
+        },
+        {
+            id: 'm5_q12_sweet_heat_smokehouse',
+            topic: 'Menu Mastery / Specialty Pizzas',
+            question: 'Which toppings and sauce come on the Sweet Heat Smokehouse specialty pizza?',
+            options: [
+                { text: 'A. Grilled chicken, creamy ranch, bacon, jalapeños, and a buffalo drizzle', correct: false },
+                { text: 'B. Italian sausage, smoked bacon, honey BBQ sauce, fresh onions, jalapeños, pineapple, provolone, and mozzarella', correct: true },
+                { text: 'C. Sliced ham, bacon, pineapple, green peppers, and robust tomato sauce', correct: false }
+            ]
         }
     ],
 

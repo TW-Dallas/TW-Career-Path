@@ -367,6 +367,10 @@
             font-size: 0.90rem;
             margin: 0;
             line-height: 1.22;
+            min-height: 2.5em;
+            display: flex;
+            align-items: center;
+            justify-content: center;
             flex-shrink: 0;
         }
 
@@ -947,23 +951,24 @@
                 title: "The Specialties (Part 1)",
                 type: "grid",
                 items: [
-                    { name: "Spicy Chicken Bacon Ranch", image: "../resources/Specialty/SCBR.png", desc: "Grilled chicken, creamy ranch, bacon, jalapeños, provolone & mozzarella with a buffalo drizzle." },
+                    { name: "Spicy Chicken Bacon Ranch", image: "../resources/Specialty/SCBR.png", desc: "Grilled chicken, ranch, bacon, jalapeños, provolone & mozzarella with a buffalo drizzle." },
                     { name: "The People's Pizza - Deluxe", image: "../resources/Specialty/Deluxe.png", desc: "Pepperoni, Italian sausage, green peppers, mushrooms, onions, provolone & mozzarella." },
                     { name: "ExtravaganZZa", image: "../resources/Specialty/Extrav.png", desc: "Pepperoni, ham, Italian sausage, beef, onions, green peppers, mushrooms, black olives & provolone." },
-                    { name: "MeatZZa", image: "../resources/Specialty/Meatzza.png", desc: "Pepperoni, ham, Italian sausage, and beef between provolone and 100% real mozzarella." },
-                    { name: "Honolulu Hawaiian", image: "../resources/Specialty/Hawaiian.png", desc: "Sliced ham, bacon, pineapple, green peppers, provolone, and real mozzarella cheese." },
-                    { name: "Philly Cheese Steak", image: "../resources/Specialty/Philly.png", desc: "Tender steak, fresh onions, green peppers, mushrooms, provolone, and American cheese." }
+                    { name: "MeatZZa", image: "../resources/Specialty/Meatzza.png", desc: "Pepperoni, ham, Italian sausage & beef between provolone and mozzarella." },
+                    { name: "Honolulu Hawaiian", image: "../resources/Specialty/Hawaiian.png", desc: "Ham, bacon, pineapple, green peppers, provolone & mozzarella." },
+                    { name: "Philly Cheese Steak", image: "../resources/Specialty/Philly.png", desc: "Steak, onions, green peppers, mushrooms, provolone & American cheese." }
                 ]
             },
             {
                 title: "The Specialties (Part 2)",
                 type: "grid",
                 items: [
-                    { name: "Pacific Veggie", image: "../resources/Specialty/Veggie.png", desc: "Fresh spinach, onions, mushrooms, tomatoes, black olives, feta, provolone & garlic seasoning." },
+                    { name: "Pacific Veggie", image: "../resources/Specialty/Veggie.png", desc: "Spinach, onions, mushrooms, tomatoes, black olives, feta, provolone & garlic seasoning." },
                     { name: "Ultimate Pepperoni", image: "../resources/Specialty/Ultimate.png", desc: "Two layers of pepperoni between provolone, Parmesan-Asiago, mozzarella & oregano." },
-                    { name: "Memphis BBQ Chicken", image: "../resources/Specialty/BBQ.png", desc: "Grilled chicken, honey BBQ sauce, fresh onions, cheddar, provolone, and 100% real mozzarella." },
-                    { name: "Wisconsin 6-Cheese", image: "../resources/Specialty/6Cheese.png", desc: "Feta, provolone, cheddar, Parmesan-Asiago, 100% real mozzarella & oregano." },
-                    { name: "Spinach & Feta", image: "../resources/Specialty/SpinFeta.png", desc: "Creamy Alfredo sauce, fresh spinach, fresh onions, feta, Parmesan-Asiago & provolone." }
+                    { name: "Memphis BBQ Chicken", image: "../resources/Specialty/BBQ.png", desc: "Grilled chicken, honey BBQ sauce, onions, cheddar, provolone & mozzarella." },
+                    { name: "Wisconsin 6-Cheese", image: "../resources/Specialty/6Cheese.png", desc: "Feta, provolone, cheddar, Parmesan-Asiago, mozzarella & oregano." },
+                    { name: "Spinach & Feta", image: "../resources/Specialty/SpinFeta.png", desc: "Alfredo sauce, spinach, onions, feta, Parmesan-Asiago & provolone." },
+                    { name: "Sweet Heat Smokehouse", image: "../resources/Specialty/Smokehouse.png", desc: "Italian sausage, bacon, honey BBQ sauce, onions, jalapeños, pineapple, provolone & mozzarella." }
                 ]
             },
             {
@@ -1334,7 +1339,7 @@
 
             } else if (activeCrustTab === 'sizes') {
                 const sizes = [
-                    { name: "Small (10\")", width: "80px", height: "80px", shape: "circle", label: "Small", items: ["Hand Tossed", "Gluten Free Crust"] },
+                    { name: "Small (10\")", width: "80px", height: "80px", shape: "circle", label: "Small", items: ["Hand Tossed", "Gluten Free Crust", "Crunchy Thin*"], note: "*Denver Market only" },
                     { name: "Medium (12\")", width: "100px", height: "100px", shape: "circle", label: "Medium", items: ["Hand Tossed", "Handmade Pan", "Parmesan Stuffed", "Crunchy Thin"] },
                     { name: "Large (14\")", width: "120px", height: "120px", shape: "circle", label: "Large", items: ["Hand Tossed", "Crunchy Thin Crust", "New York Style"] },
                     { name: "XL (16\")", width: "140px", height: "140px", shape: "circle", label: "XL", items: ["New York Style"] },
@@ -1353,6 +1358,9 @@
                         itemsHtml = `<div style="font-family: 'Compact', sans-serif; font-weight: 600; color: var(--crust-burnt); font-size: 1rem; line-height: 1.25; text-align: center;">Domino™ Crust</div><div style="font-family: 'Compact', sans-serif; font-size: 0.88rem; color: var(--crust-deep); text-align: center; margin-top: 2px;">One size only • 3 toppings max</div>`;
                     } else {
                         itemsHtml = sz.items.map(i => `<div style="font-family: 'Compact', sans-serif; font-weight: 600; color: var(--crust-burnt); font-size: 1rem; line-height: 1.25; text-align: center;">${i}</div>`).join('');
+                        if (sz.note) {
+                            itemsHtml += `<div style="font-family: 'Compact', sans-serif; font-size: 0.78rem; color: var(--crust-deep); opacity: 0.82; line-height: 1.2; text-align: center; margin-top: 4px;">${sz.note}</div>`;
+                        }
                     }
 
                     let shapeStyle = sz.shape === 'rect'

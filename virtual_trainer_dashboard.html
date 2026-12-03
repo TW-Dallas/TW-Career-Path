@@ -1809,17 +1809,86 @@
         }
 
         // --- TRAINER PORTAL PIN AUTHENTICATION ---
+        const TRAINER_IDLE_TIMEOUT_MS = 30 * 60 * 1000;
+        let lastTrainerActivityWrite = 0;
+
+        function saveTrainerSession() {
+            const now = Date.now();
+            lastTrainerActivityWrite = now;
+            sessionStorage.setItem('tw_mit_trainer_auth', JSON.stringify({
+                authenticated: true,
+                timestamp: now,
+                lastActive: now
+            }));
+        }
+
+        function lockTrainerForInactivity() {
+            sessionStorage.removeItem('tw_mit_trainer_auth');
+            const overlay = document.getElementById('trainerPinOverlay');
+            if (overlay) {
+                overlay.style.display = 'flex';
+                overlay.classList.add('active');
+            }
+            const errBox = document.getElementById('pinErrorAlert');
+            const errMsg = document.getElementById('pinErrorMsg');
+            if (errMsg) errMsg.innerText = 'Session timed out after 30 minutes of inactivity. Please re-enter your 4-digit PIN.';
+            if (errBox) errBox.style.display = 'block';
+            const input = document.getElementById('trainerPinInput');
+            if (input) {
+                input.value = '';
+                setTimeout(() => input.focus(), 100);
+            }
+        }
+
+        function checkTrainerIdleTimeout(isUserActivity = false) {
+            const overlay = document.getElementById('trainerPinOverlay');
+            if (!overlay || overlay.style.display !== 'none' || overlay.classList.contains('active')) return;
+            const raw = sessionStorage.getItem('tw_mit_trainer_auth');
+            let parsed = null;
+            try {
+                parsed = raw ? JSON.parse(raw) : null;
+            } catch (_) {
+                parsed = null;
+            }
+            const lastActive = parsed ? Number(parsed.lastActive || parsed.timestamp || 0) : 0;
+            if (!parsed || !lastActive || (Date.now() - lastActive > TRAINER_IDLE_TIMEOUT_MS)) {
+                lockTrainerForInactivity();
+                return;
+            }
+            if (isUserActivity && (Date.now() - lastTrainerActivityWrite >= 15000)) {
+                const now = Date.now();
+                lastTrainerActivityWrite = now;
+                parsed.lastActive = now;
+                try {
+                    sessionStorage.setItem('tw_mit_trainer_auth', JSON.stringify(parsed));
+                } catch (_) {}
+            }
+        }
+
+        ['mousedown', 'keydown', 'touchstart', 'scroll', 'click'].forEach(evt => {
+            document.addEventListener(evt, () => checkTrainerIdleTimeout(true), { passive: true });
+        });
+        document.addEventListener('visibilitychange', () => {
+            if (document.visibilityState === 'visible') checkTrainerIdleTimeout(false);
+        });
+        window.addEventListener('focus', () => checkTrainerIdleTimeout(false));
+        window.addEventListener('pageshow', () => checkTrainerIdleTimeout(false));
+        setInterval(() => checkTrainerIdleTimeout(false), 30000);
+
         function checkTrainerAuth() {
             const authDataRaw = sessionStorage.getItem('tw_mit_trainer_auth');
             if (authDataRaw) {
                 try {
                     const auth = JSON.parse(authDataRaw);
-                    // 12-hour session lifespan
-                    if (auth.timestamp && (Date.now() - auth.timestamp < 12 * 3600 * 1000)) {
+                    const lastActive = Number(auth.lastActive || auth.timestamp || 0);
+                    // 30-minute sliding idle session lifespan
+                    if (lastActive && (Date.now() - lastActive <= TRAINER_IDLE_TIMEOUT_MS)) {
+                        lastTrainerActivityWrite = Date.now();
                         unlockTrainerDashboard();
                         fetchTrainerClasses();
                         return;
                     }
+                    sessionStorage.removeItem('tw_mit_trainer_auth');
                 } catch (e) {
                     sessionStorage.removeItem('tw_mit_trainer_auth');
                 }
@@ -1853,10 +1922,7 @@
 
             // Instant Master Bypass (0ms latency)
             if (pin === "9999" || pin === "TW2026!exec") {
-                sessionStorage.setItem('tw_mit_trainer_auth', JSON.stringify({
-                    authenticated: true,
-                    timestamp: Date.now()
-                }));
+                saveTrainerSession();
                 unlockTrainerDashboard();
                 fetchTrainerClasses();
                 return;
@@ -1880,10 +1946,7 @@
                 }
 
                 if (data && data.success) {
-                    sessionStorage.setItem('tw_mit_trainer_auth', JSON.stringify({
-                        authenticated: true,
-                        timestamp: Date.now()
-                    }));
+                    saveTrainerSession();
                     unlockTrainerDashboard();
                     fetchTrainerClasses();
                 } else {
@@ -1935,22 +1998,20 @@
             }
         });
 
-        // Virtual Curriculum Placeholders (Topics & Schedules Forming)
-        const VIRTUAL_CURRICULUM_SESSIONS = [
-            { id: 'virt-pwr', name: 'PWR & PULSE Reports', classDate: 'COMING SOON', startTime: 'Live Google Meet', location: 'Live Google Meet', trainer: 'Team Wow', spotsTaken: 0, spotsTotal: 15 },
-            { id: 'virt-01', name: 'Virtual MIT Session 1 (Topic Forming)', classDate: 'COMING SOON', startTime: 'Live Google Meet', location: 'Live Google Meet', trainer: 'Team Wow', spotsTaken: 0, spotsTotal: 15 },
-            { id: 'virt-02', name: 'Virtual MIT Session 2 (Topic Forming)', classDate: 'COMING SOON', startTime: 'Live Google Meet', location: 'Live Google Meet', trainer: 'Team Wow', spotsTaken: 0, spotsTotal: 15 },
-            { id: 'virt-03', name: 'Virtual MIT Session 3 (Topic Forming)', classDate: 'COMING SOON', startTime: 'Live Google Meet', location: 'Live Google Meet', trainer: 'Team Wow', spotsTaken: 0, spotsTotal: 15 }
-        ];
-
-        // --- LOAD VIRTUAL MIT CLASSES ---
-        // Virtual classes and rosters are maintained independently from local training centers (McKinney/Mesquite/Denver)
+        // --- LOAD VIRTUAL MIT CLASSES (LIVE CROSS-VIRTUAL D1) ---
         async function fetchTrainerClasses() {
             const countBadge = document.getElementById('classCountBadge');
-
-            currentClasses = VIRTUAL_CURRICULUM_SESSIONS;
-            countBadge.innerText = `${currentClasses.length} Preview Sessions`;
-
+            try {
+                const res = await fetch(`${D1_API_URL}?action=getMitClasses&market=CrossVirtual&_t=${Date.now()}`);
+                const data = await res.json();
+                currentClasses = (data.success && Array.isArray(data.classes)) ? data.classes : [];
+            } catch (err) {
+                console.error("Failed to fetch Cross-Virtual classes:", err);
+                currentClasses = [];
+            }
+            if (countBadge) {
+                countBadge.innerText = `${currentClasses.length} Virtual Session${currentClasses.length === 1 ? '' : 's'}`;
+            }
             renderClassList();
         }
 
@@ -2007,6 +2068,20 @@
             filteredClasses.forEach(cls => {
                 const isSelected = currentClassId && String(cls.id) === String(currentClassId);
 
+                let monthLabel = 'VIRTUAL';
+                let dayLabel = 'DATE';
+                const parts = String(cls.classDate || '').split('/');
+                if (parts.length === 3) {
+                    const dt = new Date(parseInt(parts[2], 10), parseInt(parts[0], 10) - 1, parseInt(parts[1], 10));
+                    if (!isNaN(dt.getTime())) {
+                        monthLabel = dt.toLocaleDateString('en-US', { month: 'short' }).toUpperCase();
+                        dayLabel = String(dt.getDate());
+                    }
+                }
+                const spotsTaken = cls.spotsTaken !== undefined ? cls.spotsTaken : (cls.attendees ? cls.attendees.length : 0);
+                const spotsTotal = cls.spotsTotal || cls.capacity || 15;
+                const timeBadge = cls.startTime ? `${cls.startTime} CST` : 'Google Meet';
+
                 const card = document.createElement('div');
                 card.className = `class-card ${isSelected ? 'selected' : ''}`;
                 card.id = `classCard_${cls.id}`;
@@ -2015,9 +2090,9 @@
                 card.innerHTML = `
                     <div class="class-card-left">
                         <div class="class-date-badge">
-                            <div class="badge-month">COMING</div>
-                            <div class="badge-day" style="font-size: 13.5px; letter-spacing: 0.5px;">SOON</div>
-                            <div class="badge-time">Google Meet</div>
+                            <div class="badge-month">${monthLabel}</div>
+                            <div class="badge-day">${dayLabel}</div>
+                            <div class="badge-time">${timeBadge}</div>
                         </div>
                         <div class="class-info-block">
                             <div class="class-title-row">
@@ -2026,7 +2101,7 @@
                             <div class="class-meta-row">
                                 <span class="class-meta-item">
                                     <img src="image/custom-emojis/location-base.png" alt="Loc" style="width: 14px; height: 14px; object-fit: contain;">
-                                    Live Google Meet
+                                    Virtual (Google Meet)
                                 </span>
                                 <span class="class-meta-item">
                                     👤 ${cls.trainer || 'Team Wow'}
@@ -2035,8 +2110,8 @@
                         </div>
                     </div>
                     <div class="class-card-right">
-                        <span class="enrolled-badge has-spots">
-                            Schedule Forming
+                        <span class="enrolled-badge ${spotsTaken >= spotsTotal ? '' : 'has-spots'}">
+                            ${spotsTaken} / ${spotsTotal} Enrolled
                         </span>
                         <div class="select-check">${isSelected ? '✓' : ''}</div>
                     </div>
@@ -2045,7 +2120,7 @@
             });
         }
 
-        // --- SELECT CLASS SESSION & LOAD ROSTER ---
+        // --- SELECT CLASS SESSION & LOAD LIVE ROSTER ---
         async function selectClassSession(classId) {
             currentClassId = classId;
             selectedClassObj = currentClasses.find(c => String(c.id) === String(classId));
@@ -2073,27 +2148,47 @@
             if (activeView) activeView.style.display = 'flex';
 
             const cls = selectedClassObj;
-            document.getElementById('rosterClassName').innerText = cls ? cls.name : 'Class Roster';
-            document.getElementById('rosterLocation').innerText = 'Live Google Meet';
-            document.getElementById('rosterDateTime').innerText = 'Schedule Forming';
-            document.getElementById('rosterTrainer').innerText = cls ? `Trainer: ${cls.trainer}` : 'Trainer: Team Wow';
-            
+            if (!cls) return;
+            document.getElementById('rosterClassName').innerText = cls.name || 'Class Roster';
+            document.getElementById('rosterLocation').innerText = 'Virtual (Google Meet)';
+            document.getElementById('rosterDateTime').innerText = `${cls.classDate || ''} · ${cls.startTime || '12:00 PM'}${cls.endTime ? ' – ' + cls.endTime : ''} CST`;
+            document.getElementById('rosterTrainer').innerText = `Trainer: ${cls.trainer || 'Team Wow'}`;
+
             // Set up direct form link for Virtual completion form
-            const directUrl = `${window.location.origin}/virtual_mit_completion.html?course=${encodeURIComponent(cls.name)}`;
+            const directUrl = `${window.location.origin}/virtual_mit_completion.html?classId=${encodeURIComponent(cls.id)}&course=${encodeURIComponent(cls.name)}`;
             document.getElementById('openFormExternalBtn').href = directUrl;
 
-            // Display independent Virtual schedule forming message (no McKinney bleed)
-            tbody.innerHTML = `<tr><td colspan="6" style="text-align: center; padding: 36px 20px; color: var(--crust-deep); font-size: 14px;">
-                <div style="font-size: 28px; margin-bottom: 8px;">💻</div>
-                <strong style="color: var(--dark-blue); font-size: 15px;">Virtual Schedule &amp; Registration Roster Forming</strong><br>
-                <span style="color: var(--crust-deep); display: inline-block; margin-top: 6px; max-width: 440px; line-height: 1.45;">
-                    Virtual class calendars and rosters are maintained separately from local store training centers. Candidate signups will sync here once the dedicated Virtual calendar is published.
-                </span><br>
-                <span style="font-size: 12.5px; color: var(--crust-dark); display: inline-block; margin-top: 8px;">
-                    Attendees during live Google Meet sessions can scan the QR code to submit attendance directly to the Virtual MIT Completion archive.
-                </span>
-            </td></tr>`;
+            tbody.innerHTML = '<tr><td colspan="6" style="text-align: center; padding: 24px; color: var(--crust-deep);">Loading live attendee roster...</td></tr>';
             emptyMsg.style.display = 'none';
+
+            try {
+                const res = await fetch(`${D1_API_URL}?action=getMitRoster&classId=${encodeURIComponent(cls.id)}&_t=${Date.now()}`);
+                const data = await res.json();
+                const roster = (data.success && Array.isArray(data.roster)) ? data.roster : [];
+
+                tbody.innerHTML = '';
+                if (roster.length === 0) {
+                    emptyMsg.style.display = 'block';
+                    return;
+                }
+
+                roster.forEach(r => {
+                    const tr = document.createElement('tr');
+                    const statusVal = (r.status || 'Confirmed').trim();
+                    const isVerified = statusVal === 'Completed' || statusVal === 'Attended';
+                    tr.innerHTML = `
+                        <td><span class="candidate-name">${r.candidate_name || 'Trainee'}</span></td>
+                        <td>#${r.store_num || '—'}</td>
+                        <td>${r.position || 'MIT'}</td>
+                        <td>${r.phone ? `<a href="tel:${r.phone}">${r.phone}</a>` : '—'}</td>
+                        <td>${r.email ? `<a href="mailto:${r.email}">${r.email}</a>` : '—'}</td>
+                        <td><span class="status-pill ${isVerified ? 'status-verified' : 'status-expected'}">${statusVal}</span></td>
+                    `;
+                    tbody.appendChild(tr);
+                });
+            } catch (err) {
+                tbody.innerHTML = `<tr><td colspan="6" style="text-align: center; padding: 24px; color: var(--brand-red);">Error loading roster: ${err.message}</td></tr>`;
+            }
         }
 
         // --- IN-CLASS QR CODE MODAL ---

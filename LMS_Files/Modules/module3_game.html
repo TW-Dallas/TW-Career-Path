@@ -627,7 +627,7 @@
                          title="Click to Start Challenge"
                          style="width: clamp(96px, 16vh, 150px); height: clamp(96px, 16vh, 150px); object-fit: contain; margin: clamp(6px, 1.5vh, 16px) 0; cursor: pointer; filter: drop-shadow(0 6px 14px rgba(71,43,16,0.22));">
                     <p style="font-size: 1rem; max-width: 540px; color: var(--crust-deep); margin: 0 0 14px 0; line-height: 1.4;">
-                        Master 11 Domino's specialty pizza recipes across 3 fast-paced rounds! Match each signature recipe to the right pizza by dragging or tapping.
+                        Master 12 Domino's specialty pizza recipes across 3 fast-paced rounds! Match each signature recipe to the right pizza by dragging or tapping.
                     </p>
                     <button type="button" class="btn-pill-blue" onclick="startGameChallenge()" style="font-size: 1.05rem; padding: 9px 30px;">
                         Start Challenge &rarr;
@@ -661,7 +661,7 @@
                          alt="Pizza Matcher Champion" 
                          style="width: 125px; height: 125px; object-fit: contain; margin-bottom: 4px; filter: drop-shadow(0 6px 14px rgba(71,43,16,0.22));">
                     <h3 style="color: var(--brand-blue); font-family: 'Header2', sans-serif; font-size: 1.65rem; margin: 0 0 2px 0; text-transform: uppercase;">Challenge Complete!</h3>
-                    <p style="font-size: 1rem; color: var(--crust-deep); margin: 0 0 6px 0;">You've mastered all 11 specialty pizza recipes.</p>
+                    <p style="font-size: 1rem; color: var(--crust-deep); margin: 0 0 6px 0;">You've mastered all 12 specialty pizza recipes.</p>
                     
                     <div class="stats-summary-card">
                         <div class="stat-row">
@@ -719,7 +719,7 @@
         const userMarket = localStorage.getItem('tw_market') || 'Dallas';
         const isAdmin = new URLSearchParams(window.location.search).get('admin') === 'true' || localStorage.getItem('tw_admin_mode') === 'true';
 
-        // 11 Specialty Pizzas Catalog
+        // 12 Specialty Pizzas Catalog
         const gameData = [
             {
                 title: "Round 1 of 3: Specialty Pizzas (Part 1)",
@@ -744,7 +744,8 @@
                 items: [
                     { id: "philly", name: "Philly Cheese Steak", img: "../resources/Specialty/Philly.png", desc: "Steak, onions, green peppers, mushrooms, provolone and American cheese." },
                     { id: "scbr", name: "Spicy Chicken Bacon Ranch", img: "../resources/Specialty/SCBR.png", desc: "Grilled chicken breast, ranch, bacon, jalapeños, provolone, and cheese, finished off with a drizzle of buffalo sauce." },
-                    { id: "spinfeta", name: "Spinach & Feta", img: "../resources/Specialty/SpinFeta.png", desc: "Alfredo sauce, spinach, onions, feta, Parmesan-Asiago, provolone and cheese." }
+                    { id: "spinfeta", name: "Spinach & Feta", img: "../resources/Specialty/SpinFeta.png", desc: "Alfredo sauce, spinach, onions, feta, Parmesan-Asiago, provolone and cheese." },
+                    { id: "smokehouse", name: "Sweet Heat Smokehouse", img: "../resources/Specialty/Smokehouse.png", desc: "Italian sausage, smoked bacon, honey BBQ sauce, fresh onions, jalapeños, pineapple, provolone, and cheese made with 100% real mozzarella." }
                 ]
             }
         ];
@@ -1148,11 +1149,11 @@
             const elapsedSeconds = ((Date.now() - moduleStartTime) / 1000);
             
             // Arcade Scoring Formula:
-            // 11 matched recipes * 100 base (1,100 max base)
+            // 12 matched recipes * 100 base (1,200 max base)
             // -30 PTS deduction per mistake
             // +300 PTS Flawless Chef bonus if 0 mistakes
             // Speed Bonus: up to +500 PTS if completed in under 90s
-            const totalPizzas = 11;
+            const totalPizzas = 12;
             const baseScore = totalPizzas * 100;
             const penalty = mistakeCount * 30;
             const flawlessBonus = (mistakeCount === 0) ? 300 : 0;

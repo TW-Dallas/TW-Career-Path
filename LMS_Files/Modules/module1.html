@@ -1,11 +1,12 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Day 1 - Module 1: Intro &amp; System Setup</title>
     <link rel="icon" type="image/png" href="../../image/tile_blue.png">
-    
+
     <!-- MASTER BRAND CDN & LOCAL FOUNDATIONS -->
     <link rel="stylesheet" href="https://teamwow-assets.pages.dev/brand_master.css">
     <link rel="stylesheet" href="../Globals/LMS_Global_Styles.css">
@@ -14,7 +15,8 @@
 
     <style>
         /* --- DESKTOP ZERO-SCROLL LOCKED VIEWPORT --- */
-        html, body {
+        html,
+        body {
             height: 100vh;
             max-height: 100vh;
             margin: 0;
@@ -29,8 +31,11 @@
         }
 
         /* Adaptive fallback for very small mobile screens */
-        @media (max-height: 480px), (max-width: 600px) {
-            html, body {
+        @media (max-height: 480px),
+        (max-width: 600px) {
+
+            html,
+            body {
                 height: auto;
                 max-height: none;
                 overflow-y: auto;
@@ -278,8 +283,10 @@
         /* Classroom Card Footer (Option 2: Framed crust-med bottom strip) */
         .classroom-card-footer {
             padding: 12px 24px;
-            background: var(--crust-med); /* #f0decc - one shade darker than crust-light */
-            border-top: 2px solid var(--crust-dark); /* #c0a588 */
+            background: var(--crust-med);
+            /* #f0decc - one shade darker than crust-light */
+            border-top: 2px solid var(--crust-dark);
+            /* #c0a588 */
             display: flex;
             align-items: center;
             justify-content: space-between;
@@ -289,7 +296,8 @@
         }
 
         .classroom-card-footer .btn-pill-outline {
-            background-color: var(--crust-base); /* #fefaf6 */
+            background-color: var(--crust-base);
+            /* #fefaf6 */
             color: var(--crust-burnt);
             border: 2px solid var(--crust-dark);
             box-shadow: 0 1px 3px rgba(71, 43, 16, 0.08);
@@ -344,9 +352,20 @@
         }
 
         @keyframes twPulse {
-            0% { transform: scale(0.95); opacity: 0.88; }
-            50% { transform: scale(1.05); opacity: 1; }
-            100% { transform: scale(0.95); opacity: 0.88; }
+            0% {
+                transform: scale(0.95);
+                opacity: 0.88;
+            }
+
+            50% {
+                transform: scale(1.05);
+                opacity: 1;
+            }
+
+            100% {
+                transform: scale(0.95);
+                opacity: 0.88;
+            }
         }
 
         .tw-loader-text {
@@ -573,32 +592,48 @@
         }
 
         @keyframes fadeIn {
-            from { opacity: 0; transform: translateY(6px); }
-            to { opacity: 1; transform: translateY(0); }
+            from {
+                opacity: 0;
+                transform: translateY(6px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
         }
     </style>
 </head>
+
 <body>
 
     <!-- STANDARDIZED MASTER CDN HEADER -->
     <header class="portal-header">
         <div class="portal-header-inner">
             <div class="header-left">
-                <a href="/wow_way_day1" onclick="if(window.parent&&window.parent!==window){window.parent.location.hash='';return false;}" class="logo-link" title="Back to Day 1">
-                    <img src="https://teamwow-assets.pages.dev/New_Logo_v2.png" onerror="this.src='../../New_Logo_v2.png'" alt="Team Wow Logo" class="header-logo">
+                <a href="/wow_way_day1"
+                    onclick="if(window.parent&&window.parent!==window){window.parent.location.hash='';return false;}"
+                    class="logo-link" title="Back to Day 1">
+                    <img src="https://teamwow-assets.pages.dev/New_Logo_v2.png"
+                        onerror="this.src='../../New_Logo_v2.png'" alt="Team Wow Logo" class="header-logo">
                 </a>
                 <div class="header-titles">
                     <h1>MODULE 1: INTRO &amp; SYSTEM SETUP</h1>
                     <p>DAY 1 TRAINING &bull; <span id="step-counter">STEP 1 OF 3</span></p>
                 </div>
             </div>
-            
+
             <div class="header-actions">
-                <a href="/wow_way_day1" onclick="if(window.parent&&window.parent!==window){window.parent.location.hash='';return false;}" class="header-action-btn">
+                <a href="/wow_way_day1"
+                    onclick="if(window.parent&&window.parent!==window){window.parent.location.hash='';return false;}"
+                    class="header-action-btn">
                     &#8592; Back to Day 1
                 </a>
-                <button type="button" id="beta-feedback-trigger-custom" class="header-action-btn" onclick="window.openBetaFeedbackModal ? window.openBetaFeedbackModal() : null">
-                    <img src="https://teamwow-assets.pages.dev/image/custom-emojis/support_gear.png" onerror="this.src='../image/custom-emojis/support_gear.png'" alt="Support" style="width: 14px; height: 14px; object-fit: contain;"> Report Issue
+                <button type="button" id="beta-feedback-trigger-custom" class="header-action-btn"
+                    onclick="window.openBetaFeedbackModal ? window.openBetaFeedbackModal() : null">
+                    <img src="https://teamwow-assets.pages.dev/image/custom-emojis/support_gear.png"
+                        onerror="this.src='../image/custom-emojis/support_gear.png'" alt="Support"
+                        style="width: 14px; height: 14px; object-fit: contain;"> Report Issue
                 </button>
             </div>
         </div>
@@ -619,36 +654,44 @@
                     Step 1 of 3 &bull; Welcome Video
                 </div>
             </div>
-            
+
             <div class="classroom-body">
-                
+
                 <!-- STEP 1: VIDEO -->
-                <div id="content-video" style="width: 100%; height: 100%; min-height: 0; flex: 1 1 auto; display: flex; flex-direction: column; align-items: center;">
+                <div id="content-video"
+                    style="width: 100%; height: 100%; min-height: 0; flex: 1 1 auto; display: flex; flex-direction: column; align-items: center;">
                     <h2 class="slide-center-title">Welcome to Team Wow!</h2>
-                    
-                    <div style="flex: 1 1 auto; min-height: 0; width: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center;">
+
+                    <div
+                        style="flex: 1 1 auto; min-height: 0; width: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center;">
                         <div class="video-box">
                             <!-- VIMEO INVISIBLE WALL SHIELDS (Blocks like, share, embed, title, and Vimeo logo links) -->
                             <div class="vimeo-shield-top-left"></div>
                             <div class="vimeo-shield-top-right"></div>
                             <div class="vimeo-shield-bottom-right"></div>
                             <!-- Fullscreen Interceptor to enforce container fullscreen with shields -->
-                            <div class="vimeo-fullscreen-interceptor" onclick="toggleContainerFullscreen(event)" title="Fullscreen"></div>
+                            <div class="vimeo-fullscreen-interceptor" onclick="toggleContainerFullscreen(event)"
+                                title="Fullscreen"></div>
 
                             <!-- GRACEFUL RELOADER & WATCHDOG OVERLAY -->
                             <div id="video-stream-loader" class="video-stream-loader">
-                                <img src="https://teamwow-assets.pages.dev/tow_loader.png" onerror="this.src='../resources/Title_Slides/tow_loader.png'" alt="Team WOW" class="tw-loader-logo">
+                                <img src="https://teamwow-assets.pages.dev/tow_loader.png"
+                                    onerror="this.src='../resources/Title_Slides/tow_loader.png'" alt="Team WOW"
+                                    class="tw-loader-logo">
                                 <p id="tw-loader-status" class="tw-loader-text">Connecting to training stream...</p>
-                                <button type="button" id="tw-stream-retry-btn" class="tw-retry-btn" onclick="retryVideoStream()">🔄 Tap to Reload Stream</button>
+                                <button type="button" id="tw-stream-retry-btn" class="tw-retry-btn"
+                                    onclick="retryVideoStream()">🔄 Tap to Reload Stream</button>
                             </div>
 
                             <!-- END-SCREEN BLOCKER (Prevents Vimeo recommended videos from appearing or being clicked) -->
                             <div id="video-ended-overlay" class="video-ended-overlay">
                                 <div class="video-ended-badge">&#10003; Step 1 Complete</div>
                                 <h3 class="video-ended-title">Welcome Video Complete!</h3>
-                                <p class="video-ended-sub">Great job! Continue to the quick Knowledge Check to wrap up Module 1.</p>
+                                <p class="video-ended-sub">Great job! Continue to the quick Knowledge Check to wrap up
+                                    Module 1.</p>
                                 <div class="video-ended-actions">
-                                    <button type="button" class="btn-pill-red" onclick="changeStep(1)" style="padding: 10px 22px; font-size: 0.95rem;">
+                                    <button type="button" class="btn-pill-red" onclick="changeStep(1)"
+                                        style="padding: 10px 22px; font-size: 0.95rem;">
                                         Start Knowledge Check &#8594;
                                     </button>
                                     <button type="button" class="video-ended-rewatch" onclick="rewatchModule1Video()">
@@ -659,18 +702,17 @@
 
                             <!-- Vimeo Player Target -->
                             <div id="vimeo-player" style="width: 100%; height: 100%;">
-                                <iframe id="vimeo-player-iframe"
-                                    title="vimeo-player"
+                                <iframe id="vimeo-player-iframe" title="vimeo-player"
                                     src="https://player.vimeo.com/video/1222450270?h=62c7eeb0e5&autoplay=0"
-                                    style="width: 100%; height: 100%; border: none;"
-                                    frameborder="0"
+                                    style="width: 100%; height: 100%; border: none;" frameborder="0"
                                     referrerpolicy="strict-origin-when-cross-origin"
                                     allow="autoplay; fullscreen; picture-in-picture; clipboard-write; encrypted-media; web-share"
                                     allowfullscreen></iframe>
                             </div>
                         </div>
 
-                        <p id="video-caption" style="margin: 8px 0 0 0; font-family: 'Compact', sans-serif; font-size: 0.88rem; color: var(--crust-burnt); flex-shrink: 0;">
+                        <p id="video-caption"
+                            style="margin: 8px 0 0 0; font-family: 'Compact', sans-serif; font-size: 0.88rem; color: var(--crust-burnt); flex-shrink: 0;">
                             You must watch the entire video to proceed.
                         </p>
                     </div>
@@ -680,35 +722,46 @@
                 <div id="content-quiz" class="quiz-container hidden">
                     <h2 class="slide-center-title">ORIENTATION KNOWLEDGE CHECK</h2>
                     <p class="slide-subtitle">Show what you learned from the welcome video across all 3 questions.</p>
-                    
+
                     <!-- Question 1 -->
                     <div class="question-block" id="q1-block">
                         <div class="quiz-step-label">Question 1 of 3</div>
                         <div class="quiz-question">What is the Team WOW mission?</div>
-                        <button type="button" class="quiz-option" onclick="selectOption(this, 1, false)">A. Making pizzas as fast as possible</button>
-                        <button type="button" class="quiz-option" onclick="selectOption(this, 1, true)">B. Dedicated to delivering the best customer experience possible</button>
-                        <button type="button" class="quiz-option" onclick="selectOption(this, 1, false)">C. Memorizing the entire menu on Day 1</button>
+                        <button type="button" class="quiz-option" onclick="selectOption(this, 1, false)">A. Making
+                            pizzas as fast as possible</button>
+                        <button type="button" class="quiz-option" onclick="selectOption(this, 1, true)">B. Dedicated to
+                            delivering the best customer experience possible</button>
+                        <button type="button" class="quiz-option" onclick="selectOption(this, 1, false)">C. Memorizing
+                            the entire menu on Day 1</button>
                     </div>
 
                     <!-- Question 2 -->
                     <div class="question-block hidden" id="q2-block">
                         <div class="quiz-step-label">Question 2 of 3</div>
-                        <div class="quiz-question">What are the four key focus areas of your 3-day training program?</div>
-                        <button type="button" class="quiz-option" onclick="selectOption(this, 2, false)">A. Dough stretching, oven tending, dishwashing, and routing</button>
-                        <button type="button" class="quiz-option" onclick="selectOption(this, 2, false)">B. Speed, profit margins, sales competitions, and marketing</button>
-                        <button type="button" class="quiz-option" onclick="selectOption(this, 2, true)">C. Service, Uniform &amp; Professionalism, Safety &amp; Workplace Standards, and Execution</button>
+                        <div class="quiz-question">What are the four key focus areas of your 3-day training program?
+                        </div>
+                        <button type="button" class="quiz-option" onclick="selectOption(this, 2, false)">A. Dough
+                            stretching, oven tending, dishwashing, and routing</button>
+                        <button type="button" class="quiz-option" onclick="selectOption(this, 2, false)">B. Speed,
+                            profit margins, sales competitions, and marketing</button>
+                        <button type="button" class="quiz-option" onclick="selectOption(this, 2, true)">C. Service,
+                            Uniform &amp; Professionalism, Safety &amp; Workplace Standards, and Execution</button>
                     </div>
 
                     <!-- Question 3 -->
                     <div class="question-block hidden" id="q3-block">
                         <div class="quiz-step-label">Question 3 of 3</div>
                         <div class="quiz-question">What does leadership expect from you on Day 1?</div>
-                        <button type="button" class="quiz-option" onclick="selectOption(this, 3, false)">A. Flawless perfection and zero mistakes</button>
-                        <button type="button" class="quiz-option" onclick="selectOption(this, 3, true)">B. A great attitude, willingness to learn, and commitment to improving every day</button>
-                        <button type="button" class="quiz-option" onclick="selectOption(this, 3, false)">C. Working independent shifts with no supervision</button>
+                        <button type="button" class="quiz-option" onclick="selectOption(this, 3, false)">A. Flawless
+                            perfection and zero mistakes</button>
+                        <button type="button" class="quiz-option" onclick="selectOption(this, 3, true)">B. A great
+                            attitude, willingness to learn, and commitment to improving every day</button>
+                        <button type="button" class="quiz-option" onclick="selectOption(this, 3, false)">C. Working
+                            independent shifts with no supervision</button>
                     </div>
-                    
-                    <p id="quiz-feedback" style="color: var(--brand-red); font-family: 'Subhead1', sans-serif; font-size: 0.9rem; margin: 12px 0 0 0; text-align: center; display: none;">
+
+                    <p id="quiz-feedback"
+                        style="color: var(--brand-red); font-family: 'Subhead1', sans-serif; font-size: 0.9rem; margin: 12px 0 0 0; text-align: center; display: none;">
                         ⚠️ That's not quite right. Review the question and try again!
                     </p>
                 </div>
@@ -716,13 +769,16 @@
                 <!-- STEP 3: PROMPT (Store Tour With Trainer) -->
                 <div id="content-prompt" class="prompt-container hidden">
                     <div class="prompt-icon">&#129309;</div>
-                    <h2 style="font-family: 'Header2', 'OneDotCd-Bold', sans-serif; color: var(--brand-blue); font-size: 1.6rem; margin: 0 0 8px 0; text-transform: uppercase;">
+                    <h2
+                        style="font-family: 'Header2', 'OneDotCd-Bold', sans-serif; color: var(--brand-blue); font-size: 1.6rem; margin: 0 0 8px 0; text-transform: uppercase;">
                         Online Training Complete!
                     </h2>
-                    <p style="font-family: 'Compact', sans-serif; font-size: 1.1rem; color: var(--crust-burnt); margin: 0 0 8px 0; font-weight: bold;">
+                    <p
+                        style="font-family: 'Compact', sans-serif; font-size: 1.1rem; color: var(--crust-burnt); margin: 0 0 8px 0; font-weight: bold;">
                         Your next step is with your trainer for a store tour.
                     </p>
-                    <p style="font-family: 'Compact', sans-serif; font-size: 0.92rem; color: var(--crust-deep); margin: 0;">
+                    <p
+                        style="font-family: 'Compact', sans-serif; font-size: 0.92rem; color: var(--crust-deep); margin: 0;">
                         When you finish your store tour, your trainer will unlock Module 2 on your dashboard.
                     </p>
                 </div>
@@ -731,14 +787,17 @@
 
             <!-- CARD FOOTER (STANDARDIZED CDN BUTTONS ALIGNED RIGHT) -->
             <div class="classroom-card-footer">
-                <button type="button" class="btn-pill-outline hidden" id="btn-back" onclick="changeStep(-1)" style="padding: 8px 18px; font-size: 14px;">
+                <button type="button" class="btn-pill-outline hidden" id="btn-back" onclick="changeStep(-1)"
+                    style="padding: 8px 18px; font-size: 14px;">
                     &#8592; Back
                 </button>
                 <div class="footer-action-group">
-                    <button type="button" class="btn-pill-red" id="btn-next" onclick="changeStep(1)" disabled style="padding: 10px 24px; font-size: 15px;">
+                    <button type="button" class="btn-pill-red" id="btn-next" onclick="changeStep(1)" disabled
+                        style="padding: 10px 24px; font-size: 15px;">
                         Next Step &#8594;
                     </button>
-                    <button type="button" class="btn-pill-red hidden" id="btn-finish" onclick="finishAndReturn()" style="padding: 10px 24px; font-size: 15px;">
+                    <button type="button" class="btn-pill-red hidden" id="btn-finish" onclick="finishAndReturn()"
+                        style="padding: 10px 24px; font-size: 15px;">
                         Return to Dashboard &#10003;
                     </button>
                 </div>
@@ -748,30 +807,44 @@
     </main>
 
     <!-- TRAINER AUTHORIZATION BRANDED MODAL (Zero native alert/warning dialogs) -->
-    <div id="trainerAuthModal" class="inlaid-modal-overlay" style="display: none; position: fixed; inset: 0; background: rgba(0, 0, 0, 0.65); z-index: 99999; align-items: center; justify-content: center; padding: 16px; box-sizing: border-box; backdrop-filter: blur(4px);">
-        <div class="inlaid-modal-card" style="background: #ffffff; border-radius: 16px; box-shadow: 0 16px 48px rgba(71, 43, 16, 0.28); border-top: 5px solid var(--brand-blue); border: 2px solid var(--crust-med); padding: 1.5rem 2rem 1.6rem 2rem; max-width: 480px; width: 100%; text-align: center; box-sizing: border-box; animation: fadeIn 0.25s ease-out;">
+    <div id="trainerAuthModal" class="inlaid-modal-overlay"
+        style="display: none; position: fixed; inset: 0; background: rgba(0, 0, 0, 0.65); z-index: 99999; align-items: center; justify-content: center; padding: 16px; box-sizing: border-box; backdrop-filter: blur(4px);">
+        <div class="inlaid-modal-card"
+            style="background: #ffffff; border-radius: 16px; box-shadow: 0 16px 48px rgba(71, 43, 16, 0.28); border-top: 5px solid var(--brand-blue); border: 2px solid var(--crust-med); padding: 1.5rem 2rem 1.6rem 2rem; max-width: 480px; width: 100%; text-align: center; box-sizing: border-box; animation: fadeIn 0.25s ease-out;">
             <div class="modal-icon-wrap" style="text-align: center; margin-bottom: 0.5rem;">
-                <img src="https://teamwow-assets.pages.dev/image/custom-emojis/manager_lock.png" alt="Lock" style="height: 48px; object-fit: contain;">
+                <img src="https://teamwow-assets.pages.dev/image/custom-emojis/manager_lock.png" alt="Lock"
+                    style="height: 48px; object-fit: contain;">
             </div>
-            <h2 class="modal-title" style="margin: 0 0 0.35rem 0; font-family: 'PizzaPress', 'Header1', sans-serif; font-size: 1.55rem; color: var(--dark-blue); text-transform: uppercase;">Trainer Authorization</h2>
-            <div class="modal-subtitle" style="font-family: 'Subhead2', sans-serif; font-size: 0.92rem; color: var(--crust-deep); margin: 0 0 1rem 0; line-height: 1.35;">
+            <h2 class="modal-title"
+                style="margin: 0 0 0.35rem 0; font-family: 'PizzaPress', 'Header1', sans-serif; font-size: 1.55rem; color: var(--dark-blue); text-transform: uppercase;">
+                Trainer Authorization</h2>
+            <div class="modal-subtitle"
+                style="font-family: 'Subhead2', sans-serif; font-size: 0.92rem; color: var(--crust-deep); margin: 0 0 1rem 0; line-height: 1.35;">
                 Your store trainer or manager must enter their 4-digit PIN to authorize and unlock Day 1.
             </div>
 
-            <div style="background: rgba(0, 144, 226, 0.08); border-left: 4px solid var(--brand-blue); border-radius: 6px; padding: 10px 14px; margin-bottom: 14px; text-align: left;">
-                <div style="font-family: 'Subhead1', sans-serif; color: var(--dark-blue); font-size: 0.92rem; text-transform: uppercase;">Module 1: Orientation &amp; Culture</div>
-                <div style="font-size: 0.84rem; color: var(--crust-deep); margin-top: 2px;" id="trainer-modal-trainee-info">Store Authorization Required</div>
+            <div
+                style="background: rgba(0, 144, 226, 0.08); border-left: 4px solid var(--brand-blue); border-radius: 6px; padding: 10px 14px; margin-bottom: 14px; text-align: left;">
+                <div
+                    style="font-family: 'Subhead1', sans-serif; color: var(--dark-blue); font-size: 0.92rem; text-transform: uppercase;">
+                    Module 1: Orientation &amp; Culture</div>
+                <div style="font-size: 0.84rem; color: var(--crust-deep); margin-top: 2px;"
+                    id="trainer-modal-trainee-info">Store Authorization Required</div>
             </div>
 
             <div class="form-group" style="margin-bottom: 1rem; text-align: left;">
-                <label class="form-label" style="font-family: 'Subhead2', sans-serif; font-size: 0.84rem; color: var(--crust-deep); text-transform: uppercase; display: block; margin-bottom: 4px;">Trainer 4-Digit PIN</label>
+                <label class="form-label"
+                    style="font-family: 'Subhead2', sans-serif; font-size: 0.84rem; color: var(--crust-deep); text-transform: uppercase; display: block; margin-bottom: 4px;">Trainer
+                    4-Digit PIN</label>
                 <input type="password" id="trainer-pin-input" class="form-input" placeholder="••••" maxlength="6"
                     style="width: 100%; box-sizing: border-box; border: 2px solid var(--crust-med); border-radius: 8px; padding: 9px 12px; font-size: 1.4rem; letter-spacing: 6px; text-align: center; font-family: monospace;"
                     onkeyup="if(event.key==='Enter') submitTrainerPin()">
-                <div id="trainer-modal-error" style="color: var(--brand-red); font-family: 'Subhead1', sans-serif; font-size: 0.92rem; margin-top: 8px; display: none;">
+                <div id="trainer-modal-error"
+                    style="color: var(--brand-red); font-family: 'Subhead1', sans-serif; font-size: 0.92rem; margin-top: 8px; display: none;">
                     ❌ Incorrect PIN. Access Denied.
                 </div>
-                <div id="trainer-modal-success" style="color: #0077bd; font-family: 'Subhead1', sans-serif; font-size: 0.92rem; margin-top: 8px; display: none;">
+                <div id="trainer-modal-success"
+                    style="color: #0077bd; font-family: 'Subhead1', sans-serif; font-size: 0.92rem; margin-top: 8px; display: none;">
                     ✓ Authorized! Unlocking Module 1...
                 </div>
             </div>
@@ -843,7 +916,7 @@
                         enableNextButton();
                         const caption = document.getElementById('video-caption');
                         if (caption) {
-                            caption.innerText = "✅ Completed! You may review this video freely.";
+                            caption.innerHTML = `<img src="https://teamwow-assets.pages.dev/image/custom-emojis/check_badge_blue.png" alt="Complete" style="width: 15px; height: 15px; vertical-align: -2px; margin-right: 4px;">Completed! You may review this video freely.`;
                             caption.style.color = "var(--brand-blue)";
                         }
                     }
@@ -960,7 +1033,7 @@
         checkTrainerAuthorization();
 
         // --- VIMEO PLAYER & ANTI-SCRUBBING ENGINE ---
-        const vimeoVideoId = 1222450270; 
+        const vimeoVideoId = 1222450270;
         const vimeoHash = '62c7eeb0e5';
         let maxTimeWatched = 0;
         let isEnforcingHold = false;
@@ -1097,28 +1170,28 @@
 
             player.ready().then(() => {
                 try {
-                    player.setVolume(1).catch(() => {});
-                } catch(e) {}
+                    player.setVolume(1).catch(() => { });
+                } catch (e) { }
                 hideStreamLoader();
             }).catch(err => {
                 console.warn("Vimeo ready warning:", err);
                 hideStreamLoader();
             });
 
-            player.on('play', function() {
+            player.on('play', function () {
                 hideStreamLoader();
                 const endedOverlay = document.getElementById('video-ended-overlay');
                 if (endedOverlay) endedOverlay.classList.remove('active');
             });
             player.on('playing', hideStreamLoader);
 
-            player.on('timeupdate', function(data) {
+            player.on('timeupdate', function (data) {
                 if (data && data.seconds > 0) {
                     hideStreamLoader();
                 }
 
                 if (isEnforcingHold) return;
-                
+
                 if (isAdmin || videoWatched || isMod1Done) {
                     maxTimeWatched = Math.max(maxTimeWatched, data.seconds);
                     return;
@@ -1131,26 +1204,26 @@
                 }
             });
 
-            player.on('seeking', function(data) {
+            player.on('seeking', function (data) {
                 enforceAntiScrub(data.seconds);
             });
 
-            player.on('seeked', function(data) {
+            player.on('seeked', function (data) {
                 enforceAntiScrub(data.seconds);
             });
 
-            player.on('ended', function() {
+            player.on('ended', function () {
                 videoWatched = true;
                 enableNextButton();
 
                 // Exit fullscreen automatically so learners return cleanly to the classroom card
                 try {
                     if (document.fullscreenElement && document.exitFullscreen) {
-                        document.exitFullscreen().catch(() => {});
+                        document.exitFullscreen().catch(() => { });
                     } else if (document.webkitFullscreenElement && document.webkitExitFullscreen) {
                         document.webkitExitFullscreen();
                     }
-                } catch (_) {}
+                } catch (_) { }
 
                 // Show full-frame completion overlay to completely block Vimeo's recommended video links
                 const endedOverlay = document.getElementById('video-ended-overlay');
@@ -1158,7 +1231,7 @@
 
                 const caption = document.getElementById('video-caption');
                 if (caption) {
-                    caption.innerText = "✅ Video Complete! Tap 'Next Step' to begin the Knowledge Check.";
+                    caption.innerHTML = `<img src="https://teamwow-assets.pages.dev/image/custom-emojis/check_badge_blue.png" alt="Complete" style="width: 15px; height: 15px; vertical-align: -2px; margin-right: 4px;">Video Complete! Tap 'Next Step' to begin the Knowledge Check.`;
                     caption.style.color = "var(--brand-blue)";
                 }
 
@@ -1171,7 +1244,7 @@
             const endedOverlay = document.getElementById('video-ended-overlay');
             if (endedOverlay) endedOverlay.classList.remove('active');
             if (player) {
-                player.setCurrentTime(0).then(() => player.play()).catch(() => {});
+                player.setCurrentTime(0).then(() => player.play()).catch(() => { });
             }
         }
 
@@ -1194,7 +1267,7 @@
             totalAttempts++;
             const block = document.getElementById('q' + questionNumber + '-block');
             block.querySelectorAll('.quiz-option').forEach(el => el.classList.remove('selected', 'incorrect'));
-            
+
             const feedback = document.getElementById('quiz-feedback');
             const selectedText = element.innerText.trim();
 
@@ -1232,7 +1305,7 @@
                 if (currentStep === 1 && !videoWatched) return;
                 if (currentStep === 2 && !quizPassed) return;
             }
-            if (player && typeof player.pause === 'function') player.pause().catch(() => {});
+            if (player && typeof player.pause === 'function') player.pause().catch(() => { });
             currentStep = stepNum;
             updateStepView();
         }
@@ -1247,7 +1320,7 @@
                 }
             }
 
-            if (player && typeof player.pause === 'function') player.pause().catch(() => {});
+            if (player && typeof player.pause === 'function') player.pause().catch(() => { });
             currentStep += direction;
             updateStepView();
         }
@@ -1285,14 +1358,14 @@
                 btnNext.classList.remove('hidden');
                 btnFinish.classList.add('hidden');
                 if (!videoWatched && !isAdmin) disableNextButton(); else enableNextButton();
-            } 
+            }
             else if (currentStep === 2) {
                 document.getElementById('content-quiz').classList.remove('hidden');
                 btnBack.classList.remove('hidden');
                 btnNext.classList.remove('hidden');
                 btnFinish.classList.add('hidden');
                 if (!quizPassed && !isAdmin) disableNextButton(); else enableNextButton();
-            } 
+            }
             else if (currentStep === 3) {
                 document.getElementById('content-prompt').classList.remove('hidden');
                 btnBack.classList.remove('hidden');
@@ -1358,8 +1431,8 @@
             try {
                 const answersStr = encodeURIComponent(JSON.stringify(userAnswers));
                 const url = `${APPS_SCRIPT_URL}?action=update&market=${encodeURIComponent(currentMarket)}&id=${encodeURIComponent(currentUserId)}&module=${encodeURIComponent('Day 1 Mod 1')}&timeSpent=${timeSpent}&answers=${answersStr}&status=${encodeURIComponent(status)}&score=${score}&grade=${grade}&mistakes=${mistakesCount}`;
-                fetch(url, { method: 'GET', credentials: 'omit' }).catch(() => {});
-            } catch (_) {}
+                fetch(url, { method: 'GET', credentials: 'omit' }).catch(() => { });
+            } catch (_) { }
 
             return false;
         }
@@ -1388,7 +1461,7 @@
         }
 
         // --- DEV / TEST OVERRIDE ---
-        window.unlockAll = function() {
+        window.unlockAll = function () {
             videoWatched = true;
             quizPassed = true;
             enableNextButton();
@@ -1400,4 +1473,5 @@
         hydrateLearnerStateFromD1();
     </script>
 </body>
+
 </html>

@@ -1,21 +1,23 @@
 <!DOCTYPE html>
 <html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Module 4: Order Entry Practice (Stage 0)</title>
-  
-<!-- MASTER BRAND CDN & LOCAL FOUNDATIONS -->
-<link rel="icon" type="image/png" href="../image/tile_blue.png">
-<link rel="stylesheet" href="https://teamwow-assets.pages.dev/brand_master.css">
-<link rel="stylesheet" href="Globals/LMS_Master_hitboxes.css">
-    <link rel="stylesheet" href="Globals/pos_simulator.css?v=1.1">
-<script src="Globals/lms_feedback.js"></script>
-<script src="Globals/pos_stage_switcher.js" defer></script>
 
-<!-- Unified POS Workstation CSS loaded via Globals/pos_simulator.css -->
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Module 4: Order Entry Practice (Stage 0)</title>
+
+    <!-- MASTER BRAND CDN & LOCAL FOUNDATIONS -->
+    <link rel="icon" type="image/png" href="../image/tile_blue.png">
+    <link rel="stylesheet" href="https://teamwow-assets.pages.dev/brand_master.css">
+    <link rel="stylesheet" href="Globals/LMS_Master_hitboxes.css">
+    <link rel="stylesheet" href="Globals/pos_simulator.css?v=1.9">
+    <script src="Globals/lms_feedback.js"></script>
+    <script src="Globals/pos_stage_switcher.js" defer></script>
+
+    <!-- Unified POS Workstation CSS loaded via Globals/pos_simulator.css -->
 
 </head>
+
 <body>
     <!-- Mobile Blocker -->
     <div id="mobile-blocker">
@@ -30,8 +32,8 @@
                 <a href="/wow_way_day1"
                     onclick="if(window.parent&&window.parent!==window){window.parent.location.hash='';return false;}"
                     class="logo-link" title="Back to Day 1">
-                    <img src="https://teamwow-assets.pages.dev/New_Logo_v2.png"
-                        onerror="this.src='../New_Logo_v2.png'" alt="Team Wow Logo" class="header-logo">
+                    <img src="https://teamwow-assets.pages.dev/New_Logo_v2.png" onerror="this.src='../New_Logo_v2.png'"
+                        alt="Team Wow Logo" class="header-logo">
                 </a>
                 <div class="header-titles">
                     <h1>MODULE 4: ORDER ENTRY PRACTICE</h1>
@@ -58,7 +60,7 @@
     <!-- Main Classroom Workstation Wrapper -->
     <main class="pos-workstation-main">
         <div id="simulator-wrapper" class="pos-workstation-card">
-            
+
             <!-- LEFT: Instructions Panel -->
             <div id="instruction-panel">
                 <div class="pos-step-header">
@@ -88,7 +90,8 @@
                 </div>
 
                 <div id="error-message" class="error-msg" style="display: none; align-items: center; gap: 8px; ">
-                    <img src="https://teamwow-assets.pages.dev/image/custom-emojis/no.png" alt="Incorrect" style="width: 22px; height: 22px; object-fit: contain; flex-shrink: 0;">
+                    <img src="https://teamwow-assets.pages.dev/image/custom-emojis/no.png" alt="Incorrect"
+                        style="width: 22px; height: 22px; object-fit: contain; flex-shrink: 0;">
                     <span id="error-message-text">Incorrect Click. Try again.</span>
                 </div>
 
@@ -96,7 +99,8 @@
                 <div class="pos-dock-strip">
                     <button class="pos-btn-back" onclick="goBack()">
                         <svg width="15" height="15" viewBox="0 0 24 24" aria-hidden="true">
-                            <path d="M19 12H5M11 6l-6 6 6 6" stroke="currentColor" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+                            <path d="M19 12H5M11 6l-6 6 6 6" stroke="currentColor" stroke-width="2.4" fill="none"
+                                stroke-linecap="round" stroke-linejoin="round" />
                         </svg>
                         <span>Back</span>
                     </button>
@@ -106,12 +110,13 @@
                         </span>
                         <div class="pos-action-text-col">
                             <span class="pos-action-eyebrow">YOUR MOVE</span>
-                            <span class="pos-action-instruction" id="pos-action-instruction">Listen to the audio message, then click anywhere on the POS screen to begin.</span>
+                            <span class="pos-action-instruction" id="pos-action-instruction">Listen to the audio
+                                message, then click anywhere on the POS screen to begin.</span>
                         </div>
                     </div>
                 </div>
             </div>
-          
+
             <!-- RIGHT: POS Screen & Hitboxes -->
             <div id="pos-container">
                 <div id="hitbox-wrapper">
@@ -119,13 +124,19 @@
                     <!-- HITBOXES WILL BE INJECTED HERE BY JAVASCRIPT -->
 
                     <!-- STORE WI-FI RELOAD SCREEN OVERLAY -->
-                    <div id="reload-screen-overlay" style="display: none; position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: rgba(10, 25, 47, 0.94); z-index: 999; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 24px; box-sizing: border-box;">
+                    <div id="reload-screen-overlay"
+                        style="display: none; position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: rgba(10, 25, 47, 0.94); z-index: 999; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 24px; box-sizing: border-box;">
                         <div style="font-size: 2.8rem; margin-bottom: 10px;">📶</div>
-                        <div style="font-family: 'OneDotCd-Bold', sans-serif; font-size: 1.35rem; color: #fefaf6; margin-bottom: 6px; text-transform: uppercase; letter-spacing: 0.5px;">Store Connection Hiccup</div>
-                        <p style="font-family: 'OneDotCd', sans-serif; font-size: 1.05rem; color: #ccd6f6; margin: 0 0 20px 0; max-width: 420px; line-height: 1.4;">
+                        <div
+                            style="font-family: 'OneDotCd-Bold', sans-serif; font-size: 1.35rem; color: #fefaf6; margin-bottom: 6px; text-transform: uppercase; letter-spacing: 0.5px;">
+                            Store Connection Hiccup</div>
+                        <p
+                            style="font-family: 'OneDotCd', sans-serif; font-size: 1.05rem; color: #ccd6f6; margin: 0 0 20px 0; max-width: 420px; line-height: 1.4;">
                             The POS screen image paused while downloading over store Wi-Fi. Hitboxes are safely locked.
                         </p>
-                        <button id="reload-screen-btn" class="btn" style="background-color: #0090e2; color: #fff; border: 2px solid #fff; padding: 10px 24px; border-radius: 50px; font-family: 'OneDotCd-Bold', sans-serif; font-size: 1.05rem; cursor: pointer; box-shadow: 0 4px 15px rgba(0,144,226,0.4);" onclick="retryLoadPosImage()">
+                        <button id="reload-screen-btn" class="btn"
+                            style="background-color: #0090e2; color: #fff; border: 2px solid #fff; padding: 10px 24px; border-radius: 50px; font-family: 'OneDotCd-Bold', sans-serif; font-size: 1.05rem; cursor: pointer; box-shadow: 0 4px 15px rgba(0,144,226,0.4);"
+                            onclick="retryLoadPosImage()">
                             🔄 Tap to Reload Screen
                         </button>
                     </div>
@@ -246,11 +257,13 @@
                 title: "Customer Verification",
                 desc: "Every order begins by verifying the customer's information.",
                 ticket: [
-                    { type: "customer", title: "CUSTOMER DETAILS", items: [
-                        { label: "Phone", value: "(000) 000-0000" },
-                        { label: "Name", value: "Training" },
-                        { label: "Address", value: "4550 Eldorado Pkwy, McKinney, TX 75070" }
-                    ]}
+                    {
+                        type: "customer", title: "CUSTOMER DETAILS", items: [
+                            { label: "Phone", value: "(000) 000-0000" },
+                            { label: "Name", value: "Training" },
+                            { label: "Address", value: "4550 Eldorado Pkwy, McKinney, TX 75070" }
+                        ]
+                    }
                 ],
                 action: "Click the 'Customer Address' tab on the right."
             },
@@ -262,11 +275,13 @@
                 title: "Data Input Entry",
                 desc: "This is the Customer Address screen.",
                 ticket: [
-                    { type: "customer", title: "CUSTOMER DETAILS", items: [
-                        { label: "Phone", value: "(000) 000-0000" },
-                        { label: "Name", value: "Training" },
-                        { label: "Address", value: "4550 Eldorado Pkwy, McKinney, TX 75070" }
-                    ]}
+                    {
+                        type: "customer", title: "CUSTOMER DETAILS", items: [
+                            { label: "Phone", value: "(000) 000-0000" },
+                            { label: "Name", value: "Training" },
+                            { label: "Address", value: "4550 Eldorado Pkwy, McKinney, TX 75070" }
+                        ]
+                    }
                 ],
                 action: "Click the 'Phone #' field to begin entering the customer's information."
             },
@@ -278,11 +293,13 @@
                 title: "Warning System Flag",
                 desc: "The customer's information pops up, but notice the incorrect address and the warning indicators at the bottom and right of the screen.",
                 ticket: [
-                    { type: "customer", title: "CUSTOMER DETAILS", items: [
-                        { label: "Phone", value: "(000) 000-0000" },
-                        { label: "Name", value: "Training" },
-                        { label: "Address", value: "4550 Eldorado Pkwy, McKinney, TX 75070" }
-                    ]}
+                    {
+                        type: "customer", title: "CUSTOMER DETAILS", items: [
+                            { label: "Phone", value: "(000) 000-0000" },
+                            { label: "Name", value: "Training" },
+                            { label: "Address", value: "4550 Eldorado Pkwy, McKinney, TX 75070" }
+                        ]
+                    }
                 ],
                 action: "Click the address section to populate the safe address."
             },
@@ -294,11 +311,13 @@
                 title: "Customer Loyalty Verification",
                 desc: "The address is now marked as safe. However, there is a warning that the Rewards status is missing.",
                 ticket: [
-                    { type: "customer", title: "CUSTOMER DETAILS", items: [
-                        { label: "Phone", value: "(000) 000-0000" },
-                        { label: "Name", value: "Training" },
-                        { label: "Address", value: "4550 Eldorado Pkwy, McKinney, TX 75070" }
-                    ]}
+                    {
+                        type: "customer", title: "CUSTOMER DETAILS", items: [
+                            { label: "Phone", value: "(000) 000-0000" },
+                            { label: "Name", value: "Training" },
+                            { label: "Address", value: "4550 Eldorado Pkwy, McKinney, TX 75070" }
+                        ]
+                    }
                 ],
                 action: "Click the 'Rewards Status' button."
             },
@@ -310,11 +329,13 @@
                 title: "Closing Dialog Checks",
                 desc: "Click <strong>OK</strong> to search for accounts listed under the current phone number. Click <strong>Not a Rewards Customer</strong> if no results are found.",
                 ticket: [
-                    { type: "customer", title: "CUSTOMER DETAILS", items: [
-                        { label: "Phone", value: "(000) 000-0000" },
-                        { label: "Name", value: "Training" },
-                        { label: "Address", value: "4550 Eldorado Pkwy, McKinney, TX 75070" }
-                    ]}
+                    {
+                        type: "customer", title: "CUSTOMER DETAILS", items: [
+                            { label: "Phone", value: "(000) 000-0000" },
+                            { label: "Name", value: "Training" },
+                            { label: "Address", value: "4550 Eldorado Pkwy, McKinney, TX 75070" }
+                        ]
+                    }
                 ],
                 action: "Click <strong>OK</strong> or <strong>Not a Rewards Customer</strong> to continue."
             },
@@ -326,11 +347,13 @@
                 title: "Verified Customer Record",
                 desc: "The address section is now completely correct and verified.",
                 ticket: [
-                    { type: "customer", title: "CUSTOMER DETAILS", items: [
-                        { label: "Phone", value: "(000) 000-0000" },
-                        { label: "Name", value: "Training" },
-                        { label: "Address", value: "4550 Eldorado Pkwy, McKinney, TX 75070" }
-                    ]}
+                    {
+                        type: "customer", title: "CUSTOMER DETAILS", items: [
+                            { label: "Phone", value: "(000) 000-0000" },
+                            { label: "Name", value: "Training" },
+                            { label: "Address", value: "4550 Eldorado Pkwy, McKinney, TX 75070" }
+                        ]
+                    }
                 ],
                 action: "Click the 'Greetings/Specials' tab on the right to return to the main menu."
             },
@@ -342,9 +365,11 @@
                 title: "Service Routing Method",
                 desc: "Now we need to choose the service method for this order.",
                 ticket: [
-                    { type: "service", title: "SERVICE METHOD", items: [
-                        { label: "Type", value: "Delivery" }
-                    ]}
+                    {
+                        type: "service", title: "SERVICE METHOD", items: [
+                            { label: "Type", value: "Delivery" }
+                        ]
+                    }
                 ],
                 action: "Click the 'Delivery' button."
             },
@@ -356,9 +381,11 @@
                 title: "Service Status Complete",
                 desc: "Delivery is now selected. Notice that both arrows on the right are now green, meaning we are ready to proceed.",
                 ticket: [
-                    { type: "service", title: "SERVICE METHOD", items: [
-                        { label: "Type", value: "Delivery" }
-                    ]}
+                    {
+                        type: "service", title: "SERVICE METHOD", items: [
+                            { label: "Type", value: "Delivery" }
+                        ]
+                    }
                 ],
                 action: "Click the 'Pizzas' tab."
             },
@@ -418,7 +445,7 @@
                 title: "Segmented Builds",
                 desc: "This is the Half and Half page.",
                 ticket: [
-                    { type: "order", title: "ORDER ITEMS", items: ["14\" Hand-Tossed — Pepperoni"] }
+                    { type: "order", title: "ORDER ITEMS", items: ["14\" Hand-Tossed — Half Pepperoni / Half Sausage"] }
                 ],
                 action: "Click the 'Specialty' tab."
             },
@@ -430,7 +457,7 @@
                 title: "Preset Specialty Recipes",
                 desc: "This is the Specialty pizzas page.",
                 ticket: [
-                    { type: "order", title: "ORDER ITEMS", items: ["14\" Hand-Tossed — Pepperoni"] }
+                    { type: "order", title: "ORDER ITEMS", items: ["14\" Hand-Tossed — Half Pepperoni / Half Sausage"] }
                 ],
                 action: "Click the 'Cooking Instructions' tab."
             },
@@ -442,7 +469,7 @@
                 title: "Cook-Style Parameters",
                 desc: "This is the Cooking Instructions page, where you can specify well-done, light bake, etc.",
                 ticket: [
-                    { type: "order", title: "ORDER ITEMS", items: ["14\" Hand-Tossed — Pepperoni"] }
+                    { type: "order", title: "ORDER ITEMS", items: ["14\" Hand-Tossed — Half Pepperoni / Half Sausage"] }
                 ],
                 action: "Click the 'Everything Else' tab on the right to leave the pizza builder."
             },
@@ -454,7 +481,7 @@
                 title: "Non-Pizza Categories",
                 desc: "This is the 'Everything Else' tab. This is where you will find Breads, Desserts, Wings, Drinks, and other non-pizza items.",
                 ticket: [
-                    { type: "order", title: "ORDER ITEMS", items: ["14\" Hand-Tossed — Pepperoni"] }
+                    { type: "order", title: "ORDER ITEMS", items: ["14\" Hand-Tossed — Half Pepperoni / Half Sausage"] }
                 ],
                 action: "Click the 'Coupons' tab on the right."
             },
@@ -466,7 +493,7 @@
                 title: "Promotion Engine",
                 desc: "This is the Coupons tab. You can select coupons from the list or use the 'Find Coupon by Code' button at the top.",
                 ticket: [
-                    { type: "order", title: "ORDER ITEMS", items: ["14\" Hand-Tossed — Pepperoni"] }
+                    { type: "order", title: "ORDER ITEMS", items: ["14\" Hand-Tossed — Half Pepperoni / Half Sausage"] }
                 ],
                 action: "Click the 'Payments' tab on the right to proceed."
             },
@@ -478,9 +505,11 @@
                 title: "Checking Out",
                 desc: "This is the Payments screen. Here you will see the final total and select the payment method.",
                 ticket: [
-                    { type: "payment", title: "PAYMENT METHOD", items: [
-                        { label: "Method", value: "Cash (Later)" }
-                    ]}
+                    {
+                        type: "payment", title: "PAYMENT METHOD", items: [
+                            { label: "Method", value: "Cash (Later)" }
+                        ]
+                    }
                 ],
                 action: "Click the 'Cash (Later)' button since this is a delivery order."
             },
@@ -492,9 +521,11 @@
                 title: "Order Review Confirmation",
                 desc: "Payment method selected.",
                 ticket: [
-                    { type: "payment", title: "PAYMENT METHOD", items: [
-                        { label: "Method", value: "Cash (Later)" }
-                    ]}
+                    {
+                        type: "payment", title: "PAYMENT METHOD", items: [
+                            { label: "Method", value: "Cash (Later)" }
+                        ]
+                    }
                 ],
                 action: "Click the 'Finish' tab on the bottom right."
             },
@@ -506,20 +537,28 @@
                 title: "Order Completed Review",
                 desc: "Order Complete. Review all customer, service, item, and payment details before returning to dispatch.",
                 ticket: [
-                    { type: "customer", title: "CUSTOMER DETAILS", items: [
-                        { label: "Phone", value: "(000) 000-0000" },
-                        { label: "Name", value: "Training" },
-                        { label: "Address", value: "4550 Eldorado Pkwy, McKinney, TX 75070" }
-                    ]},
-                    { type: "service", title: "SERVICE METHOD", items: [
-                        { label: "Type", value: "Delivery" }
-                    ]},
-                    { type: "order", title: "ORDER ITEMS", items: [
-                        "14\" Hand-Tossed — Pepperoni"
-                    ]},
-                    { type: "payment", title: "PAYMENT METHOD", items: [
-                        { label: "Method", value: "Cash (Later)" }
-                    ]}
+                    {
+                        type: "customer", title: "CUSTOMER DETAILS", items: [
+                            { label: "Phone", value: "(000) 000-0000" },
+                            { label: "Name", value: "Training" },
+                            { label: "Address", value: "4550 Eldorado Pkwy, McKinney, TX 75070" }
+                        ]
+                    },
+                    {
+                        type: "service", title: "SERVICE METHOD", items: [
+                            { label: "Type", value: "Delivery" }
+                        ]
+                    },
+                    {
+                        type: "order", title: "ORDER ITEMS", items: [
+                            "14\" Hand-Tossed — Half Pepperoni / Half Sausage"
+                        ]
+                    },
+                    {
+                        type: "payment", title: "PAYMENT METHOD", items: [
+                            { label: "Method", value: "Cash (Later)" }
+                        ]
+                    }
                 ],
                 action: "Click 'Accept' to return to the main screen."
             },
@@ -600,8 +639,8 @@
                 headers: { 'Content-Type': 'text/plain;charset=utf-8' },
                 body: JSON.stringify(payload)
             })
-            .then(() => console.log("Error report sent successfully."))
-            .catch(err => console.error("Could not send error report:", err));
+                .then(() => console.log("Error report sent successfully."))
+                .catch(err => console.error("Could not send error report:", err));
         }
 
         window.onerror = function (message, source, lineno, colno, error) {
@@ -646,7 +685,7 @@
         }
 
         // Global advanceStep function capable of parsing any argument structure
-        window.advanceStep = function(target, event) {
+        window.advanceStep = function (target, event) {
             if (currentStep >= sequence.length || !sequence[currentStep]) return;
 
             const now = Date.now();
@@ -677,9 +716,9 @@
             // If the clicked ID matches any active hitbox for the current step
             if (activeHitboxIds.includes(clickedId)) {
                 lastAdvanceStepTime = Date.now();
-                errorMsg.style.display = 'none'; 
-                currentStep++; 
-                loadStep(currentStep); 
+                errorMsg.style.display = 'none';
+                currentStep++;
+                loadStep(currentStep);
             }
         };
 
@@ -857,19 +896,19 @@
                 }
             });
 
-            audioPlayer.onended = function() {
+            audioPlayer.onended = function () {
                 markTrackComplete(index);
             };
 
             // Backup 1: timeupdate threshold in case ended event drops near end of track
-            audioPlayer.ontimeupdate = function() {
+            audioPlayer.ontimeupdate = function () {
                 if (audioPlayer.duration > 0 && audioPlayer.currentTime >= (audioPlayer.duration - 0.35)) {
                     markTrackComplete(index);
                 }
             };
 
             // Backup 2: onerror fallback if audio file cannot be loaded or decoded
-            audioPlayer.onerror = function() {
+            audioPlayer.onerror = function () {
                 console.error("Audio playback error on track:", targetTrack.file);
                 reportErrorToDeveloper('Audio Playback Failure', `File failed to play: ${targetTrack.file}`);
                 markTrackComplete(index);
@@ -905,8 +944,10 @@
             let clean = rawText.replace(/^👉\s*/, '').replace(/^Action:\s*/i, '').trim();
             // Convert bold/strong tags to token
             clean = clean.replace(/<strong[^>]*>(.*?)<\/strong>/gi, '<KEYCHIP>$1</KEYCHIP>');
-            // Convert single quotes to token
+            // Convert single quotes to token (protect contractions/possessives like today's / Today's first)
+            clean = clean.replace(/([A-Za-z])'([A-Za-z])/g, '$1&#39;$2');
             clean = clean.replace(/'([^']+)'/g, '<KEYCHIP>$1</KEYCHIP>');
+            clean = clean.replace(/&#39;/g, "'");
             // Convert double quotes to token
             clean = clean.replace(/"([^"]+)"/g, '<KEYCHIP>$1</KEYCHIP>');
             // Convert brackets to token
@@ -928,9 +969,9 @@
             if (Array.isArray(ticketData)) {
                 let out = '';
                 ticketData.forEach(sec => {
-                    let iconSrc = 'https://teamwow-assets.pages.dev/image/custom-emojis/cust-detail.png';
+                    let iconSrc = 'https://teamwow-assets.pages.dev/image/custom-emojis/custinfov3.png';
                     if (sec.type === 'order') iconSrc = 'https://teamwow-assets.pages.dev/image/custom-emojis/dominos_box_3d.png';
-                    if (sec.type === 'payment') iconSrc = 'https://teamwow-assets.pages.dev/image/custom-emojis/payment.png';
+                    if (sec.type === 'payment') iconSrc = 'https://teamwow-assets.pages.dev/image/custom-emojis/paymentv3.png';
                     if (sec.type === 'service') iconSrc = 'https://teamwow-assets.pages.dev/image/custom-emojis/cartop_3d_right.png';
 
                     out += `<div class="pos-card-ticket" style="margin-bottom: 10px;">
@@ -1001,7 +1042,7 @@
                 }
 
                 // Format bullet items (with styled separator between pizza size/crust and toppings)
-                let formattedBody = bodyContent.replace(/(?:<span[^>]*>[•*]<\/span>|•)\s*([\s\S]*?)(?=(?:<span[^>]*>[•*]<\/span>|•|<br\s*\/?>|$))/gi, function(_, text) {
+                let formattedBody = bodyContent.replace(/(?:<span[^>]*>[•*]<\/span>|•)\s*([\s\S]*?)(?=(?:<span[^>]*>[•*]<\/span>|•|<br\s*\/?>|$))/gi, function (_, text) {
                     let itemText = text.replace(/<br\s*\/?>\s*$/i, '').trim();
                     itemText = itemText.replace(/<span[^>]*>(\[[^\]]+\])<\/span>/gi, '<span class="pos-item-modifier">$1</span>');
                     if (itemText.includes('[') && !itemText.includes('pos-item-modifier')) {
@@ -1015,7 +1056,7 @@
                 });
 
                 // Format key-value pairs
-                formattedBody = formattedBody.replace(/<strong>(Phone|Name|Type|Method|Address):<\/strong>\s*([^<]+)/gi, function(_, label, val) {
+                formattedBody = formattedBody.replace(/<strong>(Phone|Name|Type|Method|Address):<\/strong>\s*([^<]+)/gi, function (_, label, val) {
                     return `<div class="pos-ticket-data-row"><span class="pos-ticket-label">${label.toUpperCase()}:</span> <span class="pos-ticket-value">${val.trim()}</span></div>`;
                 });
 
@@ -1130,7 +1171,7 @@
                 }
             }
 
-                        // Clean DOM Action extraction and empty tags purge
+            // Clean DOM Action extraction and empty tags purge
             let actionText = stepData.action || '';
             if (!actionText && temp) {
                 const actionRegex = /(?:<br\s*\/?>)*\s*(?:👉\s*)?(?:<strong>\s*)?Action:\s*(?:<\/strong>\s*)?([\s\S]*)$/i;
@@ -1175,7 +1216,7 @@
                                     <span class="pos-guidance-label">STEP GUIDANCE</span>
                                 </div>
                                 <div class="pos-guidance-body">
-                                    ${narrative}
+                                    ${narrative.replace(/^(<p[^>]*>)?\s*(?:💡\s*)?(?:<(?:strong|b)[^>]*>\s*)?(?:💡\s*)?Hint:\s*(?:<\/(?:strong|b)>\s*)?/i, (_, pTag) => pTag || '')}
                                 </div>
                             </div>
                         `;
@@ -1205,7 +1246,7 @@
             });
 
             // Tracks incorrect clicks on the background image
-            posImage.addEventListener('click', function() {
+            posImage.addEventListener('click', function () {
                 if (currentStep >= sequence.length) return;
                 const stepData = sequence[currentStep];
                 if (stepData && stepData.audio && (stepData.audio.requireAllPlayed || (stepData.audio.tracks && stepData.audio.tracks.length > 1))) {
@@ -1250,7 +1291,7 @@
             const curM4 = parseInt(localStorage.getItem('tw_' + id + '_mod4_seconds') || '0', 10);
             const totalAccum = curM4 + timeSpent;
             localStorage.setItem('tw_' + id + '_mod4_seconds', totalAccum);
-            
+
             // Save that Stage 0 is complete and Stage 1 is up next
             const answers = {
                 "currentStage": 1, // <--- Stage 1 is next!
@@ -1274,10 +1315,10 @@
                     answers: answers
                 }),
                 keepalive: true
-            }).catch(() => {});
+            }).catch(() => { });
 
             const url = `${AUTH_SCRIPT_URL}?action=update&market=${market}&id=${id}&module=${encodeURIComponent(moduleName)}&timeSpent=${totalAccum}&answers=${answersStr}&status=${status}`;
-            fetch(url, { method: 'GET', credentials: 'omit', keepalive: true }).catch(() => {});
+            fetch(url, { method: 'GET', credentials: 'omit', keepalive: true }).catch(() => { });
         }
 
         let imageRetryTimer = null;
@@ -1333,19 +1374,19 @@
             document.querySelectorAll('.hitbox').forEach(hb => {
                 hb.style.display = 'none';
             });
-            
+
             const activeHitboxIds = getActiveHitboxIds(stepData);
             if (activeHitboxIds.length > 0) {
                 activeHitboxIds.forEach(hbId => {
                     const activeHb = document.getElementById(hbId);
                     if (activeHb) {
                         activeHb.style.display = 'block';
-                        
+
                         // Dynamically determine if hitbox is near top of screen (<20% or top band element) -> come from below
                         const topHitboxIds = [
-                            'hb-order-entry', 'hb-pink-clock', 'hb-quantity-down', 'hb-quantity-up', 
-                            'hb-quantity-box', 'hb-new-pizza', 'hb-delete-item', 'hb-new-bread', 
-                            'hb-new-wings', 'hb-new-pasta', 'hb-new-sandwich', 'hb-new-drink', 
+                            'hb-order-entry', 'hb-pink-clock', 'hb-quantity-down', 'hb-quantity-up',
+                            'hb-quantity-box', 'hb-new-pizza', 'hb-delete-item', 'hb-new-bread',
+                            'hb-new-wings', 'hb-new-pasta', 'hb-new-sandwich', 'hb-new-drink',
                             'hb-find-coupon-code', 'hb-exit-order'
                         ];
                         const hbRect = activeHb.getBoundingClientRect();
@@ -1356,10 +1397,10 @@
                         if (isTopHitbox) {
                             activeHb.classList.add('arrow-bottom');
                         } else {
-                            activeHb.classList.remove('arrow-bottom'); 
+                            activeHb.classList.remove('arrow-bottom');
                         }
-                        
-                        activeHb.classList.remove('hide-arrow'); 
+
+                        activeHb.classList.remove('hide-arrow');
                     } else {
                         reportErrorToDeveloper('Missing Hitbox Element', `Expected ID "${hbId}" but it was not found in the DOM.`);
                     }
@@ -1405,7 +1446,7 @@
                     preloadImg.src = sequence[stepIndex + i].image;
                 }
             }
-            
+
             // If image is already rendered and complete, activate hitboxes immediately
             const targetSrc = stepData.image;
             if (posImage.src.endsWith(targetSrc) && posImage.complete && posImage.naturalWidth > 0) {
@@ -1420,8 +1461,9 @@
             if (currentStep > 0) {
                 currentStep--;
                 loadStep(currentStep);
-            }        
+            }
         }
     </script>
 </body>
+
 </html>

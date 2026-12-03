@@ -10,7 +10,7 @@
     <link rel="icon" type="image/png" href="../image/tile_blue.png">
     <link rel="stylesheet" href="https://teamwow-assets.pages.dev/brand_master.css">
     <link rel="stylesheet" href="Globals/LMS_Master_hitboxes.css">
-    <link rel="stylesheet" href="Globals/pos_simulator.css?v=1.1">
+    <link rel="stylesheet" href="Globals/pos_simulator.css?v=1.9">
     <script src="Globals/lms_feedback.js"></script>
     <script src="Globals/pos_stage_switcher.js" defer></script>
 
@@ -1025,7 +1025,7 @@
             {
                 "step": 75,
                 "image": "resources/POS_assets/Stage_4/POS_4.63.png",
-                "activeHitbox": ["hb-rewards-ok", "hb-rewards-missing-ok", "hb-numpad-ok"],
+                "activeHitbox": ["hb-rewards-not-found-ok", "hb-rewards-ok", "hb-rewards-missing-ok", "hb-numpad-ok"],
                 "instruction": "<p style='font-size: 0.85rem; color: #8085a6; margin-bottom: 4px; text-transform: uppercase; letter-spacing: 0.05em;'>Order 2 — Boss Mode</p><div style='background: rgba(30, 96, 145, 0.08); border-left: 4px solid var(--med-blue); padding: 10px 12px; border-radius: 6px;'><p style='font-size: 0.95rem; font-weight: 700; color: var(--dark-blue); margin-bottom: 3px;'>🎧 Live Customer Call</p><p style='font-size: 0.85rem; color: var(--crust-burnt); margin: 0;'>Listen carefully to the caller and enter their order. Use <strong>Rewind 5s</strong> or <strong>Put on Hold</strong> if needed!</p></div>",
                 "audio": { "file": "resources/POS_assets/Stage_4_audio/Example_4_Full.mp3" }
             },
@@ -1088,7 +1088,11 @@
 
         function getActiveHitboxIds(stepData) {
             if (!stepData || !stepData.activeHitbox) return [];
-            return Array.isArray(stepData.activeHitbox) ? stepData.activeHitbox : [stepData.activeHitbox];
+            const ids = Array.isArray(stepData.activeHitbox) ? [...stepData.activeHitbox] : [stepData.activeHitbox];
+            if (ids.includes('hb-everything-else-bottom') && !ids.includes('hb-everything-else-tab')) {
+                ids.push('hb-everything-else-tab');
+            }
+            return ids;
         }
 
         // --- RELATIONAL TRACKING & SCORECARD STATE ---
@@ -3086,7 +3090,7 @@
                                     <span class="pos-guidance-label">STEP GUIDANCE</span>
                                 </div>
                                 <div class="pos-guidance-body">
-                                    ${narrative}
+                                    ${narrative.replace(/^(<p[^>]*>)?\s*(?:💡\s*)?(?:<(?:strong|b)[^>]*>\s*)?(?:💡\s*)?Hint:\s*(?:<\/(?:strong|b)>\s*)?/i, (_, pTag) => pTag || '')}
                                 </div>
                             </div>
                         `;

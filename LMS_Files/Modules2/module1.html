@@ -10,7 +10,7 @@
     <!-- MASTER BRAND CDN & LOCAL FOUNDATIONS -->
     <link rel="stylesheet" href="https://teamwow-assets.pages.dev/brand_master.css">
     <link rel="stylesheet" href="../Globals/LMS_Global_Styles.css">
-    <link rel="stylesheet" href="module1.css?v=20261119d">
+    <link rel="stylesheet" href="module1.css?v=20261202b">
 
     <!-- SUPPORT DESK & QUESTION BANK -->
     <script src="../Globals/lms_feedback.js?v=20261007a" defer></script>
@@ -99,7 +99,7 @@
                                     </button>
                                 </div>
                             </div>
-                            <audio id="audio-coach" src="../resources/Day2_audio/Concerns_Intro.mp3" ontimeupdate="onCoachTimeUpdate()" onended="onCoachEnded()" onerror="onCoachError()"></audio>
+                            <audio id="audio-coach" src="../resources/Day2_audio/Concerns_Intro.mp3?v=2" ontimeupdate="onCoachTimeUpdate()" onended="onCoachEnded()" onerror="onCoachError()"></audio>
 
                             <div class="tape-coach-wrap">
                                 <img id="coach-huddle-image" class="tape-coach-img"
@@ -184,7 +184,7 @@
                             </div>
 
                             <div id="takeaway-ex1-bad" class="film-takeaway fumble">
-                                <span class="takeaway-label fumble"><img src="https://teamwow-assets.pages.dev/image/custom-emojis/no.png" alt="" class="custom-emoji-icon"> Personal Foul:</span>
+                                <span class="takeaway-label fumble"><img src="https://teamwow-assets.pages.dev/image/custom-emojis/whistle.png" alt="" class="custom-emoji-icon"> Personal Foul:</span>
                                 <p class="takeaway-copy">Takes the complaint personally, argues with the customer, and creates instant hostility.</p>
                             </div>
                         </div>
@@ -223,7 +223,7 @@
                             </div>
 
                             <div id="takeaway-ex1-good" class="film-takeaway winning">
-                                <span class="takeaway-label winning"><img src="https://teamwow-assets.pages.dev/image/custom-emojis/yes.png" alt="" class="custom-emoji-icon"> Key Coaching Takeaway:</span>
+                                <span class="takeaway-label winning"><img src="https://teamwow-assets.pages.dev/image/custom-emojis/ribbon.png" alt="" class="custom-emoji-icon"> Key Coaching Takeaway:</span>
                                 <p class="takeaway-copy">Validates frustration immediately, uses sincere empathy, and moves straight into action.</p>
                             </div>
                         </div>
@@ -269,7 +269,7 @@
                             </div>
 
                             <div id="takeaway-ex2-bad" class="film-takeaway fumble">
-                                <span class="takeaway-label fumble"><img src="https://teamwow-assets.pages.dev/image/custom-emojis/no.png" alt="" class="custom-emoji-icon"> Personal Foul:</span>
+                                <span class="takeaway-label fumble"><img src="https://teamwow-assets.pages.dev/image/custom-emojis/whistle.png" alt="" class="custom-emoji-icon"> Personal Foul:</span>
                                 <p class="takeaway-copy">Blaming staffing and rush conditions makes the customer feel dismissed and abandoned.</p>
                             </div>
                         </div>
@@ -308,7 +308,7 @@
                             </div>
 
                             <div id="takeaway-ex2-good" class="film-takeaway winning">
-                                <span class="takeaway-label winning"><img src="https://teamwow-assets.pages.dev/image/custom-emojis/yes.png" alt="" class="custom-emoji-icon"> Key Coaching Takeaway:</span>
+                                <span class="takeaway-label winning"><img src="https://teamwow-assets.pages.dev/image/custom-emojis/ribbon.png" alt="" class="custom-emoji-icon"> Key Coaching Takeaway:</span>
                                 <p class="takeaway-copy">Solves the customer's actual time problem, over-delivers on store credit, and secures lifelong brand loyalty.</p>
                             </div>
                         </div>
@@ -323,15 +323,15 @@
                     <p class="slide-subtitle">You have the power to make it right &mdash; know when to run the play and when to get leadership.</p>
 
                     <div class="step4-grid">
-                        <!-- Left: Coach Audio, Insights & Guardrails -->
-                        <div class="step4-left">
-                            <div class="pos-audio-row-compact pending" id="escalation-audio-row">
+                        <!-- Left: Coach Audio, Quick Stats & Playbook -->
+                        <div class="step4-left" id="step4-playbook-col">
+                            <div class="pos-audio-row-compact pending step4-audio-row" id="escalation-audio-row">
                                 <div class="pos-audio-left">
                                     <span class="pos-audio-dot"></span>
-                                    <span class="pos-audio-label">Coach Mike: The Power to Make It Right</span>
+                                    <span class="pos-audio-label">Coach Mike: Own It or Escalate?</span>
                                 </div>
                                 <div class="pos-audio-right">
-                                    <span id="escalation-audio-time" class="audio-time-chip">0:00 / 1:45</span>
+                                    <span id="escalation-audio-time" class="audio-time-chip">0:00 / 3:18</span>
                                     <span id="escalation-audio-badge" class="pos-audio-badge">Unheard</span>
                                     <button type="button" id="escalation-play-btn" class="pos-audio-play-btn" onclick="toggleEscalationAudio()">
                                         <svg id="escalation-play-btn-icon" width="11" height="11" viewBox="0 0 24 24" aria-hidden="true">
@@ -340,53 +340,94 @@
                                         <span id="escalation-play-btn-text">Play</span>
                                     </button>
                                 </div>
+                                <div class="step4-audio-progress-track">
+                                    <div id="escalation-audio-progress-fill" class="step4-audio-progress-fill"></div>
+                                </div>
                             </div>
-                            <audio id="audio-escalation" src="../resources/Day2_audio/Manager_Escalation.mp3" ontimeupdate="onEscalationTimeUpdate()" onended="onEscalationEnded()" onerror="onEscalationError()"></audio>
+                            <audio id="audio-escalation" src="../resources/Day2_audio/Own-or-escalate.mp3?v=1" ontimeupdate="onEscalationTimeUpdate()" onended="onEscalationEnded()" onerror="onEscalationError()"></audio>
 
-                            <div class="insight-card">
-                                <div class="insight-title">🚗 The Fender-Bender Analogy</div>
-                                <p class="insight-copy">
-                                    "If you rear-end someone in traffic, you can't get out of your car, say sorry, and offer a free pizza hoping they don't call insurance! Here, you get the rare opportunity to completely turn someone's day around on the spot."
-                                </p>
-                            </div>
-
-                            <div class="insight-card dark-blue">
-                                <div class="insight-title">📈 The 90% Loyalty Fact</div>
-                                <p class="insight-copy">
-                                    A customer is <span class="txt-sub1 txt-dark-blue">90% more likely</span> to become a lifelong loyal customer after a problem is handled correctly than if they never experienced an issue at all.
-                                </p>
+                            <div class="step4-stat-strip">
+                                <div class="step4-stat-pill" id="s4-stat-winback">
+                                    <span class="step4-stat-num">95%</span>
+                                    <div class="step4-stat-text">
+                                        <div class="step4-stat-label">Win-Back Rate</div>
+                                        <div class="step4-stat-sub">Fix it fast, keep them for life</div>
+                                    </div>
+                                </div>
+                                <div class="step4-stat-pill dark-blue" id="s4-stat-silent">
+                                    <span class="step4-stat-num">90%+</span>
+                                    <div class="step4-stat-text">
+                                        <div class="step4-stat-label">Never Speak Up</div>
+                                        <div class="step4-stat-sub">Every call is a rare 2nd chance</div>
+                                    </div>
+                                </div>
                             </div>
 
                             <div class="guardrails-card">
-                                <div class="guardrails-title">🛑 When MUST You Involve a Manager?</div>
-                                <div class="guardrail-row">
-                                    <span>💵</span>
-                                    <span><span class="txt-sub1 txt-dark-blue">Orders Over $30:</span> Any financial refund, large discount, or void over $30 requires manager authorization (always check your store's threshold).</span>
+                                <div class="guardrails-title"><img src="https://teamwow-assets.pages.dev/image/custom-emojis/whistle.png" alt="" class="custom-emoji-icon"> When to Call in a Manager</div>
+                                <div class="guardrail-row" id="s4-rule-1">
+                                    <span class="guardrail-bullet">1</span>
+                                    <span><span class="txt-sub1 txt-dark-blue">Orders Over $30:</span> Remakes, refunds, big discounts, or voids over $30 need manager approval.</span>
                                 </div>
-                                <div class="guardrail-row">
-                                    <span>👔</span>
-                                    <span><span class="txt-sub1 txt-dark-blue">Firm Insistence:</span> If a customer firmly insists on leadership after your best efforts, <span class="txt-sub1">never argue or deny them</span>. Get a manager politely.</span>
+                                <div class="guardrail-row" id="s4-rule-2">
+                                    <span class="guardrail-bullet">2</span>
+                                    <span><span class="txt-sub1 txt-dark-blue">Firm Insistence:</span> Never argue or block&mdash;if they insist on leadership, pass the ball politely.</span>
                                 </div>
-                                <div class="guardrail-row">
-                                    <span>🚫</span>
-                                    <span><span class="txt-sub1 txt-dark-blue">Never Lie:</span> Never pretend to be a manager. Be proud: "I'm not the manager on duty, but I am fully empowered to fix this for you right now!"</span>
+                                <div class="guardrail-row" id="s4-rule-3">
+                                    <span class="guardrail-bullet">3</span>
+                                    <span><span class="txt-sub1 txt-dark-blue">Never Pretend:</span> Own your role: &ldquo;I&rsquo;m not the manager, but I&rsquo;m empowered to fix this right now!&rdquo;</span>
                                 </div>
-                                <div class="guardrail-row">
-                                    <span>⚠️</span>
-                                    <span><span class="txt-sub1 txt-dark-blue">Zero Abuse:</span> You are never expected to endure profanity, harassment, or verbal threats. Step back and alert management immediately.</span>
+                                <div class="guardrail-row" id="s4-rule-4">
+                                    <span class="guardrail-bullet">4</span>
+                                    <span><span class="txt-sub1 txt-dark-blue">Zero Abuse:</span> Step back and alert management immediately for profanity, harassment, or threats.</span>
+                                </div>
+                                <div class="guardrail-row" id="s4-rule-5">
+                                    <span class="guardrail-bullet">5</span>
+                                    <span><span class="txt-sub1 txt-dark-blue">Protect the Team:</span> Never share a GM&rsquo;s cell or schedule&mdash;take their info for a callback.</span>
                                 </div>
                             </div>
                         </div>
 
-                        <!-- Right: Interactive 6-Card Sorter Challenge -->
+                        <!-- Right: Synced Visual Briefing ↔ Interactive 6-Card Sorter -->
                         <div class="step4-right">
                             <div class="sorter-topbar">
-                                <span class="card-eyebrow" style="font-size: 1.05rem;">🎮 Interactive Sorter: Own It or Escalate?</span>
-                                <span id="sorter-progress-badge" class="sorter-badge">Scenario 1 of 6</span>
+                                <span class="sorter-topbar-title">
+                                    <img src="https://teamwow-assets.pages.dev/image/custom-emojis/own-escalate.png" alt="" class="sorter-header-icon">
+                                    <span id="step4-right-title">Coach Mike&rsquo;s Briefing</span>
+                                </span>
+                                <div class="sorter-topbar-actions">
+                                    <span id="sorter-progress-badge" class="sorter-badge">Beat 1 of 8</span>
+                                    <button type="button" id="step4-mode-toggle-btn" class="step4-mode-pill" onclick="toggleStep4RightMode()">
+                                        Start Sorter &#8594;
+                                    </button>
+                                </div>
                             </div>
 
-                            <div id="sorter-card-area" style="flex: 1 1 0; display: flex; flex-direction: column; justify-content: center;">
-                                <!-- Populated dynamically via JS -->
+                            <!-- Mode A: Synced Visual Story Stage (While Coach Mike Speaks) -->
+                            <div id="step4-briefing-stage" class="step4-briefing-stage">
+                                <div id="step4-beat-card" class="step4-beat-card">
+                                    <div class="step4-beat-visual">
+                                        <img id="step4-beat-icon" src="https://teamwow-assets.pages.dev/image/custom-emojis/teamwork.png" alt="" class="step4-beat-icon">
+                                        <span id="step4-beat-callout" class="step4-beat-callout">PLAYBOOK</span>
+                                    </div>
+                                    <h3 id="step4-beat-heading" class="step4-beat-heading">Smart Recovery Wins Customers for Life</h3>
+                                    <p id="step4-beat-copy" class="step4-beat-copy">Press <span class="txt-sub1 txt-dark-blue">Play</span> on the left to hear Coach Mike&rsquo;s 3-minute game plan. Each visual beat and playbook rule lights up as he speaks&mdash;then you&rsquo;ll step onto the field for the 6-scenario Sorter.</p>
+                                </div>
+
+                                <div class="step4-briefing-footer">
+                                    <div id="step4-beat-dots" class="step4-beat-dots"></div>
+                                    <button type="button" id="step4-launch-sorter-btn" class="btn-pill-blue step4-launch-btn" onclick="setStep4RightMode('sorter')">
+                                        Skip to Sorter &#8594;
+                                    </button>
+                                </div>
+                            </div>
+
+                            <!-- Mode B: Reworked Interactive Sorter Challenge -->
+                            <div id="step4-sorter-stage" class="step4-sorter-stage hidden">
+                                <div id="sorter-dots" class="sorter-dots-track"></div>
+                                <div id="sorter-card-area" class="sorter-card-area">
+                                    <!-- Populated dynamically via JS -->
+                                </div>
                             </div>
                         </div>
                     </div>
@@ -1110,16 +1151,26 @@
             }
         ];
 
+        function renderSorterDots(activeIdx) {
+            const dotsEl = document.getElementById('sorter-dots');
+            if (!dotsEl) return;
+            dotsEl.innerHTML = ESCALATION_SCENARIOS.map((sc, i) => {
+                const cls = i < activeIdx ? 'done' : (i === activeIdx ? 'active' : '');
+                return `<span class="sorter-dot ${cls}" title="Scenario ${i + 1}"></span>`;
+            }).join('');
+        }
+
         function renderSorterScenario(idx) {
             const area = document.getElementById('sorter-card-area');
             const badge = document.getElementById('sorter-progress-badge');
             if (!area) return;
             sorterAnswered = false;
+            renderSorterDots(idx);
 
             if (idx >= ESCALATION_SCENARIOS.length) {
                 step4Passed = true;
                 if (currentStep === 4) updateNextButtonState();
-                if (badge) {
+                if (badge && step4RightMode === 'sorter') {
                     badge.innerText = "✓ Complete";
                     badge.classList.add('done');
                 }
@@ -1138,7 +1189,7 @@
             }
 
             const sc = ESCALATION_SCENARIOS[idx];
-            if (badge) {
+            if (badge && step4RightMode === 'sorter') {
                 badge.innerText = `Scenario ${idx + 1} of ${ESCALATION_SCENARIOS.length}`;
                 badge.classList.remove('done');
             }
@@ -1156,10 +1207,12 @@
 
                     <div class="sorter-btn-row">
                         <button type="button" id="btn-choice-own" onclick="handleSorterChoice('own')" class="sorter-choice-btn own">
-                            <span>🍕</span> Own It &amp; Make It Right
+                            <img src="https://teamwow-assets.pages.dev/image/custom-emojis/apron.png" alt="" class="sorter-btn-icon">
+                            <span>Own It &amp; Make It Right</span>
                         </button>
                         <button type="button" id="btn-choice-esc" onclick="handleSorterChoice('escalate')" class="sorter-choice-btn escalate">
-                            <span>👔</span> Escalate to Manager
+                            <img src="https://teamwow-assets.pages.dev/image/custom-emojis/whistle.png" alt="" class="sorter-btn-icon">
+                            <span>Escalate to Manager</span>
                         </button>
                     </div>
 
@@ -1207,15 +1260,200 @@
             renderSorterScenario(currentSorterIndex);
         }
 
+        // ========================================================
+        // STEP 4: SYNCED VISUAL BRIEFING & PLAYBOOK ENGINE
+        // ========================================================
+        let step4RightMode = 'briefing'; // 'briefing' | 'sorter'
+        let currentStep4Beat = 0;
+
+        const STEP4_BEATS = [
+            {
+                at: 0,
+                icon: 'https://teamwow-assets.pages.dev/image/custom-emojis/teamwork.png',
+                callout: 'GAME PLAN',
+                accent: 'blue',
+                heading: 'Smart Recovery Wins Customers for Life',
+                copy: 'Running the right play keeps a small mistake from turning into a blowout loss. Watch each stat and rule light up as Coach Mike walks through the playbook.'
+            },
+            {
+                at: 17.5,
+                icon: 'https://teamwow-assets.pages.dev/image/custom-emojis/ribbon.png',
+                callout: '95% WIN-BACK',
+                accent: 'blue',
+                heading: 'Fix It Fast, Keep Them for Life',
+                copy: 'Up to 95% of unhappy customers will order again if we fix it quickly on the spot—building even MORE loyalty than if nothing ever went wrong.'
+            },
+            {
+                at: 38.2,
+                icon: 'https://teamwow-assets.pages.dev/image/custom-emojis/phone.png',
+                callout: '90%+ STAY SILENT',
+                accent: 'dark-blue',
+                heading: 'Every Call Is a Rare Second Chance',
+                copy: 'Over 90% of dissatisfied customers never call—they quietly switch pizza shops. Meet a first-time caller with empathy and speed to turn them into a regular.'
+            },
+            {
+                at: 67.0,
+                icon: 'https://teamwow-assets.pages.dev/image/custom-emojis/clock.png',
+                callout: '1 vs. 10',
+                accent: 'red',
+                heading: 'Months to Earn 1. Seconds to Lose 10.',
+                copy: 'People trust friends, family, neighbors, and reviews. No commercial on earth can override a horror story—worse, our own ad can send them straight to a competitor!'
+            },
+            {
+                at: 88.0,
+                icon: 'https://teamwow-assets.pages.dev/image/custom-emojis/apron.png',
+                callout: 'YOUR POWER',
+                accent: 'blue',
+                heading: 'Keep the Superhero Cape On (The Front!)',
+                copy: 'Most customer concerns do not need a manager. You are trusted and fully empowered to keep your apron on and make it right on the spot.'
+            },
+            {
+                at: 105.5,
+                icon: 'https://teamwow-assets.pages.dev/image/custom-emojis/cartop_3d_left.png',
+                callout: 'FENDER-BENDER',
+                accent: 'dark-blue',
+                heading: 'A Rare Chance to Flip Someone’s Day',
+                copy: 'If you rear-end someone in traffic, a free pizza won’t stop an insurance call. Here, you get the rare power to completely turn someone’s night around in seconds.'
+            },
+            {
+                at: 125.0,
+                icon: 'https://teamwow-assets.pages.dev/image/custom-emojis/whistle.png',
+                callout: '5 TIMEOUT RULES',
+                accent: 'red',
+                heading: 'When to Call In Leadership',
+                copy: 'Follow the 5 rules lighting up on the left: Over $30, Firm Insistence, Never Pretend, Zero Abuse, and Protect the Team (never share a GM’s cell or schedule).'
+            },
+            {
+                at: 186.5,
+                icon: 'https://teamwow-assets.pages.dev/image/custom-emojis/own-escalate.png',
+                callout: 'YOUR CALL',
+                accent: 'blue',
+                heading: 'Step Onto the Field: Own It or Escalate?',
+                copy: 'Playbook locked in! Get ready to call the winning play across 6 real store scenarios.'
+            }
+        ];
+
+        const STEP4_LEFT_CUES = [
+            { id: 's4-stat-winback', start: 17.5, end: 38.2 },
+            { id: 's4-stat-silent',  start: 38.2, end: 67.0 },
+            { id: 's4-rule-1',       start: 131.0, end: 139.5 },
+            { id: 's4-rule-2',       start: 139.5, end: 147.5 },
+            { id: 's4-rule-3',       start: 147.5, end: 158.0 },
+            { id: 's4-rule-4',       start: 158.0, end: 165.0 },
+            { id: 's4-rule-5',       start: 165.0, end: 186.5 }
+        ];
+
+        function renderStep4Beat(idx, animate = true) {
+            const beat = STEP4_BEATS[idx] || STEP4_BEATS[0];
+            currentStep4Beat = idx;
+
+            const card = document.getElementById('step4-beat-card');
+            const iconEl = document.getElementById('step4-beat-icon');
+            const calloutEl = document.getElementById('step4-beat-callout');
+            const headingEl = document.getElementById('step4-beat-heading');
+            const copyEl = document.getElementById('step4-beat-copy');
+            const badge = document.getElementById('sorter-progress-badge');
+            const dotsEl = document.getElementById('step4-beat-dots');
+
+            if (iconEl) iconEl.src = beat.icon;
+            if (calloutEl) {
+                calloutEl.textContent = beat.callout;
+                calloutEl.className = `step4-beat-callout accent-${beat.accent}`;
+            }
+            if (headingEl) headingEl.textContent = beat.heading;
+            if (copyEl) copyEl.textContent = beat.copy;
+            if (card) {
+                card.className = `step4-beat-card accent-${beat.accent}`;
+                if (animate) {
+                    card.classList.remove('beat-pop');
+                    void card.offsetWidth;
+                    card.classList.add('beat-pop');
+                }
+            }
+            if (badge && step4RightMode === 'briefing') {
+                badge.textContent = `Beat ${idx + 1} of ${STEP4_BEATS.length}`;
+                badge.classList.remove('done');
+            }
+            if (dotsEl) {
+                dotsEl.innerHTML = STEP4_BEATS.map((b, i) =>
+                    `<button type="button" class="step4-beat-dot ${i === idx ? 'active' : (i < idx ? 'seen' : '')}" onclick="previewStep4Beat(${i})" title="${b.callout}"></button>`
+                ).join('');
+            }
+        }
+
+        function previewStep4Beat(idx) {
+            renderStep4Beat(idx, true);
+            const audio = document.getElementById('audio-escalation');
+            if (audio && !audio.paused && STEP4_BEATS[idx]) {
+                audio.currentTime = STEP4_BEATS[idx].at;
+            }
+        }
+
+        function syncStep4LeftCues(cur, isPlaying) {
+            const col = document.getElementById('step4-playbook-col');
+            if (col) col.classList.toggle('syncing-audio', isPlaying && !escalationAudioFinished);
+
+            STEP4_LEFT_CUES.forEach(c => {
+                const el = document.getElementById(c.id);
+                if (!el) return;
+                const isActive = isPlaying && cur >= c.start && cur < c.end;
+                const isSeen = escalationAudioFinished || cur >= c.start;
+                el.classList.toggle('s4-cue-active', isActive);
+                el.classList.toggle('s4-cue-seen', isSeen);
+            });
+        }
+
+        function setStep4RightMode(mode) {
+            step4RightMode = mode;
+            const briefEl = document.getElementById('step4-briefing-stage');
+            const sorterEl = document.getElementById('step4-sorter-stage');
+            const titleEl = document.getElementById('step4-right-title');
+            const toggleBtn = document.getElementById('step4-mode-toggle-btn');
+            const badge = document.getElementById('sorter-progress-badge');
+            const col = document.getElementById('step4-playbook-col');
+
+            if (mode === 'sorter') {
+                if (briefEl) briefEl.classList.add('hidden');
+                if (sorterEl) sorterEl.classList.remove('hidden');
+                if (titleEl) titleEl.textContent = 'Interactive Sorter: Own It or Escalate?';
+                if (toggleBtn) toggleBtn.innerHTML = '&#8592; Coach Visuals';
+                if (col) col.classList.remove('syncing-audio');
+                if (badge) {
+                    if (currentSorterIndex >= ESCALATION_SCENARIOS.length) {
+                        badge.textContent = '✓ Complete';
+                        badge.classList.add('done');
+                    } else {
+                        badge.textContent = `Scenario ${currentSorterIndex + 1} of ${ESCALATION_SCENARIOS.length}`;
+                        badge.classList.remove('done');
+                    }
+                }
+            } else {
+                if (sorterEl) sorterEl.classList.add('hidden');
+                if (briefEl) briefEl.classList.remove('hidden');
+                if (titleEl) titleEl.textContent = "Coach Mike's Briefing";
+                if (toggleBtn) toggleBtn.innerHTML = 'Start Sorter &#8594;';
+                if (badge) {
+                    badge.textContent = `Beat ${currentStep4Beat + 1} of ${STEP4_BEATS.length}`;
+                    badge.classList.remove('done');
+                }
+            }
+        }
+
+        function toggleStep4RightMode() {
+            setStep4RightMode(step4RightMode === 'briefing' ? 'sorter' : 'briefing');
+        }
+
         function toggleEscalationAudio() {
             const audio = document.getElementById('audio-escalation');
             if (!audio || escalationUnavailable) return;
 
             if (audio.paused) {
                 pauseAllAudio();
+                setStep4RightMode('briefing');
                 audio.play()
                     .then(() => {
                         setAudioRowState('escalation-audio-row', 'escalation-audio-badge', 'escalation-play-btn-icon', 'escalation-play-btn-text', 'playing');
+                        syncStep4LeftCues(audio.currentTime, true);
                     })
                     .catch(err => {
                         console.warn('Step 4 escalation audio placeholder unavailable:', err);
@@ -1224,22 +1462,51 @@
             } else {
                 audio.pause();
                 setAudioRowState('escalation-audio-row', 'escalation-audio-badge', 'escalation-play-btn-icon', 'escalation-play-btn-text', escalationAudioFinished ? 'complete' : 'paused');
+                syncStep4LeftCues(audio.currentTime, false);
             }
         }
 
         function onEscalationTimeUpdate() {
             const audio = document.getElementById('audio-escalation');
             const timeEl = document.getElementById('escalation-audio-time');
-            if (audio && timeEl && !escalationUnavailable) {
-                const cur = formatTime(audio.currentTime);
-                const dur = formatTime(audio.duration || 105);
-                timeEl.innerText = `${cur} / ${dur}`;
+            const fillEl = document.getElementById('escalation-audio-progress-fill');
+            if (!audio || escalationUnavailable) return;
+
+            const cur = audio.currentTime || 0;
+            const durSec = audio.duration || 198;
+            if (timeEl) {
+                timeEl.innerText = `${formatTime(cur)} / ${formatTime(durSec)}`;
             }
+            if (fillEl) {
+                fillEl.style.width = `${Math.min(100, (cur / durSec) * 100)}%`;
+            }
+
+            let targetBeat = 0;
+            for (let i = STEP4_BEATS.length - 1; i >= 0; i--) {
+                if (cur >= STEP4_BEATS[i].at) {
+                    targetBeat = i;
+                    break;
+                }
+            }
+            if (targetBeat !== currentStep4Beat) {
+                renderStep4Beat(targetBeat, true);
+            }
+            syncStep4LeftCues(cur, !audio.paused);
         }
 
         function onEscalationEnded() {
             escalationAudioFinished = true;
             setAudioRowState('escalation-audio-row', 'escalation-audio-badge', 'escalation-play-btn-icon', 'escalation-play-btn-text', 'complete');
+            const fillEl = document.getElementById('escalation-audio-progress-fill');
+            if (fillEl) fillEl.style.width = '100%';
+            syncStep4LeftCues(199, false);
+            const launchBtn = document.getElementById('step4-launch-sorter-btn');
+            if (launchBtn) launchBtn.innerHTML = 'Start Sorter Challenge &#8594;';
+            setTimeout(() => {
+                if (currentStep === 4 && step4RightMode === 'briefing') {
+                    setStep4RightMode('sorter');
+                }
+            }, 900);
         }
 
         function onEscalationError() {
@@ -2012,6 +2279,7 @@
         }
 
         updateUI();
+        renderStep4Beat(0, false);
         renderSorterScenario(0);
         renderExTranscripts();
         renderTranscripts();

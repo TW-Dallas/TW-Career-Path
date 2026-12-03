@@ -150,7 +150,9 @@ async function handleRequest(context, method) {
 
                         // Trainer / Leadership Curriculum Preview Authentication
                         if (cleanInputPass && cleanInputPass === cleanTrainerPin) {
+                            const isDev = !!trainerCheck.is_dev;
                             const isAboveStore = !!(
+                                isDev ||
                                 trainerCheck.is_do || 
                                 trainerCheck.is_exec || 
                                 trainerCheck.is_admin || 
@@ -208,6 +210,7 @@ async function handleRequest(context, method) {
                                 isTrainerLearner: !isAboveStore,
                                 isExec: isAboveStore,
                                 isAdmin: isAboveStore && !!trainerCheck.is_admin,
+                                isDev: isDev,
                                 isAboveStore: isAboveStore,
                                 firstName: firstName,
                                 lastName: lastName,
@@ -289,7 +292,25 @@ async function handleRequest(context, method) {
 
             const role = empRes.role || empRes.authorization_level || empRes.auth_level || 'CSR';
             const authLevel = empRes.authorization_level || empRes.auth_level || empRes.role || '';
-            const isExec = !!(empRes.is_exec || (role && (role.toLowerCase().includes('exec') || role.toLowerCase().includes('corp') || role.toLowerCase().includes('director') || role.toLowerCase().includes('vp') || role.toLowerCase().includes('owner') || role.toLowerCase().includes('leadership') || role.toLowerCase() === 'do')));
+            let isDev = !!(empRes.is_dev);
+            if (!isDev) {
+                try {
+                    const empFullName = `${empRes.first_name || ''} ${empRes.last_name || ''}`.trim().toLowerCase();
+                    const altFullName = empFullName.replace(/^michael\b/, 'mike');
+                    const devRow = await db.prepare(`
+                        SELECT is_dev FROM trainer_credentials
+                        WHERE is_active = 1 AND is_dev = 1
+                          AND (
+                              LOWER(trainer_id) = ?
+                              OR LOWER(TRIM(trainer_name)) = ?
+                              OR LOWER(TRIM(trainer_name)) = ?
+                          )
+                        LIMIT 1
+                    `).bind(inputId, empFullName, altFullName).first();
+                    if (devRow) isDev = true;
+                } catch (_) { }
+            }
+            const isExec = !!(isDev || empRes.is_exec || (role && (role.toLowerCase().includes('exec') || role.toLowerCase().includes('corp') || role.toLowerCase().includes('director') || role.toLowerCase().includes('vp') || role.toLowerCase().includes('owner') || role.toLowerCase().includes('leadership') || role.toLowerCase() === 'do')));
             const isAdmin = !!(empRes.is_admin || (role && role.toLowerCase().includes('admin')));
 
             return new Response(JSON.stringify({
@@ -302,6 +323,7 @@ async function handleRequest(context, method) {
                 authLevel: authLevel,
                 isExec: isExec,
                 isAdmin: isAdmin,
+                isDev: isDev,
                 progress: empRes.progress || 'Day 1 Mod 1',
                 completed: completed,
                 inProgress: inProgress
@@ -1031,6 +1053,7 @@ async function handleRequest(context, method) {
             const isDo = (position === 'Director of Ops') ? 1 : (existingUser ? existingUser.is_do : 0);
             const isExec = (position === 'Executive') ? 1 : (existingUser ? existingUser.is_exec : 0);
             const isAdmin = (position === 'Admin') ? 1 : (existingUser ? existingUser.is_admin : 0);
+            const isDev = existingUser ? (existingUser.is_dev ? 1 : 0) : 0;
             const isGm = (position === 'General Manager') ? 1 : (existingUser ? existingUser.is_gm : 0);
             const isAct = isWowWayAutoApprove ? 1 : (existingUser ? existingUser.is_active : 0);
             const isWw = isWowWayAutoApprove ? 1 : (existingUser ? existingUser.is_wow_way_trainer : 0);
@@ -1060,13 +1083,14 @@ async function handleRequest(context, method) {
                         is_do = ?,
                         is_admin = ?,
                         is_exec = ?,
+                        is_dev = ?,
                         is_active = ?,
                         notes = ?,
                         updated_at = CURRENT_TIMESTAMP
                     WHERE trainer_id = ?
                 `).bind(
                     effectiveId, trainerName, cleanPin, cleanStoreNum, reqMarket,
-                    email, phone, assignedRole, isWw, isMitApproved, isGm, isDo, isAdmin, isExec,
+                    email, phone, assignedRole, isWw, isMitApproved, isGm, isDo, isAdmin, isExec, isDev,
                     isAct, regNote, targetRowId
                 ).run();
             } else {
@@ -1284,6 +1308,55 @@ async function handleRequest(context, method) {
                 count: results ? results.length : 0,
                 tickets: results || []
             }), { status: 200, headers });
+        }
+
+        // ====================================================================
+        // ROUTE 6: CHECK CURRICULUM DEV ACCESS (action=checkDevAccess)
+        // ====================================================================
+        if (action === 'checkDevAccess') {
+            const lookupId = (params.id || params.employeeId || params.userId || '').trim().toLowerCase();
+            const lookupName = (params.name || '').trim().toLowerCase();
+            if (!lookupId && !lookupName) {
+                return new Response(JSON.stringify({ success: true, isDev: false }), { status: 200, headers });
+            }
+
+            let isDev = false;
+            try {
+                const cleanLookupId = lookupId.replace(/^0+/, '') || lookupId;
+                const altName = lookupName.replace(/^michael\b/, 'mike');
+                const devRow = await db.prepare(`
+                    SELECT trainer_id FROM trainer_credentials
+                    WHERE is_active = 1 AND is_dev = 1
+                      AND (
+                          (? != '' AND (LOWER(trainer_id) = ? OR LOWER(LTRIM(trainer_id, '0')) = ?))
+                          OR (? != '' AND (LOWER(TRIM(trainer_name)) = ? OR LOWER(TRIM(trainer_name)) = ?))
+                      )
+                    LIMIT 1
+                `).bind(lookupId, lookupId, cleanLookupId, lookupName, lookupName, altName).first();
+
+                if (devRow) {
+                    isDev = true;
+                } else if (lookupId) {
+                    const emp = await db.prepare(`
+                        SELECT first_name, last_name FROM employees
+                        WHERE LOWER(id) = ? AND (is_active IS NULL OR is_active != 0)
+                        LIMIT 1
+                    `).bind(lookupId).first();
+                    if (emp) {
+                        const empName = `${emp.first_name || ''} ${emp.last_name || ''}`.trim().toLowerCase();
+                        const empAlt = empName.replace(/^michael\b/, 'mike');
+                        const devByEmp = await db.prepare(`
+                            SELECT trainer_id FROM trainer_credentials
+                            WHERE is_active = 1 AND is_dev = 1
+                              AND (LOWER(TRIM(trainer_name)) = ? OR LOWER(TRIM(trainer_name)) = ?)
+                            LIMIT 1
+                        `).bind(empName, empAlt).first();
+                        if (devByEmp) isDev = true;
+                    }
+                }
+            } catch (_) { }
+
+            return new Response(JSON.stringify({ success: true, isDev }), { status: 200, headers });
         }
 
         // Unknown action fallback

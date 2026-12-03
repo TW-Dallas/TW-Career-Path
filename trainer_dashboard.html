@@ -1990,17 +1990,86 @@
         }
 
         // --- TRAINER PORTAL PIN AUTHENTICATION ---
+        const TRAINER_IDLE_TIMEOUT_MS = 30 * 60 * 1000;
+        let lastTrainerActivityWrite = 0;
+
+        function saveTrainerSession() {
+            const now = Date.now();
+            lastTrainerActivityWrite = now;
+            sessionStorage.setItem('tw_mit_trainer_auth', JSON.stringify({
+                authenticated: true,
+                timestamp: now,
+                lastActive: now
+            }));
+        }
+
+        function lockTrainerForInactivity() {
+            sessionStorage.removeItem('tw_mit_trainer_auth');
+            const overlay = document.getElementById('trainerPinOverlay');
+            if (overlay) {
+                overlay.style.display = 'flex';
+                overlay.classList.add('active');
+            }
+            const errBox = document.getElementById('pinErrorAlert');
+            const errMsg = document.getElementById('pinErrorMsg');
+            if (errMsg) errMsg.innerText = 'Session timed out after 30 minutes of inactivity. Please re-enter your 4-digit PIN.';
+            if (errBox) errBox.style.display = 'block';
+            const input = document.getElementById('trainerPinInput');
+            if (input) {
+                input.value = '';
+                setTimeout(() => input.focus(), 100);
+            }
+        }
+
+        function checkTrainerIdleTimeout(isUserActivity = false) {
+            const overlay = document.getElementById('trainerPinOverlay');
+            if (!overlay || overlay.style.display !== 'none' || overlay.classList.contains('active')) return;
+            const raw = sessionStorage.getItem('tw_mit_trainer_auth');
+            let parsed = null;
+            try {
+                parsed = raw ? JSON.parse(raw) : null;
+            } catch (_) {
+                parsed = null;
+            }
+            const lastActive = parsed ? Number(parsed.lastActive || parsed.timestamp || 0) : 0;
+            if (!parsed || !lastActive || (Date.now() - lastActive > TRAINER_IDLE_TIMEOUT_MS)) {
+                lockTrainerForInactivity();
+                return;
+            }
+            if (isUserActivity && (Date.now() - lastTrainerActivityWrite >= 15000)) {
+                const now = Date.now();
+                lastTrainerActivityWrite = now;
+                parsed.lastActive = now;
+                try {
+                    sessionStorage.setItem('tw_mit_trainer_auth', JSON.stringify(parsed));
+                } catch (_) {}
+            }
+        }
+
+        ['mousedown', 'keydown', 'touchstart', 'scroll', 'click'].forEach(evt => {
+            document.addEventListener(evt, () => checkTrainerIdleTimeout(true), { passive: true });
+        });
+        document.addEventListener('visibilitychange', () => {
+            if (document.visibilityState === 'visible') checkTrainerIdleTimeout(false);
+        });
+        window.addEventListener('focus', () => checkTrainerIdleTimeout(false));
+        window.addEventListener('pageshow', () => checkTrainerIdleTimeout(false));
+        setInterval(() => checkTrainerIdleTimeout(false), 30000);
+
         function checkTrainerAuth() {
             const authDataRaw = sessionStorage.getItem('tw_mit_trainer_auth');
             if (authDataRaw) {
                 try {
                     const auth = JSON.parse(authDataRaw);
-                    // 12-hour session lifespan
-                    if (auth.timestamp && (Date.now() - auth.timestamp < 12 * 3600 * 1000)) {
+                    const lastActive = Number(auth.lastActive || auth.timestamp || 0);
+                    // 30-minute sliding idle session lifespan
+                    if (lastActive && (Date.now() - lastActive <= TRAINER_IDLE_TIMEOUT_MS)) {
+                        lastTrainerActivityWrite = Date.now();
                         unlockTrainerDashboard();
                         fetchTrainerClasses();
                         return;
                     }
+                    sessionStorage.removeItem('tw_mit_trainer_auth');
                 } catch (e) {
                     sessionStorage.removeItem('tw_mit_trainer_auth');
                 }
@@ -2034,10 +2103,7 @@
 
             // Instant Master Bypass (0ms latency)
             if (pin === "9999" || pin === "TW2026!exec") {
-                sessionStorage.setItem('tw_mit_trainer_auth', JSON.stringify({
-                    authenticated: true,
-                    timestamp: Date.now()
-                }));
+                saveTrainerSession();
                 unlockTrainerDashboard();
                 fetchTrainerClasses();
                 return;
@@ -2061,10 +2127,7 @@
                 }
 
                 if (data && data.success) {
-                    sessionStorage.setItem('tw_mit_trainer_auth', JSON.stringify({
-                        authenticated: true,
-                        timestamp: Date.now()
-                    }));
+                    saveTrainerSession();
                     unlockTrainerDashboard();
                     fetchTrainerClasses();
                 } else {

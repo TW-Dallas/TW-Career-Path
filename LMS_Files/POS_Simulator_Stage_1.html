@@ -9,7 +9,7 @@
 <link rel="icon" type="image/png" href="../image/tile_blue.png">
 <link rel="stylesheet" href="https://teamwow-assets.pages.dev/brand_master.css">
 <link rel="stylesheet" href="Globals/LMS_Master_hitboxes.css">
-    <link rel="stylesheet" href="Globals/pos_simulator.css?v=1.1">
+    <link rel="stylesheet" href="Globals/pos_simulator.css?v=1.9">
 <script src="Globals/lms_feedback.js"></script>
 <script src="Globals/pos_stage_switcher.js" defer></script>
 
@@ -862,6 +862,7 @@
             }
         };
 
+        let errorMsgTimer = null;
         function showError(text) {
             const errorTextEl = document.getElementById('error-message-text');
             if (errorTextEl) {
@@ -870,6 +871,10 @@
                 errorMsg.innerText = text;
             }
             errorMsg.style.display = 'flex';
+            if (errorMsgTimer) clearTimeout(errorMsgTimer);
+            errorMsgTimer = setTimeout(() => {
+                errorMsg.style.display = 'none';
+            }, 3500);
         }
 
         function formatActionDirective(rawText) {
@@ -1072,7 +1077,7 @@
                                     <span class="pos-guidance-label">STEP GUIDANCE</span>
                                 </div>
                                 <div class="pos-guidance-body">
-                                    ${narrative}
+                                    ${narrative.replace(/^(<p[^>]*>)?\s*(?:💡\s*)?(?:<(?:strong|b)[^>]*>\s*)?(?:💡\s*)?Hint:\s*(?:<\/(?:strong|b)>\s*)?/i, (_, pTag) => pTag || '')}
                                 </div>
                             </div>
                         `;
@@ -1416,7 +1421,8 @@
                 return;
             }
 
-            // Silently store learner step progress for instant refresh resilience
+            // Silently store learner step & stage progress for instant refresh resilience
+            localStorage.setItem('mod4_saved_stage', '1');
             localStorage.setItem('mod4_stage1_step_' + currentUserId, String(stepIndex));
 
             // Immediately lock hitboxes while image is loading to prevent desync

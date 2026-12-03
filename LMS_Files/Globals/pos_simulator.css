@@ -255,18 +255,24 @@ html, body {
     display: flex;
     align-items: center;
     gap: 6px;
-    margin-bottom: 4px;
+    margin-bottom: 0;
+    flex-shrink: 0;
+    white-space: nowrap;
 }
 
 .pos-guidance-label {
     font-family: 'Subhead1', sans-serif;
     font-size: 0.85rem;
+    line-height: 1;
     color: var(--blue-brand, #0090e2);
     letter-spacing: 0.04em;
     text-transform: uppercase;
+    white-space: nowrap;
 }
 
 .pos-guidance-body {
+    flex: 1 1 auto;
+    min-width: 0;
     font-size: 0.95rem;
     line-height: 1.4;
     color: var(--crust-burnt, #472b10);
@@ -350,20 +356,17 @@ html, body {
 #error-message,
 .error-msg {
     display: none;
-    position: absolute;
-    bottom: 78px;
-    left: 16px;
-    right: 16px;
-    z-index: 90;
-    margin: 0;
-    box-shadow: 0 4px 18px rgba(145, 0, 0, 0.28);
+    position: static;
+    flex-shrink: 0;
+    margin: 4px 0 6px 0;
+    box-shadow: 0 3px 12px rgba(145, 0, 0, 0.16);
     align-items: center;
     gap: 8px;
     border-radius: 8px;
     background-color: var(--red-soft-bg, #fff1f1);
     border: 1px solid rgba(255, 0, 0, 0.25);
     border-left: 5px solid var(--red-dominos, #ff0000);
-    padding: 10px 14px;
+    padding: 8px 12px;
     font-family: 'Subhead1', 'OneDotCd-Bold', sans-serif;
     font-size: 0.96rem;
     color: var(--red-dark, #910000);
@@ -384,6 +387,19 @@ html, body {
     margin-top: auto;
     width: 100%;
     box-sizing: border-box;
+}
+
+/* Stages 1–4 include Hint/Answer dock actions: give YOUR MOVE its own full-width top row so it never crushes vertically */
+.pos-dock-strip:has(.pos-dock-actions) {
+    flex-wrap: wrap;
+    justify-content: space-between;
+    row-gap: 6px;
+}
+
+.pos-dock-strip:has(.pos-dock-actions) .pos-action-strip {
+    flex: 1 0 100%;
+    order: -1;
+    min-width: 0;
 }
 
 .pos-btn-back {

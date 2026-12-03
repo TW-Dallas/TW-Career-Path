@@ -7,623 +7,9 @@
     <title>Team Wow MIT Leadership Classes • Virtual Training Hub</title>
     <link rel="icon" type="image/png" href="image/tile_blue.png">
     <link rel="stylesheet" href="https://teamwow-assets.pages.dev/brand_master.css">
+    <link rel="stylesheet" href="virtual_classes.css?v=20261203">
 
     <script src="LMS_Files/Globals/lms_feedback.js?v=20261005b" defer></script>
-    <style>
-        /* HEADER ACTIONS (MATCHING MAIN PAGE & CLASSES.HTML) */
-        .header-actions {
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-            margin-left: auto;
-            flex-wrap: wrap;
-            justify-content: flex-end;
-        }
-
-        .market-pill {
-            background-color: var(--brand-red) !important;
-            color: var(--crust-base) !important;
-            padding: 5px 12px !important;
-            min-height: 32px !important;
-            box-sizing: border-box !important;
-            border-radius: var(--radius-pill, 20px) !important;
-            font-family: 'Subhead1', 'OneDotCd-Bold', sans-serif !important;
-            font-size: 0.82rem !important;
-            font-weight: normal !important;
-            text-transform: uppercase !important;
-            letter-spacing: 0.5px !important;
-            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.12) !important;
-            white-space: nowrap !important;
-            display: inline-flex !important;
-            align-items: center !important;
-            justify-content: center !important;
-            line-height: 1 !important;
-        }
-
-        .header-action-btn {
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            gap: 5px;
-            background: rgba(254, 250, 246, 0.12);
-            color: var(--crust-base) !important;
-            border: 1.5px solid rgba(254, 250, 246, 0.85);
-            padding: 5px 12px;
-            min-height: 32px;
-            box-sizing: border-box;
-            border-radius: var(--radius-pill, 20px);
-            font-family: 'Subhead1', 'OneDotCd-Bold', sans-serif !important;
-            font-size: 0.82rem !important;
-            cursor: pointer;
-            transition: all 0.2s ease;
-            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.12);
-            white-space: nowrap;
-            touch-action: manipulation;
-            text-decoration: none;
-            letter-spacing: 0.5px;
-            text-transform: uppercase;
-            font-weight: normal !important;
-            line-height: 1;
-        }
-
-        .header-action-btn:hover {
-            background: var(--brand-red) !important;
-            border-color: var(--brand-red) !important;
-            color: var(--crust-base) !important;
-            transform: translateY(-1px);
-        }
-
-        #beta-feedback-trigger {
-            display: none !important;
-        }
-
-        :root {
-            --brand-red: #ff0000;
-            --dark-red: #910000;
-            --brand-blue: #0090e2;
-            --med-blue: #0077bd;
-            --dark-blue: #005c91;
-            --crust-base: #fefaf6;
-            --crust-light: #faf2e9;
-            --crust-med: #f0decc;
-            --crust-dark: #c0a588;
-            --crust-deep: #603913;
-            --crust-burnt: #472b10;
-            --bg-color: var(--crust-base);
-            --border-radius: 12px;
-        }
-
-        * {
-            box-sizing: border-box;
-        }
-
-        html, body {
-            height: 100%;
-            margin: 0;
-            padding: 0;
-        }
-
-        body {
-            font-family: 'Condensed', sans-serif;
-            background-color: var(--bg-color);
-            color: var(--crust-burnt);
-            display: flex;
-            flex-direction: column;
-            min-height: 100vh;
-        }
-
-        /* INFO STRIP */
-        .info-strip {
-            background-color: var(--crust-light);
-            border-bottom: 1.5px solid var(--crust-med);
-            padding: 7px 20px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            flex-wrap: wrap;
-            gap: 22px;
-            font-size: 15.5px;
-            color: var(--crust-deep);
-            font-family: 'Subhead2', sans-serif;
-            flex: 0 0 auto;
-        }
-
-        .info-strip-item {
-            display: flex;
-            align-items: center;
-            gap: 7px;
-        }
-
-        .info-strip-item img {
-            width: 16px;
-            height: 16px;
-            object-fit: contain;
-        }
-
-        .info-strip-item strong {
-            color: var(--crust-deep);
-            font-weight: bold;
-        }
-
-        .info-strip-item .info-val {
-            color: var(--dark-blue);
-            font-weight: bold;
-        }
-
-        /* MAIN CONTAINER */
-        main {
-            max-width: 1350px;
-            width: 100%;
-            margin: 0 auto;
-            padding: 16px 20px 40px;
-            flex: 1 0 auto;
-            box-sizing: border-box;
-        }
-
-        /* CONTROLS & FILTER BAR */
-        .controls-row {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            flex-wrap: wrap;
-            gap: 12px;
-            margin-bottom: 14px;
-            background-color: var(--crust-light);
-            border: 1.5px solid var(--crust-med);
-            border-radius: var(--border-radius);
-            padding: 10px 16px;
-        }
-
-        .filter-buttons {
-            display: flex;
-            align-items: center;
-            gap: 8px;
-            flex-wrap: wrap;
-        }
-
-        .filter-title {
-            font-family: 'Subhead1', sans-serif;
-            font-size: 13px;
-            color: var(--dark-blue);
-            text-transform: uppercase;
-            letter-spacing: 0.5px;
-            margin-right: 4px;
-        }
-
-        .filter-btn {
-            background-color: white;
-            border: 1.5px solid var(--crust-dark);
-            color: var(--crust-deep);
-            border-radius: 50px;
-            padding: 6px 14px;
-            font-family: 'Subhead1', sans-serif;
-            font-size: 13px;
-            text-transform: uppercase;
-            cursor: pointer;
-            transition: all 0.2s;
-        }
-
-        .filter-btn.active {
-            background-color: var(--dark-blue);
-            border-color: var(--dark-blue);
-            color: white;
-        }
-
-        .btn-trainer-dir {
-            background-color: transparent;
-            border: 1.5px solid var(--dark-blue);
-            color: var(--dark-blue);
-            padding: 5px 12px;
-            border-radius: 20px;
-            font-family: 'Subhead1', sans-serif;
-            font-size: 12.5px;
-            text-transform: uppercase;
-            cursor: pointer;
-            transition: all 0.2s;
-            display: inline-flex;
-            align-items: center;
-            gap: 5px;
-        }
-
-        .btn-trainer-dir:hover {
-            background-color: var(--dark-blue);
-            color: white;
-        }
-
-        /* SECTION HEADER */
-        .section-header {
-            margin-bottom: 14px;
-            display: flex;
-            align-items: baseline;
-            justify-content: space-between;
-            border-bottom: 2px solid var(--crust-med);
-            padding-bottom: 6px;
-        }
-
-        .section-header h2 {
-            margin: 0;
-            font-family: 'ExtraBlack', serif;
-            font-size: 23px;
-            color: var(--med-blue);
-            text-transform: uppercase;
-            letter-spacing: 0.5px;
-        }
-
-        .section-header span {
-            font-size: 14.5px;
-            color: var(--crust-deep);
-            font-family: 'Subhead2', sans-serif;
-        }
-
-        /* CLASS GRID - 4 CARDS PER ROW ACROSS DESKTOP */
-        .class-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-            gap: 14px;
-            align-items: stretch;
-        }
-
-        /* CLASS CARD (EXACT REPLICA OF CLASSES.HTML & DENVER_CLASSES.HTML) */
-        .class-card {
-            background: var(--crust-light);
-            border-radius: var(--border-radius);
-            border: 1.5px solid var(--crust-med);
-            border-top: 4px solid var(--brand-blue);
-            box-shadow: 0 4px 10px rgba(71, 43, 16, 0.05);
-            display: flex;
-            flex-direction: column;
-            overflow: hidden;
-            transition: transform 0.2s, box-shadow 0.2s;
-            position: relative;
-        }
-
-        .class-card:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 8px 16px rgba(71, 43, 16, 0.1);
-        }
-
-        .card-top {
-            background-color: var(--crust-light);
-            border-bottom: 1px solid var(--crust-med);
-            padding: 10px 14px;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-        }
-
-        .date-badge {
-            background-color: var(--brand-blue);
-            color: white;
-            padding: 4px 10px;
-            border-radius: 6px;
-            font-family: 'Subhead1', sans-serif;
-            font-size: 13.5px;
-            font-weight: bold;
-            text-transform: uppercase;
-            letter-spacing: 0.5px;
-            box-shadow: 0 2px 5px rgba(0, 144, 226, 0.2);
-        }
-
-        .spots-badge {
-            font-size: 12.5px;
-            font-weight: bold;
-            padding: 3px 8px;
-            border-radius: 12px;
-            display: flex;
-            align-items: center;
-            gap: 5px;
-            background-color: #eef7fd;
-            color: var(--dark-blue);
-            border: 1px solid #c9e6f8;
-        }
-
-        .card-body {
-            padding: 12px 14px;
-            display: flex;
-            flex-direction: column;
-            gap: 6px;
-            flex: 1;
-        }
-
-        .card-time {
-            font-size: 15.5px;
-            font-weight: bold;
-            color: var(--dark-blue);
-            display: flex;
-            align-items: center;
-            gap: 6px;
-            font-family: 'Subhead1', sans-serif;
-        }
-
-        .card-time svg {
-            width: 16px;
-            height: 16px;
-            fill: var(--brand-blue);
-            flex-shrink: 0;
-        }
-
-        .card-title {
-            font-size: 17px;
-            font-weight: bold;
-            color: var(--crust-deep);
-            margin: 0;
-            font-family: 'Subhead1', sans-serif;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-        }
-
-        .card-location-meta {
-            font-size: 13.5px;
-            color: var(--crust-deep);
-            display: flex;
-            align-items: center;
-            gap: 6px;
-            margin-top: 1px;
-        }
-
-        .card-location-meta img {
-            width: 15px;
-            height: 15px;
-            object-fit: contain;
-        }
-
-        /* ROSTER BOX (WHO'S ATTENDING) */
-        .roster-box {
-            background-color: var(--crust-base);
-            border: 1px solid var(--crust-med);
-            border-radius: 8px;
-            padding: 8px 10px;
-            margin-top: 4px;
-            display: flex;
-            flex-direction: column;
-        }
-
-        .roster-header {
-            font-size: 11.5px;
-            font-weight: bold;
-            text-transform: uppercase;
-            color: var(--crust-deep);
-            letter-spacing: 0.5px;
-            margin-bottom: 6px;
-            display: flex;
-            align-items: center;
-            gap: 5px;
-        }
-
-        .roster-header svg {
-            width: 13px;
-            height: 13px;
-            fill: var(--dark-blue);
-            flex-shrink: 0;
-        }
-
-        .roster-chips {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 5px;
-            min-height: 40px;
-            align-items: center;
-        }
-
-        .roster-empty {
-            font-size: 12.5px;
-            color: #888;
-            font-style: italic;
-        }
-
-        /* CARD FOOTER */
-        .card-footer {
-            padding: 12px 14px;
-            background-color: var(--crust-light);
-            border-top: 1px solid var(--crust-med);
-        }
-
-        .register-btn {
-            width: 100%;
-            border-radius: 50px;
-            padding: 10px 14px;
-            font-family: 'Subhead1', sans-serif;
-            font-size: 14.5px;
-            font-weight: bold;
-            letter-spacing: 0.5px;
-            text-transform: uppercase;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 6px;
-        }
-
-        /* GREYED-OUT PREVIEW BUTTON */
-        .register-btn.btn-preview {
-            background-color: #e9ecef !important;
-            color: #6c757d !important;
-            border: 1.5px solid #ced4da !important;
-            box-shadow: none !important;
-            cursor: default !important;
-            transform: none !important;
-        }
-
-        /* MODAL STYLES */
-        .modal-overlay {
-            position: fixed;
-            top: 0; left: 0; right: 0; bottom: 0;
-            background-color: rgba(30, 20, 10, 0.65);
-            backdrop-filter: blur(4px);
-            z-index: 1000;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            padding: 16px;
-            opacity: 0;
-            pointer-events: none;
-            transition: opacity 0.25s ease;
-        }
-
-        .modal-overlay.active {
-            opacity: 1;
-            pointer-events: auto;
-        }
-
-        .modal-card {
-            background-color: var(--crust-base, #fefaf6);
-            border-radius: 14px;
-            max-width: 580px;
-            width: 100%;
-            max-height: 90vh;
-            border: 2px solid var(--crust-med);
-            border-top: 6px solid var(--brand-blue);
-            box-shadow: 0 16px 48px rgba(71, 43, 16, 0.28);
-            overflow: hidden;
-            display: flex;
-            flex-direction: column;
-            position: relative;
-            box-sizing: border-box;
-            animation: modalSlide 0.25s cubic-bezier(0.16, 1, 0.3, 1);
-        }
-
-        @keyframes modalSlide {
-            from { opacity: 0; transform: translateY(14px) scale(0.98); }
-            to { opacity: 1; transform: translateY(0) scale(1); }
-        }
-
-        .modal-header {
-            background: transparent;
-            color: var(--dark-blue);
-            padding: 20px 22px 6px 22px;
-            display: flex;
-            align-items: flex-start;
-            justify-content: space-between;
-            border-bottom: none;
-            position: relative;
-        }
-
-        .modal-header h3 {
-            margin: 0;
-            padding-right: 28px;
-            font-family: 'Subhead1', sans-serif;
-            font-size: 22px;
-            text-transform: uppercase;
-            letter-spacing: 0.5px;
-            color: var(--dark-blue) !important;
-            font-weight: normal !important;
-            line-height: 1.2;
-        }
-
-        .modal-close-btn {
-            position: absolute;
-            top: 14px;
-            right: 16px;
-            background: transparent;
-            border: none;
-            color: var(--crust-dark);
-            font-size: 26px;
-            cursor: pointer;
-            line-height: 1;
-            padding: 2px 6px;
-            border-radius: 6px;
-            transition: color 0.2s, transform 0.15s ease;
-        }
-
-        .modal-close-btn:hover {
-            color: var(--brand-red);
-        }
-
-        .modal-body {
-            padding: 12px 22px 22px 22px;
-            overflow-y: auto;
-            flex: 1;
-            color: var(--crust-burnt);
-            font-size: 15px;
-            line-height: 1.5;
-        }
-
-        .selected-class-summary {
-            background-color: #eef7fd;
-            border: 1.5px solid #bee5eb;
-            border-radius: 8px;
-            padding: 12px 16px;
-            margin-bottom: 16px;
-            font-size: 15px;
-            line-height: 1.5;
-            color: var(--dark-blue);
-        }
-
-        .selected-class-summary strong {
-            display: block;
-            margin-bottom: 4px;
-            font-family: 'Subhead1', sans-serif;
-            font-size: 15px;
-            text-transform: uppercase;
-        }
-
-        .form-group {
-            margin-bottom: 12px;
-        }
-
-        .form-row-2col {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 12px;
-        }
-
-        @media (max-width: 520px) {
-            .form-row-2col {
-                grid-template-columns: 1fr;
-                gap: 0;
-            }
-        }
-
-        .form-group label {
-            display: block;
-            font-size: 13.5px;
-            font-family: 'Subhead1', sans-serif;
-            color: var(--dark-blue);
-            margin-bottom: 4px;
-            text-transform: uppercase;
-            letter-spacing: 0.5px;
-        }
-
-        .form-group input, .form-group select {
-            width: 100%;
-            padding: 9px 12px;
-            border: 1.5px solid var(--crust-dark);
-            border-radius: 8px;
-            font-size: 15.5px;
-            font-family: 'Condensed', sans-serif;
-            color: var(--crust-burnt);
-            background-color: var(--crust-base);
-            transition: border-color 0.2s, box-shadow 0.2s;
-            box-sizing: border-box;
-        }
-
-        .form-group input:focus, .form-group select:focus {
-            outline: none;
-            border-color: var(--brand-blue);
-            box-shadow: 0 0 0 3px rgba(0, 144, 226, 0.2);
-            background-color: #ffffff;
-        }
-
-        @media (max-width: 600px) {
-            main {
-                padding: 10px 12px 40px;
-            }
-            .class-grid {
-                grid-template-columns: 1fr;
-                gap: 12px;
-            }
-            .info-strip {
-                flex-direction: column;
-                gap: 6px;
-                padding: 8px 12px;
-                font-size: 14px;
-            }
-            .controls-row {
-                flex-direction: column;
-                align-items: flex-start;
-            }
-        }
-    </style>
     <script src="https://teamwow-assets.pages.dev/portals_drawer.js?v=3" defer></script>
 </head>
 
@@ -636,19 +22,19 @@
             </a>
             <div class="header-text">
                 <h1>MIT Leadership Classes</h1>
-                <div class="subtitle">Operations Training &amp; Management Development</div>
+                <div class="subtitle">Virtual Training Hub &bull; Cross-Market Sessions</div>
             </div>
         </div>
         <div class="header-actions">
-            <div class="market-pill">Virtual Market</div>
+            <div class="market-pill">Dallas &bull; Denver &bull; El Paso &bull; LA</div>
             <button type="button" id="tw-portals-trigger-btn" class="header-action-btn header-portals-btn" onclick="window.openPortalsDrawer ? window.openPortalsDrawer() : null" title="Team Wow Portals">
-                <img src="https://teamwow-assets.pages.dev/image/app-icons/app-launcher.png" alt="Portals" style="width: 15px; height: 15px; object-fit: contain;"> Portals
+                <img src="https://teamwow-assets.pages.dev/image/app-icons/app-launcher.png" alt="Portals" class="header-btn-icon"> Portals
             </button>
             <a href="virtual_trainer_dashboard.html" class="header-action-btn">
-                <img src="image/custom-emojis/manager_lock.png" alt="Lock" style="width: 14px; height: 14px; object-fit: contain;"> Trainer Portal
+                <img src="image/custom-emojis/manager_lock.png" alt="Lock" class="header-btn-icon"> Trainer Portal
             </a>
             <button type="button" id="beta-feedback-trigger-custom" class="header-action-btn" onclick="window.openBetaFeedbackModal ? window.openBetaFeedbackModal() : null">
-                <img src="image/custom-emojis/support_gear.png" alt="Support" style="width: 14px; height: 14px; object-fit: contain;"> Report Issue
+                <img src="image/custom-emojis/support_gear.png" alt="Support" class="header-btn-icon"> Report Issue
             </button>
         </div>
     </header>
@@ -656,15 +42,19 @@
     <!-- SIGNATURE RED ACCENT STRIPE -->
     <div class="brand-stripe"></div>
 
-    <!-- INFO STRIP -->
+    <!-- TRAINER & FORMAT INFO STRIP -->
     <div class="info-strip">
         <div class="info-strip-item">
-            <img src="image/custom-emojis/location-base.png" alt="Location">
-            <span><strong>Virtual Campus:</strong> <span class="info-val">Live Interactive Google Meet Sessions</span></span>
+            <img src="image/custom-emojis/grad_blue.png" alt="Trainer" class="info-strip-emoji">
+            <span><span class="info-strip-label">Trainer:</span> Bobby Melton (<a href="mailto:Bobby@team-wow.com">Bobby@team-wow.com</a> &bull; <a href="tel:2146094715">(214) 609-4715</a>)</span>
         </div>
         <div class="info-strip-item">
-            <img src="image/custom-emojis/location-base.png" alt="Location">
-            <span><strong>Multi-Market:</strong> <span class="info-val">Open to Dallas, Denver, El Paso &amp; LA</span></span>
+            <img src="image/custom-emojis/grad_blue.png" alt="Trainer" class="info-strip-emoji">
+            <span><span class="info-strip-label">Trainer:</span> Mike Jacobs (<a href="mailto:mjacobs@team-wow.com">mjacobs@team-wow.com</a> &bull; <a href="tel:4694005017">(469) 400-5017</a>)</span>
+        </div>
+        <div class="info-strip-item">
+            <img src="image/custom-emojis/location-base.png" alt="Location" class="info-strip-emoji">
+            <span><span class="info-strip-label">Format:</span> <span class="info-val">Google Meet (Virtual)</span></span>
         </div>
     </div>
 
@@ -672,173 +62,44 @@
     <main>
         <!-- FILTER CONTROLS & DIRECTORY -->
         <div class="controls-row">
-            <div style="display: flex; align-items: center; gap: 8px;">
-                <span style="font-family: 'Subhead1', sans-serif; font-size: 14.5px; color: var(--crust-deep);">💻 <strong>Multi-Market Virtual Campus</strong> • Live Google Meet Sessions</span>
+            <div class="controls-banner-text">
+                <img src="image/custom-emojis/points_calendar.png" alt="Calendar" class="info-strip-emoji">
+                <span><span class="controls-banner-title">Multi-Market Virtual Campus</span> &bull; Times displayed for Central, Mountain &amp; Pacific</span>
             </div>
 
-            <div>
+            <div class="controls-actions">
+                <div class="filter-buttons" role="group" aria-label="Filter sessions by trainer">
+                    <button type="button" class="filter-btn active" onclick="filterByTrainer('ALL', this)">All Sessions</button>
+                    <button type="button" class="filter-btn" onclick="filterByTrainer('Bobby', this)">Bobby</button>
+                    <button type="button" class="filter-btn" onclick="filterByTrainer('Mike', this)">Mike</button>
+                </div>
                 <button type="button" class="btn-trainer-dir" onclick="openTrainerModal()">
-                    📖 Trainer Directory
+                    Trainer Directory
                 </button>
             </div>
         </div>
 
         <div class="section-header">
-            <h2>Available Class Sessions</h2>
-            <span id="sessionCountText">Previewing upcoming virtual curriculum</span>
+            <h2>Available Virtual MIT Sessions</h2>
+            <div class="section-header-meta">
+                <span id="sessionCountText">Loading schedule...</span>
+                <span class="cutoff-note">Registration closes 2 hours before class</span>
+            </div>
         </div>
 
-        <!-- CLASS GRID (4 WHITE CARDS ACROSS DESKTOP) -->
-        <div id="classGrid" class="class-grid">
-
-            <!-- CARD 1: CUSTOMER EXPERIENCE -->
-            <div class="class-card">
-                <div class="card-top">
-                    <span class="date-badge">COMING SOON</span>
-                    <span class="spots-badge">Preview</span>
-                </div>
-                <div class="card-body">
-                    <div class="card-time">
-                        <svg viewBox="0 0 24 24"><path d="M11.99 2C6.47 2 2 6.48 2 12s4.47 10 9.99 10C17.52 22 22 17.52 22 12S17.52 2 11.99 2zM12 20c-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8-3.58 8-8 8zm.5-13H11v6l5.25 3.15.75-1.23-4.5-2.67z"/></svg>
-                        <span>Schedule Forming</span>
-                    </div>
-                    <div class="card-title">
-                        <span>Customer Experience</span>
-                    </div>
-                    <div class="card-location-meta">
-                        <img src="image/custom-emojis/location-base.png" alt="Location">
-                        <span>Virtual • Live Google Meet</span>
-                    </div>
-                    <div class="roster-box">
-                        <div class="roster-header">
-                            <svg viewBox="0 0 24 24"><path d="M16 11c1.66 0 2.99-1.34 2.99-3S17.66 5 16 5c-1.66 0-3 1.34-3 3s1.34 3 3 3zm-8 0c1.66 0 2.99-1.34 2.99-3S9.66 5 8 5C6.34 5 5 6.34 5 8s1.34 3 3 3zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5c0-2.33-4.67-3.5-7-3.5zm8 0c-.29 0-.62.02-.97.05 1.16.84 1.97 1.97 1.97 3.45V19h6v-2.5c0-2.33-4.67-3.5-7-3.5z"/></svg>
-                            <span>Who's Attending:</span>
-                        </div>
-                        <div class="roster-chips">
-                            <span class="roster-empty">Virtual roster opens once schedule is finalized.</span>
-                        </div>
-                    </div>
-                </div>
-                <div class="card-footer">
-                    <button type="button" class="register-btn" onclick="openSignupModal({ id: 'virt-cx', name: 'Customer Experience', classDate: 'Schedule Forming', startTime: 'Live Google Meet', location: 'Virtual Campus • Live Google Meet' })">
-                        Preview Registration
-                    </button>
-                </div>
-            </div>
-
-            <!-- CARD 2: OPERATIONS ASSESSMENT -->
-            <div class="class-card">
-                <div class="card-top">
-                    <span class="date-badge">COMING SOON</span>
-                    <span class="spots-badge">Preview</span>
-                </div>
-                <div class="card-body">
-                    <div class="card-time">
-                        <svg viewBox="0 0 24 24"><path d="M11.99 2C6.47 2 2 6.48 2 12s4.47 10 9.99 10C17.52 22 22 17.52 22 12S17.52 2 11.99 2zM12 20c-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8-3.58 8-8 8zm.5-13H11v6l5.25 3.15.75-1.23-4.5-2.67z"/></svg>
-                        <span>Schedule Forming</span>
-                    </div>
-                    <div class="card-title">
-                        <span>Operations Assessment</span>
-                    </div>
-                    <div class="card-location-meta">
-                        <img src="image/custom-emojis/location-base.png" alt="Location">
-                        <span>Virtual • Live Google Meet</span>
-                    </div>
-                    <div class="roster-box">
-                        <div class="roster-header">
-                            <svg viewBox="0 0 24 24"><path d="M16 11c1.66 0 2.99-1.34 2.99-3S17.66 5 16 5c-1.66 0-3 1.34-3 3s1.34 3 3 3zm-8 0c1.66 0 2.99-1.34 2.99-3S9.66 5 8 5C6.34 5 5 6.34 5 8s1.34 3 3 3zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5c0-2.33-4.67-3.5-7-3.5zm8 0c-.29 0-.62.02-.97.05 1.16.84 1.97 1.97 1.97 3.45V19h6v-2.5c0-2.33-4.67-3.5-7-3.5z"/></svg>
-                            <span>Who's Attending:</span>
-                        </div>
-                        <div class="roster-chips">
-                            <span class="roster-empty">Virtual roster opens once schedule is finalized.</span>
-                        </div>
-                    </div>
-                </div>
-                <div class="card-footer">
-                    <button type="button" class="register-btn" onclick="openSignupModal({ id: 'virt-oa', name: 'Operations Assessment', classDate: 'Schedule Forming', startTime: 'Live Google Meet', location: 'Virtual Campus • Live Google Meet' })">
-                        Preview Registration
-                    </button>
-                </div>
-            </div>
-
-            <!-- CARD 3: CREATING A SCHEDULE / LABOR CLASS -->
-            <div class="class-card">
-                <div class="card-top">
-                    <span class="date-badge">COMING SOON</span>
-                    <span class="spots-badge">Preview</span>
-                </div>
-                <div class="card-body">
-                    <div class="card-time">
-                        <svg viewBox="0 0 24 24"><path d="M11.99 2C6.47 2 2 6.48 2 12s4.47 10 9.99 10C17.52 22 22 17.52 22 12S17.52 2 11.99 2zM12 20c-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8-3.58 8-8 8zm.5-13H11v6l5.25 3.15.75-1.23-4.5-2.67z"/></svg>
-                        <span>Schedule Forming</span>
-                    </div>
-                    <div class="card-title">
-                        <span>Creating a Schedule/Labor Class</span>
-                    </div>
-                    <div class="card-location-meta">
-                        <img src="image/custom-emojis/location-base.png" alt="Location">
-                        <span>Virtual • Live Google Meet</span>
-                    </div>
-                    <div class="roster-box">
-                        <div class="roster-header">
-                            <svg viewBox="0 0 24 24"><path d="M16 11c1.66 0 2.99-1.34 2.99-3S17.66 5 16 5c-1.66 0-3 1.34-3 3s1.34 3 3 3zm-8 0c1.66 0 2.99-1.34 2.99-3S9.66 5 8 5C6.34 5 5 6.34 5 8s1.34 3 3 3zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5c0-2.33-4.67-3.5-7-3.5zm8 0c-.29 0-.62.02-.97.05 1.16.84 1.97 1.97 1.97 3.45V19h6v-2.5c0-2.33-4.67-3.5-7-3.5z"/></svg>
-                            <span>Who's Attending:</span>
-                        </div>
-                        <div class="roster-chips">
-                            <span class="roster-empty">Virtual roster opens once schedule is finalized.</span>
-                        </div>
-                    </div>
-                </div>
-                <div class="card-footer">
-                    <button type="button" class="register-btn" onclick="openSignupModal({ id: 'virt-labor', name: 'Creating a Schedule/Labor Class', classDate: 'Schedule Forming', startTime: 'Live Google Meet', location: 'Virtual Campus • Live Google Meet' })">
-                        Preview Registration
-                    </button>
-                </div>
-            </div>
-
-            <!-- CARD 4: FOOD SAFETY & SANITATION -->
-            <div class="class-card">
-                <div class="card-top">
-                    <span class="date-badge">COMING SOON</span>
-                    <span class="spots-badge">Preview</span>
-                </div>
-                <div class="card-body">
-                    <div class="card-time">
-                        <svg viewBox="0 0 24 24"><path d="M11.99 2C6.47 2 2 6.48 2 12s4.47 10 9.99 10C17.52 22 22 17.52 22 12S17.52 2 11.99 2zM12 20c-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8-3.58 8-8 8zm.5-13H11v6l5.25 3.15.75-1.23-4.5-2.67z"/></svg>
-                        <span>Schedule Forming</span>
-                    </div>
-                    <div class="card-title">
-                        <span>Food Safety &amp; Sanitation</span>
-                    </div>
-                    <div class="card-location-meta">
-                        <img src="image/custom-emojis/location-base.png" alt="Location">
-                        <span>Virtual • Live Google Meet</span>
-                    </div>
-                    <div class="roster-box">
-                        <div class="roster-header">
-                            <svg viewBox="0 0 24 24"><path d="M16 11c1.66 0 2.99-1.34 2.99-3S17.66 5 16 5c-1.66 0-3 1.34-3 3s1.34 3 3 3zm-8 0c1.66 0 2.99-1.34 2.99-3S9.66 5 8 5C6.34 5 5 6.34 5 8s1.34 3 3 3zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5c0-2.33-4.67-3.5-7-3.5zm8 0c-.29 0-.62.02-.97.05 1.16.84 1.97 1.97 1.97 3.45V19h6v-2.5c0-2.33-4.67-3.5-7-3.5z"/></svg>
-                            <span>Who's Attending:</span>
-                        </div>
-                        <div class="roster-chips">
-                            <span class="roster-empty">Virtual roster opens once schedule is finalized.</span>
-                        </div>
-                    </div>
-                </div>
-                <div class="card-footer">
-                    <button type="button" class="register-btn" onclick="openSignupModal({ id: 'virt-foodsafety', name: 'Food Safety & Sanitation', classDate: 'Schedule Forming', startTime: 'Live Google Meet', location: 'Virtual Campus • Live Google Meet' })">
-                        Preview Registration
-                    </button>
-                </div>
-            </div>
-
+        <div id="loadingSchedule" class="schedule-loading-box">
+            Loading live Virtual MIT schedule...
         </div>
+
+        <!-- CLASS GRID -->
+        <div id="classGrid" class="class-grid hidden"></div>
     </main>
 
     <!-- BRANDED FOOTER -->
     <footer class="portal-footer">
         <div class="portal-footer-inner">
             <div class="footer-brand">
-                <span class="footer-title">Team Wow • Domino's Pizza</span>
+                <span class="footer-title">Team Wow &bull; Domino's Pizza</span>
                 <span class="footer-subtitle">MIT Leadership Development &amp; Management Training</span>
             </div>
             <div class="footer-meta">
@@ -857,10 +118,10 @@
             </div>
             <div class="modal-body">
                 <div class="selected-class-summary">
-                    <strong id="summaryCourseName">Course Title</strong>
-                    <div id="summaryClassDate">Date: Schedule Forming</div>
-                    <div id="summaryClassTime">Time: Live Google Meet</div>
-                    <div id="summaryClassLocation">📍 Location: Virtual Campus (Live Interactive Session)</div>
+                    <span id="summaryCourseName" class="summary-course-title">Course Title</span>
+                    <div id="summaryClassDate">Date: —</div>
+                    <div id="summaryClassTime" class="summary-city-times"></div>
+                    <div id="summaryClassLocation">Location: Virtual (Google Meet)</div>
                 </div>
 
                 <form id="signupForm" onsubmit="submitRegistration(event)">
@@ -910,12 +171,14 @@
                     </div>
 
                     <div class="form-group">
-                        <label>Email (for Google Meet Invite)&nbsp;*</label>
+                        <label>Email (for Google Meet Invite) *</label>
                         <input type="email" id="formEmail" required placeholder="name@dominospizza.com">
                     </div>
 
-                    <button type="submit" class="register-btn" id="btnSubmitSignup" style="margin-top: 10px; width: 100%;">
-                        <svg viewBox="0 0 24 24" style="width: 16px; height: 16px; fill: white; margin-right: 6px;"><path d="M9 16.2L4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4L9 16.2z"/></svg>
+                    <div id="signupError" class="signup-error-banner hidden"></div>
+
+                    <button type="submit" class="register-btn submit-btn-top-gap" id="btnSubmitSignup">
+                        <svg viewBox="0 0 24 24" class="register-btn-icon"><path d="M9 16.2L4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4L9 16.2z"/></svg>
                         Confirm Virtual Registration
                     </button>
                 </form>
@@ -930,27 +193,33 @@
                 <h3>Registration Confirmed!</h3>
                 <button type="button" class="modal-close-btn" onclick="closeSuccessModal()">&times;</button>
             </div>
-            <div class="modal-body" style="text-align: center; padding: 28px 20px;">
-                <h4 style="margin: 0 0 10px 0; font-family: 'Subhead1', sans-serif; font-size: 20px; color: var(--dark-blue);">
+            <div class="modal-body success-modal-body">
+                <h4 class="success-heading">
                     Congratulations, <span id="successName">Team Member</span>!
                 </h4>
-                <p style="font-size: 16px; margin: 0 0 12px 0; color: var(--crust-burnt);">
-                    Your spot is confirmed for <strong id="successCourse">Course</strong> on <strong id="successDate">Date</strong>.
+                <p class="success-subtext">
+                    Your spot is confirmed for <span id="successCourse">MIT Trainer</span> on <span id="successDate">Date</span> with Trainer <span id="successTrainer">Team Wow</span>.
                 </p>
-                <div style="background-color: #e8f5e9; border: 1.5px solid #4caf50; border-radius: 8px; padding: 10px 14px; margin-bottom: 16px; font-size: 14px; color: #2e7d32;">
-                    📧 A confirmation email with the Google Meet link and calendar invitation has been sent to <strong id="successEmail">your email</strong>.
+                <div class="success-email-banner">
+                    A confirmation email with your Google Meet link and market times has been sent to <span id="successEmail">your email</span>.
                 </div>
 
-                <div style="background-color: #faf2e9; border: 1.5px solid var(--crust-med); border-radius: 8px; padding: 16px; text-align: left; margin-bottom: 20px; font-size: 14.5px;">
-                    <strong style="color: var(--dark-blue); display: block; margin-bottom: 6px;">Next Steps:</strong>
-                    <ul style="margin: 0; padding-left: 18px; line-height: 1.5;">
-                        <li>Add the Google Meet link and calendar invite to your schedule.</li>
+                <div id="successMeetWrap" class="success-meet-wrap hidden">
+                    <a id="successMeetLink" href="#" target="_blank" rel="noopener noreferrer" class="modal-meet-cta">
+                        Open Google Meet Room
+                    </a>
+                </div>
+
+                <div class="success-next-steps">
+                    <span class="success-next-title">Next Steps:</span>
+                    <ul class="success-next-list">
+                        <li>Add the Google Meet link and session time for your market to your calendar.</li>
                         <li>Notify your store General Manager of your scheduled class date.</li>
-                        <li>Join 5 minutes early from a quiet area with working audio and a notepad ready.</li>
+                        <li>Log in 10 minutes early from a quiet indoor space with working camera, mic, pen, and notepad.</li>
                     </ul>
                 </div>
 
-                <button type="button" class="register-btn" onclick="closeSuccessModal()" style="width: 100%;">
+                <button type="button" class="register-btn" onclick="closeSuccessModal()">
                     Done
                 </button>
             </div>
@@ -959,35 +228,41 @@
 
     <!-- TRAINER DIRECTORY MODAL -->
     <div id="trainerModal" class="modal-overlay">
-        <div class="modal-card" style="max-width: 580px;">
+        <div class="modal-card">
             <div class="modal-header">
-                <h3>Trainer Directory</h3>
+                <h3>Virtual MIT Trainer Directory</h3>
                 <button type="button" class="modal-close-btn" onclick="closeTrainerModal()">&times;</button>
             </div>
             <div class="modal-body">
-                <p style="margin-bottom: 14px; color: var(--crust-deep); font-size: 14px;">Tap any trainer's number to call or text directly.</p>
+                <p class="trainer-dir-intro">Tap any trainer's phone or email below if you need assistance before class.</p>
 
-                <!-- LEADERSHIP -->
-                <div style="background-color: #f0f8ff; border: 1.5px solid var(--brand-blue); border-radius: 8px; padding: 12px 14px; margin-bottom: 14px;">
-                    <div style="font-family: 'Subhead1', sans-serif; font-size: 13.5px; color: var(--dark-blue); text-transform: uppercase;">Team Wow! Coach</div>
-                    <div style="margin-top: 4px; font-size: 16px;">
-                        <span style="font-family: 'Subhead1', sans-serif;">Bobby</span> &bull; <a href="tel:2146094715" style="color: var(--dark-blue); text-decoration: none; font-family: 'Subhead1', sans-serif;">(214) 609-4715</a>
+                <div class="trainer-dir-card-lead">
+                    <div class="trainer-dir-section-title">Team Wow! Coach</div>
+                    <div>
+                        <span>Bobby Melton</span> &bull;
+                        <a href="tel:2146094715" class="trainer-dir-link">(214) 609-4715</a>
+                        <a href="mailto:Bobby@team-wow.com" class="trainer-dir-email">Bobby@team-wow.com</a>
                     </div>
                 </div>
 
-                <!-- VIRTUAL FACILITATORS -->
-                <div style="background: white; border: 1.5px solid var(--crust-med); border-radius: 8px; padding: 12px 14px;">
-                    <div style="font-family: 'Subhead1', sans-serif; font-size: 13.5px; color: var(--dark-blue); text-transform: uppercase; margin-bottom: 8px; display: flex; align-items: center; gap: 6px;">
-                        Virtual Facilitators &amp; Support
-                    </div>
-                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px; font-size: 14.5px;">
-                        <div>Bobby: <a href="tel:2146094715" style="color: var(--dark-blue); text-decoration: none; font-family: 'Subhead1', sans-serif;">(214) 609-4715</a></div>
-                        <div>Mike: <a href="tel:4694005017" style="color: var(--dark-blue); text-decoration: none; font-family: 'Subhead1', sans-serif;">(469) 400-5017</a></div>
+                <div class="trainer-dir-card-list">
+                    <div class="trainer-dir-section-title">Virtual Facilitators</div>
+                    <div class="trainer-dir-grid">
+                        <div>
+                            <div>Bobby Melton</div>
+                            <a href="tel:2146094715" class="trainer-dir-link">(214) 609-4715</a>
+                            <a href="mailto:Bobby@team-wow.com" class="trainer-dir-email">Bobby@team-wow.com</a>
+                        </div>
+                        <div>
+                            <div>Mike Jacobs</div>
+                            <a href="tel:4694005017" class="trainer-dir-link">(469) 400-5017</a>
+                            <a href="mailto:mjacobs@team-wow.com" class="trainer-dir-email">mjacobs@team-wow.com</a>
+                        </div>
                     </div>
                 </div>
             </div>
-            <div style="padding: 14px 22px; background-color: var(--crust-light); border-top: 1.5px solid var(--crust-med); text-align: center;">
-                <button type="button" class="register-btn" onclick="closeTrainerModal()" style="max-width: 180px; margin: 0 auto; padding: 8px 18px; font-size: 13.5px; background-color: var(--brand-red); color: white; border: none; border-radius: 50px; cursor: pointer; box-shadow: 0 2px 5px rgba(255, 0, 0, 0.25);">Close Directory</button>
+            <div class="trainer-dir-footer">
+                <button type="button" class="register-btn trainer-dir-close-btn" onclick="closeTrainerModal()">Close Directory</button>
             </div>
         </div>
     </div>
@@ -995,59 +270,372 @@
     <!-- JAVASCRIPT LOGIC -->
     <script>
         const D1_API_URL = "https://tw-staffing.pages.dev/api/staffing";
-        const GAS_API_URL = "https://script.google.com/macros/s/AKfycbzXSlYLzwAM-QKHdxAyEgH_sdunsFY9zc6I46Wy2mQUSG0RiWvwHMQstDHI2X9lL2e_/exec";
 
+        let classesData = [];
+        let currentTrainerFilter = "ALL";
         let selectedClass = null;
 
-        function openSignupModal(classObj) {
-            selectedClass = classObj || {
-                id: 'virt-preview',
-                name: 'Virtual MIT Leadership Class',
-                classDate: 'Schedule Forming',
-                startTime: 'Live Google Meet',
-                location: 'Virtual Campus (Google Meet)'
-            };
+        function escapeHtml(str) {
+            if (str === null || str === undefined) return "";
+            return String(str).replace(/[&<>"']/g, m => ({
+                "&": "&amp;",
+                "<": "&lt;",
+                ">": "&gt;",
+                '"': "&quot;",
+                "'": "&#39;"
+            }[m]));
+        }
 
-            document.getElementById('formClassId').value = selectedClass.id || '';
-            document.getElementById('formCourseName').value = selectedClass.name || '';
-            document.getElementById('summaryCourseName').textContent = selectedClass.name || 'Virtual MIT Leadership Class';
-            document.getElementById('summaryClassDate').textContent = `📅 Date: ${selectedClass.classDate || 'Schedule Forming'}`;
-            document.getElementById('summaryClassTime').textContent = `⏰ Time: ${selectedClass.startTime || 'Live Google Meet'}`;
-            document.getElementById('summaryClassLocation').textContent = `📍 Location: ${selectedClass.location || 'Virtual Campus (Google Meet)'}`;
+        function parseClassDate(dateStr) {
+            if (!dateStr) return 0;
+            const parts = String(dateStr).split('/');
+            if (parts.length === 3) {
+                const m = parseInt(parts[0], 10);
+                const d = parseInt(parts[1], 10);
+                let y = parseInt(parts[2], 10);
+                if (y < 100) y += 2000;
+                return new Date(y, m - 1, d).getTime();
+            }
+            const t = Date.parse(dateStr);
+            return isNaN(t) ? 0 : t;
+        }
 
-            document.getElementById('signupModal').classList.add('active');
+        function parseTimeToMins(timeStr) {
+            if (!timeStr) return -1;
+            const m = String(timeStr).trim().match(/(\d{1,2})(?::(\d{2}))?\s*(AM|PM)/i);
+            if (!m) return -1;
+            let h = parseInt(m[1], 10);
+            const min = parseInt(m[2] || "0", 10);
+            const ampm = m[3].toUpperCase();
+            if (ampm === "PM" && h < 12) h += 12;
+            if (ampm === "AM" && h === 12) h = 0;
+            return h * 60 + min;
+        }
+
+        function formatMinsToTime(totalMins) {
+            const m = ((totalMins % 1440) + 1440) % 1440;
+            let h = Math.floor(m / 60);
+            const min = m % 60;
+            const ampm = h >= 12 ? "PM" : "AM";
+            h = h % 12;
+            if (h === 0) h = 12;
+            return `${h}:${min < 10 ? "0" + min : min} ${ampm}`;
+        }
+
+        function shiftTimeBetweenTz(timeStr, fromTz, toTz) {
+            const f = String(fromTz || "CT").toUpperCase();
+            const t = String(toTz || "CT").toUpperCase();
+            if (f === t) return timeStr;
+            const offsets = { CT: 0, MT: -60, PT: -120 };
+            const mins = parseTimeToMins(timeStr);
+            if (mins < 0) return timeStr;
+            return formatMinsToTime(mins + ((offsets[t] || 0) - (offsets[f] || 0)));
+        }
+
+        function getShortTzAbbr(ianaTz, classDateStr) {
+            try {
+                let d = new Date();
+                const parts = String(classDateStr || "").split("/");
+                if (parts.length === 3) {
+                    d = new Date(parseInt(parts[2], 10), parseInt(parts[0], 10) - 1, parseInt(parts[1], 10), 12, 0, 0);
+                }
+                const tzPart = new Intl.DateTimeFormat("en-US", { timeZone: ianaTz, timeZoneName: "short" })
+                    .formatToParts(d)
+                    .find(p => p.type === "timeZoneName");
+                if (tzPart && tzPart.value) return tzPart.value;
+            } catch (e) {}
+            if (ianaTz === "America/Denver") return "MST";
+            if (ianaTz === "America/Los_Angeles") return "PST";
+            return "CST";
+        }
+
+        function formatClassTimesMultiTz(cls) {
+            const baseTz = String(cls.timezone || "CT").toUpperCase();
+            const baseStart = cls.startTime || "12:00 PM";
+            const baseEnd = cls.endTime || "1:30 PM";
+
+            const ctStart = shiftTimeBetweenTz(baseStart, baseTz, "CT");
+            const ctEnd = baseEnd ? shiftTimeBetweenTz(baseEnd, baseTz, "CT") : "";
+            const mtStart = shiftTimeBetweenTz(baseStart, baseTz, "MT");
+            const mtEnd = baseEnd ? shiftTimeBetweenTz(baseEnd, baseTz, "MT") : "";
+            const ptStart = shiftTimeBetweenTz(baseStart, baseTz, "PT");
+            const ptEnd = baseEnd ? shiftTimeBetweenTz(baseEnd, baseTz, "PT") : "";
+
+            const ctAbbr = getShortTzAbbr("America/Chicago", cls.classDate);
+            const mtAbbr = getShortTzAbbr("America/Denver", cls.classDate);
+            const ptAbbr = getShortTzAbbr("America/Los_Angeles", cls.classDate);
+
+            return [
+                { label: `Dallas (${ctAbbr}):`, range: `${ctStart}${ctEnd ? " \u2013 " + ctEnd : ""}` },
+                { label: `Denver / El Paso (${mtAbbr}):`, range: `${mtStart}${mtEnd ? " \u2013 " + mtEnd : ""}` },
+                { label: `LA (${ptAbbr}):`, range: `${ptStart}${ptEnd ? " \u2013 " + ptEnd : ""}` }
+            ];
+        }
+
+        function isRegistrationClosed(cls, nowMs) {
+            if (cls.closeDate || cls.close_date) {
+                const closeMs = Date.parse(cls.closeDate || cls.close_date);
+                if (!isNaN(closeMs)) return nowMs > closeMs;
+            }
+            const parts = String(cls.classDate || "").split("/");
+            if (parts.length === 3) {
+                const m = parseInt(parts[0], 10);
+                const d = parseInt(parts[1], 10);
+                const y = parseInt(parts[2], 10);
+                const startMins = parseTimeToMins(cls.startTime || "12:00 PM");
+                if (startMins >= 0) {
+                    const startHour = Math.floor(startMins / 60);
+                    const startMin = startMins % 60;
+                    const sessionDate = new Date(y, m - 1, d, startHour, startMin, 0);
+                    return nowMs > (sessionDate.getTime() - (2 * 60 * 60 * 1000));
+                }
+            }
+            return false;
+        }
+
+        function formatAttendeeName(fullName) {
+            if (!fullName) return "";
+            const parts = fullName.trim().split(/\s+/);
+            if (parts.length > 1) {
+                return `${parts[0]} ${parts[parts.length - 1].charAt(0)}.`;
+            }
+            return parts[0];
+        }
+
+        window.addEventListener("DOMContentLoaded", fetchClasses);
+
+        async function fetchClasses() {
+            const loading = document.getElementById("loadingSchedule");
+            const grid = document.getElementById("classGrid");
+            loading.classList.remove("hidden");
+            grid.classList.add("hidden");
+
+            try {
+                const res = await fetch(`${D1_API_URL}?action=getMitClasses&market=CrossVirtual&_t=${Date.now()}`);
+                if (!res.ok) throw new Error("Failed to fetch virtual schedule");
+                const data = await res.json();
+                classesData = (data.success && Array.isArray(data.classes)) ? data.classes : [];
+            } catch (err) {
+                console.error("Error loading Cross-Virtual classes:", err);
+                loading.textContent = "Unable to load virtual class schedule. Please refresh or contact your trainer.";
+                return;
+            }
+
+            const now = new Date();
+            const todayStart = new Date(now.getFullYear(), now.getMonth(), now.getDate()).getTime();
+
+            classesData = classesData
+                .filter(cls => {
+                    const classDay = parseClassDate(cls.classDate);
+                    return !classDay || classDay >= todayStart;
+                })
+                .sort((a, b) => parseClassDate(a.classDate) - parseClassDate(b.classDate));
+
+            loading.classList.add("hidden");
+            grid.classList.remove("hidden");
+            renderClassGrid();
+        }
+
+        function filterByTrainer(trainer, btn) {
+            currentTrainerFilter = trainer;
+            document.querySelectorAll(".filter-btn").forEach(b => b.classList.remove("active"));
+            if (btn) btn.classList.add("active");
+            renderClassGrid();
+        }
+
+        function renderClassGrid() {
+            const grid = document.getElementById("classGrid");
+            const countTag = document.getElementById("sessionCountText");
+            grid.innerHTML = "";
+
+            const filtered = classesData.filter(c => {
+                if (currentTrainerFilter === "ALL") return true;
+                return (c.trainer || "").toLowerCase().includes(currentTrainerFilter.toLowerCase());
+            });
+
+            const nowMs = Date.now();
+            const openCount = filtered.filter(c => {
+                const total = c.spotsTotal || c.capacity || 15;
+                const taken = c.spotsTaken !== undefined ? c.spotsTaken : (c.attendees ? c.attendees.length : 0);
+                return taken < total && !isRegistrationClosed(c, nowMs);
+            }).length;
+
+            if (countTag) {
+                countTag.textContent = `Showing ${filtered.length} session${filtered.length === 1 ? "" : "s"} (${openCount} open for signup)`;
+            }
+
+            if (filtered.length === 0) {
+                grid.innerHTML = `
+                    <div class="schedule-empty-card">
+                        There are currently no open Virtual MIT sessions${currentTrainerFilter !== "ALL" ? " for " + escapeHtml(currentTrainerFilter) : ""}.
+                        <span class="schedule-empty-sub">Select "All Sessions" or check back soon for newly scheduled dates.</span>
+                    </div>
+                `;
+                return;
+            }
+
+            filtered.forEach(cls => {
+                const card = document.createElement("div");
+                card.className = "class-card";
+
+                const totalSpots = cls.spotsTotal || cls.capacity || 15;
+                const takenSpots = cls.spotsTaken !== undefined ? cls.spotsTaken : (cls.attendees ? cls.attendees.length : 0);
+                const remaining = Math.max(0, totalSpots - takenSpots);
+
+                let spotsClass = "spots-available";
+                let spotsText = `${remaining} Spots Available`;
+                const isFull = remaining <= 0;
+
+                if (isFull) {
+                    spotsClass = "spots-full";
+                    spotsText = "Class Full";
+                } else if (remaining <= 3) {
+                    spotsClass = "spots-low";
+                    spotsText = `Only ${remaining} Left`;
+                }
+
+                const closed = isRegistrationClosed(cls, nowMs);
+
+                const parts = (cls.classDate || "").split("/");
+                let dateDisplay = cls.classDate || "Scheduled Date";
+                if (parts.length === 3) {
+                    const d = new Date(parseInt(parts[2], 10), parseInt(parts[0], 10) - 1, parseInt(parts[1], 10));
+                    const weekday = d.toLocaleDateString("en-US", { weekday: "short" }).toUpperCase();
+                    const month = d.toLocaleDateString("en-US", { month: "short" }).toUpperCase();
+                    dateDisplay = `${weekday}, ${month} ${d.getDate()}`;
+                }
+
+                const tzRows = formatClassTimesMultiTz(cls);
+                const cityTimesHtml = tzRows.map(r => `
+                    <div class="city-time-row">
+                        <span class="city-time-label">
+                            <img src="image/custom-emojis/clock.png" class="custom-emoji" alt="Time">
+                            <span>${escapeHtml(r.label)}</span>
+                        </span>
+                        <span class="city-time-val">${escapeHtml(r.range)}</span>
+                    </div>
+                `).join("");
+
+                const trainerDisplay = cls.trainer || "Team Wow";
+                const attendees = cls.attendees || [];
+                const rosterHTML = attendees.length > 0
+                    ? attendees.map(name => `<span class="roster-chip">${escapeHtml(formatAttendeeName(name))}</span>`).join("")
+                    : `<span class="roster-empty">No trainees registered yet \u2014 be the first!</span>`;
+
+                let btnText = "Select This Date";
+                let btnDisabled = false;
+                if (closed) {
+                    btnText = "Registration Closed";
+                    btnDisabled = true;
+                } else if (isFull) {
+                    btnText = "Class Full";
+                    btnDisabled = true;
+                }
+
+                card.innerHTML = `
+                    <div class="card-top">
+                        <span class="level-tag">Virtual Session</span>
+                        <span class="spots-badge ${spotsClass}">${escapeHtml(spotsText)}</span>
+                    </div>
+                    <div class="card-body">
+                        <h3 class="card-title">${escapeHtml(cls.name || "MIT Trainer")}</h3>
+                        <div class="card-datetime-lockup">
+                            <span class="datetime-item">
+                                <img src="image/custom-emojis/points_calendar.png" class="custom-emoji" alt="Date">
+                                <span>${escapeHtml(dateDisplay)}</span>
+                            </span>
+                        </div>
+                        <div class="card-city-times">
+                            ${cityTimesHtml}
+                        </div>
+                        <div class="card-location-meta">
+                            <span class="meta-item">
+                                <img src="image/custom-emojis/location-base.png" class="custom-emoji" alt="Location">
+                                <span>Virtual (Google Meet)</span>
+                            </span>
+                            <span class="meta-sep">&bull;</span>
+                            <span class="meta-item">
+                                <img src="image/custom-emojis/grad_blue.png" class="custom-emoji" alt="Trainer">
+                                <span>Trainer: <span class="meta-trainer-name">${escapeHtml(trainerDisplay)}</span></span>
+                            </span>
+                        </div>
+                        <div class="roster-box">
+                            <div class="roster-header">
+                                <img src="image/custom-emojis/enrolee.png" class="custom-emoji" alt="Attendees">
+                                <span>Who's Attending:</span>
+                            </div>
+                            <div class="roster-chips">${rosterHTML}</div>
+                        </div>
+                    </div>
+                    <div class="card-footer">
+                        <button type="button" class="register-btn" ${btnDisabled ? "disabled" : ""} onclick="openSignupModal('${escapeHtml(cls.id)}')">
+                            <svg viewBox="0 0 24 24"><path d="M9 16.2L4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4L9 16.2z"/></svg>
+                            <span>${escapeHtml(btnText)}</span>
+                        </button>
+                    </div>
+                `;
+
+                grid.appendChild(card);
+            });
+        }
+
+        function openSignupModal(classIdOrObj) {
+            if (typeof classIdOrObj === "string") {
+                selectedClass = classesData.find(c => String(c.id) === String(classIdOrObj));
+            } else {
+                selectedClass = classIdOrObj;
+            }
+            if (!selectedClass) return;
+
+            const tzRows = formatClassTimesMultiTz(selectedClass);
+            document.getElementById("formClassId").value = selectedClass.id || "";
+            document.getElementById("formCourseName").value = selectedClass.name || "MIT Trainer";
+            document.getElementById("summaryCourseName").textContent = selectedClass.name || "MIT Trainer";
+            document.getElementById("summaryClassDate").textContent = `Date: ${selectedClass.classDate || ""}`;
+            document.getElementById("summaryClassTime").innerHTML = tzRows.map(r =>
+                `<div class="summary-city-row"><span class="summary-city-label">${escapeHtml(r.label)}</span> <span>${escapeHtml(r.range)}</span></div>`
+            ).join("");
+            document.getElementById("summaryClassLocation").textContent = `Virtual (Google Meet) \u2022 Trainer: ${selectedClass.trainer || "Team Wow"}`;
+
+            const errBox = document.getElementById("signupError");
+            if (errBox) {
+                errBox.textContent = "";
+                errBox.classList.add("hidden");
+            }
+
+            document.getElementById("signupModal").classList.add("active");
         }
 
         function closeSignupModal() {
-            document.getElementById('signupModal').classList.remove('active');
-            const form = document.getElementById('signupForm');
+            document.getElementById("signupModal").classList.remove("active");
+            const form = document.getElementById("signupForm");
             if (form) form.reset();
         }
 
         async function submitRegistration(e) {
             if (e) e.preventDefault();
-            const btn = document.getElementById('btnSubmitSignup');
+            const btn = document.getElementById("btnSubmitSignup");
+            const errBox = document.getElementById("signupError");
+            if (errBox) errBox.classList.add("hidden");
+
             btn.textContent = "Confirming Spot...";
             btn.disabled = true;
 
-            const classId = document.getElementById('formClassId').value;
-            const courseName = document.getElementById('formCourseName').value;
-            const name = document.getElementById('formName').value.trim();
-            const market = document.getElementById('formMarket').value;
-            const store = document.getElementById('formStore').value.trim();
-            const position = document.getElementById('formPosition').value;
-            const phone = document.getElementById('formPhone').value.trim();
-            const email = document.getElementById('formEmail').value.trim();
+            const classId = document.getElementById("formClassId").value;
+            const courseName = document.getElementById("formCourseName").value;
+            const name = document.getElementById("formName").value.trim();
+            const market = document.getElementById("formMarket").value;
+            const store = document.getElementById("formStore").value.trim();
+            const position = document.getElementById("formPosition").value;
+            const phone = document.getElementById("formPhone").value.trim();
+            const email = document.getElementById("formEmail").value.trim();
 
-            let success = false;
-
-            // 1. Submit to Cloudflare D1
             try {
                 const res = await fetch(D1_API_URL, {
-                    method: 'POST',
-                    headers: { 'Content-Type': 'application/json' },
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
                     body: JSON.stringify({
-                        action: 'registerMitCandidate',
+                        action: "registerMitCandidate",
                         classId: classId,
                         candidateName: name,
                         market: market,
@@ -1059,74 +647,59 @@
                     })
                 });
                 const data = await res.json();
-                if (data.success) success = true;
-            } catch (d1Err) {
-                console.warn("D1 virtual registration error:", d1Err);
-            }
 
-            // 2. Parallel / Fallback submission to Google Apps Script
-            try {
-                const formData = new URLSearchParams();
-                formData.append('classId', classId);
-                formData.append('className', courseName);
-                formData.append('name', name);
-                formData.append('market', market);
-                formData.append('store', store);
-                formData.append('position', position);
-                formData.append('phone', phone);
-                formData.append('email', email);
+                if (!res.ok || !data.success) {
+                    throw new Error((data && data.error) || "Registration failed. Please check your details and try again.");
+                }
 
-                await fetch(GAS_API_URL, {
-                    method: 'POST',
-                    body: formData,
-                    mode: 'no-cors'
-                });
-                success = true;
-            } catch (gasErr) {
-                console.warn("GAS virtual registration error:", gasErr);
-            }
+                const confirmedTrainer = data.trainer || (selectedClass && selectedClass.trainer) || "Team Wow";
+                const confirmedDate = data.classDate || (selectedClass && selectedClass.classDate) || "Scheduled Date";
+                const confirmedMeet = data.meetLink || (selectedClass && selectedClass.meetLink) || "";
 
-            btn.innerHTML = `<svg viewBox="0 0 24 24" style="width: 16px; height: 16px; fill: white; margin-right: 6px;"><path d="M9 16.2L4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4L9 16.2z"/></svg> Confirm Virtual Registration`;
-            btn.disabled = false;
+                closeSignupModal();
 
-            closeSignupModal();
+                document.getElementById("successName").textContent = name;
+                document.getElementById("successCourse").textContent = data.className || courseName;
+                document.getElementById("successDate").textContent = confirmedDate;
+                document.getElementById("successTrainer").textContent = confirmedTrainer;
+                document.getElementById("successEmail").textContent = email;
 
-            if (success) {
-                document.getElementById('successName').textContent = name;
-                document.getElementById('successCourse').textContent = courseName;
-                document.getElementById('successDate').textContent = selectedClass ? selectedClass.classDate : 'Scheduled Date';
-                document.getElementById('successEmail').textContent = email;
-                document.getElementById('successModal').classList.add('active');
-            } else {
-                alert("There was an error registering for class. Please try again or contact support.");
+                const meetWrap = document.getElementById("successMeetWrap");
+                const meetAnchor = document.getElementById("successMeetLink");
+                if (confirmedMeet && meetWrap && meetAnchor) {
+                    meetAnchor.href = confirmedMeet;
+                    meetWrap.classList.remove("hidden");
+                } else if (meetWrap) {
+                    meetWrap.classList.add("hidden");
+                }
+
+                document.getElementById("successModal").classList.add("active");
+                fetchClasses();
+            } catch (err) {
+                if (errBox) {
+                    errBox.textContent = err.message || "There was an error registering for class. Please try again.";
+                    errBox.classList.remove("hidden");
+                }
+            } finally {
+                btn.innerHTML = `<svg viewBox="0 0 24 24" class="register-btn-icon"><path d="M9 16.2L4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4L9 16.2z"/></svg> Confirm Virtual Registration`;
+                btn.disabled = false;
             }
         }
 
         function closeSuccessModal() {
-            document.getElementById('successModal').classList.remove('active');
+            document.getElementById("successModal").classList.remove("active");
         }
 
         function openTrainerModal() {
-            document.getElementById('trainerModal').classList.add('active');
+            document.getElementById("trainerModal").classList.add("active");
         }
 
         function closeTrainerModal() {
-            document.getElementById('trainerModal').classList.remove('active');
+            document.getElementById("trainerModal").classList.remove("active");
         }
 
-        // Test helper for developer preview
-        window.testOpenSignupModal = function(courseName) {
-            openSignupModal({
-                id: 'virt-preview-demo',
-                name: courseName || 'Customer Experience',
-                classDate: 'COMING SOON (Preview)',
-                startTime: 'Live Google Meet',
-                location: 'Virtual Campus • Live Google Meet'
-            });
-        };
-
-        document.addEventListener('keydown', (e) => {
-            if (e.key === 'Escape') {
+        document.addEventListener("keydown", (e) => {
+            if (e.key === "Escape") {
                 closeSignupModal();
                 closeSuccessModal();
                 closeTrainerModal();

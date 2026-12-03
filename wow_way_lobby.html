@@ -378,7 +378,18 @@
             box-sizing: border-box;
         }
 
-        #step-day1-dashboard .course-image,
+        #step-day1-dashboard .course-image {
+            height: auto !important;
+            min-height: 0 !important;
+            aspect-ratio: 4 / 3;
+            background-size: cover;
+            background-position: center;
+        }
+
+        #card-mod2 .course-image {
+            background-position: center 22%;
+        }
+
         #step-day2-dashboard .course-image {
             height: 200px !important;
             min-height: 200px !important;
@@ -2071,7 +2082,7 @@
             <div class="course-grid">
                 <!-- Card 1 -->
                 <div class="course-card" id="card-mod1">
-                    <div class="course-image" style="background-image: url('/image/photo_training.webp');">
+                    <div class="course-image" style="background-image: url('/image/Day1-mod1.png');">
                         <div class="course-badge">MODULE 1</div>
                     </div>
                     <div class="course-content">
@@ -2086,7 +2097,7 @@
 
                 <!-- Card 2 -->
                 <div class="course-card locked" id="card-mod2">
-                    <div class="course-image" style="background-image: url('/image/csr-counter.jpg');">
+                    <div class="course-image" style="background-image: url('/image/Day1-mod2.png');">
                         <div class="course-badge" style="color: #888;">MODULE 2</div>
                     </div>
                     <div class="course-content">
@@ -2101,7 +2112,7 @@
 
                 <!-- Card 3 -->
                 <div class="course-card locked" id="card-mod3">
-                    <div class="course-image" style="background-image: url('/image/specialty-pizzas.jpg');">
+                    <div class="course-image" style="background-image: url('/image/Day1-mod3.png');">
                         <div class="course-badge" style="color: #888;">MODULE 3</div>
                     </div>
                     <div class="course-content">
@@ -2117,7 +2128,7 @@
                 <!-- Card 4 -->
                 <div class="course-card locked" id="card-mod4">
                     <div class="course-image"
-                        style="background-image: url('/LMS_Files/resources/POS_assets/Stage_1.1/POS_1.8.png');">
+                        style="background-image: url('/image/Day1-mod4.png');">
                         <div class="course-badge" style="color: #888;">MODULE 4</div>
                     </div>
                     <div class="course-content">
@@ -2132,7 +2143,7 @@
 
                 <!-- Card 5 -->
                 <div class="course-card locked" id="card-mod5">
-                    <div class="course-image" style="background-image: url('/image/photo_gm.webp');">
+                    <div class="course-image" style="background-image: url('/image/Day1-mod5.png');">
                         <div class="course-badge" style="color: #888;">MODULE 5</div>
                     </div>
                     <div class="course-content">
@@ -2164,7 +2175,7 @@
                             Day 2 Training Progress</div>
                     </div>
                     <div style="display: flex; align-items: center; gap: 12px; flex-wrap: wrap;">
-                        <div id="day2-track-switcher" class="day2-track-switcher hidden" title="Mike-only Track Preview">
+                        <div id="day2-track-switcher" class="day2-track-switcher hidden" title="Curriculum Dev Track Preview">
                             <button type="button" class="day2-track-pill" id="pill-track-insider" onclick="setDay2PreviewTrack('insider')">CSR / Insider (6)</button>
                             <button type="button" class="day2-track-pill" id="pill-track-driver" onclick="setDay2PreviewTrack('driver')">Driver (5)</button>
                         </div>
@@ -3985,7 +3996,7 @@
                 return `
                     <div class="course-card" id="card-day2-mod${m.num}">
                         <div class="course-image" style="background-image: url('${m.img}');">
-                            <div class="course-badge">MODULE ${m.num}</div>
+                            <div class="course-badge" style="color: ${isDone ? 'var(--dark-blue)' : 'var(--brand-blue)'};">MODULE ${m.num}</div>
                         </div>
                         <div class="course-content">
                             <div>
@@ -4003,9 +4014,12 @@
             const urlParams = new URLSearchParams(window.location.search);
             const hashParams = window.location.hash.includes('?') ? new URLSearchParams(window.location.hash.split('?')[1]) : null;
             const id = (localStorage.getItem('tw_id') || '').trim().toLowerCase();
-            return id === 'mjacobs' ||
+            const isDev = localStorage.getItem('tw_dev_mode') === 'true';
+            return isDev ||
+                id === 'mjacobs' ||
                 urlParams.get('admin') === 'true' ||
-                (hashParams && hashParams.get('admin') === 'true');
+                urlParams.get('dev') === 'true' ||
+                (hashParams && (hashParams.get('admin') === 'true' || hashParams.get('dev') === 'true'));
         }
 
         function refreshCardLocks() {
@@ -4017,6 +4031,8 @@
             const mod1Unlocked = isAdmin || localStorage.getItem('tw_mod1_unlocked') === 'true';
             const card1 = document.getElementById('card-mod1');
             if (card1) {
+                const badge1 = card1.querySelector('.course-badge');
+                if (badge1) badge1.style.color = mod1Done ? 'var(--dark-blue)' : 'var(--brand-blue)';
                 const btn1 = card1.querySelector('.btn-small');
                 if (btn1) {
                     if (mod1Done || mod1Unlocked) {
@@ -4094,7 +4110,7 @@
                 } else {
                     // Prerequisite is complete or module itself is completed! Unlocked card visually
                     card.classList.remove('locked');
-                    if (badge) badge.style.color = 'var(--dark-blue)';
+                    if (badge) badge.style.color = isCompleted ? 'var(--dark-blue)' : 'var(--brand-blue)';
 
                     if (isAuthorized || isCompleted) {
                         // PIN already authorized (or module previously completed, or Admin): Direct access
@@ -4453,6 +4469,7 @@
             const currentId = localStorage.getItem('tw_id');
             // Safely remove only LMS keys so Admin & Catering stay logged in:
             localStorage.removeItem('tw_admin_mode');
+            localStorage.removeItem('tw_dev_mode');
             localStorage.removeItem('tw_market');
             localStorage.removeItem('tw_id');
             localStorage.removeItem('tw_lms_last_active_time');
@@ -4556,6 +4573,7 @@
                         });
                         localStorage.removeItem('tw_mod2_completed_videos');
                         localStorage.removeItem('tw_admin_mode');
+                        localStorage.removeItem('tw_dev_mode');
 
                         // Save session states (use canonical backend ID when returned so trainer_id always matches D1)
                         const canonicalId = String(result.id || normalizedId).trim().toLowerCase();
@@ -4566,6 +4584,11 @@
                         localStorage.setItem('tw_role', result.role);
                         localStorage.setItem('tw_store', result.store);
 
+                        const isDevUser = !!(result.isDev || canonicalId === 'mjacobs');
+                        if (isDevUser) {
+                            localStorage.setItem('tw_dev_mode', 'true');
+                        }
+
                         const existingStartStr = localStorage.getItem('tw_day1_start_time_' + canonicalId);
                         const existingStartMs = existingStartStr ? parseInt(existingStartStr, 10) : null;
                         const isStartToday = existingStartMs && (new Date(existingStartMs)).toDateString() === (new Date()).toDateString();
@@ -4575,7 +4598,7 @@
 
                         const userRole = String(result.role || '').toLowerCase();
                         const userAuth = String(result.authLevel || '').toLowerCase();
-                        const isExecOrAdmin = !!(result.isExec || result.isAdmin ||
+                        const isExecOrAdmin = !!(isDevUser || result.isExec || result.isAdmin ||
                             userRole.includes('exec') || userRole.includes('admin') || userRole.includes('corp') ||
                             userRole.includes('director') || userRole.includes('vp') || userRole.includes('owner') ||
                             userRole.includes('leadership') || userRole === 'do' ||
@@ -4699,6 +4722,23 @@
 
                 // Re-sync UI with the stored variables
                 syncUserUI(fName, lName, role, progress, store);
+
+                if (savedId && savedId !== 'exec_review') {
+                    const fullName = `${fName} ${lName}`.trim();
+                    fetch(`/api/lms?action=checkDevAccess&id=${encodeURIComponent(savedId)}&name=${encodeURIComponent(fullName)}`)
+                        .then(r => r.ok ? r.json() : null)
+                        .then(data => {
+                            if (!data || !data.success) return;
+                            if (data.isDev) {
+                                localStorage.setItem('tw_dev_mode', 'true');
+                                localStorage.setItem('tw_admin_mode', 'true');
+                            } else {
+                                localStorage.removeItem('tw_dev_mode');
+                            }
+                            refreshCardLocks();
+                        })
+                        .catch(() => { });
+                }
 
                 const rawHash = (window.location.hash || '').toLowerCase();
                 if (rawHash === '#day1') {
