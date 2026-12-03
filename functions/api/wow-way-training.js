@@ -447,13 +447,43 @@ async function handleRequest(context, method) {
                 game1, game2, game3, game4, arcadeTotal, trainerPin, sessionStateStr
             ).run();
 
-            // If module was completed, advance employee's progress
+            // If module was completed, advance employee's progress & sync certification flags
             if (status.toLowerCase() === 'completed') {
                 await db.prepare(`
                     UPDATE employees 
                     SET progress = ?, updated_at = CURRENT_TIMESTAMP 
                     WHERE LOWER(id) = ?
                 `).bind(moduleId, empId).run();
+
+                const modLower = moduleId.toLowerCase();
+                if (modLower === 'day 1 mod 5') {
+                    await db.prepare(`
+                        UPDATE trainer_credentials
+                        SET day_1_complete = 1, updated_at = CURRENT_TIMESTAMP
+                        WHERE LOWER(trainer_id) = ?
+                    `).bind(empId).run().catch(() => {});
+                } else if (modLower.includes('day 1')) {
+                    try {
+                        const d1CountRow = await db.prepare(`
+                            SELECT COUNT(DISTINCT LOWER(module_id)) as cnt
+                            FROM lms_module_tracking
+                            WHERE LOWER(employee_id) = ? AND status = 'Completed' AND LOWER(module_id) LIKE 'day 1%'
+                        `).bind(empId).first();
+                        if ((d1CountRow?.cnt || 0) >= 5) {
+                            await db.prepare(`
+                                UPDATE trainer_credentials
+                                SET day_1_complete = 1, updated_at = CURRENT_TIMESTAMP
+                                WHERE LOWER(trainer_id) = ?
+                            `).bind(empId).run();
+                        }
+                    } catch (_) {}
+                } else if (modLower.includes('day 2') && (modLower.includes('mod 5') || modLower.includes('recap'))) {
+                    await db.prepare(`
+                        UPDATE trainer_credentials
+                        SET day_2_complete = 1, updated_at = CURRENT_TIMESTAMP
+                        WHERE LOWER(trainer_id) = ?
+                    `).bind(empId).run().catch(() => {});
+                }
             }
 
             return new Response(JSON.stringify({
@@ -796,6 +826,9 @@ async function handleRequest(context, method) {
                 }
             }
 
+            // Jan 1 Trainer Certification Gate (flip ENFORCE_TRAINER_CERT_GATE = true on Jan 1)
+            const ENFORCE_TRAINER_CERT_GATE = false;
+
             // Check authorization level
             if (isMitCheck) {
                 const hasMitAuth = !!(trainer.is_mit_trainer || trainer.is_do || trainer.is_exec || trainer.is_admin);
@@ -807,13 +840,23 @@ async function handleRequest(context, method) {
                     }), { status: 403, headers });
                 }
             } else {
-                // Standard Wow Way Trainer check (Day 1-3 modules: Trainers, GMs, DOs, Execs, Admins)
-                const hasTrainingAuth = !!(trainer.is_wow_way_trainer || trainer.is_gm || trainer.is_do || trainer.is_exec || trainer.is_admin);
+                // Standard Wow Way Trainer check (approved trainers, Admins, Execs, Devs)
+                const hasTrainingAuth = !!(trainer.is_wow_way_trainer || trainer.is_exec || trainer.is_admin || trainer.is_dev);
                 if (!hasTrainingAuth) {
                     return new Response(JSON.stringify({
                         success: false,
-                        error: "Your Trainer PIN is active, but is not approved for training module certification."
+                        error: "Your Trainer PIN is active, but is not yet approved for training module certification. Complete the Wow Way Trainer class or contact an administrator."
                     }), { status: 403, headers });
+                }
+                if (ENFORCE_TRAINER_CERT_GATE && !(trainer.is_exec || trainer.is_admin || trainer.is_dev)) {
+                    const isCertified = !!(trainer.ww_training_complete && trainer.day_1_complete);
+                    if (!isCertified) {
+                        return new Response(JSON.stringify({
+                            success: false,
+                            requiresTrainerCertification: true,
+                            error: "Module unlock requires both Wow Way Trainer class completion and Day 1 online training completion."
+                        }), { status: 403, headers });
+                    }
                 }
             }
 
@@ -974,12 +1017,17 @@ async function handleRequest(context, method) {
             }
 
             let position = String(params.position || params.role || requestedRole || '').trim();
-            if (/general\s*manager/i.test(position)) position = 'General Manager';
+            if (/general\s*manager/i.test(position) || position.toUpperCase() === 'GM') position = 'General Manager';
             else if (/assistant\s*manager/i.test(position)) position = 'Assistant Manager';
-            else if (/manager\s*in\s*training|mit/i.test(position)) position = 'Manager in Training';
-            else if (/director\s*of\s*ops|do/i.test(position)) position = 'Director of Ops';
+            else if (/sr\.?\s*gmit/i.test(position)) position = 'Sr. GMIT';
+            else if (/gmit/i.test(position)) position = 'GMIT';
+            else if (/do-?it/i.test(position)) position = 'DO-IT';
+            else if (/manager\s*in\s*training|\bmit\b/i.test(position)) position = 'Manager in Training';
+            else if (/director\s*of\s*ops/i.test(position) || position.toUpperCase() === 'DO') position = 'Director of Ops';
             else if (/admin/i.test(position)) position = 'Admin';
             else if (/exec/i.test(position)) position = 'Executive';
+            else if (/driver/i.test(position)) position = 'Driver';
+            else if (/csr/i.test(position)) position = 'CSR';
             else position = 'Other';
 
             // Check if registrant is an active/registered trainee in employees (never auto-approve trainees as trainers)
@@ -1046,18 +1094,47 @@ async function handleRequest(context, method) {
                 }
             }
 
-            // Only verified non-trainee leadership roles auto-approve (MIT and Other always require approval)
-            const isWowWayAutoApprove = !isEnrolledTrainee && ['General Manager', 'Assistant Manager', 'Director of Ops', 'Admin', 'Executive'].includes(position);
+            // GOVERNANCE: Only Admin and Executive auto-approve full trainer access.
+            // Verified GMs & DOs auto-approve Staffing Tracker ONLY (is_wow_way_trainer=0, is_mit_trainer=0).
+            // All others register in D1 (is_active=1) with all portal/trainer unlock scopes = 0 (existing user flags preserved).
+            const isExecOrAdmin = (position === 'Executive' || position === 'Admin');
+            let isVerifiedGm = false;
+            let isVerifiedDo = false;
+            if (position === 'General Manager' && cleanStoreNum && cleanStoreNum !== 'Above-Store') {
+                try {
+                    const stRow = await db.prepare("SELECT manager_name FROM stores WHERE store_number = ? LIMIT 1").bind(cleanStoreNum).first();
+                    if (stRow && stRow.manager_name) {
+                        const cleanIn = trainerName.toLowerCase().replace(/[^a-z0-9\s]/g, '').trim();
+                        const cleanMgr = String(stRow.manager_name).toLowerCase().replace(/[^a-z0-9\s]/g, '').trim();
+                        isVerifiedGm = cleanIn === cleanMgr || cleanMgr.includes(cleanIn) || cleanIn.includes(cleanMgr);
+                    }
+                } catch (_) {}
+            } else if (position === 'Director of Ops') {
+                try {
+                    const doRows = await db.prepare("SELECT DISTINCT do_name FROM stores WHERE do_name IS NOT NULL AND do_name != ''").all();
+                    const cleanIn = trainerName.toLowerCase().replace(/[^a-z0-9\s]/g, '').trim();
+                    isVerifiedDo = (doRows.results || []).some(r => {
+                        const cleanDo = String(r.do_name).toLowerCase().replace(/[^a-z0-9\s]/g, '').trim();
+                        return cleanIn === cleanDo || cleanDo.includes(cleanIn) || cleanIn.includes(cleanDo);
+                    });
+                } catch (_) {}
+            }
+
             const assignedRole = position;
-            const isMitApproved = (position === 'Director of Ops' || position === 'Executive' || position === 'Admin') ? 1 : 0;
-            const isDo = (position === 'Director of Ops') ? 1 : (existingUser ? existingUser.is_do : 0);
-            const isExec = (position === 'Executive') ? 1 : (existingUser ? existingUser.is_exec : 0);
-            const isAdmin = (position === 'Admin') ? 1 : (existingUser ? existingUser.is_admin : 0);
+            const isAutoApproved = isExecOrAdmin;
+            const isMitApproved = isExecOrAdmin ? 1 : (existingUser ? (existingUser.is_mit_trainer ? 1 : 0) : 0);
+            const isDo = isVerifiedDo ? 1 : (existingUser ? (existingUser.is_do ? 1 : 0) : 0);
+            const isExec = (position === 'Executive') ? 1 : (existingUser ? (existingUser.is_exec ? 1 : 0) : 0);
+            const isAdmin = isExecOrAdmin ? 1 : (existingUser ? (existingUser.is_admin ? 1 : 0) : 0);
             const isDev = existingUser ? (existingUser.is_dev ? 1 : 0) : 0;
-            const isGm = (position === 'General Manager') ? 1 : (existingUser ? existingUser.is_gm : 0);
-            const isAct = isWowWayAutoApprove ? 1 : (existingUser ? existingUser.is_active : 0);
-            const isWw = isWowWayAutoApprove ? 1 : (existingUser ? existingUser.is_wow_way_trainer : 0);
-            const regNote = isWowWayAutoApprove ? `Self-Registered (${assignedRole}) - Auto-Approved` : `Self-Registered (${assignedRole}) - Pending Authorization`;
+            const isGm = isVerifiedGm ? 1 : (existingUser ? (existingUser.is_gm ? 1 : 0) : 0);
+            const isAct = 1; // Active in D1 so they can register for Wow Way Trainer class & complete Day 1
+            const isWw = isExecOrAdmin ? 1 : (existingUser ? (existingUser.is_wow_way_trainer ? 1 : 0) : 0);
+            const regNote = isExecOrAdmin
+                ? `Self-Registered (${assignedRole}) - Auto-Approved`
+                : ((isVerifiedGm || isVerifiedDo)
+                    ? `Self-Registered (${assignedRole}) - Staffing Tracker Auto-Approved; Wow Way Pending Training`
+                    : `Self-Registered (${assignedRole}) - Pending Training/Authorization`);
 
             if (existingUser) {
                 // If there's a duplicate old email-keyed row separate from effectiveId row, clean it up
@@ -1122,9 +1199,9 @@ async function handleRequest(context, method) {
                             email: email,
                             role: assignedRole,
                             isAboveStore: isAboveStore,
-                            isAutoApproved: isWowWayAutoApprove,
-                            isGm: (position === 'General Manager'),
-                            isDo: (position === 'Director of Ops')
+                            isAutoApproved: isAutoApproved || isVerifiedGm || isVerifiedDo,
+                            isGm: isVerifiedGm,
+                            isDo: isVerifiedDo
                         };
                         await fetch(APPS_SCRIPT_URL, {
                             method: 'POST',
@@ -1135,17 +1212,19 @@ async function handleRequest(context, method) {
                 })());
             }
 
-            if (!isWowWayAutoApprove) {
+            if (!isAutoApproved) {
                 return new Response(JSON.stringify({
                     success: true,
                     isPending: true,
-                    message: "Registration submitted! Your account is awaiting authorization from the Wow Way development team.",
+                    message: (isVerifiedGm || isVerifiedDo)
+                        ? "Staffing Tracker access approved! Wow Way Trainer unlock permissions remain pending until training is completed or manually approved."
+                        : "Your Trainer ID and PIN are registered! You can now sign up for your Wow Way Trainer class and complete Day 1 online training. Trainer unlock permissions remain locked until training is completed or manually approved.",
                     trainerName,
                     trainerId: effectiveId,
                     storeNum: cleanStoreNum,
                     market: reqMarket,
                     role: assignedRole,
-                    isWowWayTrainer: 0,
+                    isWowWayTrainer: isWw,
                     isAboveStore
                 }), { status: 200, headers });
             }
