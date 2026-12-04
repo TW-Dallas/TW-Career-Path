@@ -1,0 +1,1434 @@
+/* ==========================================================================
+   Team Wow MIT Trainer Dashboard — Dedicated Page Stylesheet
+   Core brand colors & 5-weight Condensed typography come from:
+   https://teamwow-assets.pages.dev/brand_master.css
+   ========================================================================== */
+
+:root {
+    /* Page-local utility tokens (core brand & crust tokens live in brand_master.css) */
+    --med-red: #e70000;
+    --border-radius: 12px;
+    --radius-pill: 9999px;
+    --radius-md: 8px;
+    --radius-sm: 6px;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+/* Page Layout & Viewport Lock */
+body {
+    font-family: 'Condensed', sans-serif;
+    background-color: var(--crust-base);
+    color: var(--crust-burnt);
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    margin: 0;
+}
+
+/* HEADER (Core layout, logo, padding, .tw-user-pill, .tw-subbar & mobile breakpoints live in brand_master.css) */
+header {
+    flex-shrink: 0;
+}
+
+.custom-emoji {
+    width: 18px;
+    height: 18px;
+    object-fit: contain;
+    vertical-align: middle;
+    display: inline-block;
+    flex-shrink: 0;
+}
+
+.header-action-btn img {
+    width: 17px;
+    height: 17px;
+    object-fit: contain;
+    display: block;
+    flex-shrink: 0;
+}
+
+.toolbar-btn img,
+.class-meta-item img,
+.roster-phone-link img {
+    width: 17px;
+    height: 17px;
+    object-fit: contain;
+    display: block;
+    flex-shrink: 0;
+}
+
+.header-dropdown-wrap {
+    position: relative;
+    display: inline-flex;
+}
+
+.header-dropdown-menu {
+    display: none;
+    position: absolute;
+    top: calc(100% + 6px);
+    left: 0;
+    right: auto;
+    min-width: 210px;
+    background: var(--crust-base);
+    border: 1.5px solid var(--crust-med);
+    border-radius: var(--radius-md);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.18);
+    padding: 6px;
+    z-index: 300;
+    flex-direction: column;
+    gap: 3px;
+}
+
+.header-dropdown-menu.open {
+    display: flex;
+}
+
+.header-dropdown-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 8px 12px;
+    border-radius: 6px;
+    color: var(--dark-blue);
+    text-decoration: none;
+    font-family: 'Subhead1', sans-serif;
+    font-size: 14px;
+    text-transform: uppercase;
+    letter-spacing: 0.4px;
+    transition: background 0.15s ease;
+}
+
+.header-dropdown-item:hover {
+    background: var(--crust-light);
+    color: var(--brand-red);
+}
+
+#beta-feedback-trigger {
+    display: none !important;
+}
+
+.brand-stripe {
+    flex-shrink: 0;
+    height: 4px;
+    background: var(--brand-red);
+}
+
+.portal-footer {
+    flex-shrink: 0;
+}
+
+/* Main Container Base */
+.app-container {
+    width: 100%;
+    max-width: 1600px;
+    margin: 0 auto;
+    box-sizing: border-box;
+    padding: 10px 18px;
+}
+
+/* Desktop Viewport Locked Layout (Zero Page Scroll, Side-by-Side Containers Stretched to Footer) */
+@media (min-width: 1025px) {
+    html, body {
+        height: 100%;
+        margin: 0;
+    }
+
+    body {
+        height: 100vh;
+        max-height: 100vh;
+        overflow: hidden; /* Desktop page never scrolls! */
+    }
+
+    .app-container {
+        flex: 1 1 0;
+        min-height: 0; /* Critical for inner scrolling */
+        display: flex;
+        flex-direction: column;
+        padding: 8px 18px 8px;
+        gap: 8px;
+    }
+
+    .dashboard-grid {
+        flex: 1 1 0;
+        min-height: 0;
+        display: grid;
+        grid-template-columns: minmax(360px, 1fr) 2fr;
+        gap: 14px;
+        height: 100%;
+        align-items: stretch;
+    }
+
+    .dashboard-col {
+        display: flex;
+        flex-direction: column;
+        height: 100%;
+        min-height: 0;
+    }
+
+    .column-left {
+        gap: 0;
+    }
+
+    .column-right {
+        gap: 10px;
+    }
+
+    /* Left Card: Stretches dynamically to the footer */
+    #panel-class-selection {
+        flex: 1 1 0;
+        min-height: 0;
+        display: flex;
+        flex-direction: column;
+        margin-bottom: 0;
+        padding: 12px 14px;
+    }
+
+    #panel-class-selection .card-header-band {
+        flex-shrink: 0;
+        margin-bottom: 6px;
+    }
+
+    #panel-class-selection .search-row {
+        flex-shrink: 0;
+        margin-bottom: 6px;
+    }
+
+    #panel-class-selection .filter-section {
+        flex-shrink: 0;
+        margin-bottom: 8px;
+        gap: 5px;
+    }
+
+    #classListContainer {
+        flex: 1 1 0;
+        min-height: 0;
+        overflow-y: auto;
+    }
+
+    /* Right Card: Roster Hub stretches to the footer (History Lookup lives in the header modal) */
+    #rosterContainer {
+        flex: 1 1 0;
+        min-height: 0;
+        display: flex;
+        flex-direction: column;
+        margin-bottom: 0;
+        overflow: hidden;
+    }
+
+    #rosterActiveView {
+        flex: 1 1 0;
+        min-height: 0;
+        display: flex;
+        flex-direction: column;
+    }
+
+    #rosterActiveView .table-responsive {
+        flex: 1 1 0;
+        min-height: 0;
+        overflow-y: auto;
+        overflow-x: auto;
+    }
+
+}
+
+/* Mobile Viewport: Natural Flow (No Nested Scroll Containers) */
+@media (max-width: 1024px) {
+    body {
+        height: auto;
+        max-height: none;
+        overflow: visible;
+        min-height: 100vh;
+    }
+
+    .app-container {
+        height: auto;
+        max-height: none;
+        overflow: visible;
+        padding: 12px 14px;
+    }
+
+    .dashboard-grid {
+        display: flex;
+        flex-direction: column;
+        height: auto;
+        max-height: none;
+        gap: 14px;
+    }
+
+    .dashboard-col {
+        height: auto;
+        max-height: none;
+    }
+
+    .column-right {
+        display: flex !important;
+        flex-direction: column !important;
+        gap: 14px !important;
+    }
+
+    #panel-class-selection {
+        height: auto !important;
+        max-height: none !important;
+        margin-bottom: 0;
+        padding: 16px 14px !important;
+    }
+
+    .search-row {
+        margin-bottom: 14px !important;
+    }
+
+    #classListContainer {
+        max-height: none !important;
+        height: auto !important;
+        overflow: visible !important;
+    }
+
+    /* On mobile: Hide empty roster placeholder until a class is actually selected */
+    #rosterPlaceholder {
+        display: none !important;
+    }
+
+    #rosterContainer:not(.has-active-roster) {
+        display: none !important;
+    }
+
+    #rosterContainer {
+        display: flex !important;
+        flex-direction: column !important;
+        height: auto !important;
+        max-height: none !important;
+        margin-bottom: 0;
+        overflow: visible !important;
+        width: 100% !important;
+        box-sizing: border-box !important;
+    }
+
+    #rosterActiveView {
+        display: flex !important;
+        flex-direction: column !important;
+        height: auto !important;
+        max-height: none !important;
+        width: 100% !important;
+        box-sizing: border-box !important;
+    }
+
+    .roster-header-banner {
+        flex-direction: column !important;
+        align-items: stretch !important;
+        gap: 12px !important;
+        padding: 14px 16px !important;
+        width: 100% !important;
+        box-sizing: border-box !important;
+    }
+
+    .roster-action-toolbar {
+        display: grid !important;
+        grid-template-columns: repeat(3, 1fr) !important;
+        gap: 8px !important;
+        width: 100% !important;
+    }
+
+    .roster-action-toolbar .toolbar-btn {
+        display: flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+        gap: 5px !important;
+        padding: 9px 4px !important;
+        font-size: 11.5px !important;
+        text-align: center !important;
+        white-space: nowrap !important;
+        width: 100% !important;
+        box-sizing: border-box !important;
+    }
+
+    #rosterActiveView .table-responsive {
+        max-height: none !important;
+        height: auto !important;
+        overflow-y: visible !important;
+        overflow-x: auto !important;
+        width: 100% !important;
+        box-sizing: border-box !important;
+    }
+
+    #emptyRosterMsg {
+        width: 100% !important;
+        box-sizing: border-box !important;
+        padding: 24px 16px !important;
+        text-align: center !important;
+        line-height: 1.5 !important;
+    }
+
+    /* Mobile Filter Pills: Generous Spacing & Balanced Full-Width Grid */
+    .filter-section {
+        gap: 10px !important;
+        margin-bottom: 16px !important;
+    }
+
+    .filter-row {
+        display: flex !important;
+        gap: 8px !important;
+        width: 100% !important;
+        flex-wrap: nowrap !important;
+    }
+
+    .filter-pill {
+        flex: 1 1 0 !important;
+        text-align: center !important;
+        justify-content: center !important;
+        align-items: center !important;
+        display: inline-flex !important;
+        padding: 4px 2px !important;
+        font-size: 14px !important;
+        letter-spacing: 0.25px !important;
+        white-space: nowrap !important;
+        min-height: 36px !important;
+        max-height: 36px !important;
+        box-sizing: border-box !important;
+    }
+}
+
+/* TRAINER PROTOCOLS MODAL (replaces the old top accordion) */
+#protocolsModal .modal-body {
+    font-size: 15px;
+    color: var(--crust-burnt);
+    line-height: 1.5;
+}
+
+#protocolsModal .modal-body p + p {
+    margin-top: 12px;
+}
+
+/* CARDS */
+.brand-card {
+    background: white;
+    border: 1.5px solid var(--crust-med);
+    border-radius: var(--border-radius);
+    padding: 14px 16px;
+    box-shadow: 0 2px 6px rgba(71, 43, 16, 0.05);
+    box-sizing: border-box;
+}
+
+.card-header-band {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 10px;
+}
+
+.card-title-group {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.card-title {
+    font-family: 'Subhead1', sans-serif;
+    font-size: 18px;
+    color: var(--dark-blue);
+    text-transform: uppercase;
+    font-weight: normal !important;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin: 0;
+    line-height: 1.1;
+}
+
+.card-subtitle {
+    font-size: 12.5px;
+    color: var(--crust-deep);
+    margin-top: 2px;
+}
+
+/* SEARCH & FILTER CONTROLS */
+.search-row {
+    display: flex;
+    gap: 8px;
+    position: relative;
+}
+
+.search-input-wrapper {
+    position: relative;
+    flex: 1;
+}
+
+.search-icon {
+    position: absolute;
+    left: 10px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 14px;
+    color: var(--crust-dark);
+    pointer-events: none;
+}
+
+.search-input {
+    width: 100%;
+    padding: 8px 32px 8px 32px;
+    font-size: 15px;
+    border: 1.5px solid var(--crust-dark);
+    border-radius: 6px;
+    font-family: 'Condensed', sans-serif;
+    color: var(--crust-burnt);
+    background: white;
+    outline: none;
+    transition: all 0.2s ease;
+    box-sizing: border-box;
+}
+
+.search-input:focus {
+    border-color: var(--brand-blue);
+    box-shadow: 0 0 0 2px rgba(0, 144, 226, 0.2);
+}
+
+.search-clear-btn {
+    position: absolute;
+    right: 8px;
+    top: 50%;
+    transform: translateY(-50%);
+    background: none;
+    border: none;
+    color: var(--crust-dark);
+    font-size: 16px;
+    cursor: pointer;
+    padding: 2px;
+    display: none;
+}
+
+.search-clear-btn:hover {
+    color: var(--brand-red);
+}
+
+/* FILTER PILLS */
+.filter-section {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.filter-row {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: wrap;
+}
+
+.filter-pill {
+    background: var(--crust-light);
+    border: 1px solid var(--crust-med);
+    color: var(--crust-deep);
+    padding: 3px 12px;
+    border-radius: var(--radius-pill);
+    font-family: 'Subhead1', sans-serif;
+    font-size: 15px;
+    letter-spacing: 0.2px;
+    cursor: pointer;
+    transition: all 0.15s ease;
+    user-select: none;
+    line-height: 1.1;
+}
+
+.filter-pill:hover {
+    background: var(--crust-med);
+    color: var(--crust-burnt);
+}
+
+.filter-pill.active {
+    background: var(--dark-blue) !important;
+    color: white !important;
+    border-color: var(--dark-blue) !important;
+    box-shadow: 0 1px 4px rgba(0, 92, 145, 0.25);
+}
+
+.filter-dropdowns-row {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
+}
+
+.filter-dropdowns-row.two-col {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.filter-dropdowns-row .tw-select {
+    width: 100%;
+    min-width: 0;
+}
+
+@media (max-width: 480px) {
+    .filter-dropdowns-row .tw-select {
+        font-size: 13px;
+        padding: 6px 6px;
+    }
+}
+
+/* CLASS CARDS CONTAINER (no outer box: cards sit directly in the panel) */
+.classes-scroll-container {
+    padding: 2px 6px 2px 0;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    box-sizing: border-box;
+}
+
+/* Every card uses the same fixed zones:
+   [date] [title ........] [level + market]
+   [date] [location/trainer] [enrollment]   */
+.class-card {
+    background: white;
+    border: 1px solid var(--crust-med);
+    border-radius: 8px;
+    padding: 8px 12px;
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    grid-template-areas:
+        "date title corner"
+        "date meta  corner";
+    column-gap: 12px;
+    row-gap: 3px;
+    align-items: center;
+    flex-shrink: 0; /* never squash a card to fit the scroll list (long titles stay readable) */
+    cursor: pointer;
+    transition: all 0.15s ease;
+    user-select: none;
+    min-height: 66px;
+    box-sizing: border-box;
+}
+
+.class-card:hover {
+    border-color: var(--brand-blue);
+    transform: translateY(-1px);
+    box-shadow: 0 2px 6px rgba(0, 144, 226, 0.12);
+}
+
+.class-card.selected {
+    background: #f0f8ff;
+    border-color: var(--brand-blue);
+    border-width: 2px;
+    box-shadow: 0 0 0 2px rgba(0, 144, 226, 0.2);
+}
+
+.class-card-left {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-width: 0;
+    flex: 1;
+}
+
+.class-date-badge {
+    background: var(--crust-light);
+    border: 1.5px solid transparent;
+    border-radius: 6px;
+    padding: 4px 6px;
+    text-align: center;
+    min-width: 70px;
+    flex-shrink: 0;
+}
+
+.class-card.selected .class-date-badge {
+    background: var(--dark-blue);
+    border-color: var(--dark-blue);
+    color: white;
+}
+
+.class-date-badge .badge-month {
+    font-family: 'Subhead1', sans-serif;
+    font-size: 11.5px;
+    text-transform: uppercase;
+    color: var(--brand-red);
+    letter-spacing: 0.5px;
+    line-height: 1;
+}
+
+.class-card.selected .class-date-badge .badge-month {
+    color: #ffd2d2;
+}
+
+.class-date-badge .badge-day {
+    font-family: 'ExtraBlack', sans-serif;
+    font-size: 20px;
+    line-height: 1.1;
+    color: var(--dark-blue);
+}
+
+.class-card.selected .class-date-badge .badge-day {
+    color: white;
+}
+
+.class-date-badge .badge-time {
+    font-family: 'Condensed', sans-serif;
+    font-size: 11px;
+    color: var(--crust-deep);
+    line-height: 1;
+    white-space: nowrap;
+}
+
+.class-card.selected .class-date-badge .badge-time {
+    color: #eef7fd;
+}
+
+/* Flattened so the date, title, meta and corner can sit in the card grid directly */
+.class-card-left,
+.class-info-block {
+    display: contents;
+}
+
+.class-date-badge { grid-area: date; }
+.class-title-row  { grid-area: title; align-self: end; }
+.class-meta-row   { grid-area: meta; align-self: start; }
+.class-card-corner { grid-area: corner; }
+
+/* Phones: the corner becomes a full-width bottom row (tags left, enrollment right) */
+@media (max-width: 600px) {
+    .class-card {
+        grid-template-columns: auto minmax(0, 1fr);
+        grid-template-areas:
+            "date title"
+            "date meta"
+            "date corner";
+        row-gap: 4px;
+        column-gap: 10px;
+        padding: 8px 10px;
+    }
+
+    .class-card .class-date-badge {
+        min-width: 60px;
+    }
+
+    .class-card .enrolled-badge {
+        font-size: 13px;
+    }
+
+    .class-card .class-card-corner {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+        align-self: center;
+        padding: 0;
+    }
+
+    .class-card .class-card-tags {
+        justify-content: flex-start;
+        flex-wrap: nowrap;
+    }
+}
+
+/* Title wraps to a 2nd line instead of truncating; level rides along as quiet text */
+.class-title-row {
+    display: block;
+    margin-bottom: 3px;
+    line-height: 1.15;
+}
+
+.class-title {
+    font-family: 'Subhead1', sans-serif;
+    font-size: 17px;
+    color: var(--dark-blue);
+    font-weight: normal;
+}
+
+.class-level-text {
+    font-family: 'Subhead2', sans-serif;
+    font-size: 12.5px;
+    text-transform: uppercase;
+    letter-spacing: 0.4px;
+    color: var(--crust-deep);
+    margin-left: 6px;
+    white-space: nowrap;
+}
+
+/* Fixed right-hand zone on every card: market tag top-right, enrollment bottom-right */
+.class-card-corner {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    justify-content: space-between;
+    align-self: stretch;
+    gap: 6px;
+    flex-shrink: 0;
+    padding: 2px 0;
+    text-align: right;
+}
+
+.class-card-tags {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 6px;
+}
+
+.class-card-tags .class-level-text {
+    margin-left: 0;
+}
+
+.level-badge {
+    background: var(--crust-med);
+    color: var(--crust-burnt);
+    padding: 1px 7px;
+    border-radius: var(--radius-pill);
+    font-family: 'Subhead2', sans-serif;
+    font-size: 11.5px;
+    text-transform: uppercase;
+    flex-shrink: 0;
+}
+
+/* Class Type / Modality Pills (Virtual vs Cross-Virtual vs Market) */
+.type-badge {
+    padding: 1px 8px;
+    border-radius: var(--radius-pill);
+    font-family: 'Subhead2', sans-serif;
+    font-size: 11.5px;
+    text-transform: uppercase;
+    letter-spacing: 0.4px;
+    flex-shrink: 0;
+    line-height: 1.35;
+}
+
+/* All type tags share one quiet outline style; only the text/border color differs */
+.type-badge {
+    background: transparent;
+    border: 1px solid currentColor;
+}
+
+.type-badge-cross-virtual,
+.type-badge-virtual {
+    color: var(--med-blue);
+}
+
+.type-badge-dallas {
+    color: var(--dark-red);
+}
+
+.type-badge-denver {
+    color: var(--crust-deep);
+}
+
+.type-badge-market {
+    color: var(--crust-burnt);
+}
+
+.roster-title-row {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.class-meta-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 14px;
+    color: var(--crust-deep);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.class-meta-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+}
+
+/* Enrollment is plain meta text; color only flags low (<3, needs approval) or full */
+.enrolled-badge {
+    font-size: 14px;
+    white-space: nowrap;
+    color: var(--crust-deep);
+}
+
+.enrolled-badge.is-low {
+    color: var(--brand-red);
+    font-family: 'Subhead1', sans-serif;
+}
+
+.enrolled-badge.is-full {
+    color: var(--dark-blue);
+    font-family: 'Subhead1', sans-serif;
+}
+
+/* ROSTER CONTAINER */
+.roster-container {
+    background: white;
+    border: 1.5px solid var(--crust-med);
+    border-radius: var(--border-radius);
+    box-shadow: 0 2px 6px rgba(71, 43, 16, 0.04);
+    display: flex;
+    flex-direction: column;
+    box-sizing: border-box;
+    padding: 0;
+}
+
+.roster-header-banner {
+    background: var(--crust-light);
+    border-bottom: 2px solid var(--dark-blue);
+    padding: 10px 14px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.roster-header-title {
+    font-family: 'Subhead1', sans-serif;
+    font-size: 20px;
+    color: var(--dark-blue);
+    font-weight: normal;
+}
+
+.roster-header-meta {
+    font-size: 14px;
+    color: var(--crust-deep);
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin-top: 2px;
+}
+
+.roster-action-toolbar {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: wrap;
+}
+
+.toolbar-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 7px 14px;
+    border-radius: var(--radius-pill);
+    font-family: 'Subhead1', sans-serif;
+    font-size: 13.5px;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: all 0.15s ease;
+    text-decoration: none;
+    line-height: 1;
+}
+
+.toolbar-btn-blue {
+    background: var(--brand-blue);
+    color: white;
+    border: none;
+    box-shadow: 0 1px 3px rgba(0, 144, 226, 0.25);
+}
+
+.toolbar-btn-blue:hover {
+    background: var(--dark-blue);
+    transform: translateY(-1px);
+}
+
+.toolbar-btn-outline {
+    background: white;
+    color: var(--dark-blue);
+    border: 1.5px solid var(--dark-blue);
+}
+
+.toolbar-btn-outline:hover {
+    background: #eef7fd;
+}
+
+/* ROSTER COUNTS (one inline line under the class meta: 6 Expected · 0 Verified · 9 Open Seats) */
+.roster-stats {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 4px 18px;
+    margin-top: 6px;
+}
+
+.roster-stat {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 5px;
+}
+
+.roster-stat-value {
+    font-family: 'Subhead1', sans-serif;
+    font-size: 18px;
+    line-height: 1;
+    color: var(--dark-blue);
+}
+
+.roster-stat-label {
+    font-family: 'Subhead2', sans-serif;
+    font-size: 13px;
+    text-transform: uppercase;
+    letter-spacing: 0.4px;
+    color: var(--crust-deep);
+}
+
+/* TABLE */
+.table-responsive {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+}
+
+table {
+    width: 100%;
+    min-width: 620px;
+    border-collapse: collapse;
+    font-size: 16px;
+    text-align: left;
+}
+
+.roster-phone-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    color: var(--crust-burnt);
+    text-decoration: none;
+}
+
+.roster-phone-link:hover {
+    color: var(--dark-blue);
+    text-decoration: underline;
+}
+
+thead {
+    background-color: var(--dark-blue);
+    color: white;
+    font-family: 'Subhead1', sans-serif;
+    text-transform: uppercase;
+    font-size: 13.5px;
+    font-weight: normal;
+    letter-spacing: 0.5px;
+    position: sticky;
+    top: 0;
+    z-index: 10;
+}
+
+th, td {
+    padding: 9px 14px;
+    border-bottom: 1px solid var(--crust-med);
+    white-space: nowrap;
+}
+
+tr:last-child td {
+    border-bottom: none;
+}
+
+tr:nth-child(even) {
+    background-color: var(--crust-base);
+}
+
+.candidate-name {
+    font-family: 'Subhead1', sans-serif;
+    font-size: 17px;
+    color: var(--dark-blue);
+}
+
+/* Roster column widths: keeps Status close to the data instead of floating at the far edge */
+#rosterTable th:nth-child(1) { width: 26%; }
+#rosterTable th:nth-child(2) { width: 15%; }
+#rosterTable th:nth-child(3) { width: 13%; }
+#rosterTable th:nth-child(4) { width: 30%; }
+#rosterTable th:nth-child(5) { width: 16%; }
+
+/* Stacked table cells: main value on top, supporting detail underneath */
+.cell-sub {
+    display: block;
+    font-size: 14px;
+    color: var(--crust-deep);
+    margin-top: 2px;
+}
+
+.status-pill {
+    padding: 4px 10px;
+    border-radius: var(--radius-pill);
+    font-family: 'Subhead2', sans-serif;
+    font-size: 13px;
+    text-transform: uppercase;
+    display: inline-block;
+}
+
+.status-verified {
+    background: #eef7fd;
+    color: var(--dark-blue);
+    border: 1px solid #bee5eb;
+}
+
+.status-expected {
+    background: var(--crust-light);
+    color: var(--crust-burnt);
+    border: 1px solid var(--crust-med);
+}
+
+/* MODALS (CANONICAL LMS COLORED TOP BAR MODAL SYSTEM) */
+.modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 46, 77, 0.85);
+    backdrop-filter: blur(6px);
+    z-index: 9999;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.2s ease;
+}
+
+.modal-overlay.active {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+.modal-card {
+    background: var(--crust-base, #fefaf6);
+    border-radius: 14px;
+    max-width: 540px;
+    width: 92%;
+    border: 2px solid var(--crust-med);
+    border-top: 6px solid var(--brand-blue);
+    box-shadow: 0 16px 48px rgba(71, 43, 16, 0.28);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    max-height: 90vh;
+    position: relative;
+    box-sizing: border-box;
+    animation: modalFadeIn 0.25s ease-out;
+}
+
+#historyModal .modal-card {
+    max-width: 580px;
+    width: 94%;
+}
+
+@keyframes modalFadeIn {
+    from { opacity: 0; transform: translateY(12px) scale(0.98); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.modal-header {
+    background: transparent;
+    padding: 20px 22px 6px 22px;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    border-bottom: none;
+    position: relative;
+}
+
+.modal-header-titles {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    padding-right: 28px;
+}
+
+.modal-header h3, #historyModalTitle {
+    font-family: 'ExtraBlack', sans-serif;
+    font-size: 1.45rem;
+    margin: 0;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    color: var(--dark-blue) !important;
+    font-weight: normal !important;
+    line-height: 1.15;
+}
+
+.modal-subtitle {
+    font-family: 'Subhead2', sans-serif;
+    font-size: 0.92rem;
+    color: var(--crust-deep);
+    margin: 0;
+    line-height: 1.35;
+}
+
+.modal-inline-error {
+    display: none;
+    background: var(--red-soft-bg);
+    border: 1.5px solid var(--dark-red);
+    color: var(--dark-red);
+    padding: 9px 13px;
+    border-radius: 8px;
+    font-size: 13.5px;
+    margin-top: 10px;
+    line-height: 1.4;
+    text-align: left;
+}
+
+.protocol-card {
+    background: var(--crust-base);
+    border: 1.5px solid var(--crust-med);
+    border-radius: 10px;
+    padding: 12px 14px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 10px;
+}
+
+.protocol-card:last-child {
+    margin-bottom: 0;
+}
+
+.protocol-card-icon {
+    width: 32px;
+    height: 32px;
+    object-fit: contain;
+    flex-shrink: 0;
+    display: block;
+}
+
+.protocol-card-body {
+    flex: 1;
+    min-width: 0;
+    font-size: 14.5px;
+    line-height: 1.45;
+    color: var(--crust-burnt);
+}
+
+.protocol-contact-list {
+    list-style: none;
+    margin: 8px 0 4px 12px;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.protocol-lead {
+    font-family: 'Subhead1', sans-serif;
+    color: var(--dark-blue);
+}
+
+.modal-close-btn {
+    position: absolute;
+    top: 14px;
+    right: 16px;
+    background: none;
+    border: none;
+    color: var(--crust-dark);
+    font-size: 26px;
+    cursor: pointer;
+    line-height: 1;
+    padding: 2px 6px;
+    border-radius: 6px;
+    transition: color 0.2s;
+}
+
+.modal-close-btn:hover {
+    color: var(--brand-red);
+}
+
+.modal-body {
+    padding: 10px 22px 22px 22px;
+    overflow-y: auto;
+    overflow-x: hidden;
+}
+
+#historyModal .modal-body {
+    padding: 10px 20px 22px 20px;
+    overflow-x: hidden;
+}
+
+.qr-display-wrap {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+}
+
+.qr-class-meta {
+    font-family: 'Subhead1', sans-serif;
+    font-size: 16px;
+    color: var(--dark-blue);
+    margin-bottom: 4px;
+}
+
+.qr-image-frame {
+    background: white;
+    padding: 12px;
+    border: 2px solid var(--crust-med);
+    border-radius: 8px;
+    margin: 12px 0;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+}
+
+.qr-image-frame img {
+    width: 220px;
+    height: 220px;
+    display: block;
+}
+
+.qr-subtext {
+    font-size: 13px;
+    color: var(--crust-deep);
+    max-width: 360px;
+    line-height: 1.4;
+    margin-bottom: 14px;
+}
+
+.qr-url-box {
+    display: flex;
+    gap: 8px;
+    width: 100%;
+    max-width: 360px;
+}
+
+.qr-url-input {
+    flex: 1;
+    padding: 7px 10px;
+    font-size: 12.5px;
+    border: 1px solid var(--crust-dark);
+    border-radius: 6px;
+    background: var(--crust-light);
+    color: var(--crust-burnt);
+}
+
+/* TOAST */
+.toast-notification {
+    position: fixed;
+    bottom: 24px;
+    right: 24px;
+    background: var(--crust-burnt);
+    color: white;
+    padding: 10px 18px;
+    border-radius: var(--radius-pill);
+    font-family: 'Subhead1', sans-serif;
+    font-size: 13px;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.25);
+    z-index: 2000;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    transform: translateY(100px);
+    opacity: 0;
+    transition: all 0.3s ease;
+}
+
+.toast-notification.show {
+    transform: translateY(0);
+    opacity: 1;
+}
+
+/* ─── INLAID FORM MODAL SYSTEM (Standardized to Domino's Inlaid Card) ─── */
+.inlaid-modal-overlay {
+    position: fixed;
+    top: 0; left: 0; right: 0; bottom: 0;
+    width: 100vw;
+    height: 100vh;
+    background-color: rgba(30, 20, 10, 0.65);
+    backdrop-filter: blur(4px);
+    -webkit-backdrop-filter: blur(4px);
+    z-index: 1000005;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+    box-sizing: border-box;
+}
+.inlaid-modal-overlay.hidden {
+    display: none !important;
+}
+.inlaid-modal-card {
+    background: #ffffff;
+    border-radius: var(--radius-card, 16px);
+    box-shadow: 0 16px 48px rgba(71, 43, 16, 0.28);
+    border-top: 5px solid var(--brand-blue);
+    border-left: 2px solid var(--crust-med);
+    border-right: 2px solid var(--crust-med);
+    border-bottom: 2px solid var(--crust-med);
+    padding: 1.5rem 2rem 1.6rem 2rem;
+    max-width: 520px;
+    width: 100%;
+    max-height: 90vh;
+    overflow-y: auto;
+    position: relative;
+    box-sizing: border-box;
+    animation: fadeInModal 0.2s ease-out;
+    text-align: center;
+}
+.inlaid-modal-close {
+    position: absolute;
+    top: 14px;
+    right: 16px;
+    font-size: 26px;
+    line-height: 1;
+    cursor: pointer;
+    color: var(--crust-dark);
+    padding: 2px 6px;
+    border-radius: 6px;
+    transition: all 0.2s;
+    user-select: none;
+    z-index: 5;
+}
+.inlaid-modal-close:hover {
+    color: var(--brand-red);
+}
+.inlaid-modal-card .modal-icon-wrap {
+    text-align: center;
+    margin-bottom: 0.25rem;
+}
+.inlaid-modal-card .modal-title {
+    margin: 0 0 0.35rem 0;
+    font-family: 'ExtraBlack', sans-serif;
+    font-size: 1.55rem;
+    color: var(--dark-blue);
+    text-align: center;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    border-bottom: none !important;
+    padding-bottom: 0 !important;
+}
+.inlaid-modal-card .modal-subtitle {
+    font-family: 'Subhead2', sans-serif;
+    font-size: 0.92rem;
+    color: var(--crust-deep);
+    text-align: center;
+    margin-top: 0;
+    margin-bottom: 1.1rem;
+    line-height: 1.35;
+}
+.auth-error-banner {
+    background: var(--red-soft-bg, #fff1f1);
+    border: 1.5px solid var(--dark-red, #910000);
+    color: var(--dark-red, #910000);
+    padding: 9px 13px;
+    border-radius: 8px;
+    font-size: 13px;
+    margin-bottom: 11px;
+    line-height: 1.35;
+    text-align: left;
+    font-family: 'Subhead2', sans-serif;
+}
+.auth-error-banner.hidden, .hidden {
+    display: none !important;
+}
+.auth-unlock-btn {
+    display: inline-block;
+    width: 100%;
+    padding: 12px 20px;
+    font-size: 15px;
+    font-family: 'Subhead1', sans-serif;
+    border: none;
+    border-radius: var(--radius-pill, 9999px);
+    cursor: pointer;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    box-shadow: 0 3px 8px rgba(0, 92, 145, 0.25);
+    transition: all 0.2s ease;
+}
+@keyframes fadeInModal {
+    from { opacity: 0; transform: scale(0.97); }
+    to { opacity: 1; transform: scale(1); }
+}

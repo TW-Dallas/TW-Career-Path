@@ -1133,7 +1133,9 @@ async function handleRequest(context, method) {
             const regNote = isExecOrAdmin
                 ? `Self-Registered (${assignedRole}) - Auto-Approved`
                 : ((isVerifiedGm || isVerifiedDo)
-                    ? `Self-Registered (${assignedRole}) - Staffing Tracker Auto-Approved; Wow Way Pending Training`
+                    ? (isWw === 1
+                        ? `Self-Registered (${assignedRole}) - Staffing Tracker Auto-Approved`
+                        : `Self-Registered (${assignedRole}) - Staffing Tracker Auto-Approved (Wow Way Training Required)`)
                     : `Self-Registered (${assignedRole}) - Pending Training/Authorization`);
 
             if (existingUser) {
@@ -1436,6 +1438,29 @@ async function handleRequest(context, method) {
             } catch (_) { }
 
             return new Response(JSON.stringify({ success: true, isDev }), { status: 200, headers });
+        }
+
+        // ====================================================================
+        // ROUTE 7: STORE DIRECTORY FOR DO LOOKUP (action=getStoreDirectory)
+        // ====================================================================
+        if (action === 'getStoreDirectory') {
+            try {
+                const rows = await db.prepare(`
+                    SELECT store_number, do_name
+                    FROM stores
+                    WHERE store_number IS NOT NULL AND store_number != ''
+                `).all();
+                return new Response(JSON.stringify({
+                    success: true,
+                    stores: rows.results || []
+                }), { status: 200, headers: corsHeaders(300) });
+            } catch (err) {
+                return new Response(JSON.stringify({
+                    success: false,
+                    stores: [],
+                    error: err.message
+                }), { status: 200, headers });
+            }
         }
 
         // Unknown action fallback

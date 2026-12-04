@@ -73,6 +73,53 @@
             transform: translateY(-1px);
         }
 
+        .header-action-btn img {
+            width: 17px;
+            height: 17px;
+            object-fit: contain;
+            display: block;
+            flex-shrink: 0;
+        }
+
+        @media (max-width: 900px) {
+            .header-actions {
+                width: 100% !important;
+                margin-left: 0 !important;
+                flex-wrap: nowrap !important;
+                justify-content: flex-end !important;
+                gap: 6px !important;
+            }
+
+            .header-actions .market-pill {
+                margin-right: auto !important;
+                flex: 0 1 auto !important;
+                max-width: calc(100% - 126px) !important;
+                overflow: hidden;
+                text-overflow: ellipsis;
+            }
+
+            .header-action-btn {
+                flex: 0 0 auto !important;
+                width: auto !important;
+                max-width: none !important;
+                min-width: 34px !important;
+                height: 28px !important;
+                min-height: 28px !important;
+                padding: 4px 9px !important;
+                border-radius: var(--radius-pill, 9999px) !important;
+                gap: 0 !important;
+            }
+
+            .header-action-btn .header-btn-label {
+                display: none !important;
+            }
+
+            .header-action-btn img {
+                width: 17px !important;
+                height: 17px !important;
+            }
+        }
+
         #beta-feedback-trigger {
             display: none !important;
         }
@@ -839,14 +886,14 @@
         </div>
         <div class="header-actions">
             <div class="market-pill">Dallas Market</div>
-            <button type="button" id="tw-portals-trigger-btn" class="header-action-btn header-portals-btn" onclick="window.openPortalsDrawer ? window.openPortalsDrawer() : null" title="Team Wow Portals">
-                <img src="https://teamwow-assets.pages.dev/image/app-icons/app-launcher.png" alt="Portals" style="width: 15px; height: 15px; object-fit: contain;"> Portals
+            <button type="button" id="tw-portals-trigger-btn" class="header-action-btn header-portals-btn" onclick="window.openPortalsDrawer ? window.openPortalsDrawer() : null" title="Team Wow Portals" aria-label="Team Wow Portals">
+                <img src="https://teamwow-assets.pages.dev/image/app-icons/app-launcher.png" alt="Portals"> <span class="header-btn-label">Portals</span>
             </button>
-            <a href="trainer_dashboard.html" class="header-action-btn">
-                <img src="image/custom-emojis/manager_lock.png" alt="Lock" style="width: 14px; height: 14px; object-fit: contain;"> Trainer Portal
+            <a href="trainer_dashboard.html" class="header-action-btn" title="Trainer Portal" aria-label="Trainer Portal">
+                <img src="image/custom-emojis/manager_lock.png" alt="Lock"> <span class="header-btn-label">Trainer Portal</span>
             </a>
-            <button type="button" id="beta-feedback-trigger-custom" class="header-action-btn" onclick="window.openBetaFeedbackModal ? window.openBetaFeedbackModal() : null">
-                <img src="image/custom-emojis/support_gear.png" alt="Support" style="width: 14px; height: 14px; object-fit: contain;"> Report Issue
+            <button type="button" id="beta-feedback-trigger-custom" class="header-action-btn" onclick="window.openBetaFeedbackModal ? window.openBetaFeedbackModal() : null" title="Report Issue" aria-label="Report Issue">
+                <img src="image/custom-emojis/support_gear.png" alt="Support"> <span class="header-btn-label">Report Issue</span>
             </button>
         </div>
     </header>

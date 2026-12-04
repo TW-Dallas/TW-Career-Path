@@ -103,10 +103,53 @@ body {
     transform: translateY(-1px);
 }
 
-.header-btn-icon {
-    width: 15px;
-    height: 15px;
+.header-btn-icon,
+.header-action-btn img {
+    width: 17px;
+    height: 17px;
     object-fit: contain;
+    display: block;
+    flex-shrink: 0;
+}
+
+@media (max-width: 900px) {
+    .header-actions {
+        width: 100% !important;
+        margin-left: 0 !important;
+        flex-wrap: nowrap !important;
+        justify-content: flex-end !important;
+        gap: 6px !important;
+    }
+
+    .header-actions .market-pill {
+        margin-right: auto !important;
+        flex: 0 1 auto !important;
+        max-width: calc(100% - 126px) !important;
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
+
+    .header-action-btn {
+        flex: 0 0 auto !important;
+        width: auto !important;
+        max-width: none !important;
+        min-width: 34px !important;
+        height: 28px !important;
+        min-height: 28px !important;
+        padding: 4px 9px !important;
+        border-radius: var(--radius-pill, 9999px) !important;
+        gap: 0 !important;
+    }
+
+    .header-action-btn .header-btn-label {
+        display: none !important;
+    }
+
+    .header-btn-icon,
+    .header-action-btn img {
+        width: 17px !important;
+        height: 17px !important;
+    }
 }
 
 #beta-feedback-trigger {
