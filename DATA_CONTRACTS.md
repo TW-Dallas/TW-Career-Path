@@ -120,7 +120,7 @@ CREATE TABLE IF NOT EXISTS prize_redemptions (
 
 ## 4. Team Wow Staffing & Career Path D1 Database (`tw-team-data`)
 
-Database backing `tw-dallas-staffing.pages.dev` and `tw-career-path.pages.dev`:
+Database backing `tw-staffing.pages.dev` and `tw-career-path.pages.dev`:
 
 ### Table: `training_classes`
 

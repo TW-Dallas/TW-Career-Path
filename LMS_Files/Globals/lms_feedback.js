@@ -281,7 +281,7 @@
         .beta-feedback-field input {
             width: 100%;
             padding: 8px 10px;
-            border: 1.5px solid #c0a588;
+            border: 1.5px solid #c0a58b;
             border-radius: 6px;
             font-family: 'OneDotCd', 'Compact', sans-serif;
             font-size: 0.95rem;
@@ -310,7 +310,7 @@
         .beta-feedback-card textarea {
             width: 100%;
             height: 90px;
-            border: 1.5px solid #c0a588;
+            border: 1.5px solid #c0a58b;
             border-radius: 6px;
             padding: 8px 10px;
             font-family: 'OneDotCd', 'Compact', sans-serif;
